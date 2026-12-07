@@ -1,0 +1,2407 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>學測語文30天躍進計畫 | 國英閱測・中翻英・寫作・7000單</title>
+  <!-- Google Fonts: Noto Sans TC & Noto Serif TC -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Serif+TC:wght@400;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#FAF9F6',
+            ink: {
+              DEFAULT: '#1E3A5F',
+              dark: '#142842',
+              light: '#2C5282',
+              soft: '#EBF1F8'
+            },
+            sage: {
+              DEFAULT: '#2E6F5E',
+              soft: '#E8F3F0'
+            },
+            terra: {
+              DEFAULT: '#C87D55',
+              soft: '#FBF0EA'
+            },
+            sand: '#E8E4D9'
+          },
+          fontFamily: {
+            sans: ['"Noto Sans TC"', 'sans-serif'],
+            serif: ['"Noto Serif TC"', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FAF9F6;
+      color: #2C3038;
+      font-family: 'Noto Sans TC', sans-serif;
+    }
+    .reading-text {
+      font-family: 'Noto Serif TC', serif;
+      line-height: 1.95;
+      letter-spacing: 0.02em;
+    }
+    .en-reading-text {
+      font-family: Georgia, 'Noto Serif TC', serif;
+      line-height: 1.85;
+    }
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #FAF9F6; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeIn 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- 頂部未完成任務提醒橫幅（瀏覽器通知之備援與常駐提醒） -->
+  <div id="reminder-banner" class="hidden bg-ink text-white text-sm py-2.5 px-4 shadow-sm">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2">
+        <i data-lucide="bell-ring" class="w-4 h-4 text-amber-300 shrink-0"></i>
+        <span id="reminder-banner-text">今日尚有學習任務未完成！每天累積一點點，30天見證語文實力躍進。</span>
+      </div>
+      <button data-action="switch-tab" data-tab="dashboard" class="text-xs bg-white/15 hover:bg-white/25 px-3 py-1 rounded-full transition font-medium">
+        查看今日任務
+      </button>
+    </div>
+  </div>
+
+  <!-- 導覽列 -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-sand shadow-sm">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo -->
+        <div class="flex items-center gap-2.5 cursor-pointer" data-action="switch-tab" data-tab="dashboard">
+          <div class="w-9 h-9 rounded-xl bg-ink text-white flex items-center justify-center shadow-sm">
+            <i data-lucide="book-open-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h1 class="font-bold text-ink text-base sm:text-lg leading-tight tracking-tight">學測語文30天躍進計畫</h1>
+            <p class="text-[11px] text-slate-500 hidden sm:block">GSAT 30-Day Intensive Reading & Writing Lab</p>
+          </div>
+        </div>
+
+        <!-- 桌面版分頁導覽 -->
+        <nav class="hidden md:flex items-center gap-1" id="desktop-nav">
+          <button data-action="switch-tab" data-tab="dashboard" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium flex items-center gap-1.5 transition">
+            <i data-lucide="layout-dashboard" class="w-4 h-4"></i>今日總覽
+          </button>
+          <button data-action="switch-tab" data-tab="chinese" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium flex items-center gap-1.5 transition">
+            <i data-lucide="scroll-text" class="w-4 h-4"></i>國文閱測
+          </button>
+          <button data-action="switch-tab" data-tab="english" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium flex items-center gap-1.5 transition">
+            <i data-lucide="languages" class="w-4 h-4"></i>英文閱測
+          </button>
+          <button data-action="switch-tab" data-tab="writing" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium flex items-center gap-1.5 transition">
+            <i data-lucide="pen-tool" class="w-4 h-4"></i>中翻英與寫作
+          </button>
+          <button data-action="switch-tab" data-tab="vocab" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-medium flex items-center gap-1.5 transition">
+            <i data-lucide="book-a" class="w-4 h-4"></i>7000單字庫
+          </button>
+        </nav>
+
+        <!-- 連續打卡徽章 -->
+        <div class="flex items-center gap-2">
+          <div class="flex items-center gap-1.5 bg-terra-soft text-terra px-3 py-1.5 rounded-full text-xs font-bold border border-terra/20">
+            <i data-lucide="flame" class="w-4 h-4 fill-terra"></i>
+            <span id="header-streak">0 天連續</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 手機版分頁導覽 -->
+      <nav class="flex md:hidden items-center gap-1 overflow-x-auto pb-2.5 -mx-1 px-1" id="mobile-nav">
+        <button data-action="switch-tab" data-tab="dashboard" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1 transition">
+          <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>總覽
+        </button>
+        <button data-action="switch-tab" data-tab="chinese" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1 transition">
+          <i data-lucide="scroll-text" class="w-3.5 h-3.5"></i>國文閱測
+        </button>
+        <button data-action="switch-tab" data-tab="english" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1 transition">
+          <i data-lucide="languages" class="w-3.5 h-3.5"></i>英文閱測
+        </button>
+        <button data-action="switch-tab" data-tab="writing" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1 transition">
+          <i data-lucide="pen-tool" class="w-3.5 h-3.5"></i>翻譯寫作
+        </button>
+        <button data-action="switch-tab" data-tab="vocab" class="nav-btn shrink-0 px-3 py-1.5 rounded-lg text-xs font-medium flex items-center gap-1 transition">
+          <i data-lucide="book-a" class="w-3.5 h-3.5"></i>7000單
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 主要內容區 -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ==================== 1. 今日總覽與提醒 (Dashboard) ==================== -->
+    <section id="view-dashboard" class="tab-view space-y-6 animate-fade">
+      <!-- 今日任務打卡橫幅 -->
+      <div class="bg-white rounded-2xl border border-sand p-6 shadow-sm">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+          <div>
+            <div class="flex items-center gap-2 text-xs font-semibold text-ink uppercase tracking-wider mb-1">
+              <span id="today-date-label"></span>
+              <span class="px-2 py-0.5 bg-ink-soft rounded-full" id="current-day-badge">第 1 天 / 30 天</span>
+            </div>
+            <h2 class="text-2xl font-bold text-slate-800">今日必做三項核心任務</h2>
+            <p class="text-sm text-slate-500 mt-1">每天保持國英閱測各一篇與中翻英寫作，一個月打造學測頂標實力。</p>
+          </div>
+          <div class="flex items-center gap-4 bg-paper px-5 py-3 rounded-xl border border-sand">
+            <div class="text-center">
+              <div class="text-2xl font-bold text-ink" id="dash-today-count">0/3</div>
+              <div class="text-xs text-slate-500">今日完成</div>
+            </div>
+            <div class="w-px h-8 bg-sand"></div>
+            <div class="text-center">
+              <div class="text-2xl font-bold text-terra" id="dash-streak">0</div>
+              <div class="text-xs text-slate-500">連續天數</div>
+            </div>
+            <div class="w-px h-8 bg-sand"></div>
+            <div class="text-center">
+              <div class="text-2xl font-bold text-sage" id="dash-total-days">0/30</div>
+              <div class="text-xs text-slate-500">30天總進度</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 30 天總進度條 & 今日進度條 -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1.5">
+              <span>今日任務進度</span>
+              <span id="dash-progress-pct">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="dash-progress-bar" class="h-full bg-ink rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-medium text-slate-600 mb-1.5">
+              <span>30 天躍進總進度</span>
+              <span id="dash-30day-pct">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div id="dash-30day-bar" class="h-full bg-sage rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 三項任務卡片 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="p-4 rounded-xl border border-sand bg-paper/60 flex flex-col justify-between gap-3 transition hover:border-ink/40">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-ink-soft text-ink flex items-center justify-center shrink-0">
+                  <i data-lucide="scroll-text" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-slate-800 text-sm">① 每日國文閱測 1 篇</h3>
+                  <p class="text-xs text-slate-500">文言文 / 現代散文 / 跨領域</p>
+                </div>
+              </div>
+              <span id="badge-task-chinese" class="text-xs px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600 font-medium">未完成</span>
+            </div>
+            <button data-action="switch-tab" data-tab="chinese" class="w-full py-2 rounded-lg bg-ink hover:bg-ink-dark text-white text-xs font-medium transition flex items-center justify-center gap-1.5">
+              前往今日國文閱測 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <div class="p-4 rounded-xl border border-sand bg-paper/60 flex flex-col justify-between gap-3 transition hover:border-sage/40">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-sage-soft text-sage flex items-center justify-center shrink-0">
+                  <i data-lucide="languages" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-slate-800 text-sm">② 每日英文閱測 1 篇</h3>
+                  <p class="text-xs text-slate-500">學測 Level 4-6 多元長文</p>
+                </div>
+              </div>
+              <span id="badge-task-english" class="text-xs px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600 font-medium">未完成</span>
+            </div>
+            <button data-action="switch-tab" data-tab="english" class="w-full py-2 rounded-lg bg-sage hover:opacity-90 text-white text-xs font-medium transition flex items-center justify-center gap-1.5">
+              前往今日英文閱測 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <div class="p-4 rounded-xl border border-sand bg-paper/60 flex flex-col justify-between gap-3 transition hover:border-terra/40">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-lg bg-terra-soft text-terra flex items-center justify-center shrink-0">
+                  <i data-lucide="pen-tool" class="w-5 h-5"></i>
+                </div>
+                <div>
+                  <h3 class="font-bold text-slate-800 text-sm">③ 中翻英與寫作練習</h3>
+                  <p class="text-xs text-slate-500">每日2句翻譯 + 寫作實戰</p>
+                </div>
+              </div>
+              <span id="badge-task-writing" class="text-xs px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600 font-medium">未完成</span>
+            </div>
+            <button data-action="switch-tab" data-tab="writing" class="w-full py-2 rounded-lg bg-terra hover:opacity-90 text-white text-xs font-medium transition flex items-center justify-center gap-1.5">
+              前往翻譯與寫作工坊 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 每日提醒設定 & 學習資產摘要 -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-sand p-6 shadow-sm">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+              <i data-lucide="bell" class="w-5 h-5 text-ink"></i>
+              <h3 class="font-bold text-slate-800">每日學習提醒設定</h3>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" id="reminder-toggle" class="sr-only peer">
+              <div class="w-11 h-6 bg-slate-200 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-ink"></div>
+            </label>
+          </div>
+          <p class="text-xs text-slate-500 mb-4">設定每日固定學習時間（預設 20:00），系統將於指定時間發送瀏覽器桌面通知，並在未完成任務時以頂部橫幅提醒。</p>
+          <div class="flex flex-wrap items-center gap-3">
+            <div class="flex items-center gap-2 bg-paper px-3 py-2 rounded-xl border border-sand">
+              <i data-lucide="clock" class="w-4 h-4 text-slate-500"></i>
+              <span class="text-xs text-slate-600">每日提醒時間：</span>
+              <input type="time" id="reminder-time" value="20:00" class="text-sm font-semibold text-ink bg-transparent focus:outline-none">
+            </div>
+            <button id="btn-req-notif" class="px-4 py-2 rounded-xl bg-ink-soft hover:bg-ink hover:text-white text-ink text-xs font-medium transition flex items-center gap-1.5">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>授權瀏覽器通知
+            </button>
+            <button id="btn-test-notif" class="px-4 py-2 rounded-xl border border-sand hover:bg-paper text-slate-700 text-xs font-medium transition flex items-center gap-1.5">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>測試通知
+            </button>
+          </div>
+          <p id="notif-status-text" class="text-[11px] text-slate-400 mt-3"></p>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-sand p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center gap-2 mb-4">
+              <i data-lucide="sparkles" class="w-5 h-5 text-terra"></i>
+              <h3 class="font-bold text-slate-800">我的累積成果</h3>
+            </div>
+            <div class="space-y-3">
+              <div class="flex items-center justify-between text-sm p-2.5 rounded-xl bg-paper">
+                <span class="text-slate-600 flex items-center gap-2"><i data-lucide="bookmark" class="w-4 h-4 text-ink"></i>個人生字本</span>
+                <span class="font-bold text-ink" id="dash-saved-vocab">0 字</span>
+              </div>
+              <div class="flex items-center justify-between text-sm p-2.5 rounded-xl bg-paper">
+                <span class="text-slate-600 flex items-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4 text-sage"></i>已熟練單字</span>
+                <span class="font-bold text-sage" id="dash-mastered-vocab">0 字</span>
+              </div>
+              <div class="flex items-center justify-between text-sm p-2.5 rounded-xl bg-paper">
+                <span class="text-slate-600 flex items-center gap-2"><i data-lucide="flag" class="w-4 h-4 text-terra"></i>已達成里程碑</span>
+                <span class="font-bold text-terra" id="dash-milestones">0 / 4 週</span>
+              </div>
+            </div>
+          </div>
+          <button data-action="switch-tab" data-tab="vocab" class="mt-4 w-full py-2 rounded-xl border border-ink/20 text-ink hover:bg-ink-soft text-xs font-medium transition">
+            前往生字本複習閃卡
+          </button>
+        </div>
+      </div>
+
+      <!-- 30天實力躍進路線圖 -->
+      <div class="bg-white rounded-2xl border border-sand p-6 shadow-sm">
+        <div class="mb-5">
+          <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+            <i data-lucide="map" class="w-5 h-5 text-ink"></i>
+            30天寫作與閱讀實力躍進路線圖
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5">點選各週次檢視訓練重點，並勾選記錄你的階段里程碑。</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4" id="roadmap-grid"></div>
+        <div id="roadmap-detail" class="mt-5 p-5 rounded-xl bg-paper border border-sand"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 每日國文閱測 ==================== -->
+    <section id="view-chinese" class="tab-view hidden space-y-6 animate-fade">
+      <div class="bg-white rounded-2xl border border-sand p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-ink-soft text-ink flex items-center justify-center shrink-0">
+            <i data-lucide="scroll-text" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="font-bold text-slate-800 text-lg">每日國文閱測（歷屆學測風格）</h2>
+            <p class="text-xs text-slate-500">依今日日期自動固定抽選 1 篇，支援隨機換題與 AI 生成新題</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="ch-select" class="text-xs px-3 py-2 rounded-xl border border-sand bg-paper text-slate-700 focus:outline-none focus:border-ink max-w-[190px]"></select>
+          <button id="btn-ch-random" class="px-3 py-2 rounded-xl border border-sand hover:bg-paper text-xs font-medium text-slate-700 flex items-center gap-1.5 transition">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>隨機換一篇
+          </button>
+          <button id="btn-ai-chinese" class="px-3.5 py-2 rounded-xl bg-ink hover:bg-ink-dark text-white text-xs font-medium flex items-center gap-1.5 transition shadow-sm">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>AI 生成全新國文閱測
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-sand p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span id="ch-badge-year" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-ink-soft text-ink"></span>
+            <span id="ch-badge-genre" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-terra-soft text-terra"></span>
+            <span id="ch-badge-daily" class="hidden text-xs font-semibold px-2.5 py-1 rounded-full bg-sage-soft text-sage">今日指定篇目</span>
+          </div>
+          <h3 id="ch-title" class="text-2xl font-bold font-serif text-slate-900 mb-5"></h3>
+          <div id="ch-content" class="reading-text text-slate-800 text-base sm:text-[17px] space-y-4"></div>
+
+          <div class="mt-8 pt-5 border-t border-sand">
+            <button id="btn-ch-notes" class="text-xs font-semibold text-ink flex items-center gap-1.5 hover:underline">
+              <i data-lucide="book-open" class="w-4 h-4"></i>顯示／隱藏 重點注釋與白話賞析
+            </button>
+            <div id="ch-notes-box" class="hidden mt-3 p-4 rounded-xl bg-paper border border-sand text-sm text-slate-700 space-y-2 leading-relaxed"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-2xl border border-sand p-5 sm:p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h4 class="font-bold text-slate-800 flex items-center gap-2">
+                <i data-lucide="list-checks" class="w-4 h-4 text-ink"></i>閱讀測驗作答區 (共 3 題)
+              </h4>
+              <span id="ch-score-badge" class="hidden text-xs font-bold px-3 py-1 rounded-full bg-sage-soft text-sage"></span>
+            </div>
+            <div id="ch-questions" class="space-y-5"></div>
+            <div class="mt-6 flex gap-2">
+              <button id="ch-submit-btn" class="flex-1 py-2.5 rounded-xl bg-ink hover:bg-ink-dark text-white text-sm font-semibold transition shadow-sm">
+                交卷並查看詳解
+              </button>
+              <button id="ch-reset-btn" class="px-4 py-2.5 rounded-xl border border-sand hover:bg-paper text-slate-600 text-sm font-medium transition">
+                重作
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 每日英文閱測 ==================== -->
+    <section id="view-english" class="tab-view hidden space-y-6 animate-fade">
+      <div class="bg-white rounded-2xl border border-sand p-4 sm:p-5 shadow-sm flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sage-soft text-sage flex items-center justify-center shrink-0">
+            <i data-lucide="languages" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="font-bold text-slate-800 text-lg">每日英文閱測（歷屆學測風格）</h2>
+            <p class="text-xs text-slate-500">科技、環境、文化、心理題材，支援語音朗讀與一鍵收藏單字</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="en-select" class="text-xs px-3 py-2 rounded-xl border border-sand bg-paper text-slate-700 focus:outline-none focus:border-sage max-w-[190px]"></select>
+          <button id="btn-en-random" class="px-3 py-2 rounded-xl border border-sand hover:bg-paper text-xs font-medium text-slate-700 flex items-center gap-1.5 transition">
+            <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>隨機換一篇
+          </button>
+          <button id="btn-ai-english" class="px-3.5 py-2 rounded-xl bg-sage hover:opacity-90 text-white text-xs font-medium flex items-center gap-1.5 transition shadow-sm">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>AI 生成全新英文閱測
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-sand p-6 sm:p-8 shadow-sm">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="en-badge-year" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-sage-soft text-sage"></span>
+              <span id="en-badge-topic" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-ink-soft text-ink"></span>
+              <span id="en-badge-daily" class="hidden text-xs font-semibold px-2.5 py-1 rounded-full bg-terra-soft text-terra">今日指定篇目</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="btn-en-speak" class="px-3 py-1.5 rounded-lg bg-paper hover:bg-slate-100 border border-sand text-xs font-medium text-slate-700 flex items-center gap-1.5 transition">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5 text-sage"></i>朗讀全文
+              </button>
+              <button id="btn-en-stop" class="px-2.5 py-1.5 rounded-lg bg-paper hover:bg-slate-100 border border-sand text-xs text-slate-500 transition" title="停止朗讀">
+                <i data-lucide="square" class="w-3 h-3"></i>
+              </button>
+              <button id="btn-en-trans" class="px-3 py-1.5 rounded-lg bg-paper hover:bg-slate-100 border border-sand text-xs font-medium text-slate-700 flex items-center gap-1.5 transition">
+                <i data-lucide="languages" class="w-3.5 h-3.5 text-ink"></i>中文翻譯
+              </button>
+            </div>
+          </div>
+
+          <h3 id="en-title" class="text-xl sm:text-2xl font-bold text-slate-900 mb-5 font-serif"></h3>
+          <div id="en-content" class="space-y-4"></div>
+
+          <div class="mt-8 pt-5 border-t border-sand">
+            <h4 class="text-sm font-bold text-slate-800 mb-3 flex items-center gap-1.5">
+              <i data-lucide="sparkles" class="w-4 h-4 text-terra"></i>本文重點單字（點擊發音或一鍵加入生字本）
+            </h4>
+            <div id="en-vocab-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="bg-white rounded-2xl border border-sand p-5 sm:p-6 shadow-sm">
+            <div class="flex items-center justify-between mb-4">
+              <h4 class="font-bold text-slate-800 flex items-center gap-2">
+                <i data-lucide="list-checks" class="w-4 h-4 text-sage"></i>Reading Comprehension (3 Qs)
+              </h4>
+              <span id="en-score-badge" class="hidden text-xs font-bold px-3 py-1 rounded-full bg-sage-soft text-sage"></span>
+            </div>
+            <div id="en-questions" class="space-y-5"></div>
+            <div class="mt-6 flex gap-2">
+              <button id="en-submit-btn" class="flex-1 py-2.5 rounded-xl bg-sage hover:opacity-90 text-white text-sm font-semibold transition shadow-sm">
+                交卷並查看詳解
+              </button>
+              <button id="en-reset-btn" class="px-4 py-2.5 rounded-xl border border-sand hover:bg-paper text-slate-600 text-sm font-medium transition">
+                重作
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 每日中翻英 & 30天寫作工坊 ==================== -->
+    <section id="view-writing" class="tab-view hidden space-y-6 animate-fade">
+      <!-- 區塊 A：每日中翻英 -->
+      <div class="bg-white rounded-2xl border border-sand p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-terra-soft text-terra flex items-center justify-center shrink-0">
+              <i data-lucide="arrow-left-right" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-bold text-slate-800 text-lg">每日中翻英句型練習 (2 句/日)</h2>
+              <p class="text-xs text-slate-500">涵蓋 4 週學測核心句型：分詞構句、關係子句、假設語氣、倒裝與轉承詞</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-trans-shuffle" class="px-3 py-2 rounded-xl border border-sand hover:bg-paper text-xs font-medium text-slate-700 flex items-center gap-1.5 transition">
+              <i data-lucide="shuffle" class="w-3.5 h-3.5"></i>換兩題
+            </button>
+            <button id="btn-writing-done" class="px-3.5 py-2 rounded-xl bg-sage hover:opacity-90 text-white text-xs font-medium flex items-center gap-1.5 transition">
+              <i data-lucide="check-circle" class="w-3.5 h-3.5"></i>標記今日翻譯寫作完成
+            </button>
+          </div>
+        </div>
+        <div id="translation-container" class="space-y-5"></div>
+      </div>
+
+      <!-- 區塊 B：30天英文文章寫作區 -->
+      <div class="bg-white rounded-2xl border border-sand p-6 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-ink-soft text-ink flex items-center justify-center shrink-0">
+              <i data-lucide="feather" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-bold text-slate-800 text-lg">30天英文寫作實戰工坊</h2>
+              <p class="text-xs text-slate-500">從擴寫單句、段落主題句，進階到完整 120-180 字學測英文作文</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs text-slate-500">切換階段任務：</span>
+            <select id="essay-week-select" class="text-xs px-3 py-2 rounded-xl border border-sand bg-paper text-ink font-medium focus:outline-none">
+              <option value="1">第1週：基礎擴寫單句</option>
+              <option value="2">第2週：複合句與長難句組合</option>
+              <option value="3">第3週：主題句 + 支持句段落</option>
+              <option value="4">第4週：學測兩段式完整短文 (120-180字)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-8 space-y-4">
+            <div id="essay-prompt-box" class="p-4 rounded-xl bg-paper border border-sand text-sm text-slate-700 leading-relaxed"></div>
+
+            <div>
+              <textarea id="essay-textarea" rows="9" placeholder="在此開始撰寫你的英文句子或短文..." class="w-full p-4 rounded-xl border border-sand bg-white focus:outline-none focus:border-ink focus:ring-2 focus:ring-ink/10 text-sm sm:text-base leading-relaxed font-sans"></textarea>
+              <div class="flex flex-wrap items-center justify-between gap-2 mt-2 text-xs text-slate-500">
+                <div class="flex items-center gap-3">
+                  <span>目前字數：<strong id="essay-word-count" class="text-ink text-sm">0</strong> words</span>
+                  <span id="essay-target-words" class="text-slate-400"></span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button id="btn-essay-clear" class="px-3 py-1.5 rounded-lg border border-sand hover:bg-paper text-slate-600 transition">清空</button>
+                  <button id="btn-ai-essay" class="px-4 py-2 rounded-xl bg-ink hover:bg-ink-dark text-white font-semibold flex items-center gap-1.5 transition shadow-sm">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>AI 作文批改教練 (0-20分)
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div id="essay-feedback-box" class="hidden p-5 rounded-xl bg-ink-soft/50 border border-ink/20 space-y-3 text-sm"></div>
+          </div>
+
+          <div class="lg:col-span-4 bg-paper rounded-xl border border-sand p-4 space-y-4">
+            <h4 class="font-bold text-slate-800 text-sm flex items-center gap-1.5">
+              <i data-lucide="zap" class="w-4 h-4 text-terra"></i>高分寫作工具箱（點擊插入）
+            </h4>
+            <div>
+              <p class="text-[11px] font-semibold text-slate-500 uppercase mb-1.5">列舉與遞進 (Transitions)</p>
+              <div class="flex flex-wrap gap-1.5" id="cheat-transitions"></div>
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold text-slate-500 uppercase mb-1.5">轉折與對比 (Contrast)</p>
+              <div class="flex flex-wrap gap-1.5" id="cheat-contrast"></div>
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold text-slate-500 uppercase mb-1.5">結論與總結 (Conclusion)</p>
+              <div class="flex flex-wrap gap-1.5" id="cheat-conclusion"></div>
+            </div>
+            <div>
+              <p class="text-[11px] font-semibold text-slate-500 uppercase mb-1.5">學測高分句型模板</p>
+              <div class="space-y-1.5" id="cheat-patterns"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 5. 高中7000單查詢 & 生字本 ==================== -->
+    <section id="view-vocab" class="tab-view hidden space-y-6 animate-fade">
+      <div class="bg-white rounded-2xl border border-sand p-5 sm:p-6 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-ink-soft text-ink flex items-center justify-center shrink-0">
+              <i data-lucide="book-a" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-bold text-slate-800 text-lg">高中 7000 單查詢 & 生字本</h2>
+              <p class="text-xs text-slate-500">內建 45 個學測核心高頻單字（Level 1-6），支援任意字詞 AI 擴充查詢與快取</p>
+            </div>
+          </div>
+
+          <div class="flex bg-paper p-1 rounded-xl border border-sand" id="vocab-mode-tabs">
+            <button data-vmode="all" class="vmode-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-ink text-white">全部字庫</button>
+            <button data-vmode="saved" class="vmode-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600">我的生字本 (<span id="saved-count-badge">0</span>)</button>
+            <button data-vmode="flashcard" class="vmode-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600">閃卡複習</button>
+          </div>
+        </div>
+
+        <div id="vocab-search-controls" class="flex flex-col md:flex-row gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="vocab-search-input" placeholder="輸入英文單字或中文關鍵字查詢（例如：resilient、永續、ubiquitous）..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-sand bg-paper focus:bg-white focus:outline-none focus:border-ink text-sm">
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5" id="level-filter-btns">
+            <button data-level="0" class="lvl-btn px-3 py-2 rounded-xl text-xs font-semibold bg-ink text-white">全部</button>
+            <button data-level="1" class="lvl-btn px-2.5 py-2 rounded-xl text-xs font-medium bg-paper text-slate-600 border border-sand">Lv.1</button>
+            <button data-level="2" class="lvl-btn px-2.5 py-2 rounded-xl text-xs font-medium bg-paper text-slate-600 border border-sand">Lv.2</button>
+            <button data-level="3" class="lvl-btn px-2.5 py-2 rounded-xl text-xs font-medium bg-paper text-slate-600 border border-sand">Lv.3</button>
+            <button data-level="4" class="lvl-btn px-2.5 py-2 rounded-xl text-xs font-medium bg-paper text-slate-600 border border-sand">Lv.4</button>
+            <button data-level="5" class="lvl-btn px-2.5 py-2 rounded-xl text-xs font-medium bg-paper text-slate-600 border border-sand">Lv.5</button>
+            <button data-level="6" class="lvl-btn px-2.5 py-2 rounded-xl text-xs font-medium bg-paper text-slate-600 border border-sand">Lv.6</button>
+          </div>
+        </div>
+
+        <div id="vocab-ai-bar" class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-ink-soft/60 border border-ink/15 text-xs">
+          <span class="text-slate-700">想查的單字不在內建字庫中？點選右側按鈕即時查詢大考 7000 單完整詳解並自動存入快取。</span>
+          <button id="btn-ai-vocab" class="px-3.5 py-1.5 rounded-lg bg-ink hover:bg-ink-dark text-white font-semibold flex items-center gap-1.5 transition shrink-0">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>AI 查詢大考7000單詳解
+          </button>
+        </div>
+      </div>
+
+      <!-- 單字列表區 -->
+      <div id="vocab-list-view" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <!-- 閃卡複習模式 -->
+      <div id="vocab-flashcard-view" class="hidden max-w-xl mx-auto space-y-5">
+        <div class="flex items-center justify-between text-xs text-slate-500">
+          <span id="fc-counter">第 0 / 0 張</span>
+          <span id="fc-status-label" class="font-semibold text-sage"></span>
+        </div>
+
+        <div id="fc-empty-msg" class="hidden bg-white rounded-2xl border border-sand p-10 text-center text-sm text-slate-500">
+          目前生字本沒有單字，請先至「全部字庫」收藏單字再開始閃卡複習！
+        </div>
+
+        <div id="fc-stage" class="space-y-5">
+          <div id="fc-wrapper" class="perspective-1000 cursor-pointer">
+            <div id="fc-card" class="relative w-full min-h-[290px] transition-transform duration-500 transform-style-3d">
+              <!-- 正面 -->
+              <div class="absolute inset-0 backface-hidden bg-white rounded-2xl border-2 border-sand shadow-md p-8 flex flex-col items-center justify-center text-center">
+                <span id="fc-level" class="text-xs font-bold px-3 py-1 rounded-full bg-ink-soft text-ink mb-4">Level 4</span>
+                <h3 id="fc-word" class="text-3xl sm:text-4xl font-bold text-slate-900 mb-2"></h3>
+                <p id="fc-phonetic" class="text-sm text-slate-400 font-mono mb-5"></p>
+                <button id="fc-speak-btn" class="px-4 py-2 rounded-full bg-paper hover:bg-slate-100 border border-sand text-xs font-medium text-ink flex items-center gap-1.5">
+                  <i data-lucide="volume-2" class="w-4 h-4"></i>聽發音
+                </button>
+                <p class="text-[11px] text-slate-400 mt-6">點擊卡片翻面查看中文解釋與例句</p>
+              </div>
+              <!-- 背面 -->
+              <div class="absolute inset-0 backface-hidden rotate-y-180 bg-ink text-white rounded-2xl shadow-md p-7 flex flex-col justify-center">
+                <div class="flex items-center justify-between mb-3">
+                  <span id="fc-back-word" class="text-xl font-bold"></span>
+                  <span id="fc-back-pos" class="text-xs px-2.5 py-0.5 rounded-full bg-white/15"></span>
+                </div>
+                <p id="fc-meaning" class="text-lg font-semibold text-amber-200 mb-4"></p>
+                <div class="text-xs bg-white/10 p-3 rounded-xl mb-3">
+                  <span class="text-white/70 block mb-0.5">常見搭配詞：</span>
+                  <span id="fc-collocation" class="font-medium"></span>
+                </div>
+                <div class="text-xs bg-white/10 p-3 rounded-xl leading-relaxed">
+                  <span class="text-white/70 block mb-0.5">學測例句：</span>
+                  <span id="fc-example"></span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between gap-3">
+            <button id="fc-prev-btn" class="px-4 py-2.5 rounded-xl border border-sand bg-white hover:bg-paper text-sm font-medium text-slate-700 flex items-center gap-1">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>上一張
+            </button>
+            <button id="fc-master-btn" class="flex-1 py-2.5 rounded-xl bg-sage hover:opacity-90 text-white text-sm font-semibold transition flex items-center justify-center gap-1.5">
+              <i data-lucide="check" class="w-4 h-4"></i>標記為已熟練
+            </button>
+            <button id="fc-next-btn" class="px-4 py-2.5 rounded-xl border border-sand bg-white hover:bg-paper text-sm font-medium text-slate-700 flex items-center gap-1">
+              下一張<i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-sand bg-white py-5 mt-10">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <span>學測語文30天躍進計畫 ・ 所有學習紀錄皆自動儲存於本機瀏覽器</span>
+      <span>Powered by Web Speech API & Gemini AI</span>
+    </div>
+  </footer>
+
+  <!-- Toast 訊息提示容器 -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // 1. 工具函數 & Gemini API 呼叫（含 Markdown 清理與指數退避重試）
+    // =========================================================================
+    const apiKey = ""; // 環境於執行時自動注入
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getDateSeed(offset = 0) {
+      const str = getTodayKey();
+      let hash = offset;
+      for (let i = 0; i < str.length; i++) {
+        hash = ((hash << 5) - hash) + str.charCodeAt(i);
+        hash |= 0;
+      }
+      return Math.abs(hash);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const colors = {
+        info: 'bg-ink text-white',
+        success: 'bg-sage text-white',
+        warn: 'bg-terra text-white',
+        error: 'bg-red-600 text-white'
+      };
+      el.className = `${colors[type] || colors.info} px-4 py-2.5 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 animate-fade pointer-events-auto`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.3s';
+        setTimeout(() => el.remove(), 300);
+      }, 3000);
+    }
+
+    function speakText(text, lang = 'en-US') {
+      if (!('speechSynthesis' in window)) {
+        showToast('您的瀏覽器不支援語音朗讀功能', 'warn');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = lang;
+      utter.rate = 0.92;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }
+
+    // 清理 AI 回傳的 Markdown 標記並安全解析 JSON
+    function parseCleanJson(rawText) {
+      let cleaned = String(rawText || '').trim();
+      cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+      return JSON.parse(cleaned);
+    }
+
+    async function callGeminiAPI(prompt, systemInstruction, expectJson = false) {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      const payload = {
+        contents: [{ parts: [{ text: prompt }] }],
+        systemInstruction: { parts: [{ text: systemInstruction }] }
+      };
+      if (expectJson) {
+        payload.generationConfig = { responseMimeType: "application/json" };
+      }
+
+      const delays = [1000, 2000, 4000];
+      for (let attempt = 0; attempt <= delays.length; attempt++) {
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!text) throw new Error('AI 回傳內容為空');
+          return expectJson ? parseCleanJson(text) : text;
+        } catch (err) {
+          if (attempt < delays.length) {
+            await new Promise(r => setTimeout(r, delays[attempt]));
+          } else {
+            throw err;
+          }
+        }
+      }
+    }
+
+    // =========================================================================
+    // 2. 狀態管理 (安全 try/catch localStorage)
+    // =========================================================================
+    const STORAGE_KEY = 'gsat_30day_plan_v2';
+    let STATE = {
+      dailyLog: {},
+      reminder: { enabled: true, time: '20:00', lastNotifiedDate: '' },
+      milestones: [false, false, false, false],
+      savedVocab: ['resilient', 'ubiquitous', 'mitigate', 'eloquent', 'inevitable'],
+      masteredVocab: [],
+      aiVocabCache: [],
+      aiChineseCache: [],
+      aiEnglishCache: []
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          STATE = {
+            ...STATE,
+            ...parsed,
+            reminder: { ...STATE.reminder, ...(parsed.reminder || {}) }
+          };
+        }
+      } catch (e) {
+        console.warn('無法讀取本機紀錄，將使用預設狀態', e);
+      }
+      const today = getTodayKey();
+      if (!STATE.dailyLog[today]) {
+        STATE.dailyLog[today] = { chinese: false, english: false, writing: false };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(STATE));
+      } catch (e) {
+        console.warn('無法寫入本機紀錄', e);
+      }
+    }
+
+    function getTodayLog() {
+      const today = getTodayKey();
+      if (!STATE.dailyLog[today]) {
+        STATE.dailyLog[today] = { chinese: false, english: false, writing: false };
+      }
+      return STATE.dailyLog[today];
+    }
+
+    function calculateStreak() {
+      let streak = 0;
+      const d = new Date();
+      for (let i = 0; i < 60; i++) {
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const log = STATE.dailyLog[key];
+        const doneAny = log && (log.chinese || log.english || log.writing);
+        if (doneAny) {
+          streak++;
+        } else if (i > 0) {
+          break;
+        }
+        d.setDate(d.getDate() - 1);
+      }
+      return streak;
+    }
+
+    function getCompletedDaysCount() {
+      return Object.values(STATE.dailyLog).filter(l => l && l.chinese && l.english && l.writing).length;
+    }
+
+    // =========================================================================
+    // 3. 內建資料庫：路線圖、4篇國文、4篇英文、16句中翻英、45個核心7000單
+    // =========================================================================
+    const ROADMAP_WEEKS = [
+      {
+        week: 1,
+        title: '語感建立與五大句型',
+        days: 'Day 1 - Day 7',
+        goal: '穩固英文句子骨幹，克服文言文恐懼，養成每日打卡習慣。',
+        focus: [
+          '國文：熟悉常見文言虛詞（之、乎、者、也、以、於）與核心實詞。',
+          '英文：精熟五大基本句型（S+V, S+V+O, S+V+C 等）與時態一致性。',
+          '寫作：能將簡單中文精準轉化為零文法錯誤的英文單句，並練習修飾語擴寫。'
+        ]
+      },
+      {
+        week: 2,
+        title: '長難句拆解與複合句',
+        days: 'Day 8 - Day 14',
+        goal: '看懂學測長文中的複雜子句，並在翻譯與寫作中靈活運用進階句構。',
+        focus: [
+          '國文：強化現代散文意象分析與跨領域科普長文的資訊統整能力。',
+          '英文：掌握關係子句、名詞子句、分詞構句與強調句型。',
+          '寫作：運用連接詞與從屬子句，將短句合併為具層次感的複合句。'
+        ]
+      },
+      {
+        week: 3,
+        title: '段落主題句與論述',
+        days: 'Day 15 - Day 21',
+        goal: '建立「主題句 + 支持句 + 舉例 + 結論句」的漢堡段落結構。',
+        focus: [
+          '國文：精準辨別選項中的「無中生有」、「張冠李戴」與「過度推論」。',
+          '英文：訓練略讀（Skimming）抓主旨與掃讀（Scanning）找細節的答題節奏。',
+          '寫作：每天練習寫出一個結構嚴謹的英文段落（80-110字），善用轉承詞。'
+        ]
+      },
+      {
+        week: 4,
+        title: '完整英文作文實戰',
+        days: 'Day 22 - Day 30',
+        goal: '模擬大考限時作答，穩定產出 120-180 字結構完整、用字精準的兩段式文章。',
+        focus: [
+          '國文：限時 6 分鐘內完成一篇長文閱測，維持高正確率。',
+          '英文：整合 Level 4-6 高頻字彙與搭配詞，提升閱讀與寫作質感。',
+          '寫作：完成完整兩段式學測作文，透過 AI 批改反覆潤飾至 16+ 分水準。'
+        ]
+      }
+    ];
+
+    // 4 篇精選台灣學測風格國文閱測
+    const CHINESE_PASSAGES = [
+      {
+        id: 'ch-1',
+        year: '學測經典文言風格',
+        genre: '先秦寓言・文言文',
+        title: '《列子》狙公賦芧與名實之辨',
+        content: [
+          '宋有狙公者，愛狙，養之成群，能解狙之意；狙亦得公之心。損其家口，充狙之欲。俄而匱焉，將限其食，恐眾狙之不馴於己也，先誑之曰：「與若芧，朝三而暮四，足乎？」眾狙皆起而怒。俄而曰：「與若芧，朝四而暮三，足乎？」眾狙皆伏而喜。',
+          '物之以能鄙相籠，皆猶此也。聖人以智籠群愚，亦猶狙公之以智籠眾狙也。名實不虧，使其喜怒哉！'
+        ],
+        notes: '【注釋】狙公：養猴子的老人。芧（ㄒㄩˋ）：橡實。匱：缺乏。誑：欺騙。能鄙相籠：聰明人用計謀籠絡愚昧者。\n【譯文】宋國有個養猴人很愛猴子，甚至減少家人的口糧來滿足猴子。不久家裡糧食匱乏，打算限制猴子的食量，怕猴子不服從，便先哄騙說：「早上三顆晚上四顆，夠嗎？」猴子們都生氣了。過一會改說：「早上四顆晚上三顆，夠嗎？」猴子們都高興地趴下。世上聰明人籠絡愚昧者，就像這樣，實質並未改變，卻能操縱對方的喜怒。',
+        questions: [
+          {
+            q: '文中「損其家口，充狙之欲」最能表現狙公何種處境或心態？',
+            options: ['A. 狙公家境原本極為富裕，視錢財如糞土', 'B. 狙公極度溺愛猴子，甚至不惜縮減家人的口糧', 'C. 狙公被迫養猴以換取官府的糧食補助', 'D. 狙公因家人反對養猴而刻意懲罰家人'],
+            answer: 1,
+            explanation: '「損其家口」指減少家人的糧食，「充狙之欲」指滿足猴子的口腹之慾，可見其極度溺愛猴子。'
+          },
+          {
+            q: '眾狙從「起而怒」轉變為「伏而喜」，主要原因為何？',
+            options: ['A. 狙公承諾增加橡實的總數量', 'B. 猴子受限於眼前的表面數字，未察覺總數不變', 'C. 猴子更喜歡在晚上進食較少的橡實以利睡眠', 'D. 狙公以武力威脅，迫使猴子屈服'],
+            answer: 1,
+            explanation: '無論朝三暮四或朝四暮三，總數皆為七顆（名實不虧），猴子只看眼前多寡而被表象迷惑。'
+          },
+          {
+            q: '下列何者最符合本文末段作者欲傳達的哲理？',
+            options: ['A. 治國者應以誠信為本，不可欺騙百姓', 'B. 養育動物須懂得順應其天性，方能馴服', 'C. 世人常為表象所惑，智者往往能藉「名」操弄人心而「實」不變', 'D. 物質匱乏時，應優先保障弱勢族群的基本需求'],
+            answer: 2,
+            explanation: '末段「名實不虧，使其喜怒哉」點出核心：實質未損，卻能透過形式上的調整操弄喜怒。'
+          }
+        ]
+      },
+      {
+        id: 'ch-2',
+        year: '112學測模擬風格',
+        genre: '現代散文・生活哲思',
+        title: '舊書店的微光與時間的皺褶',
+        content: [
+          '走進巷弄深處那間沒有招牌的舊書店，空氣裡總瀰漫著一種混合了樟腦、微塵與泛黃紙漿的氣味。這氣味像是一道無形的結界，將門外喧囂的車流與演算法推播的焦慮隔絕在外。',
+          '在這裡，書本不再是暢銷排行榜上冰冷的數字，每一冊都帶著前任主人的體溫與時間的皺褶。你可能會在一本絕版詩集的扉頁，撞見民國七十年代某位青年工整的鋼筆贈言；也可能在泛黃的小說頁緣，讀到前人以鉛筆劃下的波浪線與幾字眉批。',
+          '數位閱讀講求效率與精準檢索，我們只需鍵入關鍵字，便能瞬間抵達答案。然而，舊書店賦予我們的卻是「迷路」的權利——你原本只想找一本歷史書，卻在蹲下身翻找書堆時，意外與一本改變你視野的哲學小冊子不期而遇。這種無法被演算法預測的偶遇，或許正是紙本書在數位時代最溫柔的抵抗。'
+        ],
+        notes: '【主旨賞析】本文透過舊書店的空間感官描寫，對比數位時代的「效率與精準檢索」，凸顯紙本書承載的時間痕跡以及「意外相遇（Serendipity）」的閱讀價值。',
+        questions: [
+          {
+            q: '作者形容舊書店的氣味像「一道無形的結界」，其主要用意為何？',
+            options: ['A. 抱怨舊書店通風不良，令人難以久留', 'B. 強調舊書店能隔離外界的喧囂與數位時代的焦慮', 'C. 暗示舊書店即將歇業，與現代社會脫節', 'D. 說明舊書保存不易，必須使用大量樟腦防蟲'],
+            answer: 1,
+            explanation: '文中明確指出「將門外喧囂的車流與演算法推播的焦慮隔絕在外」，展現其寧靜庇護所的特質。'
+          },
+          {
+            q: '文中提到舊書店賦予人們「迷路的權利」，其深層涵義最接近下列何者？',
+            options: ['A. 舊書店分類混亂，顧客常找不到想買的書', 'B. 脫離演算法預測，在漫遊中與未知知識意外相遇的樂趣', 'C. 閱讀紙本書會降低獲取資訊的效率，浪費時間', 'D. 現代人缺乏方向感，需要透過閱讀尋找人生目標'],
+            answer: 1,
+            explanation: '作者對比數位精準檢索，強調在書堆中「不期而遇」的驚喜，即無法被演算法預測的偶遇。'
+          },
+          {
+            q: '關於本文的寫作手法，下列敘述何者正確？',
+            options: ['A. 運用大量數據與統計圖表，客觀分析紙本書的衰退', 'B. 透過嗅覺、視覺等感官摹寫，並以數位閱讀作對比，烘托舊書店的價值', 'C. 全文採嚴厲批判的語氣，主張應全面廢除電子書', 'D. 以第三人稱全知觀點，敘述舊書店老闆的生平故事'],
+            answer: 1,
+            explanation: '首段運用嗅覺（樟腦、紙漿）與視覺（泛黃、鋼筆贈言），末段以數位閱讀對比，語氣溫柔感性。'
+          }
+        ]
+      },
+      {
+        id: 'ch-3',
+        year: '113學測跨領域風格',
+        genre: '科普人文・認知心理',
+        title: '記憶不是錄影機：大腦的動態重組',
+        content: [
+          '多數人習慣將人類的記憶比喻為一台高畫質錄影機，認為只要事件發生過，畫面就會原封不動地儲存在大腦的硬碟裡，等待日後原樣播放。然而，近數十年的神經科學研究卻徹底顛覆了這項直覺：記憶並非靜態的檔案，而是一場不斷被改寫的「即興演出」。',
+          '心理學家指出，每當我們提取一段過去的記憶時，這段記憶會暫時進入不穩定的「可塑狀態」，大腦必須重新將分散在各神經迴路的碎片拼湊起來。在重新組裝的過程中，我們當下的情緒、新獲得的知識，甚至他人不經意的一句暗示，都可能悄悄滲入其中，成為新記憶的一部分。這項機制被稱為「記憶再鞏固」。',
+          '聽起來，大腦的這種「不精確」似乎是一項演化上的缺陷。但事實恰恰相反。記憶的終極目的並非為了精準重現過去，而是為了幫助我們預測未來。透過將舊經驗與新資訊動態整合，人類得以在瞬息萬變的環境中靈活應變。換言之，偶爾的遺忘與改寫，正是大腦維持高度創造力與適應力的代價。'
+        ],
+        notes: '【核心概念】記憶再鞏固（Memory Reconsolidation）：每次回憶都是一次重新建構，容易受當下情境影響。演化意義在於「預測未來」與「靈活適應」，而非完美存檔。',
+        questions: [
+          {
+            q: '根據本文，下列關於「記憶再鞏固」的敘述，何者正確？',
+            options: ['A. 記憶一旦存入大腦硬碟，便永遠不會改變', 'B. 提取記憶時，記憶會短暫處於可塑狀態，並可能融入當下的新資訊', 'C. 只有遭遇重大創傷時，大腦才會啟動記憶再鞏固機制', 'D. 記憶再鞏固能確保目擊證人的證詞百分之百準確'],
+            answer: 1,
+            explanation: '第二段明確說明提取記憶時會進入可塑狀態，當下情緒、新知識與他人暗示都可能滲入其中。'
+          },
+          {
+            q: '作者認為記憶具有「不精確」的特質，其演化上的正面價值為何？',
+            options: ['A. 減少大腦消耗的熱量，延長人類壽命', 'B. 讓人類忘記所有痛苦，保持絕對快樂', 'C. 透過動態整合舊經驗與新資訊，幫助人類預測未來並靈活應變', 'D. 促使人類發明文字與錄影設備來彌補記憶的不足'],
+            answer: 2,
+            explanation: '第三段指出記憶的終極目的是預測未來，動態整合能維持高度創造力與適應力。'
+          },
+          {
+            q: '下列哪一句話最適合作為本文的副標題？',
+            options: ['A. 鍛鍊超強記憶力的十個秘訣', 'B. 為何每一次回憶，都是一次重新創作？', 'C. 錄影機與大腦硬碟的容量大比拚', 'D. 遺忘是老化不可逆轉的悲劇'],
+            answer: 1,
+            explanation: '全文核心在於翻轉「記憶如錄影機」的迷思，強調每次回憶皆為動態重組與即興演出。'
+          }
+        ]
+      },
+      {
+        id: 'ch-4',
+        year: '學測經典古文風格',
+        genre: '明清小品・文言文',
+        title: '張岱《湖心亭看雪》節選',
+        content: [
+          '崇禎五年十二月，余住西湖。大雪三日，湖中人鳥聲俱絕。是日更定矣，余拏一小舟，擁毳衣爐火，獨往湖心亭看雪。霧凇沆碭，天與雲與山與水，上下一白。湖上影子，惟長堤一痕、湖心亭一點、與余舟一芥、舟中人兩三粒而已。',
+          '到亭上，有兩人鋪氈對坐，一童子燒酒爐正沸。見余，大喜曰：「湖中焉得更有此人！」拉余同飲。余強飲三大白而別。問其姓氏，是金陵人，客此。及下船，舟子喃喃曰：「莫說相公痴，更有痴似相公者！」'
+        ],
+        notes: '【注釋】更定：晚上八時左右。拏（ㄋㄚˊ）：撐船。毳（ㄘㄨㄟˋ）衣：毛皮衣服。霧凇沆碭（ㄏㄤˋ ㄉㄤˋ）：白氣瀰漫。一芥：像一根小草。大白：大酒杯。\n【譯文】崇禎五年十二月，我住在西湖。大雪下了三天，湖中人聲鳥聲都斷絕了。晚上八點左右，我撐小船裹毛皮衣帶火爐獨往湖心亭看雪。冰花白氣瀰漫，天、雲、山、水上下一片雪白。湖上影子只有長堤一道痕、湖心亭一點、我船像小草、船中人像兩三粒米。到亭上遇見兩位金陵客對坐煮酒，見我大喜拉我同飲三大杯道別。下船時船夫喃喃說：「別說相公痴，還有比相公更痴的人呢！」',
+        questions: [
+          {
+            q: '文中「天與雲與山與水，上下一白」連用三個「與」字，主要營造出何種視覺意境？',
+            options: ['A. 景物層次分明，界線清晰銳利', 'B. 天地茫茫相連、渾然一體的浩瀚雪景', 'C. 暴風雪來襲時令人恐懼的混亂感', 'D. 西湖遊客眾多、摩肩擦踵的熱鬧景象'],
+            answer: 1,
+            explanation: '連用三個「與」字將天、雲、山、水融為一片純白，展現天地蒼茫、渾然一體的開闊感。'
+          },
+          {
+            q: '作者以「一痕、一點、一芥、兩三粒」形容湖上景物，運用了何種寫作手法？',
+            options: ['A. 濃墨重彩的工筆細描', 'B. 白描手法，以極微小的量詞反襯天地之大與孤寂感', 'C. 誇飾手法，強調西湖建築的宏偉壯麗', 'D. 擬人手法，賦予小舟與長堤人的情感'],
+            answer: 1,
+            explanation: '這是經典的「白描」手法，用極簡量詞勾勒出滄海一粟的渺小感，反襯冰雪世界的無垠。'
+          },
+          {
+            q: '舟子喃喃道「莫說相公痴，更有痴似相公者」，句中的「痴」字在本文蘊含何種情感？',
+            options: ['A. 嘲諷文人愚昧無知，不懂避寒', 'B. 批評金陵客浪費酒食，不顧生計', 'C. 看似微嗔，實則點出作者特立獨行、醉心山水的高雅情致', 'D. 感嘆戰亂頻仍，百姓流離失所'],
+            answer: 2,
+            explanation: '「痴」字是全文眼目，表面寫痴傻，實則寄託張岱遺世獨立、不隨流俗的文人雅興。'
+          }
+        ]
+      }
+    ];
+
+    // 4 篇精選台灣學測風格英文閱測（科技、環境、文化、心理）
+    const ENGLISH_PASSAGES = [
+      {
+        id: 'en-1',
+        year: '113 GSAT Style',
+        topic: 'Technology & Society',
+        title: 'The Paradox of Digital Minimalism',
+        paragraphs: [
+          {
+            en: 'In an era where smartphones have become virtual extensions of our hands, the average person checks their device over a hundred times a day. While these pocket-sized computers promise unprecedented convenience and connection, a growing body of psychological research suggests that constant connectivity often leads to cognitive overload and heightened anxiety.',
+            zh: '在智慧型手機幾乎成為雙手延伸的時代，一般人每天查看手機超過一百次。雖然這些掌上電腦承諾帶來前所未有的便利與連結，但越來越多的心理學研究指出，持續不斷的連線往往會導致認知超載與焦慮加劇。'
+          },
+          {
+            en: 'In response, a lifestyle philosophy known as "digital minimalism" has gained traction worldwide. Rather than advocating a complete rejection of modern technology, digital minimalists argue for intentionality. They audit their digital habits, eliminating apps that merely fragment their attention while retaining tools that genuinely support their deeply held values.',
+            zh: '對此，一種名為「數位極簡主義」的生活哲學在全球逐漸受到關注。數位極簡主義者並不主張完全排斥現代科技，而是提倡「有意識的使用」。他們檢視自己的數位習慣，剔除那些只會切割注意力的應用程式，同時保留真正能支持其核心價值的工具。'
+          },
+          {
+            en: 'Interestingly, the paradox lies in the fact that disconnecting briefly often enhances our real-world productivity and creativity. When the mind is granted uninterrupted solitude, it shifts from reactive scrolling to deep, reflective thinking—a mental state increasingly rare yet indispensable in the twenty-first century.',
+            zh: '有趣的是，其中的弔詭之處在於：短暫斷線往往反而能提升我們在現實世界的生產力與創造力。當大腦獲得不受打擾的獨處時光，它會從被動的滑動瀏覽轉向深度、反思性的思考——這是一種在二十一世紀日益稀缺卻不可或缺的心理狀態。'
+          }
+        ],
+        vocab: [
+          { word: 'unprecedented', pos: 'adj.', level: 5, meaning: '史無前例的' },
+          { word: 'cognitive', pos: 'adj.', level: 5, meaning: '認知的' },
+          { word: 'advocate', pos: 'v.', level: 4, meaning: '提倡；擁護' },
+          { word: 'fragment', pos: 'v.', level: 5, meaning: '使分裂；切割' },
+          { word: 'indispensable', pos: 'adj.', level: 5, meaning: '不可或缺的' }
+        ],
+        questions: [
+          {
+            q: 'What is the core principle of "digital minimalism" according to the passage?',
+            options: ['A. Abandoning all smartphones and returning to paper.', 'B. Using digital tools selectively and intentionally based on personal values.', 'C. Limiting screen time to strictly ten minutes per day.', 'D. Replacing social media with video games to reduce anxiety.'],
+            answer: 1,
+            explanation: '第二段指出數位極簡主義並非完全排斥科技，而是強調 intentionality（有意識地挑選符合價值的工具）。'
+          },
+          {
+            q: 'What does the word "paradox" in the third paragraph refer to?',
+            options: ['A. Smartphones are getting cheaper yet harder to use.', 'B. Stepping away from digital devices actually boosts productivity and creativity.', 'C. People who use more apps tend to have more real-life friends.', 'D. Technology companies are secretly promoting digital minimalism.'],
+            answer: 1,
+            explanation: '第三段首句直接點出：短暫斷線（disconnecting briefly）反而提升生產力與創造力，這就是所謂的弔詭。'
+          },
+          {
+            q: 'Which of the following best describes the author\'s tone toward digital minimalism?',
+            options: ['A. Skeptical and dismissive', 'B. Sarcastic and critical', 'C. Appreciative and supportive', 'D. Indifferent and bored'],
+            answer: 2,
+            explanation: '作者肯定獨處帶來的深度思考是「不可或缺的（indispensable）」，整體語氣偏向讚賞與支持。'
+          }
+        ]
+      },
+      {
+        id: 'en-2',
+        year: '112 GSAT Style',
+        topic: 'Environment & Architecture',
+        title: 'Sponge Cities: Designing with Water, Not Against It',
+        paragraphs: [
+          {
+            en: 'For decades, urban planners relied on concrete pipes and massive drainage systems to whisk rainwater away as quickly as possible. However, as climate change intensifies extreme rainfall events, these rigid "gray infrastructures" are frequently overwhelmed, resulting in devastating flash floods across major metropolises.',
+            zh: '數十年來，都市規劃師仰賴混凝土管線與龐大的排水系統，試圖盡快將雨水排走。然而，隨著氣候變遷加劇極端降雨事件，這些僵硬的「灰色基礎設施」經常不堪負荷，導致各大都會區發生毀滅性的暴洪。'
+          },
+          {
+            en: 'To tackle this crisis, landscape architects have pioneered the concept of "sponge cities." Instead of fighting water with impermeable asphalt, a sponge city absorbs, filters, and stores rainfall naturally. Key features include permeable pavements, sunken parks, restored wetlands, and green roofs that act like giant sponges during downpours.',
+            zh: '為了應對這場危機，景觀建築師開創了「海綿城市」的概念。海綿城市不再用不透水的柏油與水對抗，而是自然地吸收、過濾並儲存雨水。其核心設施包括透水鋪面、下沉式公園、復育濕地與綠屋頂，在傾盆大雨時宛如巨大的海綿。'
+          },
+          {
+            en: 'Beyond flood mitigation, these green spaces offer remarkable secondary benefits. Stored rainwater can be recycled for street cleaning and irrigation during dry spells, while urban vegetation helps cool down overheated neighborhoods. Embracing nature as an ally rather than an adversary may well be the blueprint for resilient cities of the future.',
+            zh: '除了減緩洪患，這些綠地還帶來顯著的附加效益。儲存的雨水可在乾旱時期回收用於洗街與灌溉，而都市植被則有助於為過熱的社區降溫。將大自然視為盟友而非敵人，或許正是未來韌性城市的藍圖。'
+          }
+        ],
+        vocab: [
+          { word: 'intensify', pos: 'v.', level: 4, meaning: '加劇；強化' },
+          { word: 'impermeable', pos: 'adj.', level: 6, meaning: '不透水的' },
+          { word: 'mitigate', pos: 'v.', level: 6, meaning: '減緩；減輕' },
+          { word: 'adversary', pos: 'n.', level: 5, meaning: '敵手；對立面' },
+          { word: 'resilient', pos: 'adj.', level: 5, meaning: '有韌性的' }
+        ],
+        questions: [
+          {
+            q: 'Why are traditional "gray infrastructures" failing in many modern cities?',
+            options: ['A. They are too expensive to build with asphalt.', 'B. Extreme rainfall caused by climate change exceeds their capacity.', 'C. Citizens prefer swimming in flooded streets.', 'D. Concrete pipes absorb too much water and crack.'],
+            answer: 1,
+            explanation: '第一段指出氣候變遷加劇極端降雨，導致傳統排水設施不堪負荷（overwhelmed）。'
+          },
+          {
+            q: 'Which of the following is NOT mentioned as a feature of a sponge city?',
+            options: ['A. Permeable pavements', 'B. Restored wetlands', 'C. Underground nuclear pumps', 'D. Green roofs'],
+            answer: 2,
+            explanation: '第二段提及透水鋪面、下沉式公園、復育濕地與綠屋頂，並未提及地下核能抽水機。'
+          },
+          {
+            q: 'What secondary benefit of sponge cities is highlighted in the final paragraph?',
+            options: ['A. Eliminating all traffic congestion in downtown areas.', 'B. Recycling stored water during droughts and cooling urban areas.', 'C. Generating electricity directly from rainwater.', 'D. Increasing real estate taxes for local governments.'],
+            answer: 1,
+            explanation: '第三段指出儲存的雨水可供乾旱時灌溉與洗街，且植被能為過熱社區降溫。'
+          }
+        ]
+      },
+      {
+        id: 'en-3',
+        year: '114 GSAT Style',
+        topic: 'Culture & Linguistics',
+        title: 'Untranslatable Words: Windows into Human Culture',
+        paragraphs: [
+          {
+            en: 'Anyone who has studied a foreign language knows the frustration of encountering a word that has no exact equivalent in their mother tongue. Linguists often refer to these gems as "untranslatable words"—not because their meanings cannot be explained, but because they capture a nuanced cultural emotion in a single, compact term.',
+            zh: '學過外語的人都知道，遇到母語中沒有完全對應詞彙時的挫折感。語言學家常將這些珍寶稱為「不可譯之詞」——並非它們的意思無法解釋，而是它們用單一、精煉的詞彙捕捉了一種細膩的文化情感。'
+          },
+          {
+            en: 'Consider the Japanese word "komorebi," which describes the delicate interplay of sunlight filtering through the leaves of trees. In Portuguese, "saudade" conveys a bittersweet longing for a person, place, or time that is absent and may never return. Meanwhile, the Danish concept of "hygge" evokes a cozy atmosphere of warmth, comfort, and conviviality during long winter nights.',
+            zh: '試想日語的「木漏れ日（komorebi）」，它描繪陽光穿透樹葉間隙所形成的細緻光影。在葡萄牙語中，「saudade」傳達一種對逝去且可能不再回來的人、地或時光的苦甜鄉愁。同時，丹麥的「hygge」概念則喚起漫長冬夜裡溫暖、舒適與歡聚的愜意氛圍。'
+          },
+          {
+            en: 'Learning these vocabulary items does far more than expand our dictionary; it stretches our emotional perception. When we acquire a name for a previously unnamed feeling, we become more attentive to it in daily life, proving that language does not merely reflect reality—it subtly shapes how we experience the world.',
+            zh: '學習這些詞彙遠不只是擴充字典，它更延展了我們的情感感知。當我們為一種過去無以名狀的感受獲得名稱時，在日常生活中就會更加留意它，這證明語言不僅反映現實，更微妙地塑造我們體驗世界的方式。'
+          }
+        ],
+        vocab: [
+          { word: 'equivalent', pos: 'n./adj.', level: 4, meaning: '對應物；等同的' },
+          { word: 'nuanced', pos: 'adj.', level: 6, meaning: '細微差別的' },
+          { word: 'evoke', pos: 'v.', level: 5, meaning: '喚起；引起' },
+          { word: 'perception', pos: 'n.', level: 4, meaning: '感知；洞察力' },
+          { word: 'subtly', pos: 'adv.', level: 5, meaning: '微妙地；巧妙地' }
+        ],
+        questions: [
+          {
+            q: 'Why are certain words called "untranslatable" according to the first paragraph?',
+            options: ['A. Their meanings are completely impossible to explain in other languages.', 'B. They compress a specific cultural feeling into one concise word that lacks a single-word match elsewhere.', 'C. Only ancient scholars are allowed to translate them.', 'D. They are secret codes used by linguists.'],
+            answer: 1,
+            explanation: '第一段指出並非無法解釋，而是它們用單一精煉的詞捕捉細膩文化情感，在別的語言缺乏單字對應。'
+          },
+          {
+            q: 'Which cultural term best matches the feeling of enjoying hot cocoa by a fireplace with close friends in winter?',
+            options: ['A. Komorebi', 'B. Saudade', 'C. Hygge', 'D. Mother tongue'],
+            answer: 2,
+            explanation: '第二段描述丹麥語 hygge 代表冬夜裡的溫暖、舒適與歡聚氛圍。'
+          },
+          {
+            q: 'What is the main conclusion of the passage?',
+            options: ['A. All languages will eventually merge into one global language.', 'B. Translators will soon be replaced by artificial intelligence.', 'C. Learning culturally specific words enriches how we notice and experience life.', 'D. Japanese and Danish are the hardest languages to learn.'],
+            answer: 2,
+            explanation: '末段強調學習這些字能延展情感感知，證明語言會塑造我們體驗世界的方式。'
+          }
+        ]
+      },
+      {
+        id: 'en-4',
+        year: '111 GSAT Style',
+        topic: 'Psychology & Behavior',
+        title: 'The IKEA Effect: Why We Value What We Build',
+        paragraphs: [
+          {
+            en: 'Have you ever spent hours assembling a flat-pack bookshelf, only to feel an irrational surge of pride over a slightly wobbly piece of furniture? Behavioral economists call this phenomenon the "IKEA effect"—a cognitive bias in which people place a disproportionately high value on products they partially created themselves.',
+            zh: '你是否曾花上好幾個小時組裝平板包裝的書架，最後卻對這件略顯搖晃的家具感到一股莫名的自豪？行為經濟學家稱這種現象為「宜家效應」——一種人們會對自己部分參與製作的產品賦予過高價值的認知偏誤。'
+          },
+          {
+            en: 'In a famous series of experiments, researchers asked participants to fold origami cranes and then bid on their own creations alongside those made by experts. Remarkably, the amateur builders were willing to pay nearly as much for their clumsy paper cranes as they would for the masterfully folded ones. Labor, it turns out, breeds affection.',
+            zh: '在一系列著名實驗中，研究人員請受試者摺紙鶴，接著讓他們對自己以及專家摺的紙鶴出價。令人驚訝的是，業餘製作者願意為自己笨拙的紙鶴付出幾乎與專家作品同等的價格。事實證明，付出勞力會孕育出情感。'
+          },
+          {
+            en: 'However, the effect has a crucial boundary: the task must be completed successfully. When participants were forced to disassemble their work or failed to finish it, the inflated valuation vanished instantly. Understanding this bias helps explain not only consumer loyalty, but also why managers sometimes cling stubbornly to flawed projects they initiated.',
+            zh: '然而，這種效應有一個關鍵界線：任務必須成功完成。當受試者被迫拆解作品或未能完成時，那股膨脹的價值感便瞬間消失。了解這項偏誤不僅能解釋消費者的忠誠度，也能說明為何管理者有時會固執地抓著自己發起卻有缺陷的專案不放。'
+          }
+        ],
+        vocab: [
+          { word: 'bias', pos: 'n.', level: 4, meaning: '偏見；偏誤' },
+          { word: 'amateur', pos: 'n./adj.', level: 4, meaning: '業餘的；非專業的' },
+          { word: 'disassemble', pos: 'v.', level: 5, meaning: '拆解；拆卸' },
+          { word: 'flawed', pos: 'adj.', level: 5, meaning: '有缺陷的' },
+          { word: 'crucial', pos: 'adj.', level: 3, meaning: '關鍵的；極重要的' }
+        ],
+        questions: [
+          {
+            q: 'What did the origami experiment demonstrate?',
+            options: ['A. Amateurs are usually better at origami than experts.', 'B. People tend to overvalue items they invested personal effort in creating.', 'C. Origami is an effective therapy for workplace stress.', 'D. Consumers refuse to pay for handmade paper products.'],
+            answer: 1,
+            explanation: '業餘者願意為自己笨拙的紙鶴出與專家相近的高價，證明「付出勞力會讓自己高估成品價值」。'
+          },
+          {
+            q: 'Under what condition does the IKEA effect disappear?',
+            options: ['A. When the product costs less than ten dollars.', 'B. When the builder fails to complete the task or has to take it apart.', 'C. When someone else compliments the finished product.', 'D. When the instructions are written in a foreign language.'],
+            answer: 1,
+            explanation: '第三段指出若被迫拆解（disassemble）或未能完成，膨脹的價值評估便會瞬間消失。'
+          },
+          {
+            q: 'According to the last sentence, how might the IKEA effect negatively impact a workplace?',
+            options: ['A. Employees might refuse to assemble office chairs.', 'B. Managers may stubbornly refuse to abandon failing projects they started.', 'C. Workers will demand higher salaries for easy tasks.', 'D. Companies will stop hiring outside experts.'],
+            answer: 1,
+            explanation: '最後一句提到這能解釋為何管理者有時會固執地堅持自己發起的有缺陷專案。'
+          }
+        ]
+      }
+    ];
+
+    // 16 題對應 4 週學測核心句型的中翻英題庫
+    const TRANSLATIONS = [
+      { id: 1, week: 1, focus: '動名詞當主詞', zh: '每天閱讀英文文章能有效提升我們的字彙量與語感。', hint: 'Reading... / effectively / vocabulary / language sense', ref: 'Reading English articles every day can effectively expand our vocabulary and improve our language sense.' },
+      { id: 2, week: 1, focus: '虛主詞 It is + adj. + to V', zh: '在面對龐大的考試壓力時，保持冷靜是非常重要的。', hint: 'It is crucial to... / stay calm / tremendous exam pressure', ref: 'It is crucial to stay calm when facing tremendous exam pressure.' },
+      { id: 3, week: 1, focus: '現在完成式', zh: '過去十年來，智慧型手機徹底改變了人們溝通的方式。', hint: 'Over the past decade / have completely transformed / the way...', ref: 'Over the past decade, smartphones have completely transformed the way people communicate.' },
+      { id: 4, week: 1, focus: 'not only... but also...', zh: '規律的運動不僅讓我們保持健康，也讓我們更有活力。', hint: 'Regular exercise / not only... but also... / energetic', ref: 'Regular exercise not only keeps us healthy but also makes us more energetic.' },
+      { id: 5, week: 2, focus: '非限定關係子句 (, which)', zh: '氣候變遷導致極端天氣頻傳，這已對全球農業造成嚴重威脅。', hint: 'Climate change / frequent extreme weather, which poses a serious threat to...', ref: 'Climate change has led to frequent extreme weather, which poses a serious threat to global agriculture.' },
+      { id: 6, week: 2, focus: '分詞構句 (主動 V-ing)', zh: '意識到時間所剩無幾，他決定更加專注於準備學測。', hint: 'Realizing that / little time was left / focus more on', ref: 'Realizing that little time was left, he decided to focus more on preparing for the GSAT.' },
+      { id: 7, week: 2, focus: '分詞構句 (被動 p.p.)', zh: '深受這位演講者的故事啟發，我決定開始學習彈鋼琴。', hint: 'Deeply inspired by / speaker\'s story / decided to', ref: 'Deeply inspired by the speaker\'s story, I decided to start learning to play the piano.' },
+      { id: 8, week: 2, focus: '名詞子句 (What 引導主詞)', zh: '在團隊合作中，最重要的不是個人才華，而是彼此的信任。', hint: 'What matters most in teamwork is not... but...', ref: 'What matters most in teamwork is not individual talent, but mutual trust.' },
+      { id: 9, week: 3, focus: 'The + 比較級, the + 比較級', zh: '我們越早採取行動減少塑膠垃圾，海洋生態就越有機會恢復。', hint: 'The sooner we take action to... / the better chance... has to recover', ref: 'The sooner we take action to reduce plastic waste, the better chance marine ecosystems have to recover.' },
+      { id: 10, week: 3, focus: 'Despite 讓步句', zh: '儘管面臨語言障礙，這群交換學生依然迅速融入了當地文化。', hint: 'Despite facing language barriers / integrated into the local culture', ref: 'Despite facing language barriers, these exchange students quickly integrated into the local culture.' },
+      { id: 11, week: 3, focus: '與過去事實相反的假設語氣', zh: '如果當時沒有你的及時協助，我不可能準時完成這份報告。', hint: 'Without your timely assistance / could not have finished', ref: 'Without your timely assistance, I could not have finished this report on time.' },
+      { id: 12, week: 3, focus: '轉承詞 However', zh: '線上課程提供了極大的彈性；然而，它也需要高度的自律。', hint: 'Online courses offer great flexibility; however, they require self-discipline.', ref: 'Online courses offer great flexibility; however, they also require a high level of self-discipline.' },
+      { id: 13, week: 4, focus: '否定副詞句首倒裝 (Not only)', zh: '閱讀紙本書不僅能保護眼睛，也能幫助我們更深入地思考。', hint: 'Not only does reading paper books protect... but it also helps...', ref: 'Not only does reading paper books protect our eyes, but it also helps us think more deeply.' },
+      { id: 14, week: 4, focus: 'Only + 副詞子句倒裝', zh: '唯有當我們學會傾聽不同意見時，真正的溝通才會開始。', hint: 'Only when we learn to listen to... does true communication begin.', ref: 'Only when we learn to listen to different opinions does true communication begin.' },
+      { id: 15, week: 4, focus: 'There is no denying that...', zh: '不可否認的是，科技為現代醫療帶來了革命性的突破。', hint: 'There is no denying that / revolutionary breakthroughs in modern medicine', ref: 'There is no denying that technology has brought revolutionary breakthroughs to modern medicine.' },
+      { id: 16, week: 4, focus: 'strike a balance between A and B', zh: '高中生必須在課業表現與課外活動之間取得平衡。', hint: 'strike a balance between academic performance and extracurricular activities', ref: 'High school students must strike a balance between academic performance and extracurricular activities.' }
+    ];
+
+    const ESSAY_PROMPTS = {
+      1: {
+        title: '第1週任務：基礎單句擴寫 (30-50 words)',
+        target: '目標字數：30 - 50 字',
+        desc: '請將簡單句「I like reading.」擴寫成 3 句連貫的英文，加入「時間、地點、原因」與至少 1 個高頻形容詞（如 insightful, relaxing）。'
+      },
+      2: {
+        title: '第2週任務：複合句與分詞構句組合 (60-80 words)',
+        target: '目標字數：60 - 80 字',
+        desc: '題目：手機對高中生的影響。請撰寫 3-4 句，必須包含至少 1 個關係子句（which/who）與 1 個轉折語（However / Despite）。'
+      },
+      3: {
+        title: '第3週任務：主題句 + 支持句段落寫作 (80-110 words)',
+        target: '目標字數：80 - 110 字',
+        desc: '題目：How to Relieve Study Stress（如何紓解讀書壓力）。請寫出一個完整段落，包含明確的主題句（Topic Sentence）、兩個具體方法與簡短結論句。'
+      },
+      4: {
+        title: '第4週任務：學測兩段式完整短文 (120-180 words)',
+        target: '目標字數：120 - 180 字',
+        desc: '題目：AI in Daily Life（日常生活中的人工智慧）。第一段說明 AI 如何改變你的學習或生活；第二段探討過度依賴 AI 可能帶來的隱憂，並提出你的因應之道。'
+      }
+    };
+
+    const WRITING_CHEATSHEET = {
+      transitions: ['Furthermore,', 'Moreover,', 'In addition,', 'First and foremost,', 'For instance,'],
+      contrast: ['However,', 'Nevertheless,', 'On the other hand,', 'Despite the fact that...', 'In contrast,'],
+      conclusion: ['In conclusion,', 'All in all,', 'Therefore,', 'Consequently,', 'To sum up,'],
+      patterns: [
+        'There is no denying that...',
+        'Not only does it..., but it also...',
+        'It is crucial for us to...',
+        'Play a pivotal role in...',
+        'Strike a balance between A and B'
+      ]
+    };
+
+    // 45 個大考中心高中 7000 單高頻核心單字 (Level 1-6)
+    const VOCAB_RAW = [
+      // Level 1-2
+      ['develop', '/dɪˈveləp/', 'v.', 1, '發展；養成', 'develop a habit', 'Try to develop a habit of reviewing vocabulary before bed.'],
+      ['improve', '/ɪmˈpruːv/', 'v.', 1, '改善；進步', 'dramatically improve', 'Daily translation exercises will dramatically improve your grammar.'],
+      ['knowledge', '/ˈnɑːlɪdʒ/', 'n.', 1, '知識', 'acquire knowledge', 'Reading widely is the best way to acquire new knowledge.'],
+      ['achieve', '/əˈtʃiːv/', 'v.', 2, '達成；實現', 'achieve a goal', 'With consistent effort, you can achieve your academic goals.'],
+      ['anxious', '/ˈæŋkʃəs/', 'adj.', 2, '焦慮的；渴望的', 'feel anxious about', 'Many students feel anxious about the upcoming entrance exam.'],
+      ['balance', '/ˈbæləns/', 'n./v.', 2, '平衡', 'strike a balance', 'It is important to strike a balance between study and rest.'],
+      ['benefit', '/ˈbenɪfɪt/', 'n./v.', 2, '益處；受益', 'benefit from', 'Students can benefit greatly from daily reading practice.'],
+      ['concentrate', '/ˈkɑːnsntreɪt/', 'v.', 2, '專心；集中', 'concentrate on', 'Turn off your phone so you can concentrate on your homework.'],
+      // Level 3
+      ['abundant', '/əˈbʌndənt/', 'adj.', 3, '豐富的；充裕的', 'abundant resources', 'The region is blessed with abundant natural resources.'],
+      ['academic', '/ˌækəˈdemɪk/', 'adj.', 3, '學術的；學業的', 'academic performance', 'Adequate sleep is closely linked to better academic performance.'],
+      ['adapt', '/əˈdæpt/', 'v.', 3, '適應；改編', 'adapt to', 'Humans have a remarkable ability to adapt to new environments.'],
+      ['adequate', '/ˈædɪkwət/', 'adj.', 3, '足夠的；適當的', 'adequate preparation', 'Adequate preparation is the key to performing well on exams.'],
+      ['barrier', '/ˈbæriər/', 'n.', 3, '障礙；隔閡', 'language barrier', 'A warm smile can often break down the language barrier.'],
+      ['circumstance', '/ˈsɜːrkəmstæns/', 'n.', 3, '情況；環境', 'under any circumstances', 'Under no circumstances should you give up on yourself.'],
+      ['consequence', '/ˈkɑːnsɪkwens/', 'n.', 3, '後果；結果', 'suffer the consequences', 'We must consider the long-term consequences of our actions.'],
+      ['crucial', '/ˈkruːʃl/', 'adj.', 3, '關鍵的；極重要的', 'play a crucial role', 'Vocabulary plays a crucial role in reading comprehension.'],
+      // Level 4
+      ['advocate', '/ˈædvəkeɪt/', 'v./n.', 4, '提倡；擁護者', 'advocate for', 'Many educators advocate for delaying high school start times.'],
+      ['alternative', '/ɔːlˈtɜːrnətɪv/', 'n./adj.', 4, '替代方案；替代的', 'renewable alternative', 'Solar power is a clean alternative to fossil fuels.'],
+      ['amateur', '/ˈæmətər/', 'n./adj.', 4, '業餘的；業餘愛好者', 'amateur writer', 'Though an amateur writer, her essays are remarkably eloquent.'],
+      ['attribute', '/əˈtrɪbjuːt/', 'v.', 4, '歸因於', 'attribute A to B', 'She attributes her success to discipline and curiosity.'],
+      ['bias', '/ˈbaɪəs/', 'n.', 4, '偏見；偏誤', 'cognitive bias', 'Being aware of our own bias helps us make fairer decisions.'],
+      ['comprehensive', '/ˌkɑːmprɪˈhensɪv/', 'adj.', 4, '全面的；詳盡的', 'comprehensive guide', 'This platform provides a comprehensive plan for exam prep.'],
+      ['cultivate', '/ˈkʌltɪveɪt/', 'v.', 4, '培養；耕作', 'cultivate a habit', 'Reading daily helps cultivate critical thinking skills.'],
+      ['enhance', '/ɪnˈhæns/', 'v.', 4, '增強；提升', 'enhance efficiency', 'Good time management can greatly enhance your study efficiency.'],
+      ['equivalent', '/ɪˈkwɪvələnt/', 'n./adj.', 4, '等同物；相等的', 'be equivalent to', 'Some cultural expressions have no exact English equivalent.'],
+      ['inevitable', '/ɪnˈevɪtəbl/', 'adj.', 4, '不可避免的', 'almost inevitable', 'Mistakes are an inevitable part of learning a new language.'],
+      ['intensify', '/ɪnˈtensɪfaɪ/', 'v.', 4, '加劇；強化', 'intensify efforts', 'Climate change continues to intensify extreme weather events.'],
+      ['perception', '/pərˈsepʃn/', 'n.', 4, '感知；看法', 'shape one\'s perception', 'Language subtly shapes our perception of the world.'],
+      // Level 5
+      ['adversary', '/ˈædvərseri/', 'n.', 5, '敵手；對手', 'formidable adversary', 'We should treat nature as an ally rather than an adversary.'],
+      ['alleviate', '/əˈliːvieɪt/', 'v.', 5, '減輕；緩和', 'alleviate stress', 'Listening to classical music can help alleviate exam stress.'],
+      ['cognitive', '/ˈkɑːɡnətɪv/', 'adj.', 5, '認知的', 'cognitive overload', 'Constant notifications often cause cognitive overload.'],
+      ['coherent', '/koʊˈhɪrənt/', 'adj.', 5, '連貫的；條理清晰的', 'coherent paragraph', 'Use transition words to make your essay more coherent.'],
+      ['disassemble', '/ˌdɪsəˈsembl/', 'v.', 5, '拆解；拆卸', 'disassemble a device', 'They had to disassemble the machine to find the faulty part.'],
+      ['eloquent', '/ˈeləkwənt/', 'adj.', 5, '雄辯的；流暢動人的', 'eloquent essay', 'Her eloquent essay earned the highest score in the class.'],
+      ['evoke', '/ɪˈvoʊk/', 'v.', 5, '喚起；引起', 'evoke memories', 'The smell of old paper immediately evoked childhood memories.'],
+      ['flawed', '/flɔːd/', 'adj.', 5, '有缺陷的', 'deeply flawed', 'Managers sometimes cling to flawed projects they started.'],
+      ['fragment', '/ˈfræɡmənt/', 'v./n.', 5, '切割；碎片', 'fragment attention', 'Frequent smartphone alerts fragment our attention span.'],
+      ['indispensable', '/ˌɪndɪˈspensəbl/', 'adj.', 5, '不可或缺的', 'indispensable tool', 'Critical thinking is an indispensable skill in the AI era.'],
+      ['resilient', '/rɪˈzɪliənt/', 'adj.', 5, '有韌性的；能迅速恢復的', 'resilient city', 'Sponge cities are designed to be more resilient to extreme floods.'],
+      ['subtly', '/ˈsʌtli/', 'adv.', 5, '微妙地', 'subtly influence', 'Our surroundings subtly influence our daily habits.'],
+      ['unprecedented', '/ʌnˈpresɪdentɪd/', 'adj.', 5, '史無前例的', 'unprecedented scale', 'AI is advancing at an unprecedented pace.'],
+      // Level 6
+      ['impermeable', '/ɪmˈpɜːrmiəbl/', 'adj.', 6, '不透水的；無法滲透的', 'impermeable asphalt', 'Impermeable concrete prevents rainwater from soaking into the soil.'],
+      ['mitigate', '/ˈmɪtɪɡeɪt/', 'v.', 6, '減輕；緩和', 'mitigate the risk', 'Restoring wetlands helps mitigate the risk of urban flooding.'],
+      ['nuanced', '/ˈnuːɑːnst/', 'adj.', 6, '細膩的；具微妙差別的', 'nuanced understanding', 'A nuanced understanding of culture requires learning its language.'],
+      ['ubiquitous', '/juːˈbɪkwɪtəs/', 'adj.', 6, '無所不在的', 'become ubiquitous', 'Smartphones have become ubiquitous in modern classrooms.']
+    ];
+
+    function getAllVocab() {
+      const base = VOCAB_RAW.map(v => ({
+        word: v[0], phonetic: v[1], pos: v[2], level: v[3],
+        meaning: v[4], collocation: v[5], example: v[6], synAnt: ''
+      }));
+      const merged = [...STATE.aiVocabCache, ...base];
+      const seen = new Set();
+      return merged.filter(item => {
+        if (!item || !item.word) return false;
+        const k = item.word.toLowerCase();
+        if (seen.has(k)) return false;
+        seen.add(k);
+        return true;
+      });
+    }
+
+    function getAllChinesePassages() { return [...STATE.aiChineseCache, ...CHINESE_PASSAGES]; }
+    function getAllEnglishPassages() { return [...STATE.aiEnglishCache, ...ENGLISH_PASSAGES]; }
+
+    // =========================================================================
+    // 4. 分頁切換與 Dashboard 儀表板
+    // =========================================================================
+    let currentTab = 'dashboard';
+    let selectedRoadmapWeek = 1;
+
+    function switchTab(tabId) {
+      currentTab = tabId;
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`view-${tabId}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add('bg-ink', 'text-white');
+          btn.classList.remove('text-slate-600', 'hover:bg-paper');
+        } else {
+          btn.classList.remove('bg-ink', 'text-white');
+          btn.classList.add('text-slate-600', 'hover:bg-paper');
+        }
+      });
+
+      if (tabId === 'dashboard') renderDashboard();
+      if (tabId === 'vocab') renderVocabList();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function renderDashboard() {
+      const today = getTodayKey();
+      const log = getTodayLog();
+      const completedToday = [log.chinese, log.english, log.writing].filter(Boolean).length;
+      const pct = Math.round((completedToday / 3) * 100);
+      const streak = calculateStreak();
+      const totalDoneDays = getCompletedDaysCount();
+      const pct30 = Math.min(100, Math.round((totalDoneDays / 30) * 100));
+      const currentDayNum = Math.min(30, totalDoneDays + 1);
+
+      document.getElementById('today-date-label').textContent = today;
+      document.getElementById('current-day-badge').textContent = `第 ${currentDayNum} 天 / 30 天`;
+      document.getElementById('dash-today-count').textContent = `${completedToday}/3`;
+      document.getElementById('dash-streak').textContent = streak;
+      document.getElementById('header-streak').textContent = `${streak} 天連續`;
+      document.getElementById('dash-total-days').textContent = `${totalDoneDays}/30`;
+      document.getElementById('dash-progress-pct').textContent = `${pct}%`;
+      document.getElementById('dash-progress-bar').style.width = `${pct}%`;
+      document.getElementById('dash-30day-pct').textContent = `${pct30}%`;
+      document.getElementById('dash-30day-bar').style.width = `${pct30}%`;
+
+      updateTaskBadge('chinese', log.chinese);
+      updateTaskBadge('english', log.english);
+      updateTaskBadge('writing', log.writing);
+
+      const banner = document.getElementById('reminder-banner');
+      if (completedToday < 3 && STATE.reminder.enabled) {
+        banner.classList.remove('hidden');
+        const remain = [];
+        if (!log.chinese) remain.push('國文閱測');
+        if (!log.english) remain.push('英文閱測');
+        if (!log.writing) remain.push('中翻英與寫作');
+        document.getElementById('reminder-banner-text').textContent = `今日尚有 ${remain.length} 項任務未完成：${remain.join('、')}。每天累積一點點，30天見證實力躍進！`;
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      document.getElementById('dash-saved-vocab').textContent = `${STATE.savedVocab.length} 字`;
+      document.getElementById('dash-mastered-vocab').textContent = `${STATE.masteredVocab.length} 字`;
+      document.getElementById('dash-milestones').textContent = `${STATE.milestones.filter(Boolean).length} / 4 週`;
+
+      document.getElementById('reminder-toggle').checked = STATE.reminder.enabled;
+      document.getElementById('reminder-time').value = STATE.reminder.time || '20:00';
+      updateNotifStatusText();
+      renderRoadmap();
+    }
+
+    function updateTaskBadge(key, done) {
+      const badge = document.getElementById(`badge-task-${key}`);
+      if (done) {
+        badge.textContent = '已完成 ✓';
+        badge.className = 'text-xs px-2.5 py-0.5 rounded-full bg-sage-soft text-sage font-bold';
+      } else {
+        badge.textContent = '未完成';
+        badge.className = 'text-xs px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-600 font-medium';
+      }
+    }
+
+    function renderRoadmap() {
+      const grid = document.getElementById('roadmap-grid');
+      grid.innerHTML = ROADMAP_WEEKS.map((w, idx) => {
+        const isSelected = selectedRoadmapWeek === w.week;
+        const isDone = STATE.milestones[idx];
+        return `
+          <div data-roadmap-week="${w.week}" class="roadmap-card cursor-pointer p-4 rounded-xl border transition ${isSelected ? 'border-ink bg-ink-soft/40 shadow-sm' : 'border-sand bg-paper/50 hover:border-ink/40'}">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full ${isSelected ? 'bg-ink text-white' : 'bg-white text-ink border border-sand'}">第 ${w.week} 週</span>
+              <span class="text-[11px] text-slate-500">${w.days}</span>
+            </div>
+            <h4 class="font-bold text-slate-800 text-sm mb-2">${w.title}</h4>
+            <div class="flex items-center justify-between mt-3 pt-2 border-t border-sand/70">
+              <span class="text-[11px] ${isDone ? 'text-sage font-bold' : 'text-slate-400'}">${isDone ? '已達成里程碑 ✓' : '進行中'}</span>
+              <button data-toggle-milestone="${idx}" class="text-[11px] px-2 py-0.5 rounded-lg border ${isDone ? 'border-sage bg-sage text-white' : 'border-sand bg-white text-slate-600 hover:bg-paper'}">
+                ${isDone ? '取消' : '標記達成'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const active = ROADMAP_WEEKS.find(w => w.week === selectedRoadmapWeek) || ROADMAP_WEEKS[0];
+      document.getElementById('roadmap-detail').innerHTML = `
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <h4 class="font-bold text-ink text-base">第 ${active.week} 週訓練重點：${active.title}</h4>
+          <span class="text-xs text-terra font-semibold">階段目標：${active.goal}</span>
+        </div>
+        <ul class="space-y-1.5 text-sm text-slate-700">
+          ${active.focus.map(f => `<li class="flex items-start gap-2"><span class="text-ink font-bold">•</span><span>${escapeHtml(f)}</span></li>`).join('')}
+        </ul>
+      `;
+    }
+
+    function updateNotifStatusText() {
+      const el = document.getElementById('notif-status-text');
+      if (!('Notification' in window)) {
+        el.textContent = '目前瀏覽器不支援桌面通知，將自動以網頁頂部提醒橫幅作為備援。';
+        return;
+      }
+      if (Notification.permission === 'granted') el.textContent = '✓ 已取得瀏覽器桌面通知權限。';
+      else if (Notification.permission === 'denied') el.textContent = '⚠ 瀏覽器通知已被封鎖，將以網頁頂部橫幅提醒。';
+      else el.textContent = '提示：點擊「授權瀏覽器通知」以啟用定時桌面提醒。';
+    }
+
+    // =========================================================================
+    // 5. 每日國文閱測模組
+    // =========================================================================
+    let currentChIdx = 0;
+    let chDailyIdx = 0;
+    let chUserAnswers = {};
+    let chSubmitted = false;
+
+    function initChineseModule() {
+      const list = getAllChinesePassages();
+      chDailyIdx = getDateSeed(11) % list.length;
+      populateChineseDropdown();
+      loadChinesePassage(chDailyIdx);
+    }
+
+    function populateChineseDropdown() {
+      const list = getAllChinesePassages();
+      const sel = document.getElementById('ch-select');
+      sel.innerHTML = list.map((p, i) => `<option value="${i}">${i === chDailyIdx ? '★ ' : ''}${escapeHtml(p.title)}</option>`).join('');
+      sel.value = currentChIdx;
+    }
+
+    function loadChinesePassage(idx) {
+      const list = getAllChinesePassages();
+      currentChIdx = Math.max(0, Math.min(Number(idx), list.length - 1));
+      const p = list[currentChIdx];
+      chUserAnswers = {};
+      chSubmitted = false;
+
+      document.getElementById('ch-select').value = currentChIdx;
+      document.getElementById('ch-badge-year').textContent = p.year;
+      document.getElementById('ch-badge-genre').textContent = p.genre;
+      document.getElementById('ch-badge-daily').classList.toggle('hidden', currentChIdx !== chDailyIdx);
+      document.getElementById('ch-title').textContent = p.title;
+      document.getElementById('ch-content').innerHTML = p.content.map(para => `<p class="indent-8">${escapeHtml(para)}</p>`).join('');
+      document.getElementById('ch-notes-box').innerHTML = escapeHtml(p.notes).replace(/\n/g, '<br>');
+      document.getElementById('ch-notes-box').classList.add('hidden');
+      document.getElementById('ch-score-badge').classList.add('hidden');
+      document.getElementById('ch-submit-btn').disabled = false;
+      renderChineseQuestions();
+    }
+
+    function renderChineseQuestions() {
+      const p = getAllChinesePassages()[currentChIdx];
+      document.getElementById('ch-questions').innerHTML = p.questions.map((item, qIdx) => {
+        const chosen = chUserAnswers[qIdx];
+        return `
+          <div class="p-4 rounded-xl bg-paper/70 border border-sand">
+            <p class="font-semibold text-slate-800 text-sm mb-3">${qIdx + 1}. ${escapeHtml(item.q)}</p>
+            <div class="space-y-2">
+              ${item.options.map((opt, oIdx) => {
+                let cls = 'border-sand bg-white hover:border-ink/50 text-slate-700';
+                if (chSubmitted) {
+                  if (oIdx === item.answer) cls = 'border-sage bg-sage-soft text-sage font-semibold';
+                  else if (chosen === oIdx && oIdx !== item.answer) cls = 'border-red-400 bg-red-50 text-red-700';
+                } else if (chosen === oIdx) {
+                  cls = 'border-ink bg-ink-soft text-ink font-semibold';
+                }
+                return `<button data-ch-q="${qIdx}" data-ch-o="${oIdx}" ${chSubmitted ? 'disabled' : ''} class="ch-opt-btn w-full text-left px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm transition ${cls}">${escapeHtml(opt)}</button>`;
+              }).join('')}
+            </div>
+            ${chSubmitted ? `<div class="mt-3 p-3 rounded-lg bg-white border border-sand text-xs text-slate-600 leading-relaxed"><strong class="text-ink">【詳解】</strong>${escapeHtml(item.explanation)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function generateAIChinese() {
+      const btn = document.getElementById('btn-ai-chinese');
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i>生成中...`;
+      lucide.createIcons();
+
+      try {
+        const sys = '你是台灣高中學測國文命題教授。請生成一篇高品質的學測風格國文閱讀測驗（文言文、現代散文或跨領域科普皆可），嚴格回傳純 JSON 格式。';
+        const prompt = `請生成一篇全新的台灣學測風格國文閱讀測驗，回傳 JSON：
+        {
+          "year": "AI 模擬學測題",
+          "genre": "體裁名稱",
+          "title": "文章標題",
+          "content": ["第一段文字", "第二段文字"],
+          "notes": "重點字詞注釋或主旨賞析",
+          "questions": [
+            { "q": "題目", "options": ["A. ...", "B. ...", "C. ...", "D. ..."], "answer": 0, "explanation": "詳解" }
+          ]
+        }
+        請務必提供剛好 3 題四選一單選題，answer 為 0-3 的整數。`;
+        const data = await callGeminiAPI(prompt, sys, true);
+        if (!data || !Array.isArray(data.content) || !Array.isArray(data.questions)) throw new Error('格式異常');
+        data.id = 'ai-ch-' + Date.now();
+        STATE.aiChineseCache.unshift(data);
+        saveState();
+        populateChineseDropdown();
+        loadChinesePassage(0);
+        showToast('AI 已成功生成全新國文閱測！', 'success');
+      } catch (e) {
+        showToast('AI 生成失敗，請稍後再試或先練習內建題庫', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+        lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // 6. 每日英文閱測模組
+    // =========================================================================
+    let currentEnIdx = 0;
+    let enDailyIdx = 0;
+    let enUserAnswers = {};
+    let enSubmitted = false;
+    let showEnTrans = false;
+
+    function initEnglishModule() {
+      const list = getAllEnglishPassages();
+      enDailyIdx = getDateSeed(29) % list.length;
+      populateEnglishDropdown();
+      loadEnglishPassage(enDailyIdx);
+    }
+
+    function populateEnglishDropdown() {
+      const list = getAllEnglishPassages();
+      const sel = document.getElementById('en-select');
+      sel.innerHTML = list.map((p, i) => `<option value="${i}">${i === enDailyIdx ? '★ ' : ''}${escapeHtml(p.title)}</option>`).join('');
+      sel.value = currentEnIdx;
+    }
+
+    function loadEnglishPassage(idx) {
+      stopSpeech();
+      const list = getAllEnglishPassages();
+      currentEnIdx = Math.max(0, Math.min(Number(idx), list.length - 1));
+      const p = list[currentEnIdx];
+      enUserAnswers = {};
+      enSubmitted = false;
+      showEnTrans = false;
+
+      document.getElementById('en-select').value = currentEnIdx;
+      document.getElementById('en-badge-year').textContent = p.year;
+      document.getElementById('en-badge-topic').textContent = p.topic;
+      document.getElementById('en-badge-daily').classList.toggle('hidden', currentEnIdx !== enDailyIdx);
+      document.getElementById('en-title').textContent = p.title;
+      document.getElementById('en-score-badge').classList.add('hidden');
+      document.getElementById('en-submit-btn').disabled = false;
+
+      renderEnglishContent();
+      renderEnglishVocab();
+      renderEnglishQuestions();
+    }
+
+    function renderEnglishContent() {
+      const p = getAllEnglishPassages()[currentEnIdx];
+      document.getElementById('en-content').innerHTML = p.paragraphs.map(para => `
+        <div class="space-y-1.5">
+          <p class="en-reading-text text-slate-800 text-base">${escapeHtml(para.en)}</p>
+          ${showEnTrans ? `<p class="text-xs sm:text-sm text-slate-500 bg-paper p-3 rounded-xl border border-sand leading-relaxed">${escapeHtml(para.zh)}</p>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function renderEnglishVocab() {
+      const p = getAllEnglishPassages()[currentEnIdx];
+      document.getElementById('en-vocab-list').innerHTML = (p.vocab || []).map(v => {
+        const key = v.word.toLowerCase();
+        const isSaved = STATE.savedVocab.includes(key);
+        return `
+          <div class="flex items-center justify-between p-2.5 rounded-xl bg-paper border border-sand">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <button data-speak-word="${escapeHtml(v.word)}" class="font-bold text-ink text-sm hover:underline flex items-center gap-1">
+                  ${escapeHtml(v.word)} <i data-lucide="volume-2" class="w-3 h-3 text-slate-400"></i>
+                </button>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-ink-soft text-ink font-semibold">Lv.${v.level}</span>
+              </div>
+              <p class="text-xs text-slate-500 truncate">${escapeHtml(v.pos)} ${escapeHtml(v.meaning)}</p>
+            </div>
+            <button data-save-vocab="${escapeHtml(key)}" class="p-1.5 rounded-lg transition ${isSaved ? 'text-terra bg-terra-soft' : 'text-slate-400 hover:text-ink hover:bg-white'}" title="收藏至生字本">
+              <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-terra' : ''}"></i>
+            </button>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function renderEnglishQuestions() {
+      const p = getAllEnglishPassages()[currentEnIdx];
+      document.getElementById('en-questions').innerHTML = p.questions.map((item, qIdx) => {
+        const chosen = enUserAnswers[qIdx];
+        return `
+          <div class="p-4 rounded-xl bg-paper/70 border border-sand">
+            <p class="font-semibold text-slate-800 text-sm mb-3">${qIdx + 1}. ${escapeHtml(item.q)}</p>
+            <div class="space-y-2">
+              ${item.options.map((opt, oIdx) => {
+                let cls = 'border-sand bg-white hover:border-sage/50 text-slate-700';
+                if (enSubmitted) {
+                  if (oIdx === item.answer) cls = 'border-sage bg-sage-soft text-sage font-semibold';
+                  else if (chosen === oIdx && oIdx !== item.answer) cls = 'border-red-400 bg-red-50 text-red-700';
+                } else if (chosen === oIdx) {
+                  cls = 'border-sage bg-sage-soft text-sage font-semibold';
+                }
+                return `<button data-en-q="${qIdx}" data-en-o="${oIdx}" ${enSubmitted ? 'disabled' : ''} class="en-opt-btn w-full text-left px-3.5 py-2.5 rounded-lg border text-xs sm:text-sm transition ${cls}">${escapeHtml(opt)}</button>`;
+              }).join('')}
+            </div>
+            ${enSubmitted ? `<div class="mt-3 p-3 rounded-lg bg-white border border-sand text-xs text-slate-600 leading-relaxed"><strong class="text-sage">【詳解】</strong>${escapeHtml(item.explanation)}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function generateAIEnglish() {
+      const btn = document.getElementById('btn-ai-english');
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i>生成中...`;
+      lucide.createIcons();
+
+      try {
+        const sys = '你是台灣高中學測英文命題老師。請生成一篇符合大考中心 Level 4-6 難度的英文閱讀測驗，嚴格回傳純 JSON 格式。';
+        const prompt = `請生成一篇全新的台灣學測風格英文閱讀測驗，回傳 JSON：
+        {
+          "year": "AI GSAT Mock",
+          "topic": "Topic Name",
+          "title": "English Title",
+          "paragraphs": [
+            { "en": "Paragraph 1...", "zh": "第一段繁體中文翻譯..." },
+            { "en": "Paragraph 2...", "zh": "第二段繁體中文翻譯..." }
+          ],
+          "vocab": [
+            { "word": "resilient", "pos": "adj.", "level": 5, "meaning": "有韌性的" }
+          ],
+          "questions": [
+            { "q": "Question?", "options": ["A. ...", "B. ...", "C. ...", "D. ..."], "answer": 0, "explanation": "繁體中文詳解" }
+          ]
+        }
+        請提供 3 個段落、5 個重點單字與 3 題四選一單選題。`;
+        const data = await callGeminiAPI(prompt, sys, true);
+        if (!data || !Array.isArray(data.paragraphs) || !Array.isArray(data.questions)) throw new Error('格式異常');
+        data.id = 'ai-en-' + Date.now();
+        STATE.aiEnglishCache.unshift(data);
+        saveState();
+        populateEnglishDropdown();
+        loadEnglishPassage(0);
+        showToast('AI 已成功生成全新英文閱測！', 'success');
+      } catch (e) {
+        showToast('AI 生成失敗，請稍後再試或先練習內建題庫', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+        lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // 7. 每日中翻英 & 30天寫作工坊模組
+    // =========================================================================
+    let currentTransIndices = [0, 1];
+
+    function initWritingModule() {
+      const seed = getDateSeed(47);
+      const i1 = seed % TRANSLATIONS.length;
+      const i2 = (i1 + 1) % TRANSLATIONS.length;
+      currentTransIndices = [i1, i2];
+      renderDailyTranslations();
+
+      const week = Math.min(4, Math.floor(getCompletedDaysCount() / 7) + 1);
+      document.getElementById('essay-week-select').value = week;
+      renderEssayPrompt(week);
+      renderCheatsheet();
+    }
+
+    function renderDailyTranslations() {
+      document.getElementById('translation-container').innerHTML = currentTransIndices.map((tIdx, idx) => {
+        const t = TRANSLATIONS[tIdx];
+        return `
+          <div class="p-5 rounded-xl bg-paper/70 border border-sand space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-terra-soft text-terra">第${t.week}週核心句型</span>
+                <span class="text-xs font-medium text-ink bg-ink-soft px-2.5 py-0.5 rounded-full">考點：${escapeHtml(t.focus)}</span>
+              </div>
+              <div class="flex items-center gap-3 text-xs">
+                <button data-toggle-target="trans-hint-${idx}" class="text-slate-600 hover:text-ink underline">提示</button>
+                <button data-toggle-target="trans-ref-${idx}" class="text-sage hover:underline font-medium">參考譯文</button>
+              </div>
+            </div>
+
+            <p class="font-bold text-slate-800 text-base">${idx + 1}. ${escapeHtml(t.zh)}</p>
+
+            <div id="trans-hint-${idx}" class="hidden text-xs bg-white p-3 rounded-lg border border-sand text-slate-600">
+              <strong class="text-terra">關鍵字詞與句型提示：</strong>${escapeHtml(t.hint)}
+            </div>
+            <div id="trans-ref-${idx}" class="hidden text-xs sm:text-sm bg-sage-soft/60 p-3 rounded-lg border border-sage/20 text-slate-800 flex items-center justify-between gap-2">
+              <div><strong class="text-sage">參考譯文：</strong>${escapeHtml(t.ref)}</div>
+              <button data-speak-trans="${tIdx}" class="p-1.5 rounded-lg bg-white text-sage hover:bg-sage hover:text-white transition shrink-0" title="朗讀參考譯文">
+                <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input type="text" id="trans-input-${idx}" placeholder="請在此輸入你的英文翻譯..." class="flex-1 px-3.5 py-2.5 rounded-xl border border-sand bg-white text-sm focus:outline-none focus:border-ink">
+              <button data-grade-trans="${idx}" data-trans-idx="${tIdx}" id="btn-grade-trans-${idx}" class="px-4 py-2.5 rounded-xl bg-ink hover:bg-ink-dark text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition shrink-0">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>AI 老師批改
+              </button>
+            </div>
+            <div id="trans-feedback-${idx}" class="hidden p-4 rounded-xl bg-white border border-ink/20 text-xs sm:text-sm space-y-1.5"></div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    async function gradeTranslationWithAI(idx, tIdx) {
+      const userAns = document.getElementById(`trans-input-${idx}`).value.trim();
+      if (!userAns) {
+        showToast('請先輸入你的英文翻譯再送出批改！', 'warn');
+        return;
+      }
+      const t = TRANSLATIONS[tIdx];
+      const btn = document.getElementById(`btn-grade-trans-${idx}`);
+      const fb = document.getElementById(`trans-feedback-${idx}`);
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i>批改中...`;
+      lucide.createIcons();
+
+      try {
+        const sys = '你是台灣高中學測英文閱卷老師。請依據學測中翻英標準（滿分4分）批改學生翻譯，嚴格回傳純 JSON 格式。';
+        const prompt = `中文原句：${t.zh}\n學生譯文：${userAns}\n請回傳 JSON：{ "score": 3.5, "correction": "錯誤修正與建議（繁體中文）", "upgraded": "高分母語升級版英文" }`;
+        const res = await callGeminiAPI(prompt, sys, true);
+        fb.classList.remove('hidden');
+        fb.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-ink">AI 學測批改結果</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-sage-soft text-sage font-bold">得分：${escapeHtml(res.score)} / 4 分</span>
+          </div>
+          <p class="text-slate-700 leading-relaxed"><strong class="text-terra">文法與修改建議：</strong>${escapeHtml(res.correction)}</p>
+          <p class="text-slate-800 bg-paper p-2.5 rounded-lg border border-sand"><strong class="text-ink">高分母語升級版：</strong>${escapeHtml(res.upgraded)}</p>
+        `;
+        markWritingTaskDone(true);
+      } catch (e) {
+        showToast('AI 批改連線失敗，可先點擊「參考譯文」自行核對', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+        lucide.createIcons();
+      }
+    }
+
+    function markWritingTaskDone(silent = false) {
+      getTodayLog().writing = true;
+      saveState();
+      renderDashboard();
+      if (!silent) showToast('已標記今日中翻英與寫作練習完成！', 'success');
+    }
+
+    function renderEssayPrompt(week) {
+      const p = ESSAY_PROMPTS[week] || ESSAY_PROMPTS[1];
+      document.getElementById('essay-prompt-box').innerHTML = `
+        <div class="font-bold text-ink mb-1">${escapeHtml(p.title)}</div>
+        <p>${escapeHtml(p.desc)}</p>
+      `;
+      document.getElementById('essay-target-words').textContent = p.target;
+    }
+
+    function renderCheatsheet() {
+      const renderChips = (id, arr) => {
+        document.getElementById(id).innerHTML = arr.map(txt =>
+          `<button data-insert-text="${escapeHtml(txt)} " class="text-[11px] px-2.5 py-1 rounded-lg bg-white hover:bg-ink hover:text-white border border-sand text-slate-700 transition">${escapeHtml(txt)}</button>`
+        ).join('');
+      };
+      renderChips('cheat-transitions', WRITING_CHEATSHEET.transitions);
+      renderChips('cheat-contrast', WRITING_CHEATSHEET.contrast);
+      renderChips('cheat-conclusion', WRITING_CHEATSHEET.conclusion);
+      document.getElementById('cheat-patterns').innerHTML = WRITING_CHEATSHEET.patterns.map(txt =>
+        `<button data-insert-text="${escapeHtml(txt)} " class="w-full text-left text-xs px-3 py-1.5 rounded-lg bg-white hover:bg-ink-soft border border-sand text-ink font-medium transition">${escapeHtml(txt)}</button>`
+      ).join('');
+    }
+
+    function insertIntoEssay(text) {
+      const ta = document.getElementById('essay-textarea');
+      const start = ta.selectionStart || 0;
+      const end = ta.selectionEnd || 0;
+      ta.value = ta.value.substring(0, start) + text + ta.value.substring(end);
+      ta.focus();
+      ta.selectionStart = ta.selectionEnd = start + text.length;
+      updateWordCount();
+    }
+
+    function updateWordCount() {
+      const text = document.getElementById('essay-textarea').value.trim();
+      document.getElementById('essay-word-count').textContent = text ? text.split(/\s+/).length : 0;
+    }
+
+    async function gradeEssayWithAI() {
+      const essay = document.getElementById('essay-textarea').value.trim();
+      if (essay.split(/\s+/).filter(Boolean).length < 10) {
+        showToast('請至少撰寫 10 個英文單字以上再送出批改喔！', 'warn');
+        return;
+      }
+      const week = document.getElementById('essay-week-select').value;
+      const promptInfo = ESSAY_PROMPTS[week];
+      const btn = document.getElementById('btn-ai-essay');
+      const fb = document.getElementById('essay-feedback-box');
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i>批改分析中...`;
+      lucide.createIcons();
+
+      try {
+        const sys = '你是台灣大考中心學測英文作文資深閱卷教授。請依「內容、組織、文法句構、字彙拼字」四大指標（各5分，總分20分）批改學生文章，嚴格回傳純 JSON。';
+        const prompt = `寫作題目：${promptInfo.title} - ${promptInfo.desc}\n學生作品：\n${essay}\n請回傳 JSON：{ "totalScore": 15, "scores": { "content": 4, "organization": 4, "grammar": 3.5, "vocab": 3.5 }, "feedback": "具體優點與修改建議（繁體中文）", "polished": "潤飾升級後的英文範文" }`;
+        const res = await callGeminiAPI(prompt, sys, true);
+        fb.classList.remove('hidden');
+        fb.innerHTML = `
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-ink/15">
+            <h4 class="font-bold text-ink text-base">AI 學測作文批改報告</h4>
+            <span class="px-3 py-1 rounded-full bg-ink text-white font-bold text-sm">總分：${escapeHtml(res.totalScore)} / 20 分</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs">
+            <div class="bg-white p-2.5 rounded-lg border border-sand text-center"><span class="text-slate-500 block">內容</span><strong class="text-ink text-sm">${escapeHtml(res.scores?.content)}/5</strong></div>
+            <div class="bg-white p-2.5 rounded-lg border border-sand text-center"><span class="text-slate-500 block">組織</span><strong class="text-ink text-sm">${escapeHtml(res.scores?.organization)}/5</strong></div>
+            <div class="bg-white p-2.5 rounded-lg border border-sand text-center"><span class="text-slate-500 block">文法句構</span><strong class="text-ink text-sm">${escapeHtml(res.scores?.grammar)}/5</strong></div>
+            <div class="bg-white p-2.5 rounded-lg border border-sand text-center"><span class="text-slate-500 block">字彙拼字</span><strong class="text-ink text-sm">${escapeHtml(res.scores?.vocab)}/5</strong></div>
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-sand leading-relaxed text-slate-700">
+            <strong class="text-terra block mb-1">教練修改建議：</strong>${escapeHtml(res.feedback)}
+          </div>
+          <div class="bg-white p-4 rounded-xl border border-sand leading-relaxed text-slate-800">
+            <strong class="text-sage block mb-1">高分潤飾範文：</strong>${escapeHtml(res.polished)}
+          </div>
+        `;
+        markWritingTaskDone(true);
+        showToast('AI 作文批改完成！已自動打卡今日寫作任務', 'success');
+      } catch (e) {
+        showToast('AI 作文批改失敗，請稍後再試', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+        lucide.createIcons();
+      }
+    }
+
+    // =========================================================================
+    // 8. 高中 7000 單查詢 & 生字本 & 閃卡測驗模組
+    // =========================================================================
+    let vocabMode = 'all';
+    let vocabLevelFilter = 0;
+    let fcIndex = 0;
+    let fcFlipped = false;
+
+    function setVocabMode(mode) {
+      vocabMode = mode;
+      document.querySelectorAll('.vmode-btn').forEach(btn => {
+        if (btn.dataset.vmode === mode) {
+          btn.className = 'vmode-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition bg-ink text-white';
+        } else {
+          btn.className = 'vmode-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold transition text-slate-600 hover:bg-white';
+        }
+      });
+
+      const isFC = mode === 'flashcard';
+      document.getElementById('vocab-search-controls').classList.toggle('hidden', isFC);
+      document.getElementById('vocab-ai-bar').classList.toggle('hidden', isFC);
+      document.getElementById('vocab-list-view').classList.toggle('hidden', isFC);
+      document.getElementById('vocab-flashcard-view').classList.toggle('hidden', !isFC);
+
+      if (isFC) {
+        fcIndex = 0;
+        renderFlashcard();
+      } else {
+        renderVocabList();
+      }
+    }
+
+    function renderVocabList() {
+      document.getElementById('saved-count-badge').textContent = STATE.savedVocab.length;
+      const query = document.getElementById('vocab-search-input').value.trim().toLowerCase();
+      let list = getAllVocab();
+
+      if (vocabMode === 'saved') {
+        list = list.filter(v => STATE.savedVocab.includes(v.word.toLowerCase()));
+      }
+      if (vocabLevelFilter > 0) {
+        list = list.filter(v => Number(v.level) === vocabLevelFilter);
+      }
+      if (query) {
+        list = list.filter(v =>
+          v.word.toLowerCase().includes(query) ||
+          v.meaning.toLowerCase().includes(query) ||
+          (v.collocation && v.collocation.toLowerCase().includes(query))
+        );
+      }
+
+      const container = document.getElementById('vocab-list-view');
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-sand p-10 text-center space-y-3">
+            <p class="text-slate-500 text-sm">${vocabMode === 'saved' ? '生字本目前沒有符合條件的單字。' : '內建字庫找不到「' + escapeHtml(query) + '」。'}</p>
+            ${query ? `<button data-action="ai-vocab-lookup" class="px-4 py-2 rounded-xl bg-ink text-white text-xs font-semibold hover:bg-ink-dark transition">立即使用 AI 查詢「${escapeHtml(query)}」詳解</button>` : ''}
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(v => {
+        const key = v.word.toLowerCase();
+        const isSaved = STATE.savedVocab.includes(key);
+        const isMastered = STATE.masteredVocab.includes(key);
+        return `
+          <div class="bg-white rounded-2xl border border-sand p-4 shadow-sm hover:border-ink/40 transition flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-1.5">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <h3 class="font-bold text-slate-900 text-lg">${escapeHtml(v.word)}</h3>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-ink-soft text-ink">Lv.${escapeHtml(v.level)}</span>
+                    ${isMastered ? '<span class="text-[10px] px-1.5 py-0.5 rounded bg-sage-soft text-sage font-bold">已熟練</span>' : ''}
+                  </div>
+                  <p class="text-xs text-slate-400 font-mono">${escapeHtml(v.phonetic)} <span class="text-terra font-sans font-semibold ml-1">${escapeHtml(v.pos)}</span></p>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button data-speak-word="${escapeHtml(v.word)}" class="p-1.5 rounded-lg bg-paper hover:bg-ink-soft text-ink transition" title="單字發音">
+                    <i data-lucide="volume-2" class="w-4 h-4"></i>
+                  </button>
+                  <button data-save-vocab="${escapeHtml(key)}" class="p-1.5 rounded-lg transition ${isSaved ? 'bg-terra-soft text-terra' : 'bg-paper text-slate-400 hover:text-ink'}" title="收藏至生字本">
+                    <i data-lucide="bookmark" class="w-4 h-4 ${isSaved ? 'fill-terra' : ''}"></i>
+                  </button>
+                </div>
+              </div>
+              <p class="text-sm font-semibold text-slate-800 mb-2">${escapeHtml(v.meaning)}</p>
+              ${v.collocation ? `<p class="text-xs text-slate-600 mb-1"><span class="text-slate-400">搭配詞：</span><span class="font-medium text-ink">${escapeHtml(v.collocation)}</span></p>` : ''}
+              ${v.synAnt ? `<p class="text-xs text-slate-600 mb-1"><span class="text-slate-400">同反義：</span>${escapeHtml(v.synAnt)}</p>` : ''}
+            </div>
+            <div class="p-2.5 rounded-xl bg-paper border border-sand/80 text-xs text-slate-600 leading-relaxed">
+              ${escapeHtml(v.example)}
+            </div>
+          </div>
+        `;
+      }).join('');
+      lucide.createIcons();
+    }
+
+    function toggleSaveVocab(wordKey) {
+      const idx = STATE.savedVocab.indexOf(wordKey);
+      if (idx >= 0) {
+        STATE.savedVocab.splice(idx, 1);
+        showToast(`已將「${wordKey}」從生字本移除`, 'info');
+      } else {
+        STATE.savedVocab.unshift(wordKey);
+        showToast(`已收藏「${wordKey}」至個人生字本！`, 'success');
+      }
+      saveState();
+      renderEnglishVocab();
+      renderVocabList();
+      renderDashboard();
+    }
+
+    async function lookupVocabWithAI() {
+      const query = document.getElementById('vocab-search-input').value.trim();
+      if (!query) {
+        showToast('請先在搜尋框輸入想查詢的英文單字！', 'warn');
+        return;
+      }
+      const btn = document.getElementById('btn-ai-vocab');
+      const orig = btn.innerHTML;
+      btn.disabled = true;
+      btn.innerHTML = `<i data-lucide="loader-2" class="w-3.5 h-3.5 animate-spin"></i>查詢中...`;
+      lucide.createIcons();
+
+      try {
+        const sys = '你是台灣大考中心高中英文 7000 單字詞典專家。請提供精準的單字詳解，嚴格回傳純 JSON。';
+        const prompt = `請查詢單字「${query}」的大考7000單詳解，回傳 JSON：
+        {
+          "word": "英文原形單字",
+          "phonetic": "KK或IPA音標",
+          "pos": "詞性",
+          "level": 4,
+          "meaning": "繁體中文核心釋義",
+          "synAnt": "同義詞 / 反義詞",
+          "collocation": "常見搭配詞",
+          "example": "學測難度英文例句"
+        }`;
+        const res = await callGeminiAPI(prompt, sys, true);
+        if (!res || !res.word) throw new Error('格式異常');
+        STATE.aiVocabCache.unshift(res);
+        saveState();
+        vocabMode = 'all';
+        vocabLevelFilter = 0;
+        renderVocabList();
+        showToast(`已查得「${res.word}」並自動存入本機字庫！`, 'success');
+      } catch (e) {
+        showToast('AI 單字查詢失敗，請稍後再試', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = orig;
+        lucide.createIcons();
+      }
+    }
+
+    // 閃卡複習邏輯
+    function getFlashcardDeck() {
+      const all = getAllVocab();
+      const saved = all.filter(v => STATE.savedVocab.includes(v.word.toLowerCase()));
+      return saved.length > 0 ? saved : all.slice(0, 10);
+    }
+
+    function renderFlashcard() {
+      const deck = getFlashcardDeck();
+      const emptyEl = document.getElementById('fc-empty-msg');
+      const stageEl = document.getElementById('fc-stage');
+      if (deck.length === 0) {
+        emptyEl.classList.remove('hidden');
+        stageEl.classList.add('hidden');
+        return;
+      }
+      emptyEl.classList.add('hidden');
+      stageEl.classList.remove('hidden');
+
+      fcIndex = ((fcIndex % deck.length) + deck.length) % deck.length;
+      fcFlipped = false;
+      document.getElementById('fc-card').classList.remove('rotate-y-180');
+
+      const v = deck[fcIndex];
+      const isMastered = STATE.masteredVocab.includes(v.word.toLowerCase());
+      document.getElementById('fc-counter').textContent = `第 ${fcIndex + 1} / ${deck.length} 張`;
+      document.getElementById('fc-status-label').textContent = isMastered ? '狀態：已熟練 ✓' : '狀態：學習中';
+      document.getElementById('fc-level').textContent = `Level ${v.level}`;
+      document.getElementById('fc-word').textContent = v.word;
+      document.getElementById('fc-phonetic').textContent = v.phonetic || '';
+      document.getElementById('fc-back-word').textContent = v.word;
+      document.getElementById('fc-back-pos').textContent = v.pos;
+      document.getElementById('fc-meaning').textContent = v.meaning;
+      document.getElementById('fc-collocation').textContent = v.collocation || '—';
+      document.getElementById('fc-example').textContent = v.example || '—';
+      document.getElementById('fc-master-btn').textContent = isMastered ? '取消熟練標記' : '標記為已熟練 ✓';
+    }
+
+    // =========================================================================
+    // 9. 集中事件委派與初始化（零 inline onclick 拼接風險）
+    // =========================================================================
+    function bindGlobalEvents() {
+      // 全域點擊委派
+      document.addEventListener('click', (e) => {
+        const tabBtn = e.target.closest('[data-action="switch-tab"]');
+        if (tabBtn) { switchTab(tabBtn.dataset.tab); return; }
+
+        const milestoneBtn = e.target.closest('[data-toggle-milestone]');
+        if (milestoneBtn) {
+          e.stopPropagation();
+          const idx = Number(milestoneBtn.dataset.toggleMilestone);
+          STATE.milestones[idx] = !STATE.milestones[idx];
+          saveState();
+          renderDashboard();
+          showToast(STATE.milestones[idx] ? `恭喜達成第 ${idx + 1} 週學習里程碑！` : '已取消里程碑標記', 'success');
+          return;
+        }
+
+        const roadmapCard = e.target.closest('.roadmap-card');
+        if (roadmapCard) {
+          selectedRoadmapWeek = Number(roadmapCard.dataset.roadmapWeek);
+          renderRoadmap();
+          return;
+        }
+
+        const chOpt = e.target.closest('.ch-opt-btn');
+        if (chOpt && !chSubmitted) {
+          chUserAnswers[Number(chOpt.dataset.chQ)] = Number(chOpt.dataset.chO);
+          renderChineseQuestions();
+          return;
+        }
+
+        const enOpt = e.target.closest('.en-opt-btn');
+        if (enOpt && !enSubmitted) {
+          enUserAnswers[Number(enOpt.dataset.enQ)] = Number(enOpt.dataset.enO);
+          renderEnglishQuestions();
+          return;
+        }
+
+        const speakWordBtn = e.target.closest('[data-speak-word]');
+        if (speakWordBtn) {
+          speakText(speakWordBtn.dataset.speakWord);
+          return;
+        }
+
+        const saveVocabBtn = e.target.closest('[data-save-vocab]');
+        if (saveVocabBtn) {
+          toggleSaveVocab(saveVocabBtn.dataset.saveVocab);
+          return;
+        }
+
+        const toggleBtn = e.target.closest('[data-toggle-target]');
+        if (toggleBtn) {
+          const target = document.getElementById(toggleBtn.dataset.toggleTarget);
+          if (target) target.classList.toggle('hidden');
+          return;
+        }
+
+        const speakTransBtn = e.target.closest('[data-speak-trans]');
+        if (speakTransBtn) {
+          const t = TRANSLATIONS[Number(speakTransBtn.dataset.speakTrans)];
+          if (t) speakText(t.ref);
+          return;
+        }
+
+        const gradeTransBtn = e.target.closest('[data-grade-trans]');
+        if (gradeTransBtn) {
+          gradeTranslationWithAI(Number(gradeTransBtn.dataset.gradeTrans), Number(gradeTransBtn.dataset.transIdx));
+          return;
+        }
+
+        const insertBtn = e.target.closest('[data-insert-text]');
+        if (insertBtn) {
+          insertIntoEssay(insertBtn.dataset.insertText);
+          return;
+        }
+
+        const vmodeBtn = e.target.closest('.vmode-btn');
+        if (vmodeBtn) {
+          setVocabMode(vmodeBtn.dataset.vmode);
+          return;
+        }
+
+        const lvlBtn = e.target.closest('.lvl-btn');
+        if (lvlBtn) {
+          vocabLevelFilter = Number(lvlBtn.dataset.level);
+          document.querySelectorAll('.lvl-btn').forEach(b => {
+            b.className = Number(b.dataset.level) === vocabLevelFilter
+              ? 'lvl-btn px-3 py-2 rounded-xl text-xs font-semibold bg-ink text-white'
+              : 'lvl-btn px-2.5 py-2 rounded-xl text-xs font-medium bg-paper text-slate-600 border border-sand hover:bg-slate-100';
+          });
+          renderVocabList();
+          return;
+        }
+
+        if (e.target.closest('[data-action="ai-vocab-lookup"]')) {
+          lookupVocabWithAI();
+          return;
+        }
+      });
+
+      // 提醒設定事件
+      document.getElementById('reminder-toggle').addEventListener('change', (e) => {
+        STATE.reminder.enabled = e.target.checked;
+        saveState();
+        renderDashboard();
+        showToast(STATE.reminder.enabled ? '已開啟每日提醒' : '已關閉每日提醒', 'info');
+      });
+      document.getElementById('reminder-time').addEventListener('change', (e) => {
+        STATE.reminder.time = e.target.value;
+        saveState();
+        showToast(`已設定每日提醒時間為 ${e.target.value}`, 'info');
+      });
+      document.getElementById('btn-req-notif').addEventListener('click', async () => {
+        if (!('Notification' in window)) { showToast('您的瀏覽器不支援桌面通知', 'warn'); return; }
+        const perm = await Notification.requestPermission();
+        updateNotifStatusText();
+        showToast(perm === 'granted' ? '瀏覽器通知授權成功！' : '未取得通知授權，將改用網頁頂部橫幅提醒', perm === 'granted' ? 'success' : 'warn');
+      });
+      document.getElementById('btn-test-notif').addEventListener('click', () => {
+        if ('Notification' in window && Notification.permission === 'granted') {
+          new Notification('學測語文30天躍進計畫', { body: '測試成功！記得每天完成國英閱測與中翻英練習喔！' });
+          showToast('已發送測試桌面通知', 'success');
+        } else {
+          showToast('桌面通知未授權，已以網頁內提示作為備援！', 'info');
+        }
+      });
+
+      // 國文閱測控制項
+      document.getElementById('ch-select').addEventListener('change', (e) => loadChinesePassage(e.target.value));
+      document.getElementById('btn-ch-random').addEventListener('click', () => {
+        const list = getAllChinesePassages();
+        let next = Math.floor(Math.random() * list.length);
+        if (list.length > 1 && next === currentChIdx) next = (next + 1) % list.length;
+        loadChinesePassage(next);
+        showToast('已隨機切換國文閱測篇目', 'info');
+      });
+      document.getElementById('btn-ai-chinese').addEventListener('click', generateAIChinese);
+      document.getElementById('btn-ch-notes').addEventListener('click', () => document.getElementById('ch-notes-box').classList.toggle('hidden'));
+      document.getElementById('ch-submit-btn').addEventListener('click', () => {
+        const p = getAllChinesePassages()[currentChIdx];
+        if (Object.keys(chUserAnswers).length < p.questions.length) { showToast('請先完成所有題目再交卷喔！', 'warn'); return; }
+        chSubmitted = true;
+        let correct = 0;
+        p.questions.forEach((q, idx) => { if (chUserAnswers[idx] === q.answer) correct++; });
+        const badge = document.getElementById('ch-score-badge');
+        badge.textContent = `得分：${correct} / ${p.questions.length}`;
+        badge.classList.remove('hidden');
+        document.getElementById('ch-submit-btn').disabled = true;
+        getTodayLog().chinese = true;
+        saveState();
+        renderDashboard();
+        renderChineseQuestions();
+        showToast(`交卷完成！答對 ${correct}/${p.questions.length} 題，已自動打卡今日國文閱測！`, 'success');
+      });
+      document.getElementById('ch-reset-btn').addEventListener('click', () => loadChinesePassage(currentChIdx));
+
+      // 英文閱測控制項
+      document.getElementById('en-select').addEventListener('change', (e) => loadEnglishPassage(e.target.value));
+      document.getElementById('btn-en-random').addEventListener('click', () => {
+        const list = getAllEnglishPassages();
+        let next = Math.floor(Math.random() * list.length);
+        if (list.length > 1 && next === currentEnIdx) next = (next + 1) % list.length;
+        loadEnglishPassage(next);
+        showToast('已隨機切換英文閱測篇目', 'info');
+      });
+      document.getElementById('btn-ai-english').addEventListener('click', generateAIEnglish);
+      document.getElementById('btn-en-speak').addEventListener('click', () => {
+        const p = getAllEnglishPassages()[currentEnIdx];
+        speakText(p.paragraphs.map(x => x.en).join(' '));
+        showToast('開始朗讀英文文章', 'info');
+      });
+      document.getElementById('btn-en-stop').addEventListener('click', stopSpeech);
+      document.getElementById('btn-en-trans').addEventListener('click', () => { showEnTrans = !showEnTrans; renderEnglishContent(); });
+      document.getElementById('en-submit-btn').addEventListener('click', () => {
+        const p = getAllEnglishPassages()[currentEnIdx];
+        if (Object.keys(enUserAnswers).length < p.questions.length) { showToast('請先完成所有題目再交卷喔！', 'warn'); return; }
+        enSubmitted = true;
+        let correct = 0;
+        p.questions.forEach((q, idx) => { if (enUserAnswers[idx] === q.answer) correct++; });
+        const badge = document.getElementById('en-score-badge');
+        badge.textContent = `Score: ${correct} / ${p.questions.length}`;
+        badge.classList.remove('hidden');
+        document.getElementById('en-submit-btn').disabled = true;
+        getTodayLog().english = true;
+        saveState();
+        renderDashboard();
+        renderEnglishQuestions();
+        showToast(`交卷完成！答對 ${correct}/${p.questions.length} 題，已自動打卡今日英文閱測！`, 'success');
+      });
+      document.getElementById('en-reset-btn').addEventListener('click', () => loadEnglishPassage(currentEnIdx));
+
+      // 翻譯與寫作控制項
+      document.getElementById('btn-trans-shuffle').addEventListener('click', () => {
+        const i1 = Math.floor(Math.random() * TRANSLATIONS.length);
+        let i2 = Math.floor(Math.random() * TRANSLATIONS.length);
+        if (i2 === i1) i2 = (i1 + 1) % TRANSLATIONS.length;
+        currentTransIndices = [i1, i2];
+        renderDailyTranslations();
+        showToast('已隨機更換兩題中翻英練習', 'info');
+      });
+      document.getElementById('btn-writing-done').addEventListener('click', () => markWritingTaskDone(false));
+      document.getElementById('essay-week-select').addEventListener('change', (e) => renderEssayPrompt(e.target.value));
+      document.getElementById('essay-textarea').addEventListener('input', updateWordCount);
+      document.getElementById('btn-essay-clear').addEventListener('click', () => {
+        document.getElementById('essay-textarea').value = '';
+        updateWordCount();
+      });
+      document.getElementById('btn-ai-essay').addEventListener('click', gradeEssayWithAI);
+
+      // 單字庫與閃卡控制項
+      document.getElementById('vocab-search-input').addEventListener('input', renderVocabList);
+      document.getElementById('btn-ai-vocab').addEventListener('click', lookupVocabWithAI);
+      document.getElementById('fc-wrapper').addEventListener('click', () => {
+        fcFlipped = !fcFlipped;
+        document.getElementById('fc-card').classList.toggle('rotate-y-180', fcFlipped);
+      });
+      document.getElementById('fc-speak-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        const deck = getFlashcardDeck();
+        if (deck[fcIndex]) speakText(deck[fcIndex].word);
+      });
+      document.getElementById('fc-prev-btn').addEventListener('click', () => { fcIndex--; renderFlashcard(); });
+      document.getElementById('fc-next-btn').addEventListener('click', () => { fcIndex++; renderFlashcard(); });
+      document.getElementById('fc-master-btn').addEventListener('click', () => {
+        const deck = getFlashcardDeck();
+        if (!deck[fcIndex]) return;
+        const key = deck[fcIndex].word.toLowerCase();
+        const idx = STATE.masteredVocab.indexOf(key);
+        if (idx >= 0) STATE.masteredVocab.splice(idx, 1);
+        else STATE.masteredVocab.push(key);
+        saveState();
+        renderFlashcard();
+        renderDashboard();
+      });
+    }
+
+    // 定時提醒檢查
+    setInterval(() => {
+      if (!STATE.reminder.enabled) return;
+      const now = new Date();
+      const hhmm = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+      const today = getTodayKey();
+      const log = getTodayLog();
+      if (hhmm === STATE.reminder.time && STATE.reminder.lastNotifiedDate !== today && !(log.chinese && log.english && log.writing)) {
+        STATE.reminder.lastNotifiedDate = today;
+        saveState();
+        if ('Notification' in window && Notification.permission === 'granted') {
+          new Notification('學測語文每日學習提醒', { body: '時間到了！快來完成今天的國英閱測與中翻英練習吧！' });
+        }
+        showToast('每日學習提醒時間到了！快來完成今日任務吧！', 'info');
+      }
+    }, 30000);
+
+    // 啟動初始化
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      bindGlobalEvents();
+      initChineseModule();
+      initEnglishModule();
+      initWritingModule();
+      switchTab('dashboard');
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
