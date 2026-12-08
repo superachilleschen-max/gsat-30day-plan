@@ -32,7 +32,7 @@
       --text-main: #f6f8fc;
       --text-sub: #d4deec;
       --sky-tint: rgba(224, 162, 84, 0.06);
-      --dog-bright: 1.24;
+      --dog-bright: 1.28;
     }
 
     html[data-scene="bridge"] {
@@ -189,13 +189,13 @@
     }
     #app {
       position: relative; z-index: 10;
-      max-width: 540px; margin: 0 auto;
+      max-width: 480px; margin: 0 auto;
       padding: calc(52px + env(safe-area-inset-top)) 12px calc(92px + env(safe-area-inset-bottom));
       min-height: 100dvh;
     }
     #app-nav {
       position: fixed; bottom: max(8px, env(safe-area-inset-bottom)); left: 10px; right: 10px; z-index: 40;
-      max-width: 520px; margin: 0 auto;
+      max-width: 460px; margin: 0 auto;
       background: var(--glass-nav);
       border: 1px solid var(--border-ink);
       border-radius: 18px; padding: 5px 6px;
@@ -237,21 +237,21 @@
        ======================================================= */
     #home-open-sky {
       position: relative;
-      height: 248px;
+      height: 275px;
       display: flex; flex-direction: column; justify-content: space-between;
       padding: 6px 2px 4px;
       background: transparent !important;
       border: none !important;
       overflow: visible;
     }
-    #home-dog-actor {
-      position: absolute; bottom: 48px; left: 48%; z-index: 12;
-      transform: translate3d(-50%, 0, 0);
-      cursor: pointer; display: flex; flex-direction: column; align-items: center;
-      transition: left 0.72s linear;
-      will-change: left, transform;
+    .wind-chime-btn {
+      position: absolute; top: 2px; right: 108px; z-index: 15;
+      cursor: pointer; transform-origin: top center;
+      animation: chimeSway 4.8s ease-in-out infinite;
     }
-    #home-dog-rig {
+    .wind-chime-btn.ringing { animation: chimeRing 0.65s ease-in-out 2; }
+    @keyframes chimeSway { 0%, 100% { transform: rotate(-3deg); } 50% { transform: rotate(3.5deg); } }
+    @keyframes chimeRing { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-14deg); } 75% { transform: rotate(14deg); } }
       position: relative; z-index: 5;
       height: 132px; max-width: 155px;
       display: flex; align-items: flex-end; justify-content: center;
@@ -307,26 +307,26 @@
     #kennel-dog-rig img {
       filter: brightness(var(--dog-bright)) contrast(1.04) saturate(1.06) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.28));
     }
+    #kennel-dog-rig.pick-cursor, #kennel-dog-rig.pick-cursor img {
+      cursor: crosshair !important;
+      pointer-events: auto !important;
+    }
 
-    /* Dog Animations */
-    .pose-sit { animation: poseSit 3.2s ease-in-out infinite; }
-    .pose-patrol { animation: poseTrot 0.56s ease-in-out infinite; }
-    .pose-play { animation: posePlay 0.84s cubic-bezier(0.24, 1.32, 0.36, 1) infinite; }
-    .pose-chomp { animation: poseChomp 0.36s ease-in-out 3; }
-
-    @keyframes poseSit { 0%, 100% { transform: scale(1, 1) translate3d(0, 0, 0); } 50% { transform: scale(1.015, 1.03) translate3d(0, -2px, 0); } }
-    @keyframes poseTrot { 0%, 100% { transform: translate3d(0, 0, 0) scale(1.02, 0.96) rotate(-1.5deg); } 50% { transform: translate3d(0, -8px, 0) scale(0.98, 1.04) rotate(2deg); } }
-    @keyframes posePlay { 0%, 100% { transform: scale(1.04, 0.92) translate3d(0, 2px, 0); } 40% { transform: scale(0.96, 1.08) translate3d(0, -16px, 0) rotate(-3deg); } 70% { transform: scale(1.03, 0.96) translate3d(0, 0, 0) rotate(2deg); } }
-    @keyframes poseChomp { 0%, 100% { transform: scale(1, 1) translate3d(0, 0, 0); } 45% { transform: scale(1.07, 0.92) translate3d(0, 4px, 0); } }
-
-    .ink-paw-print { position: absolute; bottom: 48px; pointer-events: none; z-index: 6; animation: pawFade 2.0s ease-out forwards; }
-    @keyframes pawFade { 0% { opacity: 0.45; transform: scale(0.85); } 100% { opacity: 0; transform: scale(1.1); } }
-    .yarn-ball-fx { position: absolute; bottom: 24px; width: 22px; height: 22px; z-index: 8; pointer-events: none; transition: left 0.52s cubic-bezier(0.2, 0.9, 0.3, 1.15); }
-    .float-petal { position: absolute; pointer-events: none; z-index: 20; animation: floatUp 1.05s ease-out forwards; }
-    @keyframes floatUp { 0% { opacity: 1; transform: translate3d(0,0,0) scale(0.85); } 100% { opacity: 0; transform: translate3d(0,-42px,0) scale(1.25); } }
-
-    /* Modals & Lightbox */
-    .modal-backdrop {
+    /* 3D SM-2 Flashcard */
+    .sm2-scene { perspective: 1000px; width: 100%; }
+    .sm2-card-3d {
+      position: relative; width: 100%; min-height: 210px;
+      transform-style: preserve-3d; transition: transform 0.52s cubic-bezier(0.22, 0.88, 0.32, 1.05);
+      cursor: pointer;
+    }
+    .sm2-card-3d.flipped { transform: rotateY(180deg); }
+    .sm2-face {
+      position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 18px 14px; border-radius: 14px; text-align: center;
+      background: rgba(14, 20, 30, 0.56); border: 1px solid rgba(255, 240, 210, 0.24);
+    }
+    .sm2-back { transform: rotateY(180deg); justify-content: flex-start; overflow-y: auto; }
       position: fixed; inset: 0; z-index: 110;
       background: rgba(6, 10, 16, 0.74);
       display: none; align-items: center; justify-content: center; padding: 14px;
@@ -386,7 +386,7 @@
 
   <!-- COMPACT TOP STICKY GLASS BAR -->
   <header id="app-header">
-    <div class="max-w-[540px] mx-auto flex items-center justify-between gap-1.5">
+    <div class="max-w-[480px] mx-auto flex items-center justify-between gap-1.5">
       <button id="btn-open-cloud" class="hud-pill !min-h-[28px] !px-2.5 !text-[10.5px] shrink-0">
         <span id="cloud-status-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
         <span id="cloud-avatar-wrap" class="inline-flex items-center">
@@ -520,8 +520,7 @@
             <option value="gemini-3.8-flash">gemini-3.8-flash（主力推薦）</option>
             <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite（極速輕量）</option>
             <option value="gemini-4-hydrogen">gemini-4-hydrogen（深度推理）</option>
-            <option value="gemini-4-neon">gemini-4-neon（多模態強化）</option>
-            <option value="gemini-4-carbon">gemini-4-carbon（旗艦備援）</option>
+            <option value="gemini-2.5-flash">gemini-2.5-flash（穩定備援）</option>
           </select>
         </div>
         <div class="grid grid-cols-2 gap-2">
@@ -547,12 +546,13 @@
           <button id="btn-reprobe-all" class="hud-pill hud-btn-gold !min-h-[24px] !px-2 !text-[10px]">重新探測全部</button>
         </div>
         <div class="flex items-center justify-between gap-2 pt-1">
-          <span class="text-[11px] text-slate-300">去背容差 <span class="font-mono-hud text-amber-200" id="gal-cutout-val">44</span></span>
-          <input id="gal-cutout-slider" type="range" min="15" max="85" value="44" class="flex-1 accent-amber-400 h-1.5" />
+          <span class="text-[11px] text-slate-300">去背容差 <span class="font-mono-hud text-amber-200" id="gal-cutout-val">52</span></span>
+          <input id="gal-cutout-slider" type="range" min="15" max="92" value="52" class="flex-1 accent-amber-400 h-1.5" />
           <div class="flex gap-1">
             <button data-dog-mode="cutout" class="hud-pill !min-h-[22px] !px-2 !text-[10px]">智慧去背</button>
-            <button data-dog-mode="raw" class="hud-pill !min-h-[22px] !px-2 !text-[10px]">原圖</button>
-            <button data-dog-mode="svg" class="hud-pill !min-h-[22px] !px-2 !text-[10px]">水墨繪</button>
+            <button data-dog-mode="strong" class="hud-pill !min-h-[22px] !px-2 !text-[10px]">強效</button>
+            <button data-dog-mode="white" class="hud-pill !min-h-[22px] !px-2 !text-[10px]">去白底</button>
+            <button data-dog-mode="svg" class="hud-pill !min-h-[22px] !px-2 !text-[10px]">水墨</button>
           </div>
         </div>
         <div class="grid grid-cols-3 gap-1.5 pt-1">
@@ -655,35 +655,71 @@
     { id: 'veranda', name: '海濱緣側', short: '緣側', imgId: 'IMG_4136' }
   ];
   const SKY_LIST = [
-    { id: 'dawn', name: '晨' }, { id: 'afternoon', name: '午後' },
-    { id: 'dusk', name: '暮' }, { id: 'midnight', name: '夜' }
+    { id: 'dawn', name: '晨曦' }, { id: 'afternoon', name: '午後' },
+    { id: 'dusk', name: '薄暮' }, { id: 'midnight', name: '星夜' }
   ];
-  const AMBIENT_LIST = [
-    { id: 'mute', name: '靜音' }, { id: 'rain', name: '夜雨' },
-    { id: 'sea', name: '海潮' }, { id: 'wind', name: '晚風' }
-  ];
-  const DOG_BREEDS = [
-    { id: 'IMG_4137', name: '柴犬・晴墨', coat: '#d99b52', belly: '#f6ebd4', ear: '#b87634', quote: '今日份的長文，我們一起拆解完再去吹晚風。' },
-    { id: 'IMG_4138', name: '邊境牧羊犬・松煙', coat: '#2b313d', belly: '#f2f4f8', ear: '#181c24', quote: '錯題本的邏輯漏洞已經幫你嗅出來了。' },
-    { id: 'IMG_4139', name: '薩摩耶・飛白', coat: '#f2f5fa', belly: '#ffffff', ear: '#dce4ef', quote: '累了就靜靜聽一會兒夜雨，我一直都在。' },
-    { id: 'IMG_4140', name: '柯基・朱砂', coat: '#e09f56', belly: '#fbf4e4', ear: '#c7823a', quote: '一步一印，穩紮穩打衝上頂標。' },
-    { id: 'IMG_4141', name: '黃金獵犬・流金', coat: '#e5b869', belly: '#f7e6bf', ear: '#c79342', quote: '無論考卷多難，我都會一直坐在你腳邊陪你。' },
-    { id: 'IMG_4142', name: '哈士奇・玄青', coat: '#5a6678', belly: '#eef2f7', ear: '#343d4b', quote: '專注 25 分鐘後，記得來摸摸我一起慶祝！' },
-    { id: 'IMG_4143', name: '拉布拉多・端硯', coat: '#3c352f', belly: '#6b5e52', ear: '#241f1b', quote: '熟詞僻義背完這組，就摸摸我的頭當獎勵吧。' },
-    { id: 'IMG_4144', name: '博美・雪箋', coat: '#f7efe1', belly: '#ffffff', ear: '#e5d3b5', quote: '靈活應變才是考場最強武器，今天也全力以赴。' }
-  ];
-  const SCHOLAR_RANKS = [
-    { name: '童生', minExp: 0 }, { name: '秀才', minExp: 120 }, { name: '舉人', minExp: 300 },
-    { name: '貢士', minExp: 550 }, { name: '狀元', minExp: 900 }
-  ];
-  const SUBJECTS = ['國文', '英文', '數學', '物理', '化學', '生物', '地科', '社會'];
+  const DEFAULT_VOCAB_50 = [
+    ['harbor','/ˈhɑːrbər/','v.','心懷（怨恨、希望）；庇護（熟詞僻義）','He still harbors doubts about the algorithm.','他仍對這套演算法心存疑慮。','cherish, nurture'],
+    ['weather','/ˈweðər/','v.','經受住、安全度過（熟詞僻義）','The studio weathered the economic downturn.','這間工作室安然度過了經濟低谷。','endure, survive'],
+    ['compromise','/ˈkɑːmprəmaɪz/','v.','危及、損害（信譽/安全）；妥協','Chronic sleep loss compromises cognitive flexibility.','長期睡眠不足會損害認知彈性。','jeopardize, undermine'],
+    ['underscore','/ˌʌndərˈskɔːr/','v.','強調、凸顯','The thermal maps underscore urban shade inequality.','熱像圖凸顯了都市遮蔭的不平等。','emphasize, highlight'],
+    ['ameliorate','/əˈmiːliəreɪt/','v.','改善、緩解（惡劣情況）','Mature tree canopies ameliorate urban heat islands.','成熟樹冠能緩解都市熱島效應。','alleviate, mitigate'],
+    ['address','/əˈdres/','v.','處理、解決；演說（熟詞僻義）','Planners must address affordable-housing safeguards.','規劃者必須處理可負擔住宅的保障。','tackle, resolve'],
+    ['ubiquitous','/juːˈbɪkwɪtəs/','adj.','無所不在的、普遍存在的','Ubiquitous GPS navigation alters spatial memory.','無所不在的導航改變了空間記憶。','omnipresent, pervasive'],
+    ['precedent','/ˈpresɪdənt/','n.','先例、前例','Neuroimaging studies offer a telling precedent.','神經造影研究提供了極具說服力的先例。','benchmark, prototype'],
+    ['erode','/ɪˈroʊd/','v.','侵蝕、逐漸削弱','Over-reliance on AI may erode unassisted recall.','過度依賴 AI 可能逐漸削弱自主提取能力。','undermine, wear away'],
+    ['nuance','/ˈnuːɑːns/','n.','細微差別、微妙之處','Binary debates often miss the nuance of policy.','二元爭辯常忽略政策的細微之處。','subtlety, shade'],
+    ['synergy','/ˈsɪnərdʒi/','n.','綜效、協同作用','True human-machine synergy requires clear boundaries.','真正的人機協同需要明確界線。','cooperation, symbiosis'],
+    ['advocate','/ˈædvəkeɪt/','v.','提倡、主張','Educators advocate deliberate friction in learning.','教育者提倡在學習中保留刻意摩擦。','champion, endorse'],
+    ['impervious','/ɪmˈpɜːrviəs/','adj.','不透水的；不受影響的','Dark impervious asphalt absorbs intense solar radiation.','深色不透水瀝青會吸收大量太陽輻射。','impenetrable, resistant'],
+    ['curtail','/kɜːrˈteɪl/','v.','削減、縮減、限制','Sparse vegetation curtails natural evapotranspiration.','稀疏植被限制了自然的蒸散作用。','restrict, diminish'],
+    ['displace','/dɪsˈpleɪs/','v.','迫使離開、取代','Rising rents can displace long-term residents.','上漲的租金可能迫使長期居民搬離。','uproot, supplant'],
+    ['pragmatic','/præɡˈmætɪk/','adj.','務實的、講求實效的','They adopted a pragmatic approach to exam preparation.','他們採取了務實的備考策略。','practical, realistic'],
+    ['ambivalent','/æmˈbɪvələnt/','adj.','矛盾的、舉棋不定的','Voters remain ambivalent about rapid automation.','選民對快速自動化仍抱持矛盾態度。','conflicted, undecided'],
+    ['corroborate','/kəˈrɑːbəreɪt/','v.','證實、佐證','Recent fossils corroborate the migration hypothesis.','近期化石佐證了遷徙假說。','confirm, substantiate'],
+    ['ephemeral','/ɪˈfemərəl/','adj.','短暫的、轉瞬即逝的','Viral trends on social media are notoriously ephemeral.','社群媒體上的爆紅趨勢向來轉瞬即逝。','fleeting, transient'],
+    ['resilient','/rɪˈzɪliənt/','adj.','有韌性的、能迅速復原的','Resilient ecosystems recover faster after droughts.','具韌性的生態系在乾旱後恢復得更快。','adaptable, robust'],
+    ['scrutinize','/ˈskruːtənaɪz/','v.','仔細審查、檢視','Reviewers scrutinized the methodology for bias.','審查者仔細檢視研究方法是否存在偏誤。','examine, inspect'],
+    ['mitigate','/ˈmɪtɪɡeɪt/','v.','減輕、緩和','Early warnings mitigate the impact of typhoons.','及早預警能減輕颱風帶來的衝擊。','alleviate, lessen'],
+    ['proliferate','/prəˈlɪfəreɪt/','v.','激增、迅速擴散','Generative tools have proliferated across classrooms.','生成式工具已在教室中迅速普及。','multiply, mushroom'],
+    ['discrepancy','/dɪˈskrepənsi/','n.','差異、不一致','Auditors found a discrepancy in the annual report.','稽核人員在年報中發現了一處不一致。','inconsistency, divergence'],
+    ['substantiate','/səbˈstænʃieɪt/','v.','提出證據證實','Strong essays substantiate claims with concrete data.','優秀作文會以具體數據佐證論點。','verify, validate'],
+    ['exacerbate','/ɪɡˈzæsərbeɪt/','v.','使惡化、加劇','Heat waves exacerbate cardiovascular risks.','熱浪會加劇心血管疾病風險。','aggravate, worsen'],
+    ['unprecedented','/ʌnˈpresɪdentɪd/','adj.','史無前例的','The glacier retreated at an unprecedented rate.','冰川以史無前例的速度退縮。','unparalleled, novel'],
+    ['catalyze','/ˈkætəlaɪz/','v.','催化、促使……發生','Cross-disciplinary dialogue catalyzes innovation.','跨領域對話能催化創新。','spark, accelerate'],
+    ['disseminate','/dɪˈsemɪneɪt/','v.','散播、傳播（資訊/知識）','Public libraries disseminate reliable knowledge.','公共圖書館傳播可靠的知識。','circulate, spread'],
+    ['paradoxical','/ˌpærəˈdɑːksɪkl/','adj.','看似矛盾卻有理的','It is paradoxical that more choices can lower satisfaction.','選擇越多反而降低滿意度，這看似矛盾卻有道理。','ironic, contradictory'],
+    ['trajectory','/trəˈdʒektəri/','n.','軌跡、發展走向','Early habits shape a student’s academic trajectory.','早期習慣會塑造學生的學業發展軌跡。','path, course'],
+    ['stipulate','/ˈstɪpjuleɪt/','v.','明文規定、約定','The contract stipulates strict privacy standards.','合約明文規定了嚴格的隱私標準。','specify, mandate'],
+    ['reconcile','/ˈrekənsaɪl/','v.','調和、使一致；和解','Cities must reconcile economic growth with conservation.','城市必須在經濟成長與生態保育間取得平衡。','harmonize, align'],
+    ['plausible','/ˈplɔːzəbl/','adj.','合情合理的、看似可信的','She offered a plausible explanation for the anomaly.','她對這項異常現象提出了合情合理的解釋。','credible, reasonable'],
+    ['detrimental','/ˌdetrɪˈmentl/','adj.','有害的、不利的','Excessive screen time is detrimental to deep focus.','過度使用螢幕對深度專注有害。','harmful, damaging'],
+    ['eloquent','/ˈeləkwənt/','adj.','雄辯的、富有表現力的','Her eloquent speech moved the entire audience.','她富有感染力的演說感動了全場聽眾。','articulate, expressive'],
+    ['intrinsic','/ɪnˈtrɪnzɪk/','adj.','內在的、本質的','Curiosity is an intrinsic driver of lifelong learning.','好奇心是終身學習的內在驅動力。','inherent, innate'],
+    ['conducive','/kənˈduːsɪv/','adj.','有助於……的','A quiet study room is conducive to retention.','安靜的書房有助於記憶留存。','favorable, helpful'],
+    ['perpetuate','/pərˈpetʃueɪt/','v.','使延續、使永久存在','Echo chambers perpetuate cognitive biases.','同溫層會使認知偏誤不斷延續。','sustain, prolong'],
+    ['alleviate','/əˈliːvieɪt/','v.','減輕、緩解（痛苦/壓力）','Brief walks alleviate mental fatigue during study.','備考期間短暫散步能緩解大腦疲勞。','ease, relieve'],
+    ['meticulous','/məˈtɪkjələs/','adj.','一絲不苟的、極細心的','Meticulous error analysis turns mistakes into gains.','一絲不苟的錯題分析能將錯誤化為收穫。','thorough, painstaking'],
+    ['volatile','/ˈvɑːlətl/','adj.','不穩定的、易變的','Global energy markets remain highly volatile.','全球能源市場依然高度波動。','unstable, erratic'],
+    ['tangible','/ˈtændʒəbl/','adj.','有形的、實質的','Daily reading yields tangible gains in comprehension.','每日閱讀會在理解力上帶來實質收穫。','concrete, palpable'],
+    ['prevalent','/ˈprevələnt/','adj.','盛行的、普遍的','Burnout is increasingly prevalent among exam candidates.','倦怠感在考生之間日益普遍。','widespread, common'],
+    ['synthesize','/ˈsɪnθəsaɪz/','v.','綜合、整合（資訊/觀點）','Top scorers synthesize arguments across dual texts.','頂標考生能整合雙文本的論點。','integrate, combine'],
+    ['discern','/dɪˈsɜːrn/','v.','辨別、洞察','Critical readers discern subtle shifts in tone.','批判性讀者能洞察語氣的細微轉折。','detect, distinguish'],
+    ['bolster','/ˈboʊlstər/','v.','加強、鞏固、支持','Concrete examples bolster the essay’s persuasiveness.','具體例證能強化作文的說服力。','reinforce, strengthen'],
+    ['obsolete','/ˌɑːbsəˈliːt/','adj.','過時的、淘汰的','Rapid updates render old manuals obsolete.','快速更新讓舊手冊迅速過時。','outdated, archaic'],
+    ['indispensable','/ˌɪndɪˈspensəbl/','adj.','不可或缺的','Vocabulary depth is indispensable for reading speed.','字彙深度對閱讀速度而言不可或缺。','essential, vital'],
+    ['equivocal','/ɪˈkwɪvəkl/','adj.','模稜兩可的、含糊的','The official gave an equivocal answer to the press.','官員對媒體給出了模稜兩可的回應。','ambiguous, vague']
+  ].map((v, i) => ({
+    id: `v${i + 1}`, word: v[0], ipa: v[1], pos: v[2], meaning: v[3], ex: v[4], exZh: v[5], syn: v[6],
+    repetition: 0, interval: 0, easeFactor: 2.5, nextReview: 0, lapses: 0
+  }));
 
   const DEFAULT_STATE = {
     scene: 'veranda',
     sky: 'afternoon',
     ambient: 'mute',
     fxMode: 'ultra',
-    gsatDate: '2027-01-17',
+    gsatDate: '2027-01-16',
     coins: 360,
     exp: 140,
     geminiKey: '',
@@ -691,12 +727,16 @@
     autoCloudSync: true,
     activeTab: 'dashboard',
     readNotesSub: 'reading',
+    kennelSub: 'dog', // 'dog' | 'vocab'
+    vocabAccent: 'en-US',
     homeDogVisible: true,
     dog: {
       breedIdx: 0, affection: 78, hunger: 88, moveEnabled: true,
-      displayMode: 'cutout', // 'cutout' | 'raw' | 'svg'
-      cutoutStrength: 44,
-      brightness: 124
+      displayMode: 'cutout', // 'cutout' | 'strong' | 'white' | 'raw' | 'svg'
+      cutoutStrength: 52,
+      feather: 2,
+      brightness: 128,
+      pickSeeds: {}
     },
     breedImgMap: {
       IMG_4137: 'IMG_4137', IMG_4138: 'IMG_4138', IMG_4139: 'IMG_4139', IMG_4140: 'IMG_4140',
@@ -705,14 +745,7 @@
     subjectProgress: { 國文: 76, 英文: 80, 數學: 65, 物理: 62, 化學: 68, 生物: 72, 地科: 74, 社會: 78 },
     dailyLog14: [35, 45, 50, 40, 65, 80, 75, 60, 85, 90, 70, 95, 88, 100],
     reading: { activeId: 'rd_ch1', fontSize: 14, hlMode: false, streakDates: [], reminderTime: '20:30', lastRemindedDate: '' },
-    vocab: [
-      { id: 'v1', word: 'harbor', pos: 'v.', meaning: '心懷（怨恨、希望）；庇護（熟詞僻義：非港口）', ex: 'He still harbors doubts about the algorithm.', rep: 1, interval: 1, ef: 2.5 },
-      { id: 'v2', word: 'weather', pos: 'v.', meaning: '經受住、安全度過（熟詞僻義：非天氣）', ex: 'The studio weathered the economic storm.', rep: 0, interval: 1, ef: 2.5 },
-      { id: 'v3', word: 'compromise', pos: 'v.', meaning: '危及、損害（信譽/安全）；妥協', ex: 'Sleep loss compromises cognitive flexibility.', rep: 0, interval: 1, ef: 2.5 },
-      { id: 'v4', word: 'underscore', pos: 'v.', meaning: '強調、凸顯', ex: 'The data underscore the urgency of urban shade.', rep: 0, interval: 1, ef: 2.5 },
-      { id: 'v5', word: 'ameliorate', pos: 'v.', meaning: '改善、緩解（惡劣情況）', ex: 'Tree canopies ameliorate urban heat islands.', rep: 0, interval: 1, ef: 2.5 },
-      { id: 'v6', word: 'address', pos: 'v.', meaning: '處理、解決；向……演說（熟詞僻義：非地址）', ex: 'Planners must address shade inequality.', rep: 0, interval: 1, ef: 2.5 }
-    ],
+    vocab: DEFAULT_VOCAB_50,
     mistakes: [
       { id: 'm1', subject: '國文', weakness: '文本互證', reason: '過度推論', title: '《莊子》「以明」與「兩行」辨析', note: '選項常將「兩行」曲解為消極妥協，實為超越是非對立之觀照。', sprint: true, mastered: false, photoId: null },
       { id: 'm2', subject: '英文', weakness: '熟詞僻義', reason: '詞義誤判', title: 'address / harbor 動詞用法誤判', note: 'address + problem 意為「處理、解決」，而非「寄信地址」。', sprint: true, mastered: false, photoId: null }
@@ -735,13 +768,18 @@
       const raw = safeLSGet(STORE_KEY);
       if (!raw) return deepClone(DEFAULT_STATE);
       const p = JSON.parse(raw);
-      return {
+      const merged = {
         ...deepClone(DEFAULT_STATE), ...p,
-        dog: { ...DEFAULT_STATE.dog, ...(p.dog || {}) },
+        dog: { ...DEFAULT_STATE.dog, ...(p.dog || {}), pickSeeds: { ...(p.dog?.pickSeeds || {}) } },
         reading: { ...DEFAULT_STATE.reading, ...(p.reading || {}) },
         subjectProgress: { ...DEFAULT_STATE.subjectProgress, ...(p.subjectProgress || {}) },
         breedImgMap: { ...DEFAULT_STATE.breedImgMap, ...(p.breedImgMap || {}) }
       };
+      if (!Array.isArray(merged.vocab) || merged.vocab.length < 20) {
+        const existingWords = new Set((merged.vocab || []).map(v => v.word));
+        merged.vocab = [...(merged.vocab || []), ...deepClone(DEFAULT_VOCAB_50).filter(v => !existingWords.has(v.word))];
+      }
+      return merged;
     } catch { return deepClone(DEFAULT_STATE); }
   }
 
@@ -960,11 +998,12 @@
           for (const a of ASSET_IDS) {
             if (ASSET_CACHE[a.id]?.url) continue;
             if (upper.includes(a.id)) {
+              // Force same-origin relative path to guarantee zero Canvas CORS taint
               const relUrl = `./${item.path}`;
-              const finalUrl = (await probeSingleUrl(relUrl)) || item.download_url;
-              if (finalUrl) {
-                ASSET_CACHE[a.id] = { url: finalUrl, status: 'GitHub API', source: relUrl };
-                ghCache[a.id] = finalUrl; updated = true;
+              const hit = await probeSingleUrl(relUrl);
+              if (hit) {
+                ASSET_CACHE[a.id] = { url: hit, status: 'GitHub 同源', source: item.name };
+                ghCache[a.id] = hit; updated = true;
               }
             }
           }
@@ -1000,7 +1039,7 @@
   }
 
   /* =========================================================
-     4. TRUE CLIENT-SIDE CUTOUT (FETCH->BLOB, NEVER CORS TAINT)
+     4. INDUSTRIAL CLIENT-SIDE CUTOUT (SOBEL + BFS + CLICK SEEDS)
      ========================================================= */
   async function loadCleanImage(url) {
     let objUrl = null;
@@ -1030,14 +1069,20 @@
     return { img, cleanup: () => {} };
   }
 
-  async function cutoutDogImage(imgUrl, tolerance = 44) {
-    const cacheKey = `${imgUrl}|${tolerance}`;
+  async function cutoutDogImage(imgUrl, opts = {}) {
+    const tol = opts.tol ?? 52;
+    const mode = opts.mode || 'cutout'; // 'cutout' | 'strong' | 'white'
+    const feather = opts.feather ?? 2;
+    const seeds = Array.isArray(opts.seeds) ? opts.seeds : [];
+    const seedSig = seeds.map(s => `${Math.round(s.x * 100)},${Math.round(s.y * 100)}`).join(';');
+    const cacheKey = `${imgUrl}|${mode}|${tol}|${feather}|${seedSig}`;
     if (CUTOUT_CACHE[cacheKey]) return CUTOUT_CACHE[cacheKey];
+
     let loaded = null;
     try {
       loaded = await loadCleanImage(imgUrl);
       const bmp = loaded.img;
-      const maxD = 512;
+      const maxD = 480;
       const bw = bmp.naturalWidth || bmp.width, bh = bmp.naturalHeight || bmp.height;
       const sc = Math.min(1, maxD / Math.max(bw, bh));
       const w = Math.max(2, Math.round(bw * sc)), h = Math.max(2, Math.round(bh * sc));
@@ -1046,43 +1091,77 @@
       ctx.drawImage(bmp, 0, 0, w, h);
       const idata = ctx.getImageData(0, 0, w, h);
       const d = idata.data;
+      const totalPx = w * h;
+      let removed = 0;
 
-      // Check if PNG already has transparent borders
-      let bTotal = 0, bAlpha = 0;
-      for (let x = 0; x < w; x++) {
-        bTotal += 2;
-        if (d[x * 4 + 3] < 24) bAlpha++;
-        if (d[((h - 1) * w + x) * 4 + 3] < 24) bAlpha++;
+      // Fast grayscale + Sobel edge magnitude
+      const gray = new Uint8Array(totalPx);
+      for (let p = 0; p < totalPx; p++) {
+        const i = p * 4;
+        gray[p] = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8;
+      }
+      const sobel = new Uint8Array(totalPx);
+      for (let y = 1; y < h - 1; y++) {
+        for (let x = 1; x < w - 1; x++) {
+          const p = y * w + x;
+          const gx = -gray[p - w - 1] + gray[p - w + 1] - 2 * gray[p - 1] + 2 * gray[p + 1] - gray[p + w - 1] + gray[p + w + 1];
+          const gy = -gray[p - w - 1] - 2 * gray[p - w] - gray[p - w + 1] + gray[p + w - 1] + 2 * gray[p + w] + gray[p + w + 1];
+          sobel[p] = Math.min(255, (Math.abs(gx) + Math.abs(gy)) >> 2);
+        }
       }
 
-      if (bAlpha / Math.max(1, bTotal) <= 0.38) {
-        // 1. Sample all 4 borders every 2px -> build up to 4 dominant background clusters
+      const isBg = new Uint8Array(totalPx);
+      let mainBg = { r: 242, g: 242, b: 242 };
+
+      if (mode === 'white') {
+        // Ink-wash white/paper background removal
+        const lumMin = Math.max(150, 250 - tol * 1.15);
+        for (let p = 0; p < totalPx; p++) {
+          const i = p * 4;
+          const r = d[i], g = d[i + 1], b = d[i + 2];
+          const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
+          const sat = mx > 0 ? (mx - mn) / mx : 0;
+          const lum = gray[p];
+          if (lum >= lumMin && sat < 0.24) {
+            const alphaFactor = Math.max(0, Math.min(1, (255 - lum) / Math.max(12, 255 - lumMin)));
+            d[i + 3] = Math.round(d[i + 3] * alphaFactor * alphaFactor);
+            if (d[i + 3] < 24) { isBg[p] = 1; removed++; }
+          }
+        }
+      } else {
+        // 1. Sample outer 3% border ring -> up to 6 dominant background clusters
         const clusters = [];
         const addSample = (r, g, b) => {
           for (const cl of clusters) {
             const dr = r - cl.r, dg = g - cl.g, db = b - cl.b;
-            if (Math.sqrt(dr * dr * 0.30 + dg * dg * 0.59 + db * db * 0.11) < 28) {
+            if (Math.sqrt(dr * dr * 0.30 + dg * dg * 0.59 + db * db * 0.11) < 26) {
               cl.r = (cl.r * cl.n + r) / (cl.n + 1);
               cl.g = (cl.g * cl.n + g) / (cl.n + 1);
               cl.b = (cl.b * cl.n + b) / (cl.n + 1);
               cl.n++; return;
             }
           }
-          if (clusters.length < 4) clusters.push({ r, g, b, n: 1 });
+          if (clusters.length < 6) clusters.push({ r, g, b, n: 1 });
         };
-        for (let x = 0; x < w; x += 2) {
-          const i1 = x * 4, i2 = ((h - 1) * w + x) * 4;
-          addSample(d[i1], d[i1 + 1], d[i1 + 2]);
-          addSample(d[i2], d[i2 + 1], d[i2 + 2]);
-        }
+        const ringX = Math.max(2, Math.round(w * 0.03)), ringY = Math.max(2, Math.round(h * 0.03));
         for (let y = 0; y < h; y += 2) {
-          const i1 = (y * w) * 4, i2 = (y * w + (w - 1)) * 4;
-          addSample(d[i1], d[i1 + 1], d[i1 + 2]);
-          addSample(d[i2], d[i2 + 1], d[i2 + 2]);
+          for (let x = 0; x < w; x += 2) {
+            if (x < ringX || x >= w - ringX || y < ringY || y >= h - ringY) {
+              const i = (y * w + x) * 4;
+              addSample(d[i], d[i + 1], d[i + 2]);
+            }
+          }
         }
+        // Add user-clicked seed colors
+        for (const s of seeds) clusters.push({ r: s.r, g: s.g, b: s.b, n: 999 });
         clusters.sort((a, b) => b.n - a.n);
+        if (clusters[0]) mainBg = clusters[0];
 
-        const distToCluster = (r, g, b) => {
+        const effTol = mode === 'strong' ? tol * 1.28 : tol;
+        const stepTol = effTol * 0.45;
+        const edgeLimit = mode === 'strong' ? 56 : 38;
+
+        const distCluster = (r, g, b) => {
           let best = 999;
           for (const cl of clusters) {
             const dr = r - cl.r, dg = g - cl.g, db = b - cl.b;
@@ -1092,9 +1171,8 @@
           return best;
         };
 
-        // 2. Edge-seeded BFS flood-fill
-        const vis = new Uint8Array(w * h);
-        const isBg = new Uint8Array(w * h);
+        // 2. Edge-seeded + User-clicked BFS flood fill with Sobel edge barrier
+        const vis = new Uint8Array(totalPx);
         const q = [];
         for (let x = 0; x < w; x++) {
           q.push(x); vis[x] = 1;
@@ -1104,22 +1182,35 @@
           const l = y * w, r = y * w + (w - 1);
           q.push(l); vis[l] = 1; q.push(r); vis[r] = 1;
         }
+        for (const s of seeds) {
+          const sx = Math.max(0, Math.min(w - 1, Math.round(s.x * w)));
+          const sy = Math.max(0, Math.min(h - 1, Math.round(s.y * h)));
+          const sp = sy * w + sx;
+          if (!vis[sp]) { vis[sp] = 1; q.push(sp); }
+        }
 
-        let head = 0, removed = 0;
-        const gradTol = tolerance * 0.42;
+        let head = 0;
         while (head < q.length) {
           const pos = q[head++], idx = pos * 4;
           const r = d[idx], g = d[idx + 1], b = d[idx + 2];
-          if (distToCluster(r, g, b) <= tolerance) {
+          const x = pos % w, y = (pos - x) / w;
+
+          // Strong mode protects inner center ellipse slightly against over-eating
+          let localTol = effTol;
+          if (mode === 'strong') {
+            const nx = (x - w * 0.5) / (w * 0.34), ny = (y - h * 0.52) / (h * 0.38);
+            if (nx * nx + ny * ny < 1.0) localTol = tol * 0.85;
+          }
+
+          if (distCluster(r, g, b) <= localTol) {
             isBg[pos] = 1; removed++;
-            const x = pos % w, y = (pos - x) / w;
             const tryPush = (np) => {
               if (vis[np]) return;
               const ni = np * 4;
               const nr = d[ni], ng = d[ni + 1], nb = d[ni + 2];
-              const cDist = distToCluster(nr, ng, nb);
-              const nDist = Math.sqrt((nr - r) ** 2 * 0.30 + (ng - g) ** 2 * 0.59 + (nb - b) ** 2 * 0.11);
-              if (cDist <= tolerance || (nDist < gradTol && cDist < tolerance * 1.35)) {
+              const cd = distCluster(nr, ng, nb);
+              const sd = Math.sqrt((nr - r) ** 2 * 0.30 + (ng - g) ** 2 * 0.59 + (nb - b) ** 2 * 0.11);
+              if (cd <= localTol || (sd < stepTol && sobel[np] < edgeLimit && cd < localTol * 1.85)) {
                 vis[np] = 1; q.push(np);
               }
             };
@@ -1130,69 +1221,79 @@
           }
         }
 
-        // 3. Clean enclosed background pockets (e.g. between legs in lower half)
-        const pocketTol = tolerance * 0.72;
-        for (let y = Math.floor(h * 0.45); y < h - 2; y++) {
+        // 3. Enclosed background pockets (between legs / ears)
+        const pocketTol = effTol * 0.78;
+        for (let y = 2; y < h - 2; y++) {
           for (let x = 2; x < w - 2; x++) {
             const p = y * w + x;
-            if (isBg[p]) continue;
+            if (isBg[p] || sobel[p] > 24) continue;
             const i = p * 4;
-            const r = d[i], g = d[i + 1], b = d[i + 2];
-            const maxC = Math.max(r, g, b), minC = Math.min(r, g, b);
-            const sat = maxC > 0 ? (maxC - minC) / maxC : 0;
-            if (sat < 0.16 && distToCluster(r, g, b) < pocketTol) {
+            if (distCluster(d[i], d[i + 1], d[i + 2]) < pocketTol) {
               isBg[p] = 1; removed++;
             }
           }
         }
 
-        // Apply transparency if not eating whole dog
-        if (removed / (w * h) <= 0.74) {
-          for (let p = 0; p < w * h; p++) if (isBg[p]) d[p * 4 + 3] = 0;
+        for (let p = 0; p < totalPx; p++) if (isBg[p]) d[p * 4 + 3] = 0;
 
-          // 4. 2-pass alpha feathering + edge color decontamination
-          const mainBg = clusters[0] || { r: 240, g: 240, b: 240 };
-          for (let pass = 0; pass < 2; pass++) {
-            for (let y = 1; y < h - 1; y++) {
-              for (let x = 1; x < w - 1; x++) {
-                const p = y * w + x, i = p * 4;
-                if (d[i + 3] === 0) continue;
-                let nb = 0;
-                if (d[(p - 1) * 4 + 3] === 0) nb++;
-                if (d[(p + 1) * 4 + 3] === 0) nb++;
-                if (d[(p - w) * 4 + 3] === 0) nb++;
-                if (d[(p + w) * 4 + 3] === 0) nb++;
-                if (nb > 0) {
-                  const f = pass === 0 ? (nb >= 3 ? 0.34 : 0.66) : 0.85;
-                  d[i + 3] = Math.round(d[i + 3] * f);
-                  // Decontaminate halo color
-                  d[i] = Math.max(0, Math.min(255, Math.round(d[i] + (d[i] - mainBg.r) * 0.14)));
-                  d[i + 1] = Math.max(0, Math.min(255, Math.round(d[i + 1] + (d[i + 1] - mainBg.g) * 0.14)));
-                  d[i + 2] = Math.max(0, Math.min(255, Math.round(d[i + 2] + (d[i + 2] - mainBg.b) * 0.14)));
-                }
+        // 4. Connected component cleanup: remove tiny detached specks (< 0.3% area)
+        const compVis = new Uint8Array(totalPx);
+        const minComp = Math.max(12, Math.floor(totalPx * 0.003));
+        for (let p = 0; p < totalPx; p++) {
+          if (isBg[p] || compVis[p]) continue;
+          const comp = [p]; compVis[p] = 1;
+          let ch = 0;
+          while (ch < comp.length) {
+            const cp = comp[ch++], cx = cp % w, cy = (cp - cx) / w;
+            const pushC = (np) => { if (!isBg[np] && !compVis[np]) { compVis[np] = 1; comp.push(np); } };
+            if (cx > 0) pushC(cp - 1); if (cx < w - 1) pushC(cp + 1);
+            if (cy > 0) pushC(cp - w); if (cy < h - 1) pushC(cp + w);
+          }
+          if (comp.length < minComp) {
+            for (const cp of comp) { isBg[cp] = 1; d[cp * 4 + 3] = 0; removed++; }
+          }
+        }
+
+        // 5. 2-Pass Alpha Feathering & Edge Color Despill
+        for (let pass = 0; pass < feather; pass++) {
+          for (let y = 1; y < h - 1; y++) {
+            for (let x = 1; x < w - 1; x++) {
+              const p = y * w + x, i = p * 4;
+              if (d[i + 3] === 0) continue;
+              let nb = 0;
+              if (d[(p - 1) * 4 + 3] < 20) nb++;
+              if (d[(p + 1) * 4 + 3] < 20) nb++;
+              if (d[(p - w) * 4 + 3] < 20) nb++;
+              if (d[(p + w) * 4 + 3] < 20) nb++;
+              if (nb > 0) {
+                const f = pass === 0 ? (nb >= 3 ? 0.25 : 0.62) : 0.84;
+                d[i + 3] = Math.round(d[i + 3] * f);
+                d[i] = Math.max(0, Math.min(255, Math.round(d[i] + (d[i] - mainBg.r) * 0.18)));
+                d[i + 1] = Math.max(0, Math.min(255, Math.round(d[i + 1] + (d[i + 1] - mainBg.g) * 0.18)));
+                d[i + 2] = Math.max(0, Math.min(255, Math.round(d[i + 2] + (d[i + 2] - mainBg.b) * 0.18)));
               }
             }
           }
         }
       }
 
-      // 5. AUTOMATIC FACE & DARK-FUR SHADOW-LIFT CURVE (preserves white highlights)
-      for (let i = 0; i < w * h * 4; i += 4) {
+      // 6. Foreground Shadow-Lift Gamma Curve (prevents dark face from pixel source)
+      for (let i = 0; i < totalPx * 4; i += 4) {
         if (d[i + 3] === 0) continue;
         const r = d[i], g = d[i + 1], b = d[i + 2];
         const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-        if (lum < 140) {
-          const wgt = Math.min(1, (140 - lum) / 140);
-          const lift = (v) => Math.min(255, Math.round(v * (1 - wgt) + Math.pow(v / 255, 0.80) * 255 * wgt));
+        if (lum < 148) {
+          const wgt = Math.min(1, (148 - lum) / 148);
+          const lift = (v) => Math.min(255, Math.round(v * (1 - wgt) + Math.pow(v / 255, 0.78) * 255 * wgt));
           d[i] = lift(r); d[i + 1] = lift(g); d[i + 2] = lift(b);
         }
       }
 
       ctx.putImageData(idata, 0, 0);
-      // 6. Tight auto-crop with +6px margin
-      const trimmed = autoTrimCanvas(c, d, w, h, 6);
-      CUTOUT_CACHE[cacheKey] = trimmed;
-      return trimmed;
+      const trimmed = autoTrimCanvas(c, d, w, h, 4);
+      const result = { url: trimmed, pct: Math.round((removed / totalPx) * 100), w, h };
+      CUTOUT_CACHE[cacheKey] = result;
+      return result;
     } catch {
       return null;
     } finally {
@@ -1297,15 +1398,16 @@
       this.fgCtx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     },
     seedSwallows() {
-      // 5 continuous non-stop staggered ink swallows across the upper sky
+      // 6 continuous non-stop staggered ink swallows across the top 26% sky
       const W = this.w || 400;
-      this.swallows = Array.from({ length: 5 }, (_, i) => ({
-        x: (W / 5) * i,
-        y: 66 + (i % 3) * 38 + Math.random() * 18,
-        sp: 0.72 + (i % 3) * 0.24,
-        scale: 0.68 + (i % 3) * 0.22,
-        phase: i * 1.35,
-        amp: 6 + (i % 2) * 5
+      const maxSkyY = Math.min(210, (this.h || 800) * 0.24);
+      this.swallows = Array.from({ length: 6 }, (_, i) => ({
+        x: (W / 6) * i,
+        y: 58 + ((i * 31) % Math.max(60, maxSkyY - 58)),
+        sp: 0.65 + (i % 3) * 0.24,
+        scale: 0.64 + (i % 3) * 0.20,
+        phase: i * 1.15,
+        amp: 5 + (i % 2) * 5
       }));
     },
     seedParticles() {
@@ -1597,7 +1699,7 @@
   /* =========================================================
      8. 2026 GEMINI AI ENGINE & DIAGNOSTICS
      ========================================================= */
-  const FALLBACK_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-4-hydrogen', 'gemini-4-neon', 'gemini-4-carbon'];
+  const FALLBACK_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-4-hydrogen', 'gemini-2.5-flash'];
   function formatGeminiErr(status, detail) {
     if (status === 400) return `HTTP 400 金鑰或格式錯誤：請確認 Gemini API Key 無空白。${detail ? `\n${detail}` : ''}`;
     if (status === 403) return `HTTP 403 權限遭拒：請確認金鑰未受網域限制。`;
@@ -1807,11 +1909,12 @@
   function renderDashboardTab() {
     const today = new Date().toISOString().slice(0, 10);
     const doneToday = (STATE.reading.streakDates || []).includes(today);
-    const targetDate = new Date((STATE.gsatDate || '2027-01-17') + 'T00:00:00+08:00');
+    const targetDate = new Date((STATE.gsatDate || '2027-01-16') + 'T00:00:00+08:00');
     const gsatDays = Math.max(0, Math.ceil((targetDate - new Date()) / 86400000));
     const streak = (STATE.reading.streakDates || []).length;
     const avg = Math.round(SUBJECTS.reduce((a, s) => a + (STATE.subjectProgress[s] || 70), 0) / SUBJECTS.length);
     const scName = (SCENE_META.find(s => s.id === STATE.scene) || SCENE_META[2]).name;
+    const dueCount = getDueVocabList().length;
 
     document.getElementById('tab-dashboard').innerHTML = `
       <!-- COMPLETELY OPEN TRANSPARENT SKY HERO (NO STAGE BOX / NO FLOOR) -->
@@ -1821,6 +1924,64 @@
             <div class="font-serif-tc font-black text-xl tracking-wider text-amber-100">晴墨書齋</div>
             <div class="text-[11px] text-slate-100/90">${scName} · 墨幣 ${STATE.coins} · ${getScholarRank().name}</div>
           </div>
+          <!-- Clickable Qingmo Tassel Wind Chime -->
+          <button id="btn-wind-chime" class="wind-chime-btn" title="點擊搖響晴墨風鈴">
+            <svg width="26" height="44" viewBox="0 0 26 44" fill="none">
+              <line x1="13" y1="0" x2="13" y2="8" stroke="#ffefc8" stroke-width="1.3"/>
+              <path d="M5 18 C5 11 21 11 21 18 Z" fill="rgba(126,196,182,0.55)" stroke="#ffefc8" stroke-width="1.2"/>
+              <line x1="13" y1="18" x2="13" y2="27" stroke="#ffefc8" stroke-width="1.1"/>
+              <rect x="9" y="27" width="8" height="14" rx="2" fill="rgba(214,73,62,0.82)" stroke="#ffefc8" stroke-width="1"/>
+            </svg>
+          </button>
+          <div class="flex flex-col items-end gap-1">
+            <button id="btn-toggle-home-dog" class="hud-pill ${STATE.homeDogVisible ? 'active' : ''} !min-h-[26px] !px-2.5 !text-[10.5px]">
+              伴讀犬：${STATE.homeDogVisible ? '顯' : '隱'}
+            </button>
+            <button id="btn-toggle-dog-move" class="hud-pill ${STATE.dog.moveEnabled ? 'active' : ''} !min-h-[26px] !px-2.5 !text-[10.5px]">
+              走動：${STATE.dog.moveEnabled ? '開' : '關'}
+            </button>
+          </div>
+        </div>
+
+        <!-- COMPANION DOG DIRECTLY IN OPEN TRANSPARENT SPACE -->
+        ${STATE.homeDogVisible ? `
+          <div id="home-dog-actor" title="點擊撫摸伴讀犬">
+            <div id="home-dog-bubble" class="dog-bubble">${DOG_BREEDS[STATE.dog.breedIdx].quote}</div>
+            <div id="home-dog-rig" class="${STATE.dog.moveEnabled ? 'pose-patrol' : 'pose-sit'}"></div>
+          </div>
+        ` : ''}
+
+        <!-- Bottom Row: GSAT Countdown + Inkstone Focus + Daily Reading -->
+        <div class="relative z-10 flex items-end justify-between gap-2">
+          <button id="btn-edit-gsat-date" class="ink-card px-3 py-1.5 text-left" title="點擊修改學測日期">
+            <div class="text-[9.5px] text-amber-200/90">學測倒數</div>
+            <div class="font-mono-hud text-xl font-bold text-amber-100 leading-none">${gsatDays}<span class="text-[10.5px] font-normal ml-0.5">日</span></div>
+          </button>
+          <div class="flex gap-1.5">
+            <button id="btn-open-inkstone" class="hud-pill hud-btn-primary !min-h-[30px] !px-3 !text-[11.5px]">硯台磨墨</button>
+            <button data-jump-tab="readnotes" class="hud-pill hud-btn-gold !min-h-[30px] !px-3 !text-[11.5px]">每日閱測</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Today Overview + Direct SM-2 Vocab Shortcut -->
+      <div class="ink-card p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-3">
+          <div class="space-y-1 text-xs">
+            <div class="font-serif-tc font-bold text-sm text-amber-100">今日開卷與戰情總覽</div>
+            <div class="flex items-center gap-2 text-slate-100">
+              <span>開卷連勝 <b class="font-mono-hud text-amber-200">${streak}</b> 日</span>
+              <span class="opacity-40">|</span>
+              <span>今日閱測：<b class="${doneToday ? 'text-emerald-300' : 'text-red-300'}">${doneToday ? '已開卷' : '待開卷'}</b></span>
+            </div>
+            <div class="text-[11px] text-slate-200/85">八科綜合掌握率達 ${avg}%，持續穩步推進</div>
+          </div>
+          ${buildRingSVG(avg)}
+        </div>
+        <button id="btn-jump-sm2" class="hud-pill hud-btn-jade w-full !min-h-[32px] !text-[11.5px] font-medium">
+          今日 SM-2 單字待複習 ${dueCount} 字 · 立即背單字
+        </button>
+      </div>
           <div class="flex flex-col items-end gap-1">
             <button id="btn-toggle-home-dog" class="hud-pill ${STATE.homeDogVisible ? 'active' : ''} !min-h-[26px] !px-2.5 !text-[10.5px]">
               伴讀犬：${STATE.homeDogVisible ? '顯' : '隱'}
@@ -2143,10 +2304,42 @@
   }
 
   /* =========================================================
-     16. TAB 6: BRIGHT NON-DARK KENNEL + SM-2 7000-WORD FLASHCARDS
+     16. TAB 6: BRIGHT NON-DARK KENNEL + FULL SM-2 7000-WORD SYSTEM
      ========================================================= */
-  let vocabIdx = 0, vocabFlipped = false;
+  let vocabFlipped = false, vocabFilter = 'due', vocabSearch = '', pickCutoutMode = false;
   let homePatrolTimer = null, homeDogX = 48, homeDogDir = -1;
+
+  function getDueVocabList() {
+    const now = Date.now();
+    return (STATE.vocab || []).filter(v => !v.nextReview || v.nextReview <= now);
+  }
+
+  function calcSM2Preview(item, q) {
+    let rep = item.repetition || 0, ivl = item.interval || 0, ef = item.easeFactor || 2.5;
+    if (q < 3) return { rep: 0, ivl: 0, ef: Math.max(1.3, ef - 0.2), label: '<10分', nextMs: 10 * 60 * 1000 };
+    if (q === 3) {
+      ivl = rep === 0 ? 1 : Math.max(1, Math.round(ivl * 1.2));
+      rep++;
+    } else if (q === 4) {
+      ivl = rep === 0 ? 1 : rep === 1 ? 6 : Math.round(ivl * ef);
+      rep++;
+    } else {
+      ivl = rep === 0 ? 4 : rep === 1 ? 8 : Math.round(ivl * ef * 1.3);
+      rep++;
+    }
+    ef = Math.max(1.3, ef + (0.1 - (5 - q) * (0.08 + (5 - q) * 0.02)));
+    return { rep, ivl, ef: Number(ef.toFixed(2)), label: `${ivl}天`, nextMs: ivl * 86400000 };
+  }
+
+  function speakText(text) {
+    if (!text || !('speechSynthesis' in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = STATE.vocabAccent || 'en-US';
+      window.speechSynthesis.speak(u);
+    } catch {}
+  }
 
   function stopHomeDogPatrol() {
     if (homePatrolTimer) { clearInterval(homePatrolTimer); homePatrolTimer = null; }
@@ -2178,8 +2371,8 @@
         stopHomeDogPatrol(); return;
       }
       homeDogX += homeDogDir * 5.2;
-      if (homeDogX <= 12) { homeDogX = 12; homeDogDir = 1; }
-      else if (homeDogX >= 76) { homeDogX = 76; homeDogDir = -1; }
+      if (homeDogX <= 8) { homeDogX = 8; homeDogDir = 1; }
+      else if (homeDogX >= 72) { homeDogX = 72; homeDogDir = -1; }
       a.style.left = `${homeDogX}%`;
       a.style.transform = `translate3d(-50%, 0, 0) scaleX(${homeDogDir < 0 ? 1 : -1})`;
       if (Math.random() < 0.45) spawnInkPaw('home-open-sky', homeDogX);
@@ -2195,10 +2388,11 @@
 
     if (mode === 'svg') {
       el.innerHTML = getInkDogSVG(breed, size);
-      if (badge) badge.textContent = '水墨繪';
+      if (badge) badge.textContent = '水墨插畫';
       return;
     }
-    const rawUrl = ASSET_CACHE[mappedId]?.url || null;
+    const asset = ASSET_CACHE[mappedId];
+    const rawUrl = asset?.url || null;
     if (!rawUrl) {
       el.innerHTML = getInkDogSVG(breed, size);
       if (badge) badge.textContent = '水墨保底';
@@ -2206,55 +2400,192 @@
     }
     if (mode === 'raw') {
       el.innerHTML = `<img src="${rawUrl}" alt="${breed.name}" class="rounded-2xl" />`;
-      if (badge) badge.textContent = '原圖模式';
+      if (badge) badge.textContent = `原圖 · ${asset.source}`;
       return;
     }
-    const cleanUrl = await cutoutDogImage(rawUrl, STATE.dog.cutoutStrength);
+    const seeds = (STATE.dog.pickSeeds || {})[mappedId] || [];
+    const res = await cutoutDogImage(rawUrl, {
+      mode, tol: STATE.dog.cutoutStrength, feather: STATE.dog.feather ?? 2, seeds
+    });
     const curEl = document.getElementById(elId);
     if (!curEl) return;
-    if (cleanUrl) {
-      curEl.innerHTML = `<img src="${cleanUrl}" alt="${breed.name}" />`;
-      if (badge) badge.textContent = '已自動去背';
+    if (res?.url) {
+      curEl.innerHTML = `<img src="${res.url}" alt="${breed.name}" />`;
+      if (badge) badge.textContent = `已去背 ${res.pct}% · ${asset.source}`;
     } else {
       curEl.innerHTML = `<img src="${rawUrl}" alt="${breed.name}" class="rounded-2xl" />`;
-      if (badge) badge.textContent = '原圖模式';
+      if (badge) badge.textContent = '去背受限(原圖)';
     }
   }
 
   function renderKennelTab() {
-    const breed = DOG_BREEDS[STATE.dog.breedIdx] || DOG_BREEDS[0];
-    const rank = getScholarRank();
-    const deck = STATE.vocab, item = deck[vocabIdx % deck.length] || deck[0];
+    const sub = STATE.kennelSub || 'dog';
+    const dueList = getDueVocabList();
+    const topSeg = `
+      <div class="ink-card p-2 grid grid-cols-2 gap-1.5">
+        <button data-kennel-sub="vocab" class="hud-pill w-full font-serif-tc font-bold ${sub === 'vocab' ? 'active' : ''}">
+          SM-2 單字閃卡（待複習 ${dueList.length}）
+        </button>
+        <button data-kennel-sub="dog" class="hud-pill w-full font-serif-tc font-bold ${sub === 'dog' ? 'active' : ''}">
+          伴讀犬養成
+        </button>
+      </div>
+    `;
 
-    document.getElementById('tab-kennel').innerHTML = `
+    if (sub === 'vocab') {
+      const curCard = dueList[0] || STATE.vocab[0];
+      const pAgain = curCard ? calcSM2Preview(curCard, 1) : null;
+      const pHard = curCard ? calcSM2Preview(curCard, 3) : null;
+      const pGood = curCard ? calcSM2Preview(curCard, 4) : null;
+      const pEasy = curCard ? calcSM2Preview(curCard, 5) : null;
+
+      const filtered = (STATE.vocab || []).filter(v => {
+        const matchQ = !vocabSearch || (v.word + v.meaning + (v.syn || '')).toLowerCase().includes(vocabSearch.toLowerCase());
+        if (!matchQ) return false;
+        if (vocabFilter === 'due') return !v.nextReview || v.nextReview <= Date.now();
+        if (vocabFilter === 'mastered') return (v.interval || 0) >= 6;
+        if (vocabFilter === 'lapses') return (v.lapses || 0) > 0;
+        return true;
+      });
+
+      document.getElementById('tab-kennel').innerHTML = topSeg + `
+        <!-- SM-2 3D FLASHCARD DECK -->
+        <div class="ink-card p-3.5 space-y-3">
+          <div class="flex items-center justify-between gap-2 text-xs">
+            <div class="font-serif-tc font-bold text-amber-100">學測 Level 4–6 核心閃卡</div>
+            <div class="flex gap-1">
+              <button id="btn-toggle-accent" class="hud-pill !min-h-[24px] !px-2 !text-[10px] font-mono-hud">${STATE.vocabAccent === 'en-GB' ? '英式 UK' : '美式 US'}</button>
+              <button id="btn-speak-word" class="hud-pill hud-btn-jade !min-h-[24px] !px-2 !text-[10px]">朗讀單字</button>
+            </div>
+          </div>
+
+          ${curCard ? `
+            <div class="sm2-scene">
+              <div id="sm2-card-3d" class="sm2-card-3d ${vocabFlipped ? 'flipped' : ''}">
+                <div class="sm2-face space-y-2">
+                  <div class="font-mono-hud text-3xl font-bold text-amber-100 tracking-wide">${curCard.word}</div>
+                  <div class="font-mono-hud text-xs text-amber-200/85">${curCard.ipa || ''} · ${curCard.pos}</div>
+                  <div class="text-[11px] text-slate-300 pt-3">點擊卡片翻面檢視釋義、例句與同義詞</div>
+                </div>
+                <div class="sm2-face sm2-back space-y-2 text-xs">
+                  <div class="font-mono-hud text-lg font-bold text-amber-100">${curCard.word} <span class="text-xs font-normal text-amber-200">${curCard.pos}</span></div>
+                  <div class="text-sm text-emerald-300 font-bold">${curCard.meaning}</div>
+                  <div class="hud-sub p-2 w-full text-left space-y-1">
+                    <div class="flex items-start justify-between gap-2">
+                      <span class="italic text-slate-100 leading-snug">${curCard.ex || ''}</span>
+                      <button id="btn-speak-ex" class="hud-pill !min-h-[22px] !px-2 !text-[10px] shrink-0">念例句</button>
+                    </div>
+                    <div class="text-[11px] text-slate-300">${curCard.exZh || ''}</div>
+                  </div>
+                  ${curCard.syn ? `<div class="text-[11px] text-amber-200/90">同義詞：${curCard.syn}</div>` : ''}
+                  <div class="font-mono-hud text-[10px] text-slate-400">EF ${(curCard.easeFactor || 2.5).toFixed(2)} · 間隔 ${curCard.interval || 0}天 · 失誤 ${curCard.lapses || 0}次</div>
+                </div>
+              </div>
+            </div>
+
+            ${vocabFlipped ? `
+              <div class="grid grid-cols-4 gap-1.5 text-[11px]">
+                <button data-sm2-rate="1" class="hud-pill hud-btn-primary flex-col !py-1.5 !leading-tight"><span>重來</span><span class="text-[9.5px] opacity-85">${pAgain.label}</span></button>
+                <button data-sm2-rate="3" class="hud-pill hud-btn-gold flex-col !py-1.5 !leading-tight"><span>困難</span><span class="text-[9.5px] opacity-85">${pHard.label}</span></button>
+                <button data-sm2-rate="4" class="hud-pill flex-col !py-1.5 !leading-tight"><span>良好</span><span class="text-[9.5px] opacity-85">${pGood.label}</span></button>
+                <button data-sm2-rate="5" class="hud-pill hud-btn-jade flex-col !py-1.5 !leading-tight"><span>輕鬆</span><span class="text-[9.5px] opacity-85">${pEasy.label}</span></button>
+              </div>
+            ` : `<button id="btn-flip-sm2" class="hud-pill hud-btn-gold w-full">翻面檢視答案</button>`}
+          ` : '<div class="text-center text-emerald-300 py-6 text-xs">今日所有單字已複習完畢！</div>'}
+        </div>
+
+        <!-- ADD CUSTOM WORD + AI AUTO-COMPLETE -->
+        <div class="ink-card p-3.5 space-y-2 text-xs">
+          <div class="flex items-center justify-between">
+            <span class="font-serif-tc font-bold text-amber-100">新增自訂生字</span>
+            <button id="btn-ai-fill-vocab" class="hud-pill hud-btn-gold !min-h-[24px] !px-2.5 !text-[10px]">AI 一鍵補全音標/例句/字根</button>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <input id="nv-word" class="hud-input col-span-2 !text-xs" placeholder="英文單字 (如: ephemeral)" />
+            <input id="nv-pos" class="hud-input !text-xs" placeholder="詞性 (adj.)" />
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <input id="nv-ipa" class="hud-input !text-xs font-mono-hud" placeholder="IPA 音標" />
+            <input id="nv-syn" class="hud-input !text-xs" placeholder="同義詞" />
+          </div>
+          <input id="nv-mean" class="hud-input !text-xs" placeholder="中文釋義（含熟詞僻義）" />
+          <input id="nv-ex" class="hud-input !text-xs" placeholder="學測難度例句" />
+          <button id="btn-add-vocab" class="hud-pill hud-btn-primary w-full">加入 SM-2 字庫</button>
+        </div>
+
+        <!-- SEARCH & FILTER WORD LIST -->
+        <div class="ink-card p-3 space-y-2 text-xs">
+          <input id="vocab-search-input" class="hud-input !py-1.5 !text-xs" value="${vocabSearch}" placeholder="搜尋 50+ 核心字庫（中/英/同義詞）..." />
+          <div class="flex gap-1 overflow-x-auto no-scrollbar">
+            ${[['due', `今日待複習(${dueList.length})`], ['all', `全部(${STATE.vocab.length})`], ['mastered', '已熟記'], ['lapses', '常忘難字']].map(([k, l]) => `
+              <button data-v-filter="${k}" class="hud-pill shrink-0 !min-h-[24px] !text-[10px] ${vocabFilter === k ? 'active' : ''}">${l}</button>
+            `).join('')}
+          </div>
+          <div class="space-y-1.5 max-h-60 overflow-y-auto pr-0.5">
+            ${filtered.slice(0, 40).map(v => `
+              <div class="hud-sub p-2 flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="font-mono-hud font-bold text-amber-100">${v.word} <span class="text-[10px] font-normal text-amber-200/80">${v.pos} ${v.ipa || ''}</span></div>
+                  <div class="text-[11px] text-slate-200 truncate">${v.meaning}</div>
+                </div>
+                <button data-speak-word="${v.word}" class="hud-pill !min-h-[24px] !px-2 !text-[10px] shrink-0">發音</button>
+              </div>
+            `).join('') || '<div class="text-center text-slate-300 py-3">無符合條件單字</div>'}
+          </div>
+        </div>
+      `;
+      return;
+    }
+
+    // DOG KENNEL SUB-TAB
+    const breed = DOG_BREEDS[STATE.dog.breedIdx] || DOG_BREEDS[0];
+    const mappedId = STATE.breedImgMap[breed.id] || breed.id;
+    const rank = getScholarRank();
+    const seedCount = ((STATE.dog.pickSeeds || {})[mappedId] || []).length;
+
+    document.getElementById('tab-kennel').innerHTML = topSeg + `
       <!-- BRIGHT, NON-DARK KENNEL SHOWCASE (SOFTBOX STRICTLY BEHIND DOG) -->
       <div id="kennel-showcase">
         <div class="kennel-softbox-glow"></div>
-        <div class="absolute top-2.5 left-3 z-10 max-w-[70%] px-3 py-1 rounded-full text-[11px] bg-slate-900/68 border border-amber-200/40 text-amber-50">
+        <div class="absolute top-2.5 left-3 z-10 max-w-[66%] px-3 py-1 rounded-full text-[11px] bg-slate-900/68 border border-amber-200/40 text-amber-50 truncate">
           ${breed.name}：${breed.quote}
         </div>
-        <div id="kennel-cutout-badge" class="absolute top-2.5 right-3 z-10 px-2.5 py-0.5 rounded-full text-[10px] bg-emerald-900/70 border border-emerald-300/50 text-emerald-100">
+        <div id="kennel-cutout-badge" class="absolute top-2.5 right-3 z-10 px-2.5 py-0.5 rounded-full text-[10px] bg-emerald-900/75 border border-emerald-300/50 text-emerald-100">
           去背中...
         </div>
         <div id="kennel-dog-actor">
-          <div id="kennel-dog-rig" class="pose-sit"></div>
+          <div id="kennel-dog-rig" class="${pickCutoutMode ? 'pose-sit pick-cursor' : 'pose-sit'}"></div>
         </div>
       </div>
 
-      <!-- INLINE QUICK-CONTROL BAR: FACE BRIGHTNESS + CUTOUT TOLERANCE + MODE -->
-      <div class="ink-card p-3 space-y-2 text-xs">
-        <div class="flex items-center justify-between gap-2">
-          <span class="font-serif-tc font-bold text-amber-200" id="kennel-bright-lbl">犬臉提亮（${STATE.dog.brightness || 124}%）</span>
-          <div class="flex gap-1">
-            ${[['cutout', '智慧去背'], ['raw', '原圖'], ['svg', '水墨繪']].map(([m, lbl]) => `
-              <button data-dog-mode="${m}" class="hud-pill !min-h-[24px] !px-2 !text-[10px] ${STATE.dog.displayMode === m ? 'active' : ''}">${lbl}</button>
+      <!-- INLINE CUTOUT + FACE BRIGHTNESS + CLICK-TO-CUTOUT CONTROL BAR -->
+      <div class="ink-card p-3 space-y-2.5 text-xs">
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <span class="font-serif-tc font-bold text-amber-200" id="kennel-bright-lbl">犬臉提亮（${STATE.dog.brightness || 128}%）</span>
+          <div class="flex flex-wrap gap-1">
+            ${[['cutout', '智慧去背'], ['strong', '強效去背'], ['white', '去白底'], ['raw', '原圖'], ['svg', '水墨插畫']].map(([m, lbl]) => `
+              <button data-dog-mode="${m}" class="hud-pill !min-h-[23px] !px-2 !text-[10px] ${STATE.dog.displayMode === m ? 'active' : ''}">${lbl}</button>
             `).join('')}
           </div>
         </div>
-        <input id="dog-bright-slider" type="range" min="100" max="165" value="${STATE.dog.brightness || 124}" class="w-full accent-amber-400 h-1.5" />
-        <div class="flex items-center justify-between gap-2 pt-0.5">
-          <span class="text-[11px] text-slate-300">去背強度 <span class="font-mono-hud text-amber-200" id="cutout-str-val">${STATE.dog.cutoutStrength}</span></span>
-          <input id="cutout-str-slider" type="range" min="15" max="85" value="${STATE.dog.cutoutStrength}" class="flex-1 accent-amber-400 h-1.5" />
+        <input id="dog-bright-slider" type="range" min="100" max="170" value="${STATE.dog.brightness || 128}" class="w-full accent-amber-400 h-1.5" />
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="space-y-0.5">
+            <div class="flex justify-between text-[11px] text-slate-300"><span>去背強度</span><span class="font-mono-hud text-amber-200" id="cutout-str-val">${STATE.dog.cutoutStrength}</span></div>
+            <input id="cutout-str-slider" type="range" min="15" max="92" value="${STATE.dog.cutoutStrength}" class="w-full accent-amber-400 h-1.5" />
+          </div>
+          <div class="space-y-0.5">
+            <div class="flex justify-between text-[11px] text-slate-300"><span>去白邊羽化</span><span class="font-mono-hud text-amber-200" id="cutout-fth-val">${STATE.dog.feather ?? 2}</span></div>
+            <input id="cutout-fth-slider" type="range" min="0" max="4" value="${STATE.dog.feather ?? 2}" class="w-full accent-amber-400 h-1.5" />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between gap-1.5 pt-0.5">
+          <button id="btn-toggle-pick-cutout" class="hud-pill ${pickCutoutMode ? 'hud-btn-primary' : 'hud-btn-gold'} flex-1 !min-h-[26px] !text-[10.5px]">
+            ${pickCutoutMode ? '吸色中：點擊狗狗殘留背景色塊' : `點圖補去背${seedCount ? ` (已吸 ${seedCount} 點)` : ''}`}
+          </button>
+          ${seedCount ? `<button id="btn-reset-pick-seeds" class="hud-pill !min-h-[26px] !px-2.5 !text-[10.5px]">重設吸色</button>` : ''}
         </div>
       </div>
 
@@ -2277,25 +2608,6 @@
           <div class="grid grid-cols-2 gap-1.5">
             ${DOG_BREEDS.map((d, i) => `<button data-pick-breed="${i}" class="hud-pill !min-h-[28px] !text-[10.5px] ${i === STATE.dog.breedIdx ? 'active' : ''}">${d.name}</button>`).join('')}
           </div>
-        </div>
-      </div>
-
-      <!-- SM-2 HIGH SCHOOL 7000-WORD FLASHCARDS -->
-      <div class="ink-card p-3.5 space-y-2.5">
-        <div class="flex items-center justify-between">
-          <div class="font-serif-tc font-bold text-sm text-amber-100">SM-2 高中 7000 單閃卡</div>
-          <button id="btn-speak-word" class="hud-pill hud-btn-jade !min-h-[24px] !text-[10.5px]">語音朗讀</button>
-        </div>
-        <div id="vocab-card-box" class="hud-sub p-5 min-h-[144px] flex flex-col items-center justify-center text-center cursor-pointer space-y-2">
-          <div class="font-mono-hud text-2xl font-bold text-amber-100">${item.word}</div>
-          <div class="text-xs text-amber-200/80">${item.pos} ｜ 下次間隔 ${item.interval} 日</div>
-          ${vocabFlipped ? `<div class="text-sm text-emerald-300 font-medium pt-1">${item.meaning}</div><div class="text-xs text-slate-200 italic">${item.ex}</div>` : `<div class="text-[11px] text-slate-300 pt-2">點擊翻面檢視熟詞僻義</div>`}
-        </div>
-        <div class="grid grid-cols-4 gap-1.5">
-          <button data-sm2="0" class="hud-pill hud-btn-primary !px-1">Again</button>
-          <button data-sm2="3" class="hud-pill hud-btn-gold !px-1">Hard</button>
-          <button data-sm2="4" class="hud-pill !px-1">Good</button>
-          <button data-sm2="5" class="hud-pill hud-btn-jade !px-1">Easy (+5)</button>
         </div>
       </div>
     `;
@@ -2560,20 +2872,48 @@
       const jt = e.target.closest('[data-jump-tab]'); if (jt) { switchTab(jt.dataset.jumpTab); return; }
 
       // Home
-      if (e.target.closest('#btn-edit-gsat-date')) { document.getElementById('gsat-date-input').value = STATE.gsatDate || '2027-01-17'; openModal('modal-gsat-date'); return; }
-      if (e.target.closest('#btn-open-inkstone')) { inkPct = 0; document.getElementById('inkstone-pct').textContent = '0%'; document.getElementById('focus-timer-area').classList.add('hidden'); openModal('modal-inkstone'); return; }
-      if (e.target.closest('#btn-toggle-home-dog')) { STATE.homeDogVisible = !STATE.homeDogVisible; saveState(); renderDashboardTab(); return; }
-      if (e.target.closest('#btn-toggle-dog-move')) {
-        STATE.dog.moveEnabled = !STATE.dog.moveEnabled; saveState(); renderDashboardTab();
-        showToast(STATE.dog.moveEnabled ? '伴讀犬走動：已開啟' : '伴讀犬走動：已暫停'); return;
+      if (e.target.closest('#btn-wind-chime')) {
+        const wc = document.getElementById('btn-wind-chime');
+        wc?.classList.remove('ringing'); void wc?.offsetWidth; wc?.classList.add('ringing');
+        SoundEngine.playChime([587.33, 659.25, 783.99, 1046.5, 1174.66]);
+        showToast('清風拂過晴墨風鈴'); return;
       }
-      if (e.target.closest('#home-dog-actor')) {
-        STATE.dog.affection = Math.min(100, STATE.dog.affection + 2); STATE.exp += 4; saveState();
-        spawnHeart('home-open-sky');
-        const rig = document.getElementById('home-dog-rig');
-        if (rig) { rig.className = 'pose-play'; setTimeout(() => { rig.className = STATE.dog.moveEnabled ? 'pose-patrol' : 'pose-sit'; }, 900); }
-        const bbl = document.getElementById('home-dog-bubble');
-        if (bbl) { bbl.classList.add('show'); setTimeout(() => bbl.classList.remove('show'), 2500); }
+      if (e.target.closest('#btn-jump-sm2')) {
+        STATE.kennelSub = 'vocab'; saveState(); switchTab('kennel'); return;
+      }
+      if (e.target.closest('#btn-edit-gsat-date')) { document.getElementById('gsat-date-input').value = STATE.gsatDate || '2027-01-16'; openModal('modal-gsat-date'); return; }
+      // Kennel Sub-tabs & Interactive Click-to-Cutout
+      const ks = e.target.closest('[data-kennel-sub]');
+      if (ks) { STATE.kennelSub = ks.dataset.kennelSub; pickCutoutMode = false; saveState(); renderKennelTab(); return; }
+
+      if (e.target.closest('#btn-toggle-pick-cutout')) {
+        pickCutoutMode = !pickCutoutMode; renderKennelTab();
+        if (pickCutoutMode) showToast('請直接點擊狗狗圖片上的殘留背景色塊'); return;
+      }
+      if (e.target.closest('#btn-reset-pick-seeds')) {
+        const b = DOG_BREEDS[STATE.dog.breedIdx], mid = STATE.breedImgMap[b.id] || b.id;
+        if (STATE.dog.pickSeeds) delete STATE.dog.pickSeeds[mid];
+        saveState(); renderKennelTab(); showToast('已重設此犬種吸色點'); return;
+      }
+      if (pickCutoutMode && e.target.closest('#kennel-dog-rig')) {
+        const imgEl = document.querySelector('#kennel-dog-rig img');
+        const b = DOG_BREEDS[STATE.dog.breedIdx], mid = STATE.breedImgMap[b.id] || b.id;
+        const rawUrl = ASSET_CACHE[mid]?.url;
+        if (imgEl && rawUrl) {
+          const rect = imgEl.getBoundingClientRect();
+          const rx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+          const ry = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+          const loaded = await loadCleanImage(rawUrl);
+          const tc = document.createElement('canvas'); tc.width = 200; tc.height = 200;
+          const tctx = tc.getContext('2d'); tctx.drawImage(loaded.img, 0, 0, 200, 200);
+          const px = tctx.getImageData(Math.min(199, Math.floor(rx * 200)), Math.min(199, Math.floor(ry * 200)), 1, 1).data;
+          loaded.cleanup();
+          STATE.dog.pickSeeds = STATE.dog.pickSeeds || {};
+          STATE.dog.pickSeeds[mid] = STATE.dog.pickSeeds[mid] || [];
+          STATE.dog.pickSeeds[mid].push({ x: rx, y: ry, r: px[0], g: px[1], b: px[2] });
+          if (STATE.dog.displayMode === 'raw' || STATE.dog.displayMode === 'svg') STATE.dog.displayMode = 'cutout';
+          saveState(); renderKennelTab(); showToast('已吸取背景色並即時重算去背');
+        }
         return;
       }
 
@@ -2657,57 +2997,57 @@
       const ts = e.target.closest('[data-toggle-sprint]'); if (ts) { const it = STATE.mistakes.find(x => x.id === ts.dataset.toggleSprint); if (it) { it.sprint = !it.sprint; saveState(); renderMistakesTab(); } return; }
       const tm = e.target.closest('[data-toggle-master]'); if (tm) { const it = STATE.mistakes.find(x => x.id === tm.dataset.toggleMaster); if (it) { it.mastered = !it.mastered; saveState(); renderMistakesTab(); } return; }
       if (e.target.closest('#btn-add-mistake')) {
-        const t = document.getElementById('m-title').value.trim(), n = document.getElementById('m-note').value.trim();
-        if (!t && !pendingMisPhoto) return showToast('請輸入標題或拍照');
-        let photoId = null; if (pendingMisPhoto) { photoId = 'ph_m_' + Date.now(); await QingmoDB.set('photos', photoId, pendingMisPhoto); }
-        STATE.mistakes.unshift({ id: 'm_' + Date.now(), subject: document.getElementById('m-subj').value, weakness: document.getElementById('m-weak').value.trim() || '弱點', reason: document.getElementById('m-reason').value, title: t || '拍題錯題', note: n || '（見附圖）', sprint: true, mastered: false, photoId });
-        pendingMisPhoto = null; saveState(); renderMistakesTab(); showToast('已存入錯題本'); return;
-      }
+      // Vocab SM-2 Actions
+      if (e.target.closest('#sm2-card-3d') && !e.target.closest('#btn-speak-ex')) { vocabFlipped = !vocabFlipped; renderKennelTab(); return; }
+      if (e.target.closest('#btn-flip-sm2')) { vocabFlipped = true; renderKennelTab(); return; }
+      if (e.target.closest('#btn-toggle-accent')) { STATE.vocabAccent = STATE.vocabAccent === 'en-GB' ? 'en-US' : 'en-GB'; saveState(); renderKennelTab(); return; }
+      if (e.target.closest('#btn-speak-word')) { const c = getDueVocabList()[0] || STATE.vocab[0]; if (c) speakText(c.word); return; }
+      if (e.target.closest('#btn-speak-ex')) { e.stopPropagation(); const c = getDueVocabList()[0] || STATE.vocab[0]; if (c) speakText(c.ex); return; }
+      const sw = e.target.closest('[data-speak-word]'); if (sw) { speakText(sw.dataset.speakWord); return; }
+      const vf = e.target.closest('[data-v-filter]'); if (vf) { vocabFilter = vf.dataset.vFilter; renderKennelTab(); return; }
 
-      // AI Tutor
-      if (e.target.closest('#btn-ask-ai')) {
-        const subj = document.getElementById('ai-subj').value, q = document.getElementById('ai-q').value.trim();
-        if (!q && !pendingAiPhoto) return showToast('請輸入題目或拍照');
-        let photoId = null; if (pendingAiPhoto) { photoId = 'ph_ai_' + Date.now(); await QingmoDB.set('photos', photoId, pendingAiPhoto); }
-        showToast('Gemini 多模態解析中...');
-        let ans = '';
-        try {
-          const res = await callGemini({ prompt: `你是台灣學測${subj}名師，請針對題目與附圖用「核心考點、逐步解析、考場避坑」三段詳解：${q || '請辨識附圖題目並解答'}`, imageDataUrl: pendingAiPhoto });
-          ans = `【模型：${res.model}・${res.ms}ms】\n${res.text}`;
-        } catch (err) {
-          ans = err.noKey
-            ? `【離線備考引導（尚未設定 Gemini Key）】\n1. 核心考點：先圈出${subj}題幹關鍵條件與限制詞。\n2. 逐步拆解：將未知量與已知定義對齊，排除過度推論選項。\n3. 提示：點擊右上角「AI模型」貼上 Gemini API Key 即可啟用即時看圖詳解。`
-            : `【Gemini 診斷錯誤】\n${err.message}`;
+      const sm2r = e.target.closest('[data-sm2-rate]');
+      if (sm2r) {
+        const q = Number(sm2r.dataset.sm2Rate);
+        const it = getDueVocabList()[0] || STATE.vocab[0];
+        if (it) {
+          const res = calcSM2Preview(it, q);
+          it.repetition = res.rep; it.interval = res.ivl; it.easeFactor = res.ef;
+          it.nextReview = Date.now() + res.nextMs;
+          if (q < 3) it.lapses = (it.lapses || 0) + 1;
+          STATE.coins += q >= 5 ? 6 : 3; STATE.exp += 5;
+          vocabFlipped = false; saveState(); renderKennelTab();
+          showToast(`已排程：${res.label}後複習 (+${q >= 5 ? 6 : 3}墨幣)`);
         }
-        STATE.aiHistory.unshift({ id: 'ai_' + Date.now(), subject: subj, question: q || '拍題詳解', answer: ans, photoId });
-        pendingAiPhoto = null; saveState(); renderAiTab(); return;
+        return;
       }
-      if (e.target.closest('#btn-ai-to-mistake')) {
-        const l = STATE.aiHistory[0]; if (!l) return;
-        STATE.mistakes.unshift({ id: 'm_' + Date.now(), subject: l.subject, weakness: 'AI歸檔', reason: '觀念盲區', title: l.question.slice(0, 22), note: l.answer, sprint: true, mastered: false, photoId: l.photoId });
-        saveState(); showToast('已連同照片收入錯題本'); return;
+      if (e.target.closest('#btn-add-vocab')) {
+        const word = document.getElementById('nv-word').value.trim();
+        const meaning = document.getElementById('nv-mean').value.trim();
+        if (!word || !meaning) return showToast('請輸入英文單字與中文釋義');
+        STATE.vocab.unshift({
+          id: 'v_' + Date.now(), word,
+          pos: document.getElementById('nv-pos').value.trim() || 'v.',
+          ipa: document.getElementById('nv-ipa').value.trim(),
+          syn: document.getElementById('nv-syn').value.trim(),
+          meaning, ex: document.getElementById('nv-ex').value.trim(), exZh: '',
+          repetition: 0, interval: 0, easeFactor: 2.5, nextReview: 0, lapses: 0
+        });
+        saveState(); renderKennelTab(); showToast(`已加入生字：${word}`); return;
       }
-      if (e.target.closest('#btn-ai-to-note')) {
-        const l = STATE.aiHistory[0]; if (!l) return;
-        STATE.notes.unshift({ id: 'n_' + Date.now(), subject: l.subject, tag: 'AI詳解', title: `AI詳解：${l.question.slice(0, 18)}`, content: l.answer, photoId: l.photoId });
-        saveState(); showToast('已連同照片存入筆記統整'); return;
-      }
-
-      // Notes
-      if (e.target.closest('#btn-add-note')) {
-        const t = document.getElementById('n-title').value.trim(), c = document.getElementById('n-body').value.trim();
-        if (!t && !c && !pendingNotePhoto) return showToast('請輸入筆記或拍照');
-        let photoId = null; if (pendingNotePhoto) { photoId = 'ph_n_' + Date.now(); await QingmoDB.set('photos', photoId, pendingNotePhoto); }
-        STATE.notes.unshift({ id: 'n_' + Date.now(), subject: document.getElementById('n-subj').value, tag: document.getElementById('n-tag').value.trim(), title: t || '手寫筆記存檔', content: c || '（見附圖）', photoId });
-        pendingNotePhoto = null; saveState(); renderReadNotesTab(); showToast('已存入筆記庫'); return;
-      }
-      if (e.target.closest('#btn-ai-summarize-note')) {
-        const body = document.getElementById('n-body').value.trim();
-        if (!body && !pendingNotePhoto) return showToast('請輸入文字或拍筆記照片');
-        showToast('Gemini 筆記統整 / OCR 中...');
+      if (e.target.closest('#btn-ai-fill-vocab')) {
+        const word = document.getElementById('nv-word').value.trim();
+        if (!word) return showToast('請先輸入要補全的英文單字');
+        showToast('Gemini 補全音標與例句中...');
         try {
-          const res = await callGemini({ prompt: `請將以下台灣學測${document.getElementById('n-subj').value}筆記（含附圖文字 OCR）統整為「核心考點、必背關鍵字、易錯提醒」：\n${body}`, imageDataUrl: pendingNotePhoto });
-          document.getElementById('n-body').value = `【AI 統整 (${res.model})】\n${res.text}`; showToast('統整完成');
+          const r = await callGemini({ prompt: `請針對英文單字 "${word}" 只回傳純 JSON（無 markdown）：{"pos":"詞性","ipa":"IPA音標","meaning":"精準繁中釋義與熟詞僻義","ex":"學測難度英文例句","syn":"2個同義詞"}` });
+          const j = JSON.parse(r.text.replace(/```json|```/g, '').trim());
+          if (j.pos) document.getElementById('nv-pos').value = j.pos;
+          if (j.ipa) document.getElementById('nv-ipa').value = j.ipa;
+          if (j.meaning) document.getElementById('nv-mean').value = j.meaning;
+          if (j.ex) document.getElementById('nv-ex').value = j.ex;
+          if (j.syn) document.getElementById('nv-syn').value = j.syn;
+          showToast('AI 補全完成！');
         } catch (err) { showToast(err.message); if (err.noKey) openModal('modal-ai-settings'); }
         return;
       }
@@ -2797,15 +3137,15 @@
       if (e.target.id === 'dog-bright-slider') {
         const val = Number(e.target.value);
         STATE.dog.brightness = val;
-        document.documentElement.style.setProperty('--dog-bright', (val / 100).toFixed(2));
-        const l1 = document.getElementById('kennel-bright-lbl'); if (l1) l1.textContent = `犬臉提亮（${val}%）`;
-        saveState(); return;
-      }
-      if (e.target.id === 'e-body') {
-        const cnt = document.getElementById('e-count');
-        if (cnt) cnt.textContent = `${e.target.value.trim().length} 字`;
+      if (e.target.id === 'cutout-fth-slider') {
+        STATE.dog.feather = Number(e.target.value);
+        const lf = document.getElementById('cutout-fth-val'); if (lf) lf.textContent = e.target.value;
+        saveState();
+        if (STATE.activeTab === 'kennel') hydrateDogTarget('kennel-dog-rig', 196);
+        else if (STATE.activeTab === 'dashboard' && STATE.homeDogVisible) hydrateDogTarget('home-dog-rig', 132);
         return;
       }
+      if (e.target.id === 'vocab-search-input') { vocabSearch = e.target.value.trim(); renderKennelTab(); return; }
       if (e.target.id === 'n-search') { noteSearch = e.target.value.trim(); renderReadNotesTab(); }
     });
   }
