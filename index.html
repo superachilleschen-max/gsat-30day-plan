@@ -387,6 +387,50 @@
       font-weight: 700;
     }
 
+    /* Reading Reminder Glowing Dot & Pulse Seal */
+    .dock-btn { position: relative; }
+    .nav-dot {
+      position: absolute;
+      top: 6px;
+      right: 16%;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulseSeal 1.8s ease-in-out infinite;
+    }
+    @keyframes pulseSeal {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.55; transform: scale(1.18); }
+    }
+    .pulse-warn {
+      animation: pulseSeal 1.4s ease-in-out infinite;
+    }
+
+    /* Interactive Reading Highlighter & Font Sizes */
+    .read-clause {
+      border-radius: 4px;
+      transition: background-color 0.18s ease;
+    }
+    .highlight-mode .read-clause {
+      cursor: pointer;
+    }
+    .highlight-mode .read-clause:hover {
+      background: rgba(217, 155, 67, 0.16);
+    }
+    .read-clause.hl-on {
+      background: rgba(217, 155, 67, 0.30);
+      box-shadow: inset 0 -2px 0 rgba(184, 51, 42, 0.45);
+    }
+    [data-theme="bridge"] .read-clause.hl-on {
+      background: rgba(229, 173, 92, 0.28);
+      box-shadow: inset 0 -2px 0 rgba(229, 173, 92, 0.65);
+    }
+    .read-fs-sm { font-size: 0.76rem; line-height: 1.82; }
+    .read-fs-md { font-size: 0.85rem; line-height: 1.9; }
+    .read-fs-lg { font-size: 0.95rem; line-height: 1.98; }
+
     /* Engawa Veranda Companion + Floor Props Stage */
     #engawa-stage-wrap {
       position: fixed;
@@ -596,6 +640,24 @@
         </div>
       </div>
 
+      <!-- Daily Reading Mission & Reminder HUD Card -->
+      <div id="dash-reading-card" class="hud-glass p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-serif-tc text-xs font-bold">每日高難度閱測任務</span>
+              <span id="dash-read-status-seal" class="seal-stamp pulse-warn">今日未完 0/1</span>
+            </div>
+            <div id="dash-read-sub" class="text-[10.5px] opacity-75 mt-0.5">每日 21:00 催書提醒・連續開卷 <strong id="dash-read-streak" class="font-mono-hud">0</strong> 日</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btn-dash-remind-cfg" class="hud-pill !min-h-[30px] !px-2 !text-[11px]" title="閱測提醒設定">提醒設定</button>
+            <button id="btn-dash-go-read" class="hud-btn-accent !min-h-[30px] !px-2.5 !text-[11px]">立即開卷</button>
+          </div>
+        </div>
+        <div id="dash-read-7days" class="grid grid-cols-7 gap-1 text-center text-[10px]"></div>
+      </div>
+
       <!-- SVG Mastery Ring + 5-Subject Radar -->
       <div class="grid grid-cols-2 gap-3">
         <div class="hud-glass p-3.5 flex flex-col items-center justify-center text-center space-y-1.5">
@@ -641,11 +703,41 @@
     <!-- ==================== TAB 2: 詞讀 (VOCAB & GSAT READING) ==================== -->
     <section id="pane-vocabread" class="tab-pane hidden space-y-3">
       <div class="seg-bar">
-        <button data-vrsub="vocab" class="vrsub-btn seg-btn active">SM-2 單字文法</button>
-        <button data-vrsub="reading" class="vrsub-btn seg-btn">學測長文選讀</button>
+        <button data-vrsub="reading" class="vrsub-btn seg-btn active">高難度學測閱測</button>
+        <button data-vrsub="vocab" class="vrsub-btn seg-btn">SM-2 單字文法</button>
       </div>
 
-      <div id="vrsub-vocab" class="space-y-3">
+      <div id="vrsub-reading" class="space-y-3">
+        <!-- Reading Reminder & Streak Control Bar -->
+        <div class="hud-glass p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <h2 class="font-serif-tc text-sm font-bold">學測頂標長文實戰</h2>
+                <span id="read-tab-status-seal" class="seal-stamp">今日 0/1</span>
+              </div>
+              <p class="text-[11px] opacity-65 mt-0.5">5 篇魔王／進階真題規格・逐項陷阱解析</p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="btn-open-reminder-modal" class="hud-pill !min-h-[30px] !px-2 !text-[11px]">提醒設定</button>
+              <button id="btn-open-ai-passage" class="hud-btn-accent !min-h-[30px] !px-2.5 !text-[11px]">AI 擴充</button>
+            </div>
+          </div>
+
+          <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+            <button data-rfilter="all" class="rfilter-btn hud-pill !min-h-[30px] !py-0.5 !px-2.5 !text-[11px] shrink-0 active">全部篇目</button>
+            <button data-rfilter="zh" class="rfilter-btn hud-pill !min-h-[30px] !py-0.5 !px-2.5 !text-[11px] shrink-0">國文長文</button>
+            <button data-rfilter="en" class="rfilter-btn hud-pill !min-h-[30px] !py-0.5 !px-2.5 !text-[11px] shrink-0">英文長文</button>
+            <button data-rfilter="todo" class="rfilter-btn hud-pill !min-h-[30px] !py-0.5 !px-2.5 !text-[11px] shrink-0">尚未完成</button>
+          </div>
+
+          <div id="reading-selector" class="flex gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        </div>
+
+        <div id="reading-stage" class="hud-glass p-4 space-y-4"></div>
+      </div>
+
+      <div id="vrsub-vocab" class="hidden space-y-3">
         <div class="hud-glass p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
@@ -681,17 +773,6 @@
           </div>
           <div id="vocab-missed-list" class="flex flex-wrap gap-1.5"></div>
         </div>
-      </div>
-
-      <div id="vrsub-reading" class="hidden space-y-3">
-        <div class="hud-glass p-4 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h2 class="font-serif-tc text-sm font-bold">學測長文實戰選讀</h2>
-            <span class="seal-stamp">真題長度</span>
-          </div>
-          <div id="reading-selector" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
-        </div>
-        <div id="reading-stage" class="hud-glass p-4 space-y-4"></div>
       </div>
     </section>
 
@@ -986,6 +1067,7 @@
         <span>戰情</span>
       </button>
       <button data-tab="vocabread" class="dock-btn">
+        <span id="nav-read-dot" class="nav-dot hidden"></span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 4.5A2.5 2.5 0 016.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15z" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>詞讀</span>
       </button>
@@ -1256,6 +1338,101 @@
     </div>
   </div>
 
+  <!-- READING REMINDER SETTINGS MODAL -->
+  <div id="reminder-settings-modal" class="modal-backdrop">
+    <div class="hud-glass w-full max-w-[420px] p-4 space-y-3 max-h-[88dvh] overflow-y-auto" style="background: var(--glass-strong);">
+      <div class="flex items-center justify-between border-b pb-2" style="border-color: var(--hairline);">
+        <div>
+          <h3 class="font-serif-tc text-base font-bold">每日閱測提醒設定</h3>
+          <p class="text-[11px] opacity-65">站內催書令＋古箏提示音＋瀏覽器通知＋手機行事曆</p>
+        </div>
+        <button data-close="reminder-settings-modal" class="hud-pill !min-h-[30px] !py-0.5 !px-2.5 text-xs">關閉</button>
+      </div>
+
+      <div class="hud-sub p-3 space-y-2.5 text-xs">
+        <div class="flex items-center justify-between">
+          <span class="font-semibold">啟用每日催書提醒</span>
+          <input type="checkbox" id="rem-enabled" class="w-4 h-4 accent-[#b8332a]" />
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="space-y-1">
+            <label class="text-[11px] opacity-75">每日提醒時間</label>
+            <input type="time" id="rem-time" class="hud-input !py-1.5 text-xs font-mono-hud" value="21:00" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-[11px] opacity-75">每日閱測目標</label>
+            <select id="rem-goal" class="hud-input !py-1.5 text-xs">
+              <option value="1">1 篇 / 日</option>
+              <option value="2">2 篇 / 日</option>
+              <option value="3">3 篇 / 日</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-1">
+          <span class="opacity-85">古箏五聲提示音</span>
+          <input type="checkbox" id="rem-sound" class="w-4 h-4 accent-[#b8332a]" />
+        </div>
+      </div>
+
+      <div class="space-y-2 text-xs">
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-req-notif" class="hud-pill !text-xs">授權系統通知</button>
+          <button id="btn-test-reminder" class="hud-pill !text-xs">測試提醒效果</button>
+        </div>
+        <button id="btn-export-ics" class="hud-btn-accent w-full !text-xs">匯入手機每日行事曆提醒 (.ics)</button>
+        <p class="text-[10.5px] opacity-65 leading-relaxed">
+          提示：手機瀏覽器在背景關閉時無法常駐推播，下載 .ics 匯入 iOS / Android 行事曆，即可每天準時響鈴提醒回書齋做閱測。
+        </p>
+      </div>
+
+      <div class="flex justify-end pt-1">
+        <button id="btn-save-reminder" class="hud-btn-accent !min-h-[34px] !px-4 text-xs">儲存設定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCHEDULED IN-APP "催書令" NUDGE MODAL -->
+  <div id="nudge-modal" class="modal-backdrop">
+    <div class="hud-glass w-full max-w-[380px] p-4 space-y-3 text-center" style="background: var(--glass-strong);">
+      <div class="flex justify-center">
+        <span class="seal-stamp pulse-warn">書齋催書令</span>
+      </div>
+      <h3 class="font-serif-tc text-base font-bold">今日高難度閱測尚未開卷</h3>
+      <p id="nudge-desc" class="text-xs opacity-80 leading-relaxed">
+        已達約定的開卷時刻。花 8 分鐘完成一篇頂標長文，保持考場閱讀手感，完成還可獲得 +25 墨幣與伴讀犬親密度！
+      </p>
+      <div class="space-y-2 pt-1">
+        <button id="btn-nudge-go" class="hud-btn-accent w-full text-xs">立即進入高難度閱測</button>
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btn-nudge-snooze" class="hud-pill !text-xs">稍後 30 分鐘</button>
+          <button id="btn-nudge-dismiss" class="hud-pill !text-xs">今日不再提醒</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI CUSTOM HARD PASSAGE GENERATOR MODAL -->
+  <div id="ai-passage-modal" class="modal-backdrop">
+    <div class="hud-glass w-full max-w-[440px] p-4 space-y-3 max-h-[88dvh] overflow-y-auto" style="background: var(--glass-strong);">
+      <div class="flex items-center justify-between border-b pb-2" style="border-color: var(--hairline);">
+        <div>
+          <h3 class="font-serif-tc text-base font-bold">AI 擴充學測高難度閱測</h3>
+          <p class="text-[11px] opacity-65">使用畫室 Gemini Key 生成全新頂標長文＋四題詳解</p>
+        </div>
+        <button data-close="ai-passage-modal" class="hud-pill !min-h-[30px] !py-0.5 !px-2.5 text-xs">關閉</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <select id="gen-p-lang" class="hud-input !py-1.5 text-xs">
+          <option value="zh">國文（文白對讀／思辨長文）</option>
+          <option value="en">英文（7000單學術科普長文）</option>
+        </select>
+        <input id="gen-p-topic" class="hud-input !py-1.5 text-xs" placeholder="主題（例：氣候經濟、宋代書院）" />
+      </div>
+      <button id="btn-run-gen-passage" class="hud-btn-accent w-full text-xs">生成全新魔王級長文題組</button>
+      <div id="gen-p-status" class="text-[11px] opacity-75 text-center"></div>
+    </div>
+  </div>
+
   <div id="toast-stack" class="fixed top-16 left-1/2 -translate-x-1/2 z-[75] flex flex-col items-center gap-2 pointer-events-none w-full max-w-xs px-3"></div>
 
   <script>
@@ -1369,31 +1546,334 @@
 
     const READING_PASSAGES = [
       {
-        id: 'r1', tag: '國文・古文對讀', title: '【甲】蘇軾〈赤壁賦〉× 【乙】柳宗元〈始得西山宴遊記〉',
-        text: `【甲】蘇子曰：「客亦知夫水與月乎？逝者如斯，而未嘗往也；盈虛者如彼，而卒莫消長也。蓋將自其變者而觀之，則天地曾不能以一瞬；自其不變者而觀之，則物與我皆無盡也，而又何羨乎！」\n\n【乙】攀援而登，箕踞而遨，則凡數州之土壤，皆在衽席之下。悠悠乎與灝氣俱，而莫得其涯；洋洋乎與造物者遊，而不知其所窮。心凝形釋，與萬化冥合。然後知吾向之未始遊，遊於是乎始。`,
+        id: 'r1',
+        lang: 'zh',
+        difficulty: '魔王',
+        targetSec: 480,
+        tag: '國文・文白雙文本對讀',
+        title: '《夢溪筆談》格物實證與現代科學典範論',
+        dual: true,
+        textA: `【甲】鄜、延境內有石油，舊說「高奴縣出脂水」，即此也。生於水際，沙石與泉水相雜，惘惘而出，土人以雉尾裛之，乃採入缶中。頗似淳漆，然之如麻，但煙甚濃，所霑幄幕皆黑。余疑其煙可用，試掃其煤以為墨，黑光如漆，松墨不及也，遂大為之，其識文為「延川石液」者是也。此物後必大行於世，自余始為之。蓋石油至多，生於地中無窮，不若松木有時而竭。\n\n方家以磁石磨針鋒，則能指南，然常微偏東，不全南也。水浮多蕩搖。指爪及盌唇上皆可為之，運轉尤速，但堅滑易墜，不若縷懸為最善。其法取新纊中獨繭縷，以芥子許蠟，綴於針腰，無風處懸之，則針常指南。其中有磨而指北者。余家指南、北者皆有之。磁石之指南，猶柏之指西，莫可原其理。（沈括《夢溪筆談》）`,
+        textB: `【乙】傳統知識史常將前現代的博物筆記視為零散的「奇聞異事」彙編，認為唯有在近代實驗室制度與數學化公理體系確立之後，真正的科學實證方才誕生。然而，若細察北宋沈括的觀察方法，便會發現他不僅止於被動記錄自然異象，更能主動設計對照實驗——例如比較水浮、指爪、盌唇與縷懸四種支撐方式對磁針靈敏度與穩定性的影響，並誠實記下「微偏東」的異常數據，而非為了迎合「正南正北」的傳統宇宙觀去強行修正結果。\n\n科學哲學家孔恩（Thomas Kuhn）指出，常態科學往往傾向忽略與既有典範不符的「異例」（anomaly）；唯有當研究者敏銳捕捉並保留這些無法被舊理論圓滿解釋的細微偏差，典範轉移的契機才得以萌芽。沈括在面對「指南微偏東」與「磨而指北」時，坦承「莫可原其理」，既未強附陰陽五行之說，亦未因無法解釋而刪削紀錄。這種「知之為知之，不知為不知」的實證克制，恰是跨越時代的科學精神核心。`,
+        glosses: [
+          '惘惘而出：緩慢滲出的樣子。',
+          '裛（ㄧˋ）：沾取、沾濕。',
+          '縷懸：用單根蠶絲線懸掛磁針，減少摩擦力與水面晃動。',
+          '莫可原其理：無法推究出其中的原理。'
+        ],
         questions: [
-          { q: '1. 關於【甲】文蘇軾以「水與月」喻理，下列何者最準確？', opts: ['感嘆人生短促應及時行樂', '指出萬物若從「不變」視角觀之，則物我皆無窮盡', '認為清風明月唯隱士方可獨享', '主張唯有拋棄感官，方能體悟自然'], ans: 1, exp: '蘇軾提出「變」與「不變」雙重視角，說明自其不變者而觀之，物與我皆無盡。' }
+          {
+            q: '1. 關於【甲】文沈括對石油與指南針的記述，下列文意判讀何者最為準確？',
+            opts: [
+              '石油因燃燒濃煙會燻黑帷幕，故沈括主張以松木製墨替代之',
+              '沈括比較四種磁針置放法後，認為「縷懸法」兼顧靈敏與穩定',
+              '「其中有磨而指北者」意指磁針若未經研磨，便會失去指向功能',
+              '沈括已透過陰陽學說推算出磁針微偏東的精確地磁偏角公式'
+            ],
+            ans: 1,
+            exp: '正解為 (B)。甲文明確比較水浮（多蕩搖）、指爪及盌唇（運轉尤速但堅滑易墜），結論為「不若縷懸為最善」。',
+            traps: '(A) 因果倒置，沈括是反其道利用濃煙製成「延川石液」墨，且認為石油比松木更無窮盡；(C) 曲解文意，指部分磁針經磁石摩擦後呈現指北現象；(D) 無中生有，沈括明言「莫可原其理」。'
+          },
+          {
+            q: '2. 【乙】文引用孔恩「異例（anomaly）」概念，最主要目的為何？',
+            opts: [
+              '證明北宋時期中國已建立完整的近代實驗室與公理化體系',
+              '批評沈括受限於時代，未能進一步完成磁學的典範轉移',
+              '凸顯沈括誠實保留「微偏東」等異常數據，具備突破舊典範的實證視野',
+              '說明傳統博物筆記皆為奇聞異事，不具任何科學史研究價值'
+            ],
+            ans: 2,
+            exp: '正解為 (C)。乙文借孔恩「異例」說明常態科學易忽略偏差，而沈括不強行迎合「正南」舊觀念、誠實記下異常，正展現可貴的實證精神。',
+            traps: '(A) 過度推論，乙文首句即區分前現代筆記與近代實驗室制度；(B) 態度誤判，作者對沈括持高度肯定；(D) 與乙文「然而，若細察……」的反駁立場完全相反。'
+          },
+          {
+            q: '3. 綜合【甲】【乙】兩文，沈括面對「石油」與「磁石」兩項自然現象時，展現了何種共通的研究特質？',
+            opts: [
+              '皆從實用與經濟價值出發，將自然異象直接轉化為大規模商業量產',
+              '皆不盲從前人舊說，透過親身驗證與比較觀察，得出超越前人的洞見',
+              '皆因缺乏精密儀器輔助，最終只能停留在口耳相傳的文獻考據階段',
+              '皆主張自然萬物必有其固定秩序，凡有偏差皆應歸咎於操作失誤'
+            ],
+            ans: 1,
+            exp: '正解為 (B)。甲文中沈括不囿於「脂水」舊說而「試掃其煤以為墨」，亦親自對比四種磁針懸掛法；乙文亦強調其主動設計對照與誠實記錄。',
+            traps: '(A) 以偏概全，磁石部分未涉及商業量產；(C) 與甲文「試掃其煤」、「余家指南、北者皆有之」的親身實作矛盾；(D) 剛好相反，沈括並未將偏東歸咎於操作失誤。'
+          },
+          {
+            q: '4. 下列關於【乙】文末句「這種『知之為知之，不知為不知』的實證克制」的理解，何者最貼切？',
+            opts: [
+              '研究者應拒絕一切假設與推論，只記錄肉眼可見的現象',
+              '面對未知原理時不強作解人、不偽造數據，為後世留下可靠線索',
+              '科學家必須完全拋棄傳統文化典籍，才能避免陷入典範盲點',
+              '唯有當實驗結果完全符合既有理論時，才值得寫入正式著作'
+            ],
+            ans: 1,
+            exp: '正解為 (B)。對應上文「既未強附陰陽五行之說，亦未因無法解釋而刪削紀錄」，強調誠實面對知識邊界的克制。',
+            traps: '(A) 過度絕對化，科學仍需假設與實驗；(C) 無中生有；(D) 與孔恩強調保留「異例」的論點背道而馳。'
+          }
         ]
       },
       {
-        id: 'r2', tag: '國文・現代思辨', title: '演算法時代的「深度閱讀迴路」與認知主權',
-        text: `當讀者翻開結構嚴密的著作，大腦必須主動抑制外界干擾，在緩慢的字句推進中建立因果鏈結、推敲反例，並將新資訊整合進長期記憶網路。神經科學家稱此為「深度閱讀迴路」——它並非與生俱來的本能，而是透過長期專注練習才得以維持的可塑性神經路徑。`,
+        id: 'r2',
+        lang: 'zh',
+        difficulty: '進階',
+        targetSec: 450,
+        tag: '國文・古典長篇史論',
+        title: '唐宋政論：嚴法之弊與制度彈性反思',
+        dual: false,
+        textA: `天下之患，莫大於法立而弊生，弊生而復立法以救之。法愈密而民愈巧，令愈繁而吏愈奸。昔之善治者，非無禁網也，蓋舉其大綱而略其細目，使吏有所守而民有所措手足。今之議政者，見一吏之舞文，則設十條以防之；見一民之規避，則增百禁以繩之。殊不知條目既繁，前後牴牾，廉吏畏罪而不敢任事，點吏乃得因緣為市，高下其手，援此條以入人罪，引彼條以脫己責。\n\n且夫制度之設，本以順人情、通物力，非欲削足適履以求整齊也。譬之治水，禹之疏導，順其下流之性，故功成而無後患；鯀之堙塞，強築高堤以遏之，水勢愈激，一旦決潰，其禍倍於初。今執政者動輒以「畫一」為名，不問南北風土之異、豐凶歲時之殊，悉以一格繩天下。表面觀之，簿書齊整，考課無闕，然其實則上下相蒙，虛文塞責，民力日殫而朝廷不知。故曰：徒善不足以為政，徒法不能以自行；得其人則簡法可治，非其人則密法適足為資奸之具耳。`,
+        glosses: [
+          '舞文：玩弄法律條文以徇私。',
+          '因緣為市：藉機從中牟利、行賄受賄。',
+          '高下其手：任意加重或減輕處罰，意指徇私舞弊。',
+          '堙（ㄧㄣ）塞：堵塞。'
+        ],
         questions: [
-          { q: '1. 根據本文，「深度閱讀迴路」的特性為何？', opts: ['與生俱來的本能', '具有可塑性，須透過長期專注練習維持', '僅適用於自然科學', '禁用手機即可自動恢復'], ans: 1, exp: '文中明言其非本能，而是透過長期專注練習才得以維持的可塑性神經路徑。' }
+          {
+            q: '1. 根據本文，作者認為法令條目過度繁密會導致何種最直接的官場亂象？',
+            opts: [
+              '官員因條文過多而無法背誦，導致行政效率全面停擺',
+              '清廉官員畏罪不敢作為，狡猾官吏反藉條文矛盾上下其手',
+              '地方豪強得以公開抗命，使中央朝廷完全喪失徵稅權力',
+              '百姓因恐懼嚴刑峻法而紛紛遷徙，導致土地荒蕪'
+            ],
+            ans: 1,
+            exp: '正解為 (B)。對應原文「廉吏畏罪而不敢任事，點吏乃得因緣為市，高下其手，援此條以入人罪，引彼條以脫己責」。',
+            traps: '(A) 過度簡化為「無法背誦」；(C)(D) 皆為原文未提及的無中生有推論。'
+          },
+          {
+            q: '2. 文中以「禹之疏導」與「鯀之堙塞」設喻，主要在論證下列哪一項政治觀點？',
+            opts: [
+              '水利工程應由中央統一規劃，不可放任地方各自為政',
+              '治國制度應順應人情與風土差異，強求齊一反將釀成更大禍患',
+              '嚴刑峻法雖短期有效，但必須搭配減稅才能收買民心',
+              '執政者應親自下鄉視察，不可僅憑簿書報表考核官員'
+            ],
+            ans: 1,
+            exp: '正解為 (B)。此喻緊接「制度之設，本以順人情、通物力，非欲削足適履以求整齊也」，對比順勢疏導與強硬畫一的後果。',
+            traps: '(A) 誤把譬喻當實指；(C) 原文未提減稅；(D) 僅觸及後文「簿書齊整」的局部現象，非治水譬喻的核心論旨。'
+          },
+          {
+            q: '3. 關於文中「表面觀之，簿書齊整，考課無闕，然其實則上下相蒙」的語氣與修辭分析，何者正確？',
+            opts: [
+              '以客觀中立的史筆，肯定當時文書考核制度的嚴謹周密',
+              '以先揚後抑的對比與反諷，揭露僵化制度下流於形式主義的虛假繁榮',
+              '以誇飾手法形容地方官員日夜辛勞，卻仍難免有所疏漏',
+              '以設問句引導讀者思考是否應廢除一切官僚考核機制'
+            ],
+            ans: 1,
+            exp: '正解為 (B)。「表面觀之……然其實則……」構成強烈對比，反諷只追求帳面齊整卻上下欺瞞的官場虛文。',
+            traps: '(A) 誤判反諷為肯定；(C) 曲解「虛文塞責」；(D) 原文並無設問句，也未主張廢除一切考核。'
+          },
+          {
+            q: '4. 文末「得其人則簡法可治，非其人則密法適足為資奸之具耳」與全文論點的關係為何？',
+            opts: [
+              '推翻前文對密法的批評，改為強調法律完全無關緊要',
+              '收束全文，指出制度設計須與任用賢能並重，單靠嚴密條文無法根治弊端',
+              '暗示朝廷應全面廢除成文法，回歸上古無為而治的部落社會',
+              '認為只要選對官員，即使完全沒有任何法令約束也能天下大治'
+            ],
+            ans: 1,
+            exp: '正解為 (B)。前文已言「昔之善治者，非無禁網也，蓋舉其大綱」，文末引孟子「徒善不足以為政，徒法不能以自行」，強調良法（簡法）與賢人缺一不可。',
+            traps: '(A)(C)(D) 皆犯了「過度推論／絕對化」的學測常見陷阱，忽略「舉其大綱」與「徒善不足以為政」的前提。'
+          }
         ]
       },
       {
-        id: 'r3', tag: '英文・科普長文', title: 'Engineering Resilience Along Typhoon-Swept Coastal Railways',
-        text: `For decades, engineers relied primarily on massive concrete seawalls. While effective against routine waves, rigid barriers can suffer catastrophic undermining when extreme storm surges scour away the seabed beneath them. Recently, authorities have adopted fiber-optic acoustic sensors that detect minute vibrations seconds before a landslide occurs.`,
+        id: 'r3',
+        lang: 'zh',
+        difficulty: '魔王',
+        targetSec: 500,
+        tag: '國文・現代人文科技思辨',
+        title: '演算法策展、記憶外包與感知扁平化',
+        dual: true,
+        textA: `【甲】過去人們走進實體書店或圖書館，常在尋找某本特定書籍的途中，目光偶然掠過鄰架一本毫不相干的著作，進而開啟一場始料未及的智識漫遊。這種「偶遇」（serendipity）之所以珍貴，在於它打破了自我認知的邊界，迫使我們與陌生的觀點短兵相接。然而，當代數位平台的推薦演算法以「降低認知摩擦」為最高指導原則：它精準分析我們的停留秒數與點擊軌跡，將最符合既有偏好的資訊無縫推送至眼前。\n\n表面上，我們獲得了前所未有的資訊效率；實質上，這種高度客製化的「演算法策展」正悄然將豐富立體的世界壓縮成一面只映照自我慾望的平面鏡。更值得警覺的是，當檢索工具隨時可代勞記憶，人類大腦便傾向將知識「外包」給雲端，只保留「去哪裡查」的路徑索引，卻逐漸喪失在腦中反芻、串聯異質概念的深層內化能力。沒有摩擦的滑動，最終換來的恐怕是感知的扁平化與思考的失重。`,
+        textB: `【乙】針對「科技削弱人類記憶與思辨」的憂慮，認知科學家提出「延展心智」（Extended Mind）理論予以回應。他們認為，人類的認知從來不只局限於顱骨之內——從遠古的結繩記事、紙筆演算到現代的雲端資料庫，外部工具本就是心智運作的有機延伸。當我們將繁瑣的事實記憶交由數位系統保存，並非腦力退化，而是釋放出有限的工作記憶容量，使大腦得以專注於更高階的跨域整合與創意決策。\n\n因此，問題的核心不在於「記憶外包」本身，而在於使用者是否保有主體意識。若僅被動吞嚥演算法餵養的碎片化結論，外部工具便成了取代思考的拐杖；反之，若能主動設定檢索問題、刻意跨出同溫層比對多元信源，數位工具反而能成為放大深度思考的槓桿。與其懷舊地拒絕演算法時代，不如重塑一套「主動製造良性摩擦」的數位閱讀素養。`,
+        glosses: [
+          '偶遇（serendipity）：非刻意搜尋卻意外發現珍貴事物的機緣。',
+          '認知摩擦：接觸異質資訊或困難文本時，大腦必須耗費心力消化與思辨的阻力。',
+          '延展心智（Extended Mind）：主張外部紀錄工具可視為人類認知系統一部分的哲學與認知科學觀點。'
+        ],
         questions: [
-          { q: '1. Why have engineers moved beyond relying solely on rigid concrete seawalls?', opts: ['They block the ocean view.', 'Extreme storm surges can erode the seabed beneath rigid walls.', 'Concrete is unavailable.', 'Seawalls attract typhoons.'], ans: 1, exp: '極端暴潮會淘刷海床，導致剛性海堤基礎被掏空 (catastrophic undermining)。' }
+          {
+            q: '1. 根據【甲】文，作者之所以對「降低認知摩擦」的演算法機制感到憂慮，主要原因不包括下列何者？',
+            opts: [
+              '過度客製化推薦削弱了與陌生觀點「偶遇」的契機',
+              '演算法會故意散播錯誤的科學事實，導致使用者無法查證',
+              '無摩擦的資訊滑動易使世界淪為只映照既有偏好的平面鏡',
+              '過度依賴檢索索引可能削弱大腦深層反芻與概念串聯的能力'
+            ],
+            ans: 1,
+            exp: '正解為 (B)。甲文批評的是演算法追求「符合既有偏好」與「降低摩擦」所帶來的同溫層與思考淺化，並未指控演算法「故意散播錯誤科學事實」。',
+            traps: '(A)(C)(D) 皆明確見於甲文兩段論述中；本題為反向選非題，須留意「不包括」。'
+          },
+          {
+            q: '2. 關於【甲】【乙】兩文對「記憶外包」的立場比較，下列敘述何者最為準確？',
+            opts: [
+              '甲文全面肯定記憶外包的效率，乙文則主張應回歸紙本背誦',
+              '甲文憂慮記憶外包會弱化深層內化，乙文則視其為釋放高階思考容量的工具',
+              '兩文皆認為雲端資料庫與遠古結繩記事本質完全不同，不可相提並論',
+              '兩文皆主張只要全面關閉推薦演算法，即可恢復人類的深度閱讀能力'
+            ],
+            ans: 1,
+            exp: '正解為 (B)。甲文指出外包使大腦「逐漸喪失在腦中反芻、串聯異質概念的深層內化能力」；乙文則引「延展心智」說明其能「釋放出有限的工作記憶容量，專注於高階整合」。',
+            traps: '(A) 立場完全顛倒；(C) 與乙文將結繩、紙筆、雲端並列為心智延伸矛盾；(D) 乙文反對「懷舊地拒絕演算法時代」。'
+          },
+          {
+            q: '3. 【乙】文末句提出「主動製造良性摩擦」的數位閱讀素養，下列哪一項行為最符合此一概念？',
+            opts: [
+              '利用三分鐘懶人包影片快速取代所有長篇原典的閱讀',
+              '只追蹤與自己政治立場一致的專欄作者，以節省爭辯時間',
+              '在查閱某議題時，刻意搜尋反方長文論述並親手整理正反論點對照表',
+              '為了避免分心，徹底戒除所有數位搜尋引擎，只翻閱家中舊百科全書'
+            ],
+            ans: 2,
+            exp: '正解為 (C)。符合乙文「主動設定檢索問題、刻意跨出同溫層比對多元信源」的槓桿用法，刻意保留思辨阻力（良性摩擦）。',
+            traps: '(A)(B) 皆屬被動迎合無摩擦與同溫層；(D) 屬於乙文不贊同的「懷舊地拒絕」。'
+          },
+          {
+            q: '4. 若【甲】文作者回應【乙】文的「延展心智」論點，他最可能提出哪一項質疑？',
+            opts: [
+              '遠古人類並未使用結繩記事，因此延展心智理論缺乏考古證據',
+              '若大腦缺乏足夠的內化知識庫作為底層支架，單靠外部檢索恐難以真正進行高階跨域整合',
+              '工作記憶容量是無限大的，因此根本不需要任何外部工具輔助',
+              '實體書店的藏書量遠大於雲端資料庫，故網路檢索毫無效率可言'
+            ],
+            ans: 1,
+            exp: '正解為 (B)。緊扣甲文核心論點：「喪失在腦中反芻、串聯異質概念的深層內化能力」，切中「沒有內化素材如何高階整合」的邏輯縫隙。',
+            traps: '(A)(C)(D) 皆違背常識或與甲文已承認「獲得了前所未有的資訊效率」相衝突。'
+          }
         ]
       },
       {
-        id: 'r4', tag: '英文・認知心理', title: 'Why Desirable Difficulties Forge Stronger Exam Memory',
-        text: `Because highlighted material looks increasingly familiar, learners fall prey to the "illusion of competence." Research by Robert Bjork reveals that productive struggles such as spaced repetition and active recall—termed "desirable difficulties"—transform fragile recognition into resilient mastery.`,
+        id: 'r4',
+        lang: 'en',
+        difficulty: '魔王',
+        targetSec: 480,
+        tag: '英文・神經科學長文',
+        title: 'The Paradox of Cognitive Offloading and Neural Architecture',
+        dual: false,
+        textA: `Over the past two decades, smartphones and cloud-based search engines have become so ubiquitous that they no longer function merely as external tools; rather, they operate as an auxiliary memory cortex. Cognitive psychologists refer to the habit of relying on digital devices to store, retrieve, or calculate information as "cognitive offloading." While offloading undeniably streamlines daily logistics and mitigates immediate mental fatigue, emerging neuroimaging studies suggest a troubling paradox: the very efficiency that liberates our working memory may simultaneously undermine the neural architecture required for durable, creative synthesis.\n\nTo understand this trade-off, neuroscientists distinguish between two interconnected processes: semantic storage and associative retrieval. When a learner struggles to recall a historical timeline or a biochemical pathway without external aids, the hippocampus must actively reconstruct neural traces, forging dense synaptic links across disparate regions of the neocortex. This effortful retrieval—often experienced as frustrating mental friction—acts as a biological signal that strengthens long-term retention. Conversely, when individuals know that facts can be summoned instantaneously via a search bar, the brain defaults to encoding *where* the information resides rather than *what* the information signifies, a phenomenon dubbed the "Google Effect."\n\nProponents of digital augmentation argue that outsourcing rote memorization is no different from the historical adoption of writing or pocket calculators, insisting that freed cognitive bandwidth can be redirected toward higher-order critical thinking. Yet this reassuring analogy overlooks a crucial neurobiological constraint: higher-order reasoning does not occur in a vacuum. Complex pattern recognition, analogical leaps, and critical evaluation depend heavily on a richly populated internal schema. If foundational concepts remain marooned on external servers rather than consolidated inside long-term memory, the mind lacks the raw building blocks needed to detect subtle contradictions or generate novel hypotheses in real time.\n\nNone of this implies that students should abandon digital ecosystems in a fit of neo-Luddite nostalgia. Instead, researchers advocate "strategic friction"—deliberately delaying the impulse to look up an answer until one has attempted active recall, or summarizing a dense text from memory before verifying details online. By calibrating when to offload and when to wrestle internally with complexity, learners can harness the speed of modern technology without allowing their deepest analytical faculties to atrophy.`,
+        glosses: [
+          'ubiquitous (adj.) 無所不在的',
+          'cognitive offloading 認知外包',
+          'marooned (adj.) 被孤立、滯留於某處的',
+          'atrophy (v.) 萎縮、退化'
+        ],
         questions: [
-          { q: '1. What causes the "illusion of competence"?', opts: ['Mistaking familiarity from rereading for true mastery.', 'Using spaced repetition.', 'Active recall flashcards.', 'Immediate feedback.'], ans: 0, exp: '反覆重讀讓內容顯得熟悉，使學習者誤以為自己已真正掌握。' }
+          {
+            q: '1. According to the passage, what is the core "paradox" associated with cognitive offloading?',
+            opts: [
+              'Digital devices consume more electricity than traditional libraries while storing less data.',
+              'The convenience that reduces short-term mental effort can weaken the deep neural foundations needed for creative synthesis.',
+              'Neuroimaging technology is too expensive to accurately measure how the hippocampus functions.',
+              'Students who use search engines tend to spend more time memorizing trivial facts than before.'
+            ],
+            ans: 1,
+            exp: '正解為 (B)。對應第一段末句："the very efficiency that liberates our working memory may simultaneously undermine the neural architecture required for durable, creative synthesis."',
+            traps: '(A)(C) 無中生有；(D) 與第二段「Google Effect」只記路徑不記內容的說法相反。'
+          },
+          {
+            q: '2. In the third paragraph, the word "marooned" is closest in meaning to:',
+            opts: [
+              'effortlessly integrated',
+              'permanently deleted',
+              'isolated and inaccessible for immediate mental use',
+              'colored in dark reddish-brown'
+            ],
+            ans: 2,
+            exp: '正解為 (C)。上下文對比「consolidated inside long-term memory」，marooned 原指「被困孤島」，此處引申為概念被孤立在外部伺服器上，無法即時供大腦調用。',
+            traps: '(A) 語意相反；(B) 過度推論（資料仍在伺服器上，並未被刪除）；(D) 混淆名詞 maroon（褐紅色）的字面義。'
+          },
+          {
+            q: '3. Why does the author challenge the analogy comparing cloud search engines to writing or pocket calculators?',
+            opts: [
+              'Because calculators were never widely accepted by academic institutions.',
+              'Because higher-order critical thinking still relies on a well-consolidated internal knowledge base.',
+              'Because handwriting activates fewer brain regions than typing on a smartphone.',
+              'Because cloud servers are vulnerable to cyberattacks and power outages.'
+            ],
+            ans: 1,
+            exp: '正解為 (B)。第三段明確指出："higher-order reasoning does not occur in a vacuum. Complex pattern recognition... depend heavily on a richly populated internal schema."',
+            traps: '(A)(C)(D) 皆為未在第三段出現的干擾選項。'
+          },
+          {
+            q: '4. What is the author\'s overall attitude toward digital technology in education?',
+            opts: [
+              'Unconditionally enthusiastic about replacing all memory work with cloud tools.',
+              'Rigidly opposed, urging students to ban smartphones from all study environments.',
+              'Measured and pragmatic, recommending intentional active recall alongside selective digital use.',
+              'Indifferent, claiming that human neural architecture cannot be altered by habits.'
+            ],
+            ans: 2,
+            exp: '正解為 (C)。第四段先排除盲目排斥（neo-Luddite nostalgia），再提倡「strategic friction」與「calibrating when to offload」，態度務實而平衡。',
+            traps: '(A)(B) 皆犯了態度極端化（Unconditionally / Rigidly）的學測常見陷阱；(D) 與全文神經可塑性論點相悖。'
+          }
+        ]
+      },
+      {
+        id: 'r5',
+        lang: 'en',
+        difficulty: '進階',
+        targetSec: 460,
+        tag: '英文・環境經濟長文',
+        title: 'Urban Albedo, Microclimates, and the Hidden Economics of Shade',
+        dual: false,
+        textA: `As global temperatures climb, metropolitan planners have increasingly turned their attention to the Urban Heat Island (UHI) effect—a phenomenon wherein densely built cities register temperatures up to five degrees Celsius higher than surrounding rural landscapes. While waste heat from vehicles and air-conditioning units exacerbates the problem, the primary culprit lies in urban surface geometry and "albedo," the measure of how much solar radiation a surface reflects. Dark asphalt roads and tar-coated rooftops exhibit notoriously low albedo, absorbing up to ninety percent of incoming sunlight and re-emitting it as trapped thermal energy long after sunset.\n\nIn response, several Sunbelt municipalities have championed "cool pavement" initiatives, coating roadways with high-albedo reflective sealants designed to bounce solar radiation back into the atmosphere. Yet field measurements have revealed unexpected thermodynamic nuances. Although reflective pavements can lower surface temperatures by over ten degrees, the redirected solar glare occasionally increases radiant heat exposure for pedestrians standing directly above the street, effectively transferring discomfort from the ground to the human body during peak afternoon hours.\n\nConsequently, urban climatologists argue that reflective engineering must be paired with biological infrastructure—chiefly, mature street-tree canopies. Unlike synthetic coatings, trees combat heat through a dual mechanism: their leaves intercept direct sunlight before it reaches asphalt, while evapotranspiration actively cools the surrounding air much like a natural misting system. Crucially, recent satellite mapping across major cities has uncovered a stark socio-economic corollary: lower-income neighborhoods consistently possess significantly sparser tree cover and higher impervious-surface ratios than affluent districts, leaving vulnerable residents exposed to disproportionate cooling bills and heat-related health risks.\n\nViewing urban shade merely as an aesthetic amenity therefore obscures its true economic function. Studies indicate that strategic canopy expansion can reduce residential summer electricity demand by fifteen to twenty-five percent while extending the lifespan of asphalt roads shielded from ultraviolet degradation. However, because saplings require decades to reach full cooling maturity, policymakers cannot rely on tree planting alone as an overnight remedy. Sustainable urban resilience demands an integrated blueprint—combining shaded pedestrian corridors, permeable surfaces, and targeted green investments in historically underserved communities.`,
+        glosses: [
+          'albedo (n.) 反照率（物體表面反射太陽輻射的比例）',
+          'exacerbate (v.) 使惡化、加劇',
+          'evapotranspiration (n.) 蒸散作用',
+          'corollary (n.) 必然結果、推論'
+        ],
+        questions: [
+          {
+            q: '1. According to the first paragraph, what is the main reason cities remain hot even after sunset?',
+            opts: [
+              'Rural landscapes release warm winds toward metropolitan centers at night.',
+              'Low-albedo urban surfaces absorb intense sunlight and slowly re-emit it as heat.',
+              'Pedestrians generate excessive body heat in densely populated districts.',
+              'Air-conditioning units are typically turned off during nighttime hours.'
+            ],
+            ans: 1,
+            exp: '正解為 (B)。對應第一段末句："Dark asphalt roads and tar-coated rooftops exhibit notoriously low albedo, absorbing up to ninety percent of incoming sunlight and re-emitting it as trapped thermal energy long after sunset."',
+            traps: '(A)(C)(D) 皆與第一段科學機制不符。'
+          },
+          {
+            q: '2. What unintended side effect of "cool pavement" sealants is highlighted in the second paragraph?',
+            opts: [
+              'They dissolve rapidly whenever heavy summer rainstorms occur.',
+              'They can reflect solar glare upward, raising radiant heat felt by pedestrians.',
+              'They trap moisture beneath the road and accelerate asphalt cracking.',
+              'They cost ten times more than planting mature street trees.'
+            ],
+            ans: 1,
+            exp: '正解為 (B)。第二段指出："the redirected solar glare occasionally increases radiant heat exposure for pedestrians standing directly above the street"。',
+            traps: '(A)(C)(D) 均為無中生有的干擾項。'
+          },
+          {
+            q: '3. Which of the following is NOT implied by the third and fourth paragraphs?',
+            opts: [
+              'Lower-income urban areas often suffer disproportionately from heat due to sparser tree canopies.',
+              'Shade trees can help prolong the durability of asphalt roads by blocking UV rays.',
+              'Planting new saplings will immediately eliminate the Urban Heat Island effect within a single summer.',
+              'Trees cool urban air through both physical shading and biological evapotranspiration.'
+            ],
+            ans: 2,
+            exp: '正解為 (C)。第四段明確反駁此點："because saplings require decades to reach full cooling maturity, policymakers cannot rely on tree planting alone as an overnight remedy."',
+            traps: '本題為否定細節題（NOT implied），(A)(B)(D) 皆明確符合第三、四段內容。'
+          },
+          {
+            q: '4. What is the primary purpose of the final paragraph?',
+            opts: [
+              'To argue that aesthetic park design is more important than lowering electricity bills.',
+              'To reframe urban shade as vital economic infrastructure requiring a multifaceted long-term strategy.',
+              'To prove that permeable surfaces are ineffective in Sunbelt municipalities.',
+              'To suggest that cities should abandon reflective coatings completely.'
+            ],
+            ans: 1,
+            exp: '正解為 (B)。末段先點出樹蔭不只是美觀（aesthetic amenity），而有實質節電與護路經濟效益，最後呼籲結合遮蔭廊道、透水鋪面與弱勢社區綠化投資的整合藍圖。',
+            traps: '(A) 立場顛倒；(C)(D) 過度推論，原文提倡整合方案而非全面棄用。'
+          }
         ]
       }
     ];
@@ -1453,7 +1933,18 @@
       vocab: INITIAL_VOCAB,
       essays: [
         { id: 'es1', mode: '國寫情意', date: '2026-12-08', title: '日常的留白', score: '21.5/25 (A)', content: '傍晚微雨打在廊檐，我合上寫滿紅字的講義，看見積水裡晃動的街燈。原來趕路時最難的不是奔跑，而是容許自己停頓一息。', feedback: '意象具體自然，首尾呼應得宜。', imgId: null }
-      ]
+      ],
+      readingReminder: {
+        enabled: true,
+        time: '21:00',
+        goal: 1,
+        sound: true,
+        dismissedDate: '',
+        snoozeUntil: 0
+      },
+      readingRecords: {},
+      readingHistoryDates: {},
+      customPassages: []
     };
 
     let STATE = JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -1499,7 +1990,11 @@
             ...p,
             dog: { ...DEFAULT_STATE.dog, ...(p.dog || {}) },
             spriteCfg: { ...DEFAULT_STATE.spriteCfg, ...(p.spriteCfg || {}) },
-            slotOverride: { ...(p.slotOverride || {}) }
+            slotOverride: { ...(p.slotOverride || {}) },
+            readingReminder: { ...DEFAULT_STATE.readingReminder, ...(p.readingReminder || {}) },
+            readingRecords: { ...(p.readingRecords || {}) },
+            readingHistoryDates: { ...(p.readingHistoryDates || {}) },
+            customPassages: Array.isArray(p.customPassages) ? p.customPassages : []
           };
         }
       } catch {}
@@ -2286,7 +2781,7 @@
       document.getElementById('days-left').textContent = isNaN(diff) ? '39' : diff;
       document.getElementById('coins-val').textContent = STATE.coins;
       renderDogMiniHud();
-
+      renderReadingReminderHud();
       const avg = STATE.subjects.reduce((s, x) => s + x.pct, 0) / STATE.subjects.length;
       STATE.trend14[13] = Number(avg.toFixed(1));
       document.getElementById('overall-pct').textContent = `${avg.toFixed(1)}%`;
@@ -2384,195 +2879,350 @@
     }
 
     let activeReadingId = READING_PASSAGES[0].id;
+    let activeReadingFilter = 'all';
+    let readHighlightMode = false;
+    let readFontSize = 'md';
+    let readStopwatchSec = 0;
+    let readStopwatchTimer = null;
     const rAnsMap = {}, rGraded = {};
-    function renderReadingTab() {
-      document.getElementById('reading-selector').innerHTML = READING_PASSAGES.map((r) => `<button data-pick-reading="${r.id}" class="hud-pill !min-h-[32px] !py-1 !px-3 !text-xs shrink-0 ${r.id === activeReadingId ? 'active' : ''}">${esc(r.tag)}</button>`).join('');
-      const p = READING_PASSAGES.find((x) => x.id === activeReadingId) || READING_PASSAGES[0];
-      const ua = rAnsMap[p.id] || {}, graded = !!rGraded[p.id];
-      document.getElementById('reading-stage').innerHTML = `
-        <div><span class="seal-stamp">${esc(p.tag)}</span><h3 class="font-serif-tc text-base font-bold mt-1.5">${esc(p.title)}</h3></div>
-        <div class="hud-sub text-xs leading-[1.85] whitespace-pre-line p-3.5">${esc(p.text)}</div>
-        <div class="space-y-3">${p.questions.map((q, qi) => `
-          <div class="hud-sub p-3 space-y-2 text-xs">
-            <div class="font-semibold">${esc(q.q)}</div>
-            <div class="space-y-1.5">${q.opts.map((opt, oi) => `<button data-r-ans="${p.id}:${qi}:${oi}" class="w-full text-left p-2.5 rounded-xl border" style="${graded && oi === q.ans ? 'border-color:#10b981;background:rgba(16,185,129,0.14);font-weight:600;' : (ua[qi] === oi ? 'border-color:var(--accent);background:var(--accent-soft);' : 'border-color:var(--hairline);')}">(${String.fromCharCode(65 + oi)}) ${esc(opt)}</button>`).join('')}</div>
-            ${graded ? `<div class="pt-2 border-t opacity-85" style="border-color:var(--hairline);">解析：${esc(q.exp)}</div>` : ''}
-          </div>`).join('')}</div>
-        <button id="btn-grade-reading" class="hud-btn-accent w-full text-xs">${graded ? '重新作答' : '交卷對答案'}</button>`;
+
+    function getAllPassages() {
+      return [...(STATE.customPassages || []), ...READING_PASSAGES];
     }
 
-    // Tab 3: Errors (WITH PHOTO THUMBNAILS)
-    let errFilter = 'all';
-    function renderErrorsTab() {
-      const counts = {}; let total = 0;
-      STATE.errors.forEach((e) => { counts[e.tag] = (counts[e.tag] || 0) + e.count; total += e.count; });
-      const sorted = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-      document.getElementById('top-weakness-badge').textContent = sorted.length ? `頭號弱點：${sorted[0][0]}` : '尚無紀錄';
-      document.getElementById('weakness-bars').innerHTML = sorted.slice(0, 4).map(([tag, cnt]) => {
-        const pct = Math.round((cnt / Math.max(1, total)) * 100);
-        return `<div class="space-y-1 text-xs"><div class="flex justify-between"><span>${esc(tag)}</span><span class="opacity-70 font-mono-hud">${cnt} 次 (${pct}%)</span></div><div class="h-1.5 rounded-full overflow-hidden" style="background:var(--hairline);"><div class="h-full rounded-full" style="width:${pct}%;background:${tag === sorted[0][0] ? 'var(--accent)' : 'var(--ink)'};"></div></div></div>`;
-      }).join('');
-
-      const list = STATE.errors.filter((e) => errFilter === 'hot' ? (e.count >= 2 && !e.reviewed) : (errFilter === 'unreviewed' ? !e.reviewed : true));
-      document.getElementById('error-list').innerHTML = list.length
-        ? list.map((e) => `
-            <div class="hud-glass p-3.5 space-y-2 text-xs">
-              <div class="flex items-center justify-between gap-1.5">
-                <div class="flex items-center gap-1.5"><span class="px-2 py-0.5 rounded-lg border text-[10px] font-semibold" style="border-color:var(--hairline);">${esc(e.subject)}</span><span class="seal-stamp">${esc(e.tag)}</span><span class="font-mono-hud font-bold" style="color:var(--accent);">×${e.count}</span></div>
-                <div class="flex items-center gap-1">
-                  <button data-err-rev="${e.id}" class="px-2 py-0.5 rounded-lg border text-[11px]" style="border-color:var(--hairline);">${e.reviewed ? '已掌握' : '標記掌握'}</button>
-                  <button data-err-del="${e.id}" class="px-1.5 py-0.5 text-[11px] opacity-55">刪</button>
-                </div>
-              </div>
-              <div class="font-semibold ${e.reviewed ? 'line-through opacity-60' : ''}">${esc(e.title)}</div>
-              <div class="opacity-80 leading-relaxed">${esc(e.analysis)}</div>
-              ${e.imgId ? `<img data-photo-id="${esc(e.imgId)}" class="hidden w-full max-h-44 object-cover rounded-xl border cursor-zoom-in mt-1" style="border-color:var(--hairline);" alt="錯題附圖" />` : ''}
-            </div>`).join('')
-        : `<div class="hud-glass p-5 text-xs opacity-65 text-center">此篩選條件下沒有待處理錯題。</div>`;
-      hydratePhotoThumbs();
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    // Tab 4: Notes (WITH PHOTO THUMBNAILS + SELF-TEST MASKING)
-    const NOTE_SUBJECTS = ['全科', '國文', '英文', '數學', '物理', '化學', '地理', '地科'];
-    let activeNoteSubj = '全科', maskNotes = false, lastSynthObj = null;
-
-    function renderNotesTab() {
-      document.getElementById('btn-toggle-mask').classList.toggle('active', maskNotes);
-      document.getElementById('note-subj-pills').innerHTML = NOTE_SUBJECTS.map((s) => `<button data-note-subj-pick="${s}" class="hud-pill !min-h-[32px] !py-1 !px-2.5 !text-xs shrink-0 ${s === activeNoteSubj ? 'active' : ''}">${s}</button>`).join('');
-      const kw = (document.getElementById('note-search').value || '').trim().toLowerCase();
-      const list = STATE.notes.filter((n) => (activeNoteSubj === '全科' || n.subject === activeNoteSubj) && (!kw || `${n.title} ${n.chapter} ${n.core} ${n.diff} ${n.trap}`.toLowerCase().includes(kw)));
-
-      document.getElementById('notes-list').innerHTML = list.length
-        ? list.map((n) => `
-            <div class="hud-glass p-4 space-y-2 text-xs leading-relaxed">
-              <div class="flex items-start justify-between gap-2">
-                <div class="space-y-1"><div class="flex items-center gap-1.5"><span class="seal-stamp">${esc(n.subject)}</span><span class="text-[11px] opacity-70">${esc(n.chapter || '重點統整')}</span></div><h3 class="font-serif-tc text-sm font-bold">${esc(n.title)}</h3></div>
-                <button data-note-del="${n.id}" class="text-[11px] opacity-55 shrink-0">刪除</button>
-              </div>
-              <div class="hud-sub p-2.5 space-y-1.5">
-                <div><strong>【核心定義與公式】</strong><span class="${maskNotes ? 'mask-blur' : ''}">${esc(n.core)}</span></div>
-                ${n.diff ? `<div><strong>【易混淆對比／口訣】</strong><span class="${maskNotes ? 'mask-blur' : ''}">${esc(n.diff)}</span></div>` : ''}
-                ${n.trap ? `<div style="color: var(--accent);"><strong>【學測考點陷阱】</strong><span class="${maskNotes ? 'mask-blur' : ''}">${esc(n.trap)}</span></div>` : ''}
-              </div>
-              ${n.imgId ? `<img data-photo-id="${esc(n.imgId)}" class="hidden w-full max-h-48 object-cover rounded-xl border cursor-zoom-in" style="border-color:var(--hairline);" alt="筆記附圖" />` : ''}
-            </div>`).join('')
-        : `<div class="hud-glass p-5 text-xs opacity-65 text-center">找不到符合條件的筆記。</div>`;
-      hydratePhotoThumbs();
+    function getTodayReadCount() {
+      return Number(STATE.readingHistoryDates[getTodayKey()] || 0);
     }
 
-    // Tab 5: Essay (WITH MANUSCRIPT PHOTO + 5-DIMENSION GRADER)
-    function updateEssayStats() {
-      const t = document.getElementById('essay-editor').value.trim();
-      document.getElementById('essay-stats').textContent = `${t.replace(/\s+/g, '').length} 字 / ${t ? t.split(/\s+/).length : 0} 詞`;
+    function getReadingStreak() {
+      let streak = 0;
+      const goal = STATE.readingReminder.goal || 1;
+      const cur = new Date();
+      for (let i = 0; i < 60; i++) {
+        const d = new Date(cur.getTime() - i * 86400000);
+        const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const cnt = Number(STATE.readingHistoryDates[k] || 0);
+        if (cnt >= goal) streak++;
+        else if (i > 0) break;
+      }
+      return streak;
     }
 
-    async function runGrader() {
-      const mode = document.getElementById('grader-mode').value;
-      const title = document.getElementById('essay-prompt-input').value.trim() || '無題習作';
-      const text = document.getElementById('essay-editor').value.trim();
-      const photo = pendingPhotos.essay;
-      if (!text && !photo) { showToast('請輸入文字或上傳作文手稿照片'); return; }
+    function formatClock(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
 
-      const out = document.getElementById('grader-output');
-      out.classList.remove('hidden');
-      const dims = [
-        { name: '立意深度', s: 85 }, { name: '篇章結構', s: 84 },
-        { name: '文采修辭', s: 82 }, { name: '字詞精準', s: 80 }, { name: '邏輯連貫', s: 86 }
-      ];
-      const maxPt = mode === '中翻英' ? 8 : (mode.includes('英') ? 20 : 25);
-      const pt = (maxPt * 0.84).toFixed(1);
-      const scoreStr = `${pt}/${maxPt} (A)`;
+    function stopReadingTimer() {
+      if (readStopwatchTimer) { clearInterval(readStopwatchTimer); readStopwatchTimer = null; }
+    }
 
-      if (STATE.geminiKey) {
-        out.innerHTML = `<div class="py-3 text-center opacity-70">Gemini AI 閱卷教授批改中…</div>`;
-        try {
-          const parts = [{ text: `你是台灣學測嚴格閱卷教授，請針對「${mode}」以五維度（立意深度、篇章結構、文采修辭、字詞精準、邏輯連貫）批改並給出 B→A+ 升格示範。\n題目：${title}\n作答：\n${text || '請批改附圖手寫作文稿'}` }];
-          if (photo) parts.push({ inlineData: { mimeType: 'image/jpeg', data: photo.dataUrl.split(',')[1] } });
-          const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(STATE.geminiKey)}`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts }] })
-          });
-          const data = await r.json();
-          const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-          if (!reply) throw new Error('API 無回應');
-          out.innerHTML = `<div class="font-serif-tc text-sm font-bold border-b pb-2" style="border-color:var(--hairline);">AI 五維度嚴格批改報告</div><div class="whitespace-pre-line">${esc(reply)}</div>`;
-        } catch {
-          out.innerHTML = `<div class="flex justify-between border-b pb-2" style="border-color:var(--hairline);"><span class="font-serif-tc text-sm font-bold">五維度批改報告（離線）</span><span class="seal-stamp font-mono-hud">${scoreStr}</span></div><div class="grid grid-cols-5 gap-1.5 text-center">${dims.map((d) => `<div class="hud-sub p-1.5"><div class="text-[9.5px] opacity-70">${d.name}</div><div class="font-mono-hud font-bold">${d.s}</div></div>`).join('')}</div><p class="opacity-85">已保存手稿與批改紀錄，建議搭配右側「寫作速查庫」加強轉折與意象描寫。</p>`;
+    function startReadingTimer(reset = false) {
+      stopReadingTimer();
+      if (reset) readStopwatchSec = 0;
+      const p = getAllPassages().find((x) => x.id === activeReadingId);
+      if (!p || rGraded[p.id]) return;
+      readStopwatchTimer = setInterval(() => {
+        readStopwatchSec++;
+        const el = document.getElementById('read-stopwatch-val');
+        if (el) {
+          el.textContent = formatClock(readStopwatchSec);
+          const over = readStopwatchSec > (p.targetSec || 480);
+          el.classList.toggle('pulse-warn', over);
+          el.style.color = over ? 'var(--accent)' : 'var(--ink)';
         }
-      } else {
-        out.innerHTML = `<div class="flex justify-between border-b pb-2" style="border-color:var(--hairline);"><span class="font-serif-tc text-sm font-bold">五維度嚴格批改報告</span><span class="seal-stamp font-mono-hud">${scoreStr}</span></div><div class="grid grid-cols-5 gap-1.5 text-center">${dims.map((d) => `<div class="hud-sub p-1.5"><div class="text-[9.5px] opacity-70">${d.name}</div><div class="font-mono-hud font-bold">${d.s}</div></div>`).join('')}</div><p class="opacity-85">架構穩健；若於「畫室」填入 Gemini Key，可直接辨識手寫稿並逐句潤飾至 A+。</p>`;
+      }, 1000);
+    }
+
+    function wrapClauses(text) {
+      return esc(text).split(/([。！？\n]|\.\s+)/).map((seg) => {
+        if (!seg || /^([。！？\n]|\.\s+)$/.test(seg)) return seg;
+        return `<span class="read-clause">${seg}</span>`;
+      }).join('');
+    }
+
+    function renderReadingReminderHud() {
+      const todayCnt = getTodayReadCount();
+      const goal = STATE.readingReminder.goal || 1;
+      const done = todayCnt >= goal;
+      const streak = getReadingStreak();
+
+      const dashSeal = document.getElementById('dash-read-status-seal');
+      if (dashSeal) {
+        dashSeal.textContent = done ? `今日已開卷 ${todayCnt}/${goal}` : `今日未完 ${todayCnt}/${goal}`;
+        dashSeal.classList.toggle('pulse-warn', !done);
+        dashSeal.style.borderColor = done ? '#10b981' : 'var(--accent)';
+        dashSeal.style.color = done ? '#10b981' : 'var(--accent)';
+        dashSeal.style.background = done ? 'rgba(16,185,129,0.12)' : 'var(--accent-soft)';
+      }
+      const tabSeal = document.getElementById('read-tab-status-seal');
+      if (tabSeal) tabSeal.textContent = done ? `今日已完 ${todayCnt}/${goal}` : `今日 ${todayCnt}/${goal}`;
+      const sub = document.getElementById('dash-read-sub');
+      if (sub) sub.innerHTML = `${STATE.readingReminder.enabled ? `每日 ${esc(STATE.readingReminder.time)} 催書提醒` : '提醒已暫停'}・連續開卷 <strong class="font-mono-hud">${streak}</strong> 日`;
+
+      const dot = document.getElementById('nav-read-dot');
+      if (dot) dot.classList.toggle('hidden', done);
+
+      const grid = document.getElementById('dash-read-7days');
+      if (grid) {
+        const days = ['日', '一', '二', '三', '四', '五', '六'];
+        const now = new Date();
+        let html = '';
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date(now.getTime() - i * 86400000);
+          const k = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          const ok = Number(STATE.readingHistoryDates[k] || 0) >= goal;
+          html += `<div class="py-1 rounded-lg border ${ok ? 'font-bold' : 'opacity-55'}" style="border-color:${ok ? 'var(--accent)' : 'var(--hairline)'}; background:${ok ? 'var(--accent-soft)' : 'transparent'}; color:${ok ? 'var(--accent)' : 'inherit'};">${days[d.getDay()]}${ok ? '．印' : ''}</div>`;
+        }
+        grid.innerHTML = html;
+      }
+    }
+
+    function playGuzhengChime() {
+      if (!STATE.readingReminder.sound) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const notes = [523.25, 587.33, 659.25, 783.99, 1046.5];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, ctx.currentTime + idx * 0.14);
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + idx * 0.14 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + idx * 0.14 + 0.9);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.14);
+          osc.stop(ctx.currentTime + idx * 0.14 + 0.95);
+        });
+      } catch {}
+    }
+
+    function triggerReadingReminder(isTest = false) {
+      const todayCnt = getTodayReadCount();
+      const goal = STATE.readingReminder.goal || 1;
+      playGuzhengChime();
+      dogReact('汪！該開卷做今日高難度閱測囉！');
+      document.getElementById('nudge-desc').textContent = isTest
+        ? '【測試預覽】已達約定開卷時刻！完成一篇頂標長文可獲 +25 墨幣與伴讀犬親密度。'
+        : `今日閱測進度 ${todayCnt}/${goal}，已達設定的 ${STATE.readingReminder.time} 催書時刻。花 8 分鐘保持頂標閱讀手感吧！`;
+      document.getElementById('nudge-modal').classList.add('open');
+
+      if ('Notification' in window && Notification.permission === 'granted') {
+        try {
+          new Notification('晴墨書齋 // 書齋催書令', {
+            body: `今日高難度閱測進度 ${todayCnt}/${goal}，伴讀犬正在緣側等你開卷！`
+          });
+        } catch {}
+      }
+    }
+
+    function checkReadingReminder() {
+      const rem = STATE.readingReminder;
+      if (!rem.enabled) return;
+      const todayKey = getTodayKey();
+      if (getTodayReadCount() >= (rem.goal || 1)) return;
+      if (rem.dismissedDate === todayKey) return;
+      if (rem.snoozeUntil && Date.now() < rem.snoozeUntil) return;
+      const [hh, mm] = (rem.time || '21:00').split(':').map(Number);
+      const now = new Date();
+      if (now.getHours() > hh || (now.getHours() === hh && now.getMinutes() >= mm)) {
+        rem.snoozeUntil = Date.now() + 30 * 60000;
+        saveState();
+        triggerReadingReminder(false);
+      }
+    }
+
+    function downloadReadingIcs() {
+      const [hh, mm] = (STATE.readingReminder.time || '21:00').split(':').map((x) => x.padStart(2, '0'));
+      const d = new Date();
+      const dtStart = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}T${hh}${mm}00`;
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Qingmo Study//GSAT Reading Reminder//ZH',
+        'BEGIN:VEVENT',
+        `UID:qingmo-reading-${Date.now()}@gsat`,
+        `DTSTART:${dtStart}`,
+        'DURATION:PT15M',
+        'RRULE:FREQ=DAILY',
+        'SUMMARY:晴墨書齋｜每日高難度學測閱測開卷',
+        'DESCRIPTION:每日一篇頂標長文閱測，保持學測 15 級分閱讀手感！',
+        'BEGIN:VALARM',
+        'TRIGGER:-PT0M',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:書齋催書令：該做今日閱測了！',
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'qingmo-daily-reading.ics';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast('已匯出 .ics，點開即可加入手機每日行事曆');
+    }
+
+    function renderReadingTab() {
+      renderReadingReminderHud();
+      const all = getAllPassages();
+      const filtered = all.filter((r) => {
+        if (activeReadingFilter === 'zh') return r.lang === 'zh';
+        if (activeReadingFilter === 'en') return r.lang === 'en';
+        if (activeReadingFilter === 'todo') return !STATE.readingRecords[r.id];
+        return true;
+      });
+      if (filtered.length && !filtered.some((x) => x.id === activeReadingId)) activeReadingId = filtered[0].id;
+
+      document.getElementById('reading-selector').innerHTML = filtered.length
+        ? filtered.map((r) => {
+            const rec = STATE.readingRecords[r.id];
+            const active = r.id === activeReadingId;
+            return `
+              <button data-pick-reading="${r.id}" class="shrink-0 w-44 text-left p-2.5 rounded-xl border transition-all cursor-pointer"
+                style="border-color:${active ? 'var(--accent)' : 'var(--hairline)'}; background:${active ? 'var(--accent-soft)' : 'var(--ink-faint)'};">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="seal-stamp">${esc(r.difficulty || '進階')}</span>
+                  <span class="font-mono-hud text-[10px] opacity-75">${rec ? `${rec.bestAcc}%・已完成` : `目標 ${formatClock(r.targetSec || 480)}`}</span>
+                </div>
+                <div class="text-[11px] font-bold mt-1.5 line-clamp-2 leading-snug">${esc(r.title)}</div>
+              </button>`;
+          }).join('')
+        : `<div class="text-xs opacity-65 py-2">此篩選下沒有篇目。</div>`;
+
+      const p = all.find((x) => x.id === activeReadingId) || all[0];
+      if (!p) return;
+      const ua = rAnsMap[p.id] || {}, graded = !!rGraded[p.id];
+      const rec = STATE.readingRecords[p.id];
+      const fsCls = readFontSize === 'sm' ? 'read-fs-sm' : (readFontSize === 'lg' ? 'read-fs-lg' : 'read-fs-md');
+
+      const bodyHtml = p.dual
+        ? `<div class="space-y-3 ${fsCls} ${readHighlightMode ? 'highlight-mode' : ''}">
+             <div class="hud-sub p-3.5 whitespace-pre-line">${wrapClauses(p.textA)}</div>
+             <div class="hud-sub p-3.5 whitespace-pre-line">${wrapClauses(p.textB)}</div>
+           </div>`
+        : `<div class="hud-sub p-3.5 whitespace-pre-line ${fsCls} ${readHighlightMode ? 'highlight-mode' : ''}">${wrapClauses(p.textA)}</div>`;
+
+      let scoreBanner = '';
+      if (graded) {
+        const correctCnt = p.questions.filter((q, qi) => ua[qi] === q.ans).length;
+        const acc = Math.round((correctCnt / p.questions.length) * 100);
+        const totalUnits = p.lang === 'en'
+          ? `${p.textA} ${p.textB || ''}`.trim().split(/\s+/).length
+          : `${p.textA}${p.textB || ''}`.replace(/\s+/g, '').length;
+        const speed = Math.round(totalUnits / Math.max(0.25, readStopwatchSec / 60));
+        scoreBanner = `
+          <div class="hud-sub p-3 flex items-center justify-between text-xs" style="border-color: var(--accent); background: var(--accent-soft);">
+            <div>
+              <div class="font-serif-tc font-bold text-sm">作答結算：${correctCnt}/${p.questions.length} 題（${acc}%）</div>
+              <div class="font-mono-hud text-[11px] opacity-80 mt-0.5">耗時 ${formatClock(readStopwatchSec)} · 閱讀速度 ${speed} ${p.lang === 'en' ? 'WPM' : '字/分'}</div>
+            </div>
+            <span class="seal-stamp">${acc >= 75 ? '頂標水準' : '建議複盤'}</span>
+          </div>`;
       }
 
-      STATE.essays.unshift({ id: 'es_' + Date.now(), mode, title, date: new Date().toISOString().slice(0, 10), score: scoreStr, content: text || '（手寫稿照片批改）', feedback: '已完成五維度批改', imgId: photo?.imgId || null });
-      pendingPhotos.essay = null; renderPendingPhotoPreview('essay');
-      gainDogExp(20, 12); renderEssayHistory();
-      showToast('批改完成並存入作品庫！+20 犬經驗');
-    }
-
-    function renderWritingExtras() {
-      document.getElementById('aplus-comparisons').innerHTML = APLUS_COMPARISONS.map((c) => `
-        <div class="hud-sub p-3 space-y-2 text-xs leading-relaxed">
-          <span class="seal-stamp">${esc(c.tag)}</span>
-          <div class="opacity-70"><strong class="line-through">B 級：</strong>${esc(c.bText)}</div>
-          <div class="p-2.5 rounded-xl border" style="border-color:var(--accent);background:var(--accent-soft);"><strong>A+ 改寫：</strong>${esc(c.aText)}</div>
-          <div class="text-[11px] opacity-80">要訣：${esc(c.why)}</div>
-        </div>`).join('');
-      renderEssayHistory();
-    }
-
-    function renderEssayHistory() {
-      document.getElementById('essay-hist-count').textContent = `共 ${STATE.essays.length} 篇`;
-      document.getElementById('essay-history-list').innerHTML = STATE.essays.map((e) => `
-        <div class="hud-sub p-3 space-y-1.5 text-xs">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5 min-w-0"><span class="seal-stamp shrink-0">${esc(e.mode)}</span><strong class="truncate">${esc(e.title)}</strong></div>
-            <button data-es-del="${e.id}" class="text-[11px] opacity-55">刪</button>
+      document.getElementById('reading-stage').innerHTML = `
+        <div class="space-y-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-1.5">
+              <span class="seal-stamp">${esc(p.tag)}</span>
+              <span class="seal-stamp">${esc(p.difficulty || '進階')}</span>
+            </div>
+            <div class="font-mono-hud text-[11px] opacity-85">
+              計時 <strong id="read-stopwatch-val">${formatClock(readStopwatchSec)}</strong> / 目標 ${formatClock(p.targetSec || 480)}
+            </div>
           </div>
-          <div class="font-mono-hud text-[10px] opacity-65">${esc(e.date)} · ${esc(e.score)}</div>
-          <div class="line-clamp-3 opacity-85">${esc(e.content)}</div>
-          ${e.imgId ? `<img data-photo-id="${esc(e.imgId)}" class="hidden w-full max-h-44 object-cover rounded-xl border cursor-zoom-in mt-1" style="border-color:var(--hairline);" alt="手稿照片" />` : ''}
-        </div>`).join('');
-      hydratePhotoThumbs();
+          <h3 class="font-serif-tc text-base font-bold leading-snug">${esc(p.title)}</h3>
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button id="btn-toggle-hl" class="hud-pill !min-h-[28px] !py-0.5 !px-2.5 !text-[11px] ${readHighlightMode ? 'active' : ''}">
+              ${readHighlightMode ? '畫線標記：開啟（點句子）' : '畫線標記模式'}
+            </button>
+            <div class="flex items-center gap-1">
+              ${['sm', 'md', 'lg'].map((sz, i) => `<button data-read-fs="${sz}" class="hud-pill !min-h-[26px] !py-0 !px-2 !text-[10.5px] ${readFontSize === sz ? 'active' : ''}">${['小', '中', '大'][i]}</button>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        ${bodyHtml}
+
+        ${graded && p.glosses?.length ? `
+          <div class="hud-sub p-3 space-y-1 text-xs">
+            <div class="font-serif-tc font-bold">關鍵字詞與實虛詞精解</div>
+            ${p.glosses.map((g) => `<div class="opacity-85">・${esc(g)}</div>`).join('')}
+          </div>` : ''}
+
+        ${scoreBanner}
+
+        <div class="space-y-3">${p.questions.map((q, qi) => {
+          const isWrong = graded && ua[qi] !== q.ans;
+          return `
+            <div class="hud-sub p-3 space-y-2 text-xs">
+              <div class="font-semibold leading-relaxed">${esc(q.q)}</div>
+              <div class="space-y-1.5">${q.opts.map((opt, oi) => `
+                <button data-r-ans="${p.id}:${qi}:${oi}" class="w-full text-left p-2.5 rounded-xl border leading-relaxed"
+                  style="${graded && oi === q.ans
+                    ? 'border-color:#10b981;background:rgba(16,185,129,0.14);font-weight:600;'
+                    : (graded && ua[qi] === oi && oi !== q.ans
+                      ? 'border-color:var(--accent);background:var(--accent-soft);text-decoration:line-through;'
+                      : (ua[qi] === oi ? 'border-color:var(--accent);background:var(--accent-soft);' : 'border-color:var(--hairline);'))}">
+                  (${String.fromCharCode(65 + oi)}) ${esc(opt)}
+                </button>`).join('')}</div>
+              ${graded ? `
+                <div class="pt-2 border-t space-y-1.5 leading-relaxed" style="border-color:var(--hairline);">
+                  <div><strong>【正解剖析】</strong>${esc(q.exp)}</div>
+                  ${q.traps ? `<div class="opacity-85"><strong>【陷阱排雷】</strong>${esc(q.traps)}</div>` : ''}
+                  ${isWrong ? `<div class="pt-1 flex justify-end"><button data-read-to-err="${p.id}:${qi}" class="hud-btn-accent !min-h-[28px] !py-0.5 !px-2.5 !text-[11px]">收入錯題本</button></div>` : ''}
+                </div>` : ''}
+            </div>`;
+        }).join('')}</div>
+
+        <button id="btn-grade-reading" class="hud-btn-accent w-full text-xs">${graded ? '重新作答本篇' : '交卷對答案並記錄成績'}</button>`;
+
+      if (!graded) startReadingTimer(false);
     }
 
-    // Tab 6: All-Subject AI (WITH PHOTO + TRANSFER TO ERRORS/NOTES)
-    let aiSubject = '物理', aiMode = '觀念拆解', lastAiAnswer = '', lastAiImgId = null;
-    function renderAiTab() {
-      document.getElementById('ai-subject-pills').innerHTML = AI_SUBJECTS.map((s) => `<button data-ai-subj="${s}" class="hud-pill !min-h-[32px] !py-1 !px-2.5 !text-xs shrink-0 ${s === aiSubject ? 'active' : ''}">${s}</button>`).join('');
-      document.getElementById('ai-engine-badge').textContent = STATE.geminiKey ? 'Gemini 已連線' : '離線書僮';
-    }
-
-    async function runFullSubjectAi() {
-      const qText = document.getElementById('ai-question-input').value.trim();
-      const photo = pendingPhotos.ai;
-      if (!qText && !photo) { showToast('請輸入題目或拍題上傳'); return; }
-      const card = document.getElementById('ai-response-card'), body = document.getElementById('ai-response-body');
-      document.getElementById('ai-resp-subj').textContent = aiSubject;
-      document.getElementById('ai-resp-mode').textContent = aiMode;
-      card.classList.remove('hidden');
-      lastAiImgId = photo?.imgId || null;
-
+    async function generateAiPassage() {
+      const lang = document.getElementById('gen-p-lang').value;
+      const topic = document.getElementById('gen-p-topic').value.trim() || (lang === 'zh' ? '宋代書院與現代教育' : 'Deep-Sea Ecosystems and Carbon Sequestration');
+      const statusEl = document.getElementById('gen-p-status');
       if (!STATE.geminiKey) {
-        lastAiAnswer = `【${aiSubject}・${aiMode}】\n1. 先拆解題幹條件與單位，標註隱藏限制。\n2. 套用核心定理並驗證極端值與量綱。\n3. 建議於「畫室」填入 Gemini API Key，即可啟用拍題圖片辨識與逐題詳解。`;
-        body.textContent = lastAiAnswer;
-        showToast('離線解析完成');
+        statusEl.textContent = '請先於右上角「畫室」填入 Gemini API Key 即可生成全新長文。';
         return;
       }
-
-      body.textContent = `正在以「${aiSubject}・${aiMode}」深度解析中…`;
+      statusEl.textContent = '正在生成學測魔王級長文與四題逐項解析，請稍候…';
       try {
-        const parts = [{ text: `你是台灣高中學測全科名師，請用繁體中文針對「${aiSubject}」以「${aiMode}」模式解答：\n${qText || '請解析附圖題目'}` }];
-        if (photo) parts.push({ inlineData: { mimeType: 'image/jpeg', data: photo.dataUrl.split(',')[1] } });
+        const prompt = lang === 'zh'
+          ? `請以台灣學測國文 15 級分魔王難度，圍繞主題「${topic}」撰寫一篇約 700 字的深度思辨長文，並出 4 題四選一高難度閱讀測驗（含正解索引 0~3、正解剖析 exp、錯項陷阱分析 traps、3 個關鍵詞釋義 glosses）。請嚴格只回傳純 JSON：{"title":"標題","tag":"國文・AI 擴充長文","difficulty":"魔王","textA":"內文","glosses":["詞:義"],"questions":[{"q":"1. 題目","opts":["A","B","C","D"],"ans":0,"exp":"正解說明","traps":"錯項陷阱"}]}`
+          : `Write a challenging GSAT-level academic English reading passage (~500 words, 4 dense paragraphs) about "${topic}" with 4 tough multiple-choice questions (vocabulary-in-context, tone, inference, detail). Return STRICT JSON only: {"title":"Title","tag":"英文・AI 擴充長文","difficulty":"魔王","textA":"Full passage","glosses":["word (pos) 中文"],"questions":[{"q":"1. Question","opts":["A","B","C","D"],"ans":0,"exp":"繁體中文正解剖析","traps":"繁體中文錯項陷阱"}]}`;
         const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(STATE.geminiKey)}`, {
-          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts }] })
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }] })
         });
         const data = await r.json();
-        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (!reply) throw new Error('API 無回應');
-        lastAiAnswer = reply; body.textContent = reply;
-        gainDogExp(10, 6); showToast('全科 AI 解析完成（+10 犬經驗）');
+        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+        const jsonMatch = raw.match(/\{[\s\S]*\}/);
+        if (!jsonMatch) throw new Error('JSON 解析失敗');
+        const obj = JSON.parse(jsonMatch[0]);
+        const newP = { id: 'rc_' + Date.now(), lang, difficulty: obj.difficulty || '魔王', targetSec: 480, tag: obj.tag || 'AI 擴充長文', title: obj.title || topic, dual: false, textA: obj.textA || '', glosses: obj.glosses || [], questions: obj.questions || [] };
+        STATE.customPassages.unshift(newP);
+        saveState();
+        activeReadingId = newP.id;
+        readStopwatchSec = 0;
+        renderReadingTab();
+        document.getElementById('ai-passage-modal').classList.remove('open');
+        statusEl.textContent = '';
+        showToast('已生成全新魔王級長文題組！');
       } catch {
-        lastAiAnswer = 'API 連線失敗，請檢查畫室中的 Gemini Key。';
-        body.textContent = lastAiAnswer;
+        statusEl.textContent = '生成失敗，請確認 API Key 或稍後再試。';
       }
     }
 
@@ -2799,6 +3449,61 @@
       document.getElementById('btn-edit-date').addEventListener('click', () => { document.getElementById('date-modal-input').value = STATE.gsatDate; document.getElementById('date-modal').classList.add('open'); });
       document.getElementById('btn-confirm-date').addEventListener('click', () => { const v = document.getElementById('date-modal-input').value; if (v) { STATE.gsatDate = v; saveState(); renderDashboard(); } document.getElementById('date-modal').classList.remove('open'); });
 
+      // Reading Reminder & AI Passage Modals
+      const openReminderModal = () => {
+        document.getElementById('rem-enabled').checked = !!STATE.readingReminder.enabled;
+        document.getElementById('rem-time').value = STATE.readingReminder.time || '21:00';
+        document.getElementById('rem-goal').value = String(STATE.readingReminder.goal || 1);
+        document.getElementById('rem-sound').checked = !!STATE.readingReminder.sound;
+        document.getElementById('reminder-settings-modal').classList.add('open');
+      };
+      const jumpToReading = () => {
+        document.getElementById('nudge-modal').classList.remove('open');
+        document.querySelector('[data-tab="vocabread"]').click();
+        document.querySelector('[data-vrsub="reading"]').click();
+      };
+      document.getElementById('btn-dash-remind-cfg').addEventListener('click', openReminderModal);
+      document.getElementById('btn-open-reminder-modal').addEventListener('click', openReminderModal);
+      document.getElementById('btn-dash-go-read').addEventListener('click', jumpToReading);
+      document.getElementById('btn-nudge-go').addEventListener('click', jumpToReading);
+      document.getElementById('btn-nudge-snooze').addEventListener('click', () => {
+        STATE.readingReminder.snoozeUntil = Date.now() + 30 * 60000; saveState();
+        document.getElementById('nudge-modal').classList.remove('open');
+        showToast('已延後 30 分鐘後再次提醒');
+      });
+      document.getElementById('btn-nudge-dismiss').addEventListener('click', () => {
+        STATE.readingReminder.dismissedDate = getTodayKey(); saveState();
+        document.getElementById('nudge-modal').classList.remove('open');
+      });
+      document.getElementById('btn-save-reminder').addEventListener('click', () => {
+        STATE.readingReminder.enabled = document.getElementById('rem-enabled').checked;
+        STATE.readingReminder.time = document.getElementById('rem-time').value || '21:00';
+        STATE.readingReminder.goal = Number(document.getElementById('rem-goal').value) || 1;
+        STATE.readingReminder.sound = document.getElementById('rem-sound').checked;
+        STATE.readingReminder.dismissedDate = '';
+        STATE.readingReminder.snoozeUntil = 0;
+        saveState(); renderReadingReminderHud();
+        document.getElementById('reminder-settings-modal').classList.remove('open');
+        showToast(`已儲存：每日 ${STATE.readingReminder.time} 提醒`);
+      });
+      document.getElementById('btn-req-notif').addEventListener('click', async () => {
+        if (!('Notification' in window)) { showToast('此瀏覽器不支援系統通知，請使用 .ics 行事曆'); return; }
+        const res = await Notification.requestPermission();
+        showToast(res === 'granted' ? '已開啟系統通知權限！' : '未授權通知，建議匯入 .ics 行事曆');
+      });
+      document.getElementById('btn-test-reminder').addEventListener('click', () => {
+        document.getElementById('reminder-settings-modal').classList.remove('open');
+        triggerReadingReminder(true);
+      });
+      document.getElementById('btn-export-ics').addEventListener('click', downloadReadingIcs);
+      document.getElementById('btn-open-ai-passage').addEventListener('click', () => document.getElementById('ai-passage-modal').classList.add('open'));
+      document.getElementById('btn-run-gen-passage').addEventListener('click', generateAiPassage);
+      document.querySelectorAll('.rfilter-btn').forEach((b) => b.addEventListener('click', () => {
+        activeReadingFilter = b.dataset.rfilter;
+        document.querySelectorAll('.rfilter-btn').forEach((x) => x.classList.toggle('active', x === b));
+        renderReadingTab();
+      }));
+
       // Lightbox Close
       document.getElementById('btn-close-lightbox').addEventListener('click', () => { document.getElementById('lightbox-modal').classList.add('hidden'); document.getElementById('lightbox-modal').classList.remove('flex'); });
 
@@ -2875,50 +3580,50 @@
         STATE.essays.unshift({ id: 'es_' + Date.now(), mode: document.getElementById('grader-mode').value, title: document.getElementById('essay-prompt-input').value.trim() || '草稿習作', date: new Date().toISOString().slice(0, 10), score: '草稿', content: text || '（手寫稿存檔）', feedback: '', imgId: pendingPhotos.essay?.imgId || null });
         pendingPhotos.essay = null; renderPendingPhotoPreview('essay'); saveState(); renderEssayHistory(); showToast('已存入作品庫');
       });
+        const pr = e.target.closest('[data-pick-reading]');
+        if (pr) { activeReadingId = pr.dataset.pickReading; readStopwatchSec = 0; renderReadingTab(); return; }
+        if (e.target.id === 'btn-toggle-hl') { readHighlightMode = !readHighlightMode; renderReadingTab(); return; }
+        const rfs = e.target.closest('[data-read-fs]');
+        if (rfs) { readFontSize = rfs.dataset.readFs; renderReadingTab(); return; }
+        const rc = e.target.closest('.read-clause');
+        if (rc && readHighlightMode) { rc.classList.toggle('hl-on'); return; }
 
-      document.querySelectorAll('.ai-mode-btn').forEach((b) => b.addEventListener('click', () => { aiMode = b.dataset.aiMode; document.querySelectorAll('.ai-mode-btn').forEach((x) => x.classList.toggle('active', x === b)); }));
-      document.getElementById('btn-ask-ai').addEventListener('click', runFullSubjectAi);
-      document.getElementById('btn-ai-to-error').addEventListener('click', () => {
-        if (!lastAiAnswer) return;
-        STATE.errors.unshift({ id: 'e_' + Date.now(), subject: aiSubject.replace(/[AB]$/, ''), tag: '觀念混淆', title: (document.getElementById('ai-question-input').value.trim() || `${aiSubject} 拍題`).slice(0, 40), analysis: lastAiAnswer.slice(0, 240), count: 1, reviewed: false, imgId: lastAiImgId });
-        saveState(); renderErrorsTab(); showToast('已收入錯題本（含附圖）');
-      });
-      document.getElementById('btn-ai-to-note').addEventListener('click', () => {
-        if (!lastAiAnswer) return;
-        STATE.notes.unshift({ id: 'n_' + Date.now(), subject: aiSubject.replace(/[AB]$/, ''), chapter: `${aiSubject}・AI 詳解`, title: `${aiSubject}・${aiMode}`, core: lastAiAnswer, diff: '', trap: '', imgId: lastAiImgId });
-        saveState(); renderNotesTab(); showToast('已存入筆記庫（含附圖）');
-      });
-
-      document.getElementById('quickref-tab').addEventListener('click', () => {
-        document.getElementById('quickref-list').innerHTML = QUICKREF_BANK.map((x) => `<button data-qr-text="${esc(x.text)}" class="hud-sub w-full text-left p-2.5 space-y-1 text-xs"><div class="flex justify-between"><strong>${esc(x.title)}</strong><span class="text-[10px]" style="color:var(--accent);">點擊插入</span></div><div class="font-medium">${esc(x.text)}</div><div class="text-[10.5px] opacity-70">${esc(x.note)}</div></button>`).join('');
-        const d = document.getElementById('quickref-drawer'); d.classList.remove('hidden'); d.classList.add('flex');
-      });
-      document.getElementById('btn-close-quickref').addEventListener('click', () => document.getElementById('quickref-drawer').classList.add('hidden'));
-
-      // Global Delegated Clicks
-      document.addEventListener('click', (e) => {
-        const lb = e.target.closest('[data-lightbox-src]'); if (lb) { openLightbox(lb.dataset.lightboxSrc); return; }
-        const cp = e.target.closest('[data-clear-photo]'); if (cp) { pendingPhotos[cp.dataset.clearPhoto] = null; renderPendingPhotoPreview(cp.dataset.clearPhoto); return; }
-        const mb = e.target.closest('.mask-blur'); if (mb) { mb.classList.toggle('revealed'); return; }
-        const closeId = e.target.closest('[data-close]')?.dataset.close; if (closeId) { document.getElementById(closeId)?.classList.remove('open'); return; }
-
-        const bp = e.target.closest('[data-pick-breed]');
-        if (bp) { STATE.dog.breedIdx = Number(bp.dataset.pickBreed); saveState(); renderDogMiniHud(); renderSanctuary(); dogReact(`汪！我是${BREEDS[STATE.dog.breedIdx].name}！`); return; }
-
-        const sb = e.target.closest('[data-shop-buy]');
-        if (sb) {
-          const item = SHOP_ITEMS.find((i) => i.id === sb.dataset.shopBuy); if (!item) return;
-          if (item.type === 'food') {
-            if (STATE.coins < item.cost) { showToast('墨幣不足'); return; }
-            STATE.coins -= item.cost; STATE.dog.hunger = Math.min(100, STATE.dog.hunger + 22); STATE.dog.mood = Math.min(100, STATE.dog.mood + 15); gainDogExp(12, 0); dogReact(`好喜歡${item.name}！`);
+        const ra = e.target.closest('[data-r-ans]'); if (ra) { const [pid, qi, oi] = ra.dataset.rAns.split(':'); if (rGraded[pid]) return; if (!rAnsMap[pid]) rAnsMap[pid] = {}; rAnsMap[pid][Number(qi)] = Number(oi); renderReadingTab(); return; }
+        if (e.target.id === 'btn-grade-reading') {
+          const p = getAllPassages().find((x) => x.id === activeReadingId); if (!p) return;
+          if (!rGraded[p.id]) {
+            rGraded[p.id] = true; stopReadingTimer();
+            const ua = rAnsMap[p.id] || {};
+            const correctCnt = p.questions.filter((q, qi) => ua[qi] === q.ans).length;
+            const acc = Math.round((correctCnt / p.questions.length) * 100);
+            const prev = STATE.readingRecords[p.id];
+            STATE.readingRecords[p.id] = { bestAcc: Math.max(prev?.bestAcc || 0, acc), lastSec: readStopwatchSec };
+            const tk = getTodayKey();
+            STATE.readingHistoryDates[tk] = (STATE.readingHistoryDates[tk] || 0) + 1;
+            gainDogExp(25, 25);
+            dogReact(`完成一篇高難度閱測！答對 ${correctCnt}/${p.questions.length} 題！`);
+            showToast(`閱測完成！+25 犬經驗、+25 墨幣`);
           } else {
-            if (!STATE.dog.ownedProps.includes(item.id)) {
-              if (STATE.coins < item.cost) { showToast('墨幣不足'); return; }
-              STATE.coins -= item.cost; STATE.dog.ownedProps.push(item.id);
-            }
-            const idx = STATE.dog.placedProps.indexOf(item.id);
-            if (idx >= 0) STATE.dog.placedProps.splice(idx, 1); else STATE.dog.placedProps.push(item.id);
-            saveState(); renderSanctuary(); renderDashboard(); showToast(`已更新緣側擺件：${item.name}`);
+            rGraded[p.id] = false; rAnsMap[p.id] = {}; readStopwatchSec = 0;
+          }
+          renderReadingTab(); return;
+        }
+        const rte = e.target.closest('[data-read-to-err]');
+        if (rte) {
+          const [pid, qiStr] = rte.dataset.readToErr.split(':');
+          const p = getAllPassages().find((x) => x.id === pid);
+          const q = p?.questions[Number(qiStr)];
+          if (p && q) {
+            STATE.errors.unshift({
+              id: 'e_' + Date.now(),
+              subject: p.lang === 'en' ? '英文' : '國文',
+              tag: '閱讀推論',
+              title: `【閱測】${p.title}：${q.q.slice(0, 28)}…`,
+              analysis: `正解 (${String.fromCharCode(65 + q.ans)})。${q.exp} ${q.traps || ''}`,
+              count: 1, reviewed: false, imgId: null
+            });
+            saveState(); renderErrorsTab();
+            showToast('已將此閱測錯題收入錯題本！');
           }
           return;
         }
@@ -2996,6 +3701,7 @@
       renderAiTab();
       applyTheme(STATE.theme || 'wave', false);
       preloadAllAssets();
+      setInterval(checkReadingReminder, 15000);
       mainLoop();
     };
   </script>
