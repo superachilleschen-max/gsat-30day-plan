@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-theme="wave" data-sky="afternoon" data-perf="speed">
+<html lang="zh-Hant" data-scene="bridge" data-sky="afternoon" data-fx="ultra">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#f4f0e6" />
+  <meta name="theme-color" content="#0e1420" />
   <title>晴墨書齋 // 學測高規格水墨伴讀戰情</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11,65 +11,64 @@
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
   <style>
     /* =========================================================================
-       1. DESIGN TOKENS — LIGHTWEIGHT INK-GLASS & 4 TIME-OF-DAY PRESETS
+       1. DESIGN TOKENS — LIGHTWEIGHT INK-GLASS & 3 SCENES × 4 TIME-OF-DAY
        ========================================================================= */
-    :root, [data-theme="wave"] {
-      --bg-base: #f4f0e6;
+    :root, [data-scene="veranda"] {
+      --bg-base: #f3efe5;
       --ink: #1c1917;
       --ink-muted: #57534e;
-      --ink-faint: rgba(28, 25, 23, 0.055);
+      --ink-faint: rgba(28, 25, 23, 0.06);
       --hairline: rgba(28, 25, 23, 0.13);
-      --specular: rgba(255, 255, 255, 0.65);
+      --specular: rgba(255, 255, 255, 0.72);
       --accent: #b8332a;
-      --accent-soft: rgba(184, 51, 42, 0.12);
-      --gold: #a67c37;
-      /* Crisp translucent card surface WITHOUT expensive backdrop-filter */
-      --card-bg: linear-gradient(165deg, rgba(255, 253, 249, 0.90) 0%, rgba(252, 249, 242, 0.82) 100%);
-      --card-border: rgba(255, 255, 255, 0.55);
-      --glass-fixed: rgba(249, 246, 239, 0.80);
+      --accent-soft: rgba(184, 51, 42, 0.13);
+      --gold: #b58636;
+      --card-bg: linear-gradient(165deg, rgba(255, 253, 249, 0.88) 0%, rgba(250, 246, 238, 0.80) 100%);
+      --card-border: rgba(255, 255, 255, 0.62);
+      --glass-fixed: rgba(249, 245, 237, 0.82);
       --modal-surface: rgba(253, 251, 247, 0.96);
-      --shadow-card: 0 6px 20px rgba(28, 25, 23, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      --shadow-card: 0 6px 20px rgba(28, 25, 23, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.75);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
-    [data-theme="coast"] {
-      --bg-base: #e8f1fa;
+    [data-scene="crossing"] {
+      --bg-base: #e7f0fa;
       --ink: #132236;
-      --ink-muted: #475d78;
-      --ink-faint: rgba(19, 34, 54, 0.055);
-      --hairline: rgba(19, 34, 54, 0.13);
-      --specular: rgba(255, 255, 255, 0.72);
+      --ink-muted: #465d78;
+      --ink-faint: rgba(19, 34, 54, 0.06);
+      --hairline: rgba(19, 34, 54, 0.14);
+      --specular: rgba(255, 255, 255, 0.76);
       --accent: #1d5fd6;
-      --accent-soft: rgba(29, 95, 214, 0.12);
+      --accent-soft: rgba(29, 95, 214, 0.13);
       --gold: #0e7490;
-      --card-bg: linear-gradient(165deg, rgba(250, 253, 255, 0.90) 0%, rgba(241, 248, 255, 0.82) 100%);
-      --card-border: rgba(255, 255, 255, 0.62);
-      --glass-fixed: rgba(244, 249, 254, 0.82);
+      --card-bg: linear-gradient(165deg, rgba(250, 253, 255, 0.88) 0%, rgba(240, 248, 255, 0.80) 100%);
+      --card-border: rgba(255, 255, 255, 0.68);
+      --glass-fixed: rgba(243, 249, 255, 0.84);
       --modal-surface: rgba(249, 252, 255, 0.96);
-      --shadow-card: 0 6px 20px rgba(15, 35, 65, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.75);
+      --shadow-card: 0 6px 20px rgba(15, 35, 65, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.78);
     }
-    [data-theme="bridge"] {
-      --bg-base: #0d121c;
+    [data-scene="bridge"] {
+      --bg-base: #0e1420;
       --ink: #f4efe6;
-      --ink-muted: #b6afa2;
-      --ink-faint: rgba(244, 239, 230, 0.075);
+      --ink-muted: #b7b0a2;
+      --ink-faint: rgba(244, 239, 230, 0.08);
       --hairline: rgba(244, 239, 230, 0.16);
-      --specular: rgba(255, 255, 255, 0.14);
+      --specular: rgba(255, 255, 255, 0.16);
       --accent: #e5ad5c;
-      --accent-soft: rgba(229, 173, 92, 0.16);
-      --gold: #eab364;
-      --card-bg: linear-gradient(165deg, rgba(22, 29, 44, 0.86) 0%, rgba(15, 20, 32, 0.80) 100%);
-      --card-border: rgba(255, 255, 255, 0.13);
-      --glass-fixed: rgba(14, 19, 30, 0.84);
+      --accent-soft: rgba(229, 173, 92, 0.17);
+      --gold: #f0be6e;
+      --card-bg: linear-gradient(165deg, rgba(22, 30, 46, 0.84) 0%, rgba(15, 20, 32, 0.78) 100%);
+      --card-border: rgba(240, 190, 110, 0.22);
+      --glass-fixed: rgba(14, 20, 32, 0.84);
       --modal-surface: rgba(18, 24, 38, 0.97);
-      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      --shadow-card: 0 8px 24px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.13);
     }
 
-    /* 4 Time-of-day atmospheric tints & beam angles */
-    [data-sky="dawn"] { --sky-tint: linear-gradient(155deg, rgba(168,213,229,0.24) 0%, rgba(255,244,224,0.08) 55%, transparent 100%); --beam-deg: 18deg; }
-    [data-sky="afternoon"] { --sky-tint: linear-gradient(145deg, rgba(255,214,138,0.22) 0%, rgba(255,245,220,0.05) 60%, transparent 100%); --beam-deg: 28deg; }
-    [data-sky="dusk"] { --sky-tint: linear-gradient(160deg, rgba(217,95,73,0.26) 0%, rgba(234,179,100,0.14) 55%, rgba(25,20,38,0.10) 100%); --beam-deg: 40deg; }
-    [data-sky="night"] { --sky-tint: linear-gradient(180deg, rgba(12,18,36,0.34) 0%, rgba(22,30,52,0.16) 65%, rgba(10,14,24,0.26) 100%); --beam-deg: -16deg; }
+    /* 4 Time-of-Day Atmospheric Overlays */
+    [data-sky="dawn"] { --sky-tint: linear-gradient(155deg, rgba(168,216,234,0.28) 0%, rgba(255,244,224,0.08) 55%, transparent 100%); }
+    [data-sky="afternoon"] { --sky-tint: linear-gradient(145deg, rgba(255,212,130,0.24) 0%, rgba(255,245,220,0.05) 60%, transparent 100%); }
+    [data-sky="dusk"] { --sky-tint: linear-gradient(160deg, rgba(217,92,70,0.28) 0%, rgba(234,179,100,0.16) 55%, rgba(24,18,38,0.14) 100%); }
+    [data-sky="night"] { --sky-tint: linear-gradient(180deg, rgba(10,16,34,0.38) 0%, rgba(20,28,50,0.18) 65%, rgba(8,12,22,0.30) 100%); }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     button, input, select, textarea, label, [role="button"] { touch-action: manipulation; }
@@ -83,92 +82,99 @@
       font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", sans-serif;
       -webkit-font-smoothing: antialiased;
     }
-
     .font-serif-tc { font-family: "Noto Serif TC", "Songti TC", serif; }
     .font-mono-hud { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
 
     /* =========================================================================
-       2. BACKGROUND LAYERS (NO SVG feTurbulence! PURE LIGHTWEIGHT CSS)
+       2. BACKGROUND & UNIFIED FX CANVAS (NO SVG feTurbulence!)
        ========================================================================= */
-    #scroll-bg {
+    #scene-bg {
       position: fixed; inset: 0; z-index: 0;
       background-size: cover; background-position: center bottom; background-repeat: no-repeat;
-      pointer-events: none;
-      transition: background-image 0.35s ease;
+      pointer-events: none; transition: background-image 0.35s ease;
     }
-    /* Lightweight radial-gradient rice-paper sheen replacing SVG feTurbulence */
-    #paper-sheen {
+    #sky-overlay {
       position: fixed; inset: 0; z-index: 1; pointer-events: none;
       background:
-        radial-gradient(circle at 18% 12%, rgba(255,255,255,0.28) 0%, transparent 48%),
-        radial-gradient(circle at 82% 88%, rgba(28,25,23,0.06) 0%, transparent 52%),
+        radial-gradient(circle at 18% 10%, rgba(255,255,255,0.22) 0%, transparent 46%),
+        radial-gradient(circle at 84% 90%, rgba(20,18,16,0.08) 0%, transparent 50%),
         var(--sky-tint);
-      transition: background 0.45s ease;
     }
-    #sprite-layer {
-      position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden;
+    #unified-canvas {
+      position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 2; pointer-events: none;
     }
-    /* Unified single canvas for ambient particles + brush trail + click ripples */
-    #unified-fx-canvas {
+    #fg-fx-canvas {
       position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 38; pointer-events: none;
     }
 
     /* =========================================================================
-       3. APP SHELL: FIXED TOP HUD + SMOOTH NATIVE SCROLL + FIXED BOTTOM DOCK
+       3. HANGING GOLDEN WIND CHIME (浮光鎏金御守風鈴)
+       ========================================================================= */
+    #wind-chime-btn {
+      position: fixed; top: calc(46px + var(--safe-top)); right: 10px; z-index: 34;
+      width: 44px; height: 92px; padding: 0; border: none; background: transparent;
+      cursor: pointer; transform-origin: 50% 0%;
+      animation: chimeSway 4.6s ease-in-out infinite;
+    }
+    #wind-chime-btn.ringing {
+      animation: chimeRing 0.9s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+    @keyframes chimeSway {
+      0%, 100% { transform: rotate(-3.2deg); }
+      50% { transform: rotate(3.8deg); }
+    }
+    @keyframes chimeRing {
+      0% { transform: rotate(0deg); }
+      20% { transform: rotate(15deg); }
+      45% { transform: rotate(-12deg); }
+      70% { transform: rotate(7deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* =========================================================================
+       4. APP SHELL & HIGH-FPS TRANSLUCENT CARDS (NO SCROLLING BACKDROP-FILTER)
        ========================================================================= */
     #app-shell {
       position: relative; z-index: 10;
       display: flex; flex-direction: column;
       height: 100dvh; width: 100%;
     }
-
-    /* Backdrop-filter ONLY on fixed top header, fixed bottom dock & modal backdrops */
     #top-header {
       flex-shrink: 0; z-index: 30;
-      padding: calc(0.42rem + var(--safe-top)) 0.75rem 0.42rem;
+      padding: calc(0.4rem + var(--safe-top)) 0.72rem 0.4rem;
       background: var(--glass-fixed);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--hairline);
     }
-
     #main-scroll {
       flex: 1 1 auto;
-      overflow-y: auto;
-      overflow-x: hidden;
+      overflow-y: auto; overflow-x: hidden;
       -webkit-overflow-scrolling: touch;
       overscroll-behavior-y: contain;
-      padding: 0.7rem 0.8rem calc(88px + var(--safe-bottom));
+      padding: 0.65rem 0.75rem calc(86px + var(--safe-bottom));
     }
-    #main-inner {
-      max-width: 480px;
-      margin: 0 auto;
-    }
+    #main-inner { max-width: 480px; margin: 0 auto; }
 
-    /* Fast 180ms GPU ink-wash tab reveal */
-    .tab-pane {
-      animation: tabFadeIn 180ms cubic-bezier(0.22, 1, 0.36, 1);
-    }
+    .tab-pane { animation: tabFade 180ms cubic-bezier(0.22, 1, 0.36, 1); }
     .tab-pane.hidden { display: none !important; }
-    @keyframes tabFadeIn {
-      from { opacity: 0; transform: translate3d(0, 6px, 0) scale(0.992); }
-      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    @keyframes tabFade {
+      from { opacity: 0; transform: translate3d(0, 6px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
     #bottom-dock-wrap {
       position: fixed; left: 0; right: 0; bottom: calc(8px + var(--safe-bottom));
-      z-index: 35; padding: 0 0.6rem; pointer-events: none;
+      z-index: 35; padding: 0 0.55rem; pointer-events: none;
     }
     #bottom-dock {
-      pointer-events: auto;
-      max-width: 468px; margin: 0 auto;
+      pointer-events: auto; max-width: 468px; margin: 0 auto;
       display: grid; grid-template-columns: repeat(6, 1fr);
       padding: 4px; border-radius: 18px;
       background: var(--glass-fixed);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--hairline);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14), inset 0 1px 0 var(--specular);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.16), inset 0 1px 0 var(--specular);
     }
     .dock-btn {
       position: relative;
@@ -176,19 +182,11 @@
       gap: 2px; min-height: 46px; border-radius: 13px; border: none;
       background: transparent; color: var(--ink-muted);
       font-size: 10px; font-weight: 500; cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
     }
     .dock-btn svg { width: 17px; height: 17px; stroke-width: 1.8; }
     .dock-btn.active { color: var(--accent); background: var(--accent-soft); font-weight: 700; }
-    .nav-dot {
-      position: absolute; top: 5px; right: 16%;
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--accent);
-    }
+    .nav-dot { position: absolute; top: 5px; right: 16%; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 
-    /* =========================================================================
-       4. HIGH-FPS TRANSLUCENT INK-GLASS CARDS (NO BACKDROP-FILTER!)
-       ========================================================================= */
     .hud-card {
       background: var(--card-bg);
       border: 1px solid var(--card-border);
@@ -196,96 +194,101 @@
       box-shadow: var(--shadow-card);
       border-radius: 16px;
     }
-    .hud-sub {
-      background: var(--ink-faint);
-      border: 1px solid var(--hairline);
-      border-radius: 12px;
-    }
+    .hud-sub { background: var(--ink-faint); border: 1px solid var(--hairline); border-radius: 12px; }
     .hud-pill {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem;
-      min-height: 34px; padding: 0.32rem 0.68rem;
-      font-size: 0.75rem; font-weight: 500; color: var(--ink);
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.28rem;
+      min-height: 32px; padding: 0.28rem 0.62rem;
+      font-size: 0.74rem; font-weight: 500; color: var(--ink);
       background: var(--ink-faint); border: 1px solid var(--hairline);
-      border-radius: 10px; cursor: pointer;
-      transition: transform 0.12s ease, background-color 0.15s ease;
+      border-radius: 10px; cursor: pointer; transition: transform 0.12s ease;
     }
     .hud-pill:active { transform: scale(0.95); }
     .hud-pill.active { background: var(--ink); color: var(--bg-base); border-color: var(--ink); font-weight: 600; }
-
     .hud-btn-accent {
-      display: inline-flex; align-items: center; justify-content: center; gap: 0.3rem;
-      min-height: 36px; padding: 0.36rem 0.82rem;
-      font-size: 0.77rem; font-weight: 600; color: #fff;
+      display: inline-flex; align-items: center; justify-content: center; gap: 0.28rem;
+      min-height: 34px; padding: 0.32rem 0.76rem;
+      font-size: 0.76rem; font-weight: 600; color: #fff;
       background: var(--accent); border: 1px solid transparent; border-radius: 10px;
       cursor: pointer; transition: transform 0.12s ease;
     }
-    [data-theme="bridge"] .hud-btn-accent { color: #0d121c; }
+    [data-scene="bridge"] .hud-btn-accent { color: #0e1420; }
     .hud-btn-accent:active { transform: scale(0.95); }
-
     .seal-stamp {
       display: inline-flex; align-items: center; justify-content: center;
       padding: 2px 6px; font-family: "Noto Serif TC", serif;
-      font-size: 10px; font-weight: 700; letter-spacing: 0.05em;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.04em;
       color: var(--accent); background: var(--accent-soft);
       border: 1px solid var(--accent); border-radius: 4px;
     }
     .hud-input {
       width: 100%; background: var(--modal-surface); color: var(--ink);
       border: 1px solid var(--hairline); border-radius: 10px;
-      padding: 0.48rem 0.7rem; font-size: 0.8rem; outline: none;
+      padding: 0.45rem 0.68rem; font-size: 0.78rem; outline: none;
     }
     .hud-input:focus { border-color: var(--accent); }
-
-    .seg-bar {
-      display: flex; padding: 3px; border-radius: 12px;
-      background: var(--ink-faint); border: 1px solid var(--hairline); gap: 3px;
-    }
-    .seg-btn {
-      flex: 1; min-height: 32px; border-radius: 9px; border: none;
-      font-size: 0.74rem; font-weight: 500; color: var(--ink-muted);
-      background: transparent; cursor: pointer;
-    }
-    .seg-btn.active { background: var(--modal-surface); color: var(--ink); font-weight: 700; box-shadow: 0 2px 6px rgba(0,0,0,0.07); }
+    .seg-bar { display: flex; padding: 3px; border-radius: 12px; background: var(--ink-faint); border: 1px solid var(--hairline); gap: 3px; }
+    .seg-btn { flex: 1; min-height: 32px; border-radius: 9px; border: none; font-size: 0.74rem; font-weight: 500; color: var(--ink-muted); background: transparent; cursor: pointer; }
+    .seg-btn.active { background: var(--modal-surface); color: var(--ink); font-weight: 700; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
 
     /* =========================================================================
-       5. GPU-COMPOSITED VERANDA PET STRIP (translate3d ONLY, ZERO REFLOW)
+       5. INTERACTIVE VERANDA STAGE (2.5D LIVING DOG + 5 DYNAMIC TREASURES)
        ========================================================================= */
-    #veranda-strip {
+    #veranda-stage {
       position: relative; overflow: hidden;
-      height: 82px; border-radius: 14px;
-      background: linear-gradient(180deg, rgba(166,124,55,0.06) 0%, rgba(166,124,55,0.16) 72%, rgba(90,64,34,0.22) 100%);
-      border: 1px solid var(--hairline);
-      transition: height 0.22s ease;
-    }
-    #veranda-strip.collapsed { height: 34px; }
-    #veranda-pet-actor {
-      position: absolute; bottom: 8px; left: 0;
-      width: 64px; height: 64px;
-      will-change: transform;
+      height: 126px; border-radius: 16px;
+      background:
+        linear-gradient(180deg, rgba(215,170,95,0.04) 0%, rgba(166,124,55,0.14) 68%, rgba(78,52,26,0.28) 100%);
+      border: 1px solid var(--card-border);
+      outline: 1px solid var(--hairline);
+      box-shadow: var(--shadow-card);
       cursor: pointer;
+    }
+    #veranda-canvas {
+      position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4;
+    }
+    #dog-actor {
+      position: absolute; bottom: 12px; left: 0;
+      width: 72px; height: 72px; z-index: 8;
+      will-change: transform; cursor: pointer;
       display: flex; align-items: flex-end; justify-content: center;
     }
-    #veranda-pet-aura {
-      position: absolute; bottom: 2px; left: 50%; transform: translateX(-50%);
-      width: 54px; height: 14px; border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(234,179,100,0.55) 0%, transparent 72%);
-      pointer-events: none;
+    #dog-shadow {
+      position: absolute; bottom: 0; left: 50%;
+      width: 48px; height: 10px; border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(16,14,12,0.42) 0%, transparent 72%);
+      transform: translateX(-50%); pointer-events: none;
     }
-    .veranda-prop {
-      position: absolute; bottom: 6px; pointer-events: none;
-      width: 28px; height: 28px;
+    #dog-halo {
+      position: absolute; inset: -4px; border-radius: 50%;
+      border: 1.5px dashed var(--gold); opacity: 0; pointer-events: none;
+      transition: opacity 0.3s ease;
     }
-    .paw-dot {
-      position: absolute; bottom: 10px; width: 5px; height: 5px; border-radius: 50%;
-      background: var(--ink); opacity: 0.28; pointer-events: none;
-      animation: pawFade 1.8s forwards;
+    #dog-halo.active { opacity: 0.85; animation: haloSpin 8s linear infinite; }
+    @keyframes haloSpin { to { transform: rotate(360deg); } }
+
+    #dog-bubble {
+      position: absolute; bottom: 86px; left: 0; z-index: 12;
+      padding: 3px 8px; border-radius: 10px;
+      font-size: 10.5px; font-weight: 600; white-space: nowrap;
+      background: var(--modal-surface); color: var(--ink);
+      border: 1px solid var(--hairline); box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      pointer-events: none; opacity: 0; transition: opacity 0.2s ease;
+      will-change: transform;
     }
-    @keyframes pawFade { to { opacity: 0; transform: scale(0.5); } }
+    #dog-bubble.show { opacity: 1; }
+
+    /* Interactive Treasure Hotspots on Veranda */
+    .treasure-btn {
+      position: absolute; bottom: 8px; z-index: 7;
+      border: none; background: transparent; padding: 0; cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    .treasure-btn:active { transform: scale(0.92); }
 
     /* Reading Highlighter & Font Sizes */
     .read-clause { border-radius: 4px; transition: background-color 0.14s ease; }
     .highlight-mode .read-clause { cursor: pointer; }
-    .read-clause.hl-on { background: rgba(217, 155, 67, 0.30); box-shadow: inset 0 -2px 0 rgba(184, 51, 42, 0.45); }
+    .read-clause.hl-on { background: rgba(217, 155, 67, 0.32); box-shadow: inset 0 -2px 0 rgba(184, 51, 42, 0.48); }
     .read-fs-sm { font-size: 0.76rem; line-height: 1.8; }
     .read-fs-md { font-size: 0.85rem; line-height: 1.88; }
     .read-fs-lg { font-size: 0.94rem; line-height: 1.96; }
@@ -293,25 +296,23 @@
     @keyframes pulseWarn { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
     .pulse-warn { animation: pulseWarn 1.2s ease-in-out infinite; }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed; inset: 0; z-index: 50;
-      background: rgba(10, 12, 18, 0.48);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      background: rgba(10, 12, 18, 0.50);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
       display: none; align-items: flex-end; justify-content: center; padding: 0.7rem;
     }
     .modal-backdrop.open { display: flex; }
     @media (min-width: 640px) { .modal-backdrop { align-items: center; } }
 
     #quickref-tab {
-      position: fixed; right: 0; top: 44%; z-index: 32;
+      position: fixed; right: 0; top: 46%; z-index: 32;
       writing-mode: vertical-rl; padding: 11px 6px;
-      font-family: "Noto Serif TC", serif; font-size: 11px; font-weight: 700; letter-spacing: 0.15em;
+      font-family: "Noto Serif TC", serif; font-size: 11px; font-weight: 700; letter-spacing: 0.14em;
       color: #fff; background: var(--accent); border-radius: 10px 0 0 10px; border: none;
       cursor: pointer; display: none;
     }
-    [data-theme="bridge"] #quickref-tab { color: #0d121c; }
+    [data-scene="bridge"] #quickref-tab { color: #0e1420; }
     #quickref-tab.show { display: block; }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -320,75 +321,88 @@
 </head>
 <body>
 
-  <!-- Background Layers (Lightweight, Zero SVG Filters) -->
-  <div id="scroll-bg" aria-hidden="true"></div>
-  <div id="paper-sheen" aria-hidden="true"></div>
-  <div id="sprite-layer" aria-hidden="true"></div>
-  <canvas id="unified-fx-canvas" aria-hidden="true"></canvas>
+  <!-- Background Photo + Sky Overlay + Scene/Star-Matrix Canvas + Foreground Brush/Ripple Canvas -->
+  <div id="scene-bg" aria-hidden="true"></div>
+  <div id="sky-overlay" aria-hidden="true"></div>
+  <canvas id="unified-canvas" aria-hidden="true"></canvas>
+  <canvas id="fg-fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Treasure #1: Hanging Golden Wind Chime (浮光鎏金御守風鈴) -->
+  <button id="wind-chime-btn" aria-label="浮光鎏金御守風鈴" title="點擊搖響御守風鈴">
+    <svg viewBox="0 0 44 92" class="w-full h-full" fill="none">
+      <line x1="22" y1="0" x2="22" y2="16" stroke="var(--gold)" stroke-width="1.5"/>
+      <path d="M10 30C10 21 15 16 22 16C29 16 34 21 34 30C34 35 32 39 22 39C12 39 10 35 10 30Z" fill="rgba(234,179,100,0.22)" stroke="var(--gold)" stroke-width="1.6"/>
+      <path d="M13 28C16 25 28 25 31 28" stroke="var(--accent)" stroke-width="1.2" opacity="0.8"/>
+      <circle cx="22" cy="39" r="2.6" fill="var(--gold)"/>
+      <line x1="22" y1="41" x2="22" y2="52" stroke="var(--gold)" stroke-width="1.2"/>
+      <rect x="16" y="52" width="12" height="32" rx="2" fill="var(--modal-surface)" stroke="var(--accent)" stroke-width="1.3"/>
+      <text x="22" y="65" text-anchor="middle" font-size="8" font-family="Noto Serif TC, serif" fill="var(--accent)" font-weight="700">必</text>
+      <text x="22" y="77" text-anchor="middle" font-size="8" font-family="Noto Serif TC, serif" fill="var(--accent)" font-weight="700">勝</text>
+    </svg>
+  </button>
 
   <div id="app-shell">
-    <!-- TOP GAME HUD -->
+    <!-- TOP HUD -->
     <header id="top-header">
       <div class="max-w-[480px] mx-auto flex items-center justify-between gap-1.5">
         <div class="flex flex-col min-w-0">
           <div class="flex items-center gap-1.5">
             <span class="font-serif-tc text-[15px] font-bold tracking-wide">晴墨書齋</span>
-            <span class="seal-stamp">學測</span>
-            <button id="btn-cycle-sky" class="px-1.5 py-0.5 rounded-md border text-[10px] font-medium bg-transparent text-inherit" style="border-color:var(--hairline);" title="切換天色">
-              <span id="sky-label">午後</span>
-            </button>
+            <button id="btn-cycle-scene" class="seal-stamp cursor-pointer" title="切換三場景">櫻橋</button>
+            <button id="btn-cycle-sky" class="px-1.5 py-0.5 rounded-md border text-[10px] font-medium bg-transparent text-inherit" style="border-color:var(--hairline);">午後</button>
           </div>
           <div class="flex items-center gap-2 mt-0.5 text-[10.5px] font-mono-hud">
-            <button id="btn-edit-date" class="bg-transparent border-0 p-0 text-inherit font-bold">
-              倒數 <span id="days-left" style="color:var(--accent);">39</span> 日
-            </button>
+            <button id="btn-edit-date" class="bg-transparent border-0 p-0 text-inherit font-bold">倒數 <span id="days-left" style="color:var(--accent);">39</span> 日</button>
             <span class="opacity-30">|</span>
-            <span class="inline-flex items-center gap-1">
-              <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6"/><rect x="6" y="6" width="4" height="4"/></svg>
-              墨幣 <strong id="coins-val">260</strong>
-            </span>
+            <span>墨幣 <strong id="coins-val">320</strong></span>
           </div>
         </div>
-
         <div class="flex items-center gap-1 shrink-0">
-          <button id="btn-perf-toggle" class="hud-pill !min-h-[30px] !px-2 !text-[10.5px]" title="切換效能模式">極速 60fps</button>
-          <button id="btn-studio" class="hud-pill !min-h-[30px] !px-2 !text-[10.5px]">畫室</button>
+          <button id="btn-fx-toggle" class="hud-pill !min-h-[28px] !px-2 !text-[10.5px]">極炫光影</button>
+          <button id="btn-gallery" class="hud-pill !min-h-[28px] !px-2 !text-[10.5px]">圖庫管理</button>
         </div>
       </div>
     </header>
 
-    <!-- MAIN SMOOTH NATIVE SCROLL CONTAINER -->
+    <!-- MAIN NATIVE SCROLL -->
     <main id="main-scroll">
       <div id="main-inner" class="space-y-3">
 
-        <!-- COLLAPSIBLE GPU-COMPOSITED VERANDA PET STRIP -->
-        <section id="veranda-strip" aria-label="緣側伴讀犬舞台">
-          <div class="absolute top-1.5 left-2.5 right-2.5 flex items-center justify-between z-10 pointer-events-none">
-            <div class="flex items-center gap-1.5 pointer-events-auto">
-              <span id="strip-dog-name" class="font-serif-tc text-xs font-bold">小墨</span>
-              <span id="strip-dog-lv" class="seal-stamp font-mono-hud">Lv.4</span>
-              <span id="strip-dog-speech" class="text-[10px] opacity-80 truncate max-w-[140px]">點我進犬舍養成</span>
-            </div>
-            <div class="flex items-center gap-1 pointer-events-auto">
-              <button id="btn-open-sanctuary" class="hud-btn-accent !min-h-[24px] !py-0 !px-2 !text-[10px]">犬舍</button>
-              <button id="btn-toggle-veranda" class="hud-pill !min-h-[24px] !py-0 !px-1.5 !text-[10px]">收合</button>
-            </div>
-          </div>
-          <!-- Floor Props Layer (NO floating stickers on dog!) -->
-          <div id="veranda-props-layer"></div>
-          <!-- Pawprint Pool -->
-          <div id="veranda-paws-layer"></div>
-          <!-- GPU translate3d Pet Actor -->
-          <div id="veranda-pet-actor" role="button" aria-label="伴讀犬互動">
-            <div id="veranda-pet-aura"></div>
-            <div id="veranda-pet-img" class="w-14 h-14 flex items-end justify-center relative z-10"></div>
-          </div>
-        </section>
+        <!-- ==================== TAB 1: 書齋 (VERANDA + PET + TREASURES + DASHBOARD) ==================== -->
+        <section id="pane-home" class="tab-pane space-y-3">
 
-        <!-- ==================== TAB 1: 戰情 (DASHBOARD) ==================== -->
-        <section id="pane-dashboard" class="tab-pane space-y-3">
-          <!-- Daily Reading Reminder Status Card -->
-          <div class="hud-card p-3.5 space-y-2.5">
+          <!-- 2.5D Interactive Veranda Stage -->
+          <div id="veranda-stage" aria-label="緣側伴讀犬與動態珍寶舞台">
+            <div class="absolute top-2 left-2.5 right-2.5 flex items-center justify-between z-10 pointer-events-none">
+              <div class="flex items-center gap-1.5 pointer-events-auto">
+                <span id="stage-dog-name" class="font-serif-tc text-xs font-bold">小墨</span>
+                <span id="stage-dog-lv" class="seal-stamp font-mono-hud">Lv.4</span>
+                <span id="stage-hint" class="text-[10px] opacity-75">點地板拋球・點狗撫摸</span>
+              </div>
+              <button id="btn-open-sanctuary" class="hud-btn-accent !min-h-[25px] !py-0 !px-2.5 !text-[10.5px] pointer-events-auto">犬舍與珍寶閣</button>
+            </div>
+
+            <!-- Veranda Canvas: Smoke, Koi Basin, Lantern Glow, Fireflies, Bouncing Ball, Pawprints -->
+            <canvas id="veranda-canvas"></canvas>
+
+            <!-- Clickable Treasure Hotspots -->
+            <button id="hs-lantern" class="treasure-btn hidden" style="left:6px; width:36px; height:48px;" aria-label="走馬星輝紙燈籠"></button>
+            <button id="hs-incense" class="treasure-btn hidden" style="left:50px; width:36px; height:40px;" aria-label="玄瓷博山焚香爐"></button>
+            <button id="hs-koi" class="treasure-btn hidden" style="right:10px; width:58px; height:40px;" aria-label="青琉璃錦鯉水缽"></button>
+
+            <!-- Speech Bubble -->
+            <div id="dog-bubble">今天也要穩穩拿下頂標！</div>
+
+            <!-- 2.5D Living Companion Dog -->
+            <div id="dog-actor" role="button" aria-label="撫摸伴讀犬">
+              <div id="dog-halo"></div>
+              <div id="dog-shadow"></div>
+              <div id="dog-sprite-wrap" class="w-16 h-16 flex items-end justify-center relative z-10 pointer-events-none"></div>
+            </div>
+          </div>
+
+          <!-- Daily Reading Reminder Card -->
+          <div class="hud-card p-3.5 space-y-2">
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
@@ -402,7 +416,7 @@
             <div id="dash-read-7days" class="grid grid-cols-7 gap-1 text-center text-[10px]"></div>
           </div>
 
-          <!-- Quick Actions: Inkstone Focus & Veranda Relax -->
+          <!-- Quick Rituals: Inkstone Focus & Veranda Relax -->
           <div class="grid grid-cols-2 gap-2.5">
             <button id="btn-open-inkstone" class="hud-card p-3 text-left flex items-center gap-2.5">
               <div class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0" style="background:var(--accent-soft); color:var(--accent);">
@@ -424,7 +438,7 @@
             </button>
           </div>
 
-          <!-- Lightweight SVG Mastery Ring + 5-Subject SVG Radar -->
+          <!-- Mastery Ring + 5-Subject Radar -->
           <div class="grid grid-cols-2 gap-2.5">
             <div class="hud-card p-3 flex flex-col items-center justify-center text-center space-y-1">
               <div class="text-xs font-serif-tc font-bold">全科掌握度</div>
@@ -445,6 +459,15 @@
             </div>
           </div>
 
+          <!-- 14-Day Study Trend Line Chart (Lightweight SVG) -->
+          <div class="hud-card p-3.5 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-serif-tc text-xs font-bold">十四日讀書趨勢（小時）</span>
+              <span class="font-mono-hud text-[10.5px] opacity-70">穩定衝刺</span>
+            </div>
+            <svg id="svg-trend" viewBox="0 0 320 76" class="w-full h-[76px]"></svg>
+          </div>
+
           <!-- 8-Subject Readiness Sliders -->
           <div class="hud-card p-3.5 space-y-2">
             <div class="flex items-center justify-between">
@@ -455,21 +478,19 @@
           </div>
         </section>
 
-        <!-- ==================== TAB 2: 詞讀 (VOCAB + READING + REMINDER) ==================== -->
-        <section id="pane-vocabread" class="tab-pane hidden space-y-3">
+        <!-- ==================== TAB 2: 閱測 (MASTER READING + DAILY REMINDER) ==================== -->
+        <section id="pane-reading" class="tab-pane hidden space-y-3">
           <div class="seg-bar">
-            <button data-vrsub="reading" class="vrsub-btn seg-btn active">頂標學測閱測</button>
-            <button data-vrsub="vocab" class="vrsub-btn seg-btn">SM-2 單字文法</button>
-            <button data-vrsub="remind" class="vrsub-btn seg-btn">每日提醒</button>
+            <button data-rsub="practice" class="rsub-btn seg-btn active">頂標學測閱測</button>
+            <button data-rsub="remind" class="rsub-btn seg-btn">每日催書提醒</button>
           </div>
 
-          <!-- Sub-tab 1: High-Difficulty Reading -->
-          <div id="vrsub-reading" class="space-y-3">
+          <div id="rsub-practice" class="space-y-3">
             <div class="hud-card p-3.5 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <div>
-                  <h2 class="font-serif-tc text-sm font-bold">頂標學測長文實戰</h2>
-                  <p class="text-[10.5px] opacity-65">5 篇魔王／進階長文・配速計時・陷阱排雷</p>
+                  <h2 class="font-serif-tc text-sm font-bold">頂標／魔王級長文實戰</h2>
+                  <p class="text-[10.5px] opacity-65">5 篇深度長文・配速碼表・畫線標記・陷阱排雷</p>
                 </div>
                 <button id="btn-open-ai-passage" class="hud-btn-accent !min-h-[30px] !px-2.5 !text-[11px] shrink-0">AI 擴充</button>
               </div>
@@ -478,61 +499,25 @@
             <div id="reading-stage" class="hud-card p-3.5 space-y-3.5"></div>
           </div>
 
-          <!-- Sub-tab 2: SM-2 Vocab -->
-          <div id="vrsub-vocab" class="hidden space-y-3">
-            <div class="hud-card p-3.5 space-y-2.5">
-              <div class="flex items-center justify-between">
-                <div>
-                  <h2 class="font-serif-tc text-sm font-bold">SM-2 單字與熟詞僻義</h2>
-                  <p class="text-[10.5px] opacity-65">學測高頻字・答錯自動短時重考</p>
-                </div>
-                <span id="vocab-due-badge" class="seal-stamp font-mono-hud">12 詞</span>
-              </div>
-              <div class="grid grid-cols-3 gap-1.5">
-                <button data-vmode="flip" class="vmode-btn hud-pill !min-h-[32px] !text-xs active">翻卡認讀</button>
-                <button data-vmode="quiz" class="vmode-btn hud-pill !min-h-[32px] !text-xs">四選一</button>
-                <button data-vmode="spell" class="vmode-btn hud-pill !min-h-[32px] !text-xs">拼寫測驗</button>
-              </div>
-            </div>
-            <div id="vocab-stage" class="hud-card p-4 space-y-3"></div>
-          </div>
-
-          <!-- Sub-tab 3: Daily Reading Reminder Settings -->
-          <div id="vrsub-remind" class="hidden space-y-3">
+          <div id="rsub-remind" class="hidden space-y-3">
             <div class="hud-card p-4 space-y-3 text-xs">
               <div>
-                <h2 class="font-serif-tc text-sm font-bold">每日閱測提醒設定</h2>
-                <p class="text-[11px] opacity-65 mt-0.5">站內催書令＋古箏五聲提示音＋系統通知＋手機行事曆</p>
+                <h2 class="font-serif-tc text-sm font-bold">每日閱測催書設定</h2>
+                <p class="text-[11px] opacity-65 mt-0.5">站內催書令＋古箏五聲提示音＋伴讀犬催促＋手機行事曆</p>
               </div>
               <div class="hud-sub p-3 space-y-2.5">
-                <div class="flex items-center justify-between">
-                  <span class="font-semibold">啟用每日催書提醒</span>
-                  <input type="checkbox" id="rem-enabled" class="w-4 h-4 accent-[#b8332a]" />
-                </div>
+                <div class="flex items-center justify-between"><span class="font-semibold">啟用每日催書提醒</span><input type="checkbox" id="rem-enabled" class="w-4 h-4 accent-[#b8332a]" /></div>
                 <div class="grid grid-cols-2 gap-2">
-                  <div>
-                    <label class="text-[10.5px] opacity-75">每日提醒時間</label>
-                    <input type="time" id="rem-time" class="hud-input !py-1.5 text-xs font-mono-hud mt-1" value="21:00" />
-                  </div>
-                  <div>
-                    <label class="text-[10.5px] opacity-75">每日目標篇數</label>
-                    <select id="rem-goal" class="hud-input !py-1.5 text-xs mt-1">
-                      <option value="1">1 篇 / 日</option>
-                      <option value="2">2 篇 / 日</option>
-                      <option value="3">3 篇 / 日</option>
-                    </select>
-                  </div>
+                  <div><label class="text-[10.5px] opacity-75">每日提醒時間</label><input type="time" id="rem-time" class="hud-input !py-1.5 text-xs font-mono-hud mt-1" value="21:00" /></div>
+                  <div><label class="text-[10.5px] opacity-75">每日目標篇數</label><select id="rem-goal" class="hud-input !py-1.5 text-xs mt-1"><option value="1">1 篇 / 日</option><option value="2">2 篇 / 日</option><option value="3">3 篇 / 日</option></select></div>
                 </div>
-                <div class="flex items-center justify-between">
-                  <span>古箏五聲提示音</span>
-                  <input type="checkbox" id="rem-sound" class="w-4 h-4 accent-[#b8332a]" />
-                </div>
+                <div class="flex items-center justify-between"><span>古箏五聲提示音</span><input type="checkbox" id="rem-sound" class="w-4 h-4 accent-[#b8332a]" /></div>
               </div>
               <div class="grid grid-cols-2 gap-2">
                 <button id="btn-req-notif" class="hud-pill !text-xs">授權系統通知</button>
-                <button id="btn-test-reminder" class="hud-pill !text-xs">測試提醒效果</button>
+                <button id="btn-test-reminder" class="hud-pill !text-xs">測試催書令</button>
               </div>
-              <button id="btn-export-ics" class="hud-btn-accent w-full !text-xs">匯入手機每日行事曆 (.ics)</button>
+              <button id="btn-export-ics" class="hud-btn-accent w-full !text-xs">一鍵匯出手機每日行事曆 (.ics)</button>
               <button id="btn-save-reminder" class="hud-pill w-full !text-xs font-bold">儲存提醒設定</button>
             </div>
           </div>
@@ -542,10 +527,7 @@
         <section id="pane-errors" class="tab-pane hidden space-y-3">
           <div class="hud-card p-3.5 space-y-3">
             <div class="flex items-center justify-between">
-              <div class="flex items-center gap-2">
-                <h2 class="font-serif-tc text-sm font-bold">錯題弱點診斷本</h2>
-                <span id="top-weakness-badge" class="seal-stamp">分析中</span>
-              </div>
+              <div class="flex items-center gap-2"><h2 class="font-serif-tc text-sm font-bold">錯題弱點診斷本</h2><span id="top-weakness-badge" class="seal-stamp">分析中</span></div>
               <button id="btn-toggle-add-err" class="hud-btn-accent !min-h-[30px] !px-2.5 !text-xs">新增錯題</button>
             </div>
             <div id="weakness-bars" class="space-y-1.5"></div>
@@ -554,29 +536,16 @@
               <button data-err-filter="hot" class="err-filter-btn hud-pill !min-h-[30px] !text-[11px] shrink-0">考前衝刺</button>
               <button data-err-filter="unreviewed" class="err-filter-btn hud-pill !min-h-[30px] !text-[11px] shrink-0">尚未掌握</button>
             </div>
-
             <div id="add-err-form" class="hidden hud-sub p-3 space-y-2">
               <div class="grid grid-cols-2 gap-2">
-                <select id="err-subj" class="hud-input !py-1.5 text-xs">
-                  <option value="英文">英文</option><option value="國文">國文</option><option value="數學">數學</option>
-                  <option value="物理">物理</option><option value="化學">化學</option><option value="地理">地理</option><option value="地科">地科</option>
-                </select>
-                <select id="err-tag" class="hud-input !py-1.5 text-xs">
-                  <option value="熟詞僻義">熟詞僻義</option><option value="閱讀推論">閱讀推論</option>
-                  <option value="文言虛詞">文言虛詞</option><option value="計算粗心">計算粗心</option><option value="觀念混淆">觀念混淆</option>
-                </select>
+                <select id="err-subj" class="hud-input !py-1.5 text-xs"><option value="英文">英文</option><option value="國文">國文</option><option value="數學">數學</option><option value="物理">物理</option><option value="化學">化學</option><option value="地理">地理</option><option value="地科">地科</option></select>
+                <select id="err-tag" class="hud-input !py-1.5 text-xs"><option value="熟詞僻義">熟詞僻義</option><option value="閱讀推論">閱讀推論</option><option value="文言虛詞">文言虛詞</option><option value="計算粗心">計算粗心</option><option value="觀念混淆">觀念混淆</option></select>
               </div>
               <input id="err-title" class="hud-input !py-1.5 text-xs" placeholder="錯題題幹或考點摘要…" />
               <textarea id="err-analysis" rows="2" class="hud-input text-xs" placeholder="關鍵解析與考前提醒…"></textarea>
               <div class="flex gap-2">
-                <label class="hud-pill flex-1 !min-h-[32px] text-xs cursor-pointer">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
-                  <span>拍錯題</span><input type="file" data-photo-input="err" accept="image/*" capture="environment" class="hidden" />
-                </label>
-                <label class="hud-pill flex-1 !min-h-[32px] text-xs cursor-pointer">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
-                  <span>相簿選圖</span><input type="file" data-photo-input="err" accept="image/*" class="hidden" />
-                </label>
+                <label class="hud-pill flex-1 !min-h-[32px] text-xs cursor-pointer"><span>拍錯題</span><input type="file" data-photo-input="err" accept="image/*" capture="environment" class="hidden" /></label>
+                <label class="hud-pill flex-1 !min-h-[32px] text-xs cursor-pointer"><span>相簿選圖</span><input type="file" data-photo-input="err" accept="image/*" class="hidden" /></label>
               </div>
               <div id="photo-preview-err" class="hidden items-center justify-between hud-sub p-2 text-xs"></div>
               <div class="flex justify-end gap-2">
@@ -588,31 +557,49 @@
           <div id="error-list" class="space-y-2.5"></div>
         </section>
 
-        <!-- ==================== TAB 4: 筆記 (NOTES + PHOTO UPLOAD) ==================== -->
+        <!-- ==================== TAB 4: AI解題 (10-SUBJECT SOLVER + PHOTO) ==================== -->
+        <section id="pane-ai" class="tab-pane hidden space-y-3">
+          <div class="hud-card p-3.5 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div><h2 class="font-serif-tc text-sm font-bold">全科 AI 學測書僮</h2><p class="text-[10.5px] opacity-65">10 科拍題辨識・一鍵附圖歸檔錯題與筆記</p></div>
+              <span id="ai-engine-badge" class="seal-stamp">離線書僮</span>
+            </div>
+            <div id="ai-subject-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar"></div>
+            <textarea id="ai-question-input" rows="3" class="hud-input text-xs" placeholder="輸入題目或觀念，或直接拍題上傳…"></textarea>
+            <div class="flex gap-2">
+              <label class="hud-pill flex-1 !min-h-[34px] text-xs cursor-pointer"><span>拍題上傳</span><input type="file" data-photo-input="ai" accept="image/*" capture="environment" class="hidden" /></label>
+              <label class="hud-pill flex-1 !min-h-[34px] text-xs cursor-pointer"><span>相簿選題</span><input type="file" data-photo-input="ai" accept="image/*" class="hidden" /></label>
+            </div>
+            <div id="photo-preview-ai" class="hidden items-center justify-between hud-sub p-2 text-xs"></div>
+            <button id="btn-ask-ai" class="hud-btn-accent w-full text-xs">請書僮深度解析</button>
+          </div>
+          <div id="ai-response-card" class="hidden hud-card p-3.5 space-y-2.5 text-xs leading-relaxed">
+            <div class="flex items-center justify-between border-b pb-1.5" style="border-color:var(--hairline);"><span id="ai-resp-subj" class="seal-stamp">物理</span><span class="text-[10.5px] opacity-65">一鍵附圖歸檔</span></div>
+            <div id="ai-response-body" class="whitespace-pre-line"></div>
+            <div class="grid grid-cols-2 gap-2 pt-2 border-t" style="border-color:var(--hairline);">
+              <button id="btn-ai-to-error" class="hud-btn-accent !min-h-[32px] text-xs">收入錯題本</button>
+              <button id="btn-ai-to-note" class="hud-pill !min-h-[32px] text-xs">存入筆記統整</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== TAB 5: 筆記 (NOTES + SYNTHESIZER + PHOTO) ==================== -->
         <section id="pane-notes" class="tab-pane hidden space-y-3">
           <div class="seg-bar">
             <button data-nsub="vault" class="nsub-btn seg-btn active">重點筆記庫</button>
             <button data-nsub="synth" class="nsub-btn seg-btn">智慧筆記統整器</button>
           </div>
-
           <div id="nsub-vault" class="space-y-3">
             <div class="hud-card p-3.5 space-y-2.5">
               <div class="flex items-center justify-between">
-                <div>
-                  <h2 class="font-serif-tc text-sm font-bold">多科系統化筆記庫</h2>
-                  <p class="text-[10.5px] opacity-65">支援手寫筆記拍照存檔</p>
-                </div>
+                <div><h2 class="font-serif-tc text-sm font-bold">多科系統化筆記庫</h2><p class="text-[10.5px] opacity-65">支援講義／手寫筆記拍照存檔</p></div>
                 <button id="btn-toggle-add-note" class="hud-btn-accent !min-h-[30px] !px-2.5 !text-xs">新增筆記</button>
               </div>
               <div id="note-subj-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar"></div>
               <input id="note-search" class="hud-input !py-1.5 text-xs" placeholder="搜尋概念、公式、龍騰／泰宇章節…" />
-
               <div id="add-note-form" class="hidden hud-sub p-3 space-y-2">
                 <div class="grid grid-cols-3 gap-2">
-                  <select id="note-subj" class="hud-input !py-1.5 text-xs">
-                    <option value="國文">國文</option><option value="英文">英文</option><option value="數學">數學</option>
-                    <option value="物理">物理</option><option value="化學">化學</option><option value="地理">地理</option><option value="地科">地科</option>
-                  </select>
+                  <select id="note-subj" class="hud-input !py-1.5 text-xs"><option value="國文">國文</option><option value="英文">英文</option><option value="數學">數學</option><option value="物理">物理</option><option value="化學">化學</option><option value="地理">地理</option><option value="地科">地科</option></select>
                   <input id="note-chapter" class="hud-input !py-1.5 text-xs col-span-2" placeholder="章節（例：泰宇物理）" />
                 </div>
                 <input id="note-title" class="hud-input !py-1.5 text-xs" placeholder="核心主題標題…" />
@@ -620,12 +607,8 @@
                 <textarea id="note-diff" rows="2" class="hud-input text-xs" placeholder="【易混淆對比／口訣】…"></textarea>
                 <input id="note-trap" class="hud-input !py-1.5 text-xs" placeholder="【學測考點陷阱】…" />
                 <div class="flex gap-2">
-                  <label class="hud-pill flex-1 !min-h-[32px] text-xs cursor-pointer">
-                    <span>拍手寫筆記</span><input type="file" data-photo-input="note" accept="image/*" capture="environment" class="hidden" />
-                  </label>
-                  <label class="hud-pill flex-1 !min-h-[32px] text-xs cursor-pointer">
-                    <span>相簿選圖</span><input type="file" data-photo-input="note" accept="image/*" class="hidden" />
-                  </label>
+                  <label class="hud-pill flex-1 !min-h-[32px] text-xs cursor-pointer"><span>拍手寫筆記</span><input type="file" data-photo-input="note" accept="image/*" capture="environment" class="hidden" /></label>
+                  <label class="hud-pill flex-1 !min-h-[32px] text-xs cursor-pointer"><span>相簿選圖</span><input type="file" data-photo-input="note" accept="image/*" class="hidden" /></label>
                 </div>
                 <div id="photo-preview-note" class="hidden items-center justify-between hud-sub p-2 text-xs"></div>
                 <div class="flex justify-end gap-2">
@@ -636,15 +619,11 @@
             </div>
             <div id="notes-list" class="space-y-2.5"></div>
           </div>
-
           <div id="nsub-synth" class="hidden space-y-3">
             <div class="hud-card p-3.5 space-y-2.5">
               <h2 class="font-serif-tc text-sm font-bold">一鍵結構化筆記統整器</h2>
               <div class="grid grid-cols-2 gap-2">
-                <select id="synth-subj" class="hud-input !py-1.5 text-xs">
-                  <option value="物理">物理</option><option value="化學">化學</option><option value="地理">地理</option>
-                  <option value="地科">地科</option><option value="國文">國文</option><option value="英文">英文</option><option value="數學">數學</option>
-                </select>
+                <select id="synth-subj" class="hud-input !py-1.5 text-xs"><option value="物理">物理</option><option value="化學">化學</option><option value="地理">地理</option><option value="地科">地科</option><option value="國文">國文</option><option value="英文">英文</option><option value="數學">數學</option></select>
                 <input id="synth-chapter" class="hud-input !py-1.5 text-xs" placeholder="單元名稱" />
               </div>
               <textarea id="synth-raw" rows="4" class="hud-input text-xs" placeholder="貼上零散筆記段落（每行一句或分號隔開）…"></textarea>
@@ -654,33 +633,26 @@
           </div>
         </section>
 
-        <!-- ==================== TAB 5: 寫作 (ESSAY STUDIO + PHOTO) ==================== -->
+        <!-- ==================== TAB 6: 寫作/單字 (WRITING + SM-2 VOCAB) ==================== -->
         <section id="pane-writing" class="tab-pane hidden space-y-3">
           <div class="seg-bar">
-            <button data-wsub="grader" class="wsub-btn seg-btn active">五維度批改</button>
-            <button data-wsub="training" class="wsub-btn seg-btn">B→A+ 特訓</button>
-            <button data-wsub="history" class="wsub-btn seg-btn">歷史作品庫</button>
+            <button data-wsub="grader" class="wsub-btn seg-btn active">作文批改</button>
+            <button data-wsub="training" class="wsub-btn seg-btn">B→A+特訓</button>
+            <button data-wsub="history" class="wsub-btn seg-btn">作品庫</button>
+            <button data-wsub="vocab" class="wsub-btn seg-btn">SM-2單字</button>
           </div>
 
           <div id="wsub-grader" class="space-y-3">
             <div class="hud-card p-3.5 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
-                <select id="grader-mode" class="hud-input !w-auto !py-1 text-xs font-semibold">
-                  <option value="國寫知性">國寫知性 (25分)</option>
-                  <option value="國寫情意">國寫情意 (25分)</option>
-                  <option value="英文作文">英文作文 (20分)</option>
-                </select>
+                <select id="grader-mode" class="hud-input !w-auto !py-1 text-xs font-semibold"><option value="國寫知性">國寫知性 (25分)</option><option value="國寫情意">國寫情意 (25分)</option><option value="英文作文">英文作文 (20分)</option></select>
                 <span id="essay-stats" class="font-mono-hud text-[11px] opacity-70">0 字 / 0 詞</span>
               </div>
               <input id="essay-prompt-input" class="hud-input !py-1.5 text-xs" placeholder="作文題目…" />
               <textarea id="essay-editor" rows="5" class="hud-input text-xs leading-relaxed" placeholder="輸入作文文字，或拍手寫稿上傳（右側「寫作速查庫」可一鍵插入）…"></textarea>
               <div class="flex gap-2">
-                <label class="hud-pill flex-1 !min-h-[32px] text-xs cursor-pointer">
-                  <span>拍作文手稿</span><input type="file" data-photo-input="essay" accept="image/*" capture="environment" class="hidden" />
-                </label>
-                <label class="hud-pill flex-1 !min-h-[32px] text-xs cursor-pointer">
-                  <span>相簿選手稿</span><input type="file" data-photo-input="essay" accept="image/*" class="hidden" />
-                </label>
+                <label class="hud-pill flex-1 !min-h-[32px] text-xs cursor-pointer"><span>拍作文手稿</span><input type="file" data-photo-input="essay" accept="image/*" capture="environment" class="hidden" /></label>
+                <label class="hud-pill flex-1 !min-h-[32px] text-xs cursor-pointer"><span>相簿選手稿</span><input type="file" data-photo-input="essay" accept="image/*" class="hidden" /></label>
               </div>
               <div id="photo-preview-essay" class="hidden items-center justify-between hud-sub p-2 text-xs"></div>
               <div class="grid grid-cols-2 gap-2">
@@ -691,49 +663,22 @@
             <div id="grader-output" class="hidden hud-card p-3.5 space-y-2 text-xs leading-relaxed"></div>
           </div>
 
-          <div id="wsub-training" class="hidden space-y-3">
-            <div id="aplus-comparisons" class="space-y-2.5"></div>
-          </div>
+          <div id="wsub-training" class="hidden space-y-3"><div id="aplus-comparisons" class="space-y-2.5"></div></div>
+          <div id="wsub-history" class="hidden space-y-2.5"><div id="essay-history-list" class="space-y-2.5"></div></div>
 
-          <div id="wsub-history" class="hidden space-y-2.5">
-            <div id="essay-history-list" class="space-y-2.5"></div>
-          </div>
-        </section>
-
-        <!-- ==================== TAB 6: 全科 AI (10-SUBJECT SOLVER + PHOTO) ==================== -->
-        <section id="pane-ai" class="tab-pane hidden space-y-3">
-          <div class="hud-card p-3.5 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <div>
-                <h2 class="font-serif-tc text-sm font-bold">全科 AI 學測書僮</h2>
-                <p class="text-[10.5px] opacity-65">10 科拍題辨識・一鍵附圖歸檔錯題與筆記</p>
+          <div id="wsub-vocab" class="hidden space-y-3">
+            <div class="hud-card p-3.5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <div><h2 class="font-serif-tc text-sm font-bold">SM-2 單字與熟詞僻義</h2><p class="text-[10.5px] opacity-65">學測高頻字・答錯自動短時重考</p></div>
+                <span id="vocab-due-badge" class="seal-stamp font-mono-hud">12 詞</span>
               </div>
-              <span id="ai-engine-badge" class="seal-stamp">離線書僮</span>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button data-vmode="flip" class="vmode-btn hud-pill !min-h-[32px] !text-xs active">翻卡認讀</button>
+                <button data-vmode="quiz" class="vmode-btn hud-pill !min-h-[32px] !text-xs">四選一</button>
+                <button data-vmode="spell" class="vmode-btn hud-pill !min-h-[32px] !text-xs">拼寫測驗</button>
+              </div>
             </div>
-            <div id="ai-subject-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar"></div>
-            <textarea id="ai-question-input" rows="3" class="hud-input text-xs" placeholder="輸入題目或觀念，或直接拍題上傳…"></textarea>
-            <div class="flex gap-2">
-              <label class="hud-pill flex-1 !min-h-[34px] text-xs cursor-pointer">
-                <span>拍題上傳</span><input type="file" data-photo-input="ai" accept="image/*" capture="environment" class="hidden" />
-              </label>
-              <label class="hud-pill flex-1 !min-h-[34px] text-xs cursor-pointer">
-                <span>相簿選題</span><input type="file" data-photo-input="ai" accept="image/*" class="hidden" />
-              </label>
-            </div>
-            <div id="photo-preview-ai" class="hidden items-center justify-between hud-sub p-2 text-xs"></div>
-            <button id="btn-ask-ai" class="hud-btn-accent w-full text-xs">請書僮深度解析</button>
-          </div>
-
-          <div id="ai-response-card" class="hidden hud-card p-3.5 space-y-2.5 text-xs leading-relaxed">
-            <div class="flex items-center justify-between border-b pb-1.5" style="border-color:var(--hairline);">
-              <span id="ai-resp-subj" class="seal-stamp">物理</span>
-              <span class="text-[10.5px] opacity-65">一鍵附圖歸檔</span>
-            </div>
-            <div id="ai-response-body" class="whitespace-pre-line"></div>
-            <div class="grid grid-cols-2 gap-2 pt-2 border-t" style="border-color:var(--hairline);">
-              <button id="btn-ai-to-error" class="hud-btn-accent !min-h-[32px] text-xs">收入錯題本</button>
-              <button id="btn-ai-to-note" class="hud-pill !min-h-[32px] text-xs">存入筆記統整</button>
-            </div>
+            <div id="vocab-stage" class="hud-card p-4 space-y-3"></div>
           </div>
         </section>
 
@@ -744,21 +689,25 @@
   <!-- RIGHT-EDGE WRITING QUICK-REF TAB -->
   <button id="quickref-tab" aria-label="寫作速查庫">寫作速查庫</button>
 
-  <!-- FLOATING 6-TAB GLASS DOCK -->
+  <!-- FLOATING 6-TAB DOCK: 書齋、閱測、錯題、AI解題、筆記、寫作/單字 -->
   <div id="bottom-dock-wrap">
     <nav id="bottom-dock" aria-label="主導覽">
-      <button data-tab="dashboard" class="dock-btn active">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round"/></svg>
-        <span>戰情</span>
+      <button data-tab="home" class="dock-btn active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 10.5L12 3l9 7.5M5 9.5V20h14V9.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>書齋</span>
       </button>
-      <button data-tab="vocabread" class="dock-btn">
+      <button data-tab="reading" class="dock-btn">
         <span id="nav-read-dot" class="nav-dot hidden"></span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 4.5A2.5 2.5 0 016.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>詞讀</span>
+        <span>閱測</span>
       </button>
       <button data-tab="errors" class="dock-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>錯題</span>
+      </button>
+      <button data-tab="ai" class="dock-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" stroke-linecap="round"/></svg>
+        <span>AI解題</span>
       </button>
       <button data-tab="notes" class="dock-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg>
@@ -766,30 +715,23 @@
       </button>
       <button data-tab="writing" class="dock-btn">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 3a2.83 2.83 0 114 4L7.5 20.5 2 22l1.5-5.5L17 3z" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>寫作</span>
-      </button>
-      <button data-tab="ai" class="dock-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4" stroke-linecap="round"/></svg>
-        <span>全科AI</span>
+        <span>寫作/單字</span>
       </button>
     </nav>
   </div>
 
   <!-- =========================================================================
-       MODALS: 犬舍養成、硯台磨墨、緣側小憩、畫室設定、催書令、AI擴充、速查庫、燈箱
+       MODALS: 犬舍與珍寶閣、圖庫管理、硯台磨墨、緣側小憩、催書令、AI擴充、速查庫、燈箱
        ========================================================================= -->
   <div id="sanctuary-modal" class="modal-backdrop">
     <div class="hud-card w-full max-w-[450px] p-4 space-y-3 max-h-[86dvh] overflow-y-auto" style="background:var(--modal-surface);">
       <div class="flex items-center justify-between border-b pb-2" style="border-color:var(--hairline);">
-        <div>
-          <h3 class="font-serif-tc text-base font-bold">犬舍養成 // 緣側夥伴</h3>
-          <p class="text-[10.5px] opacity-65">緣側地面擺件＋光暈腳印・絕無浮空貼紙</p>
-        </div>
+        <div><h3 class="font-serif-tc text-base font-bold">犬舍與珍寶閣</h3><p class="text-[10.5px] opacity-65">5 大動態物理珍寶・2.5D 伴讀犬養成</p></div>
         <button data-close="sanctuary-modal" class="hud-pill !min-h-[28px] text-xs">關閉</button>
       </div>
       <div class="seg-bar">
-        <button data-psub="care" class="psub-btn seg-btn active">照料互動</button>
-        <button data-psub="props" class="psub-btn seg-btn">緣側擺件鋪</button>
+        <button data-psub="care" class="psub-btn seg-btn active">投餵互動</button>
+        <button data-psub="treasures" class="psub-btn seg-btn">動態珍寶閣</button>
         <button data-psub="breeds" class="psub-btn seg-btn">八大品種</button>
       </div>
       <div id="psub-care" class="space-y-3">
@@ -802,28 +744,58 @@
           </div>
         </div>
         <div class="grid grid-cols-2 gap-2 text-xs">
-          <div class="hud-sub p-2"><div class="flex justify-between"><span>飽食</span><strong id="v-hunger" class="font-mono-hud">84%</strong></div></div>
-          <div class="hud-sub p-2"><div class="flex justify-between"><span>心情</span><strong id="v-mood" class="font-mono-hud">90%</strong></div></div>
-          <div class="hud-sub p-2"><div class="flex justify-between"><span>體力</span><strong id="v-energy" class="font-mono-hud">88%</strong></div></div>
-          <div class="hud-sub p-2"><div class="flex justify-between"><span>親密</span><strong id="v-bond" class="font-mono-hud">72%</strong></div></div>
+          <div class="hud-sub p-2 flex justify-between"><span>飽食</span><strong id="v-hunger" class="font-mono-hud">84%</strong></div>
+          <div class="hud-sub p-2 flex justify-between"><span>心情</span><strong id="v-mood" class="font-mono-hud">90%</strong></div>
+          <div class="hud-sub p-2 flex justify-between"><span>體力</span><strong id="v-energy" class="font-mono-hud">88%</strong></div>
+          <div class="hud-sub p-2 flex justify-between"><span>親密</span><strong id="v-bond" class="font-mono-hud">72%</strong></div>
         </div>
         <div class="grid grid-cols-3 gap-2">
-          <button id="btn-act-feed" class="hud-pill !text-xs">餵食飯糰</button>
-          <button id="btn-act-pet" class="hud-pill !text-xs">摸頭安撫</button>
-          <button id="btn-act-play" class="hud-pill !text-xs">拋朱砂球</button>
+          <button data-feed="onigiri" class="hud-pill !text-[11px]">和風飯糰 10幣</button>
+          <button data-feed="taiyaki" class="hud-pill !text-[11px]">鯛魚燒 20幣</button>
+          <button data-feed="wagyu" class="hud-btn-accent !text-[11px]">和牛御膳 40幣</button>
         </div>
       </div>
-      <div id="psub-props" class="hidden space-y-2">
-        <div class="flex justify-between text-xs"><span class="opacity-75">持有墨幣</span><strong id="shop-coins" class="font-mono-hud" style="color:var(--accent);">260</strong></div>
-        <div id="shop-items-list" class="space-y-2"></div>
+      <div id="psub-treasures" class="hidden space-y-2">
+        <div class="flex justify-between text-xs"><span class="opacity-75">持有墨幣</span><strong id="shop-coins" class="font-mono-hud" style="color:var(--accent);">320</strong></div>
+        <div id="treasures-list" class="space-y-2"></div>
       </div>
       <div id="psub-breeds" class="hidden space-y-2">
-        <p class="text-[10.5px] opacity-70">點擊切換品種，可快速對調 IMG_4137～IMG_4144 或上傳本機照片。</p>
+        <p class="text-[10.5px] opacity-70">點擊切換品種，支援一鍵對調 IMG_4137～IMG_4144 或上傳本機照片永久覆蓋。</p>
         <div id="breed-cards-grid" class="grid grid-cols-2 gap-2"></div>
       </div>
     </div>
   </div>
 
+  <!-- 15-Asset Gallery Manager + API Key Modal -->
+  <div id="gallery-modal" class="modal-backdrop">
+    <div class="hud-card w-full max-w-[450px] p-4 space-y-3 max-h-[86dvh] overflow-y-auto" style="background:var(--modal-surface);">
+      <div class="flex items-center justify-between border-b pb-2" style="border-color:var(--hairline);">
+        <div><h3 class="font-serif-tc text-base font-bold">圖庫管理與書齋設定</h3><p class="text-[10.5px] opacity-65">檢視 15 張圖檔狀態・支援本機傳圖永久覆蓋</p></div>
+        <button data-close="gallery-modal" class="hud-pill !min-h-[28px] text-xs">關閉</button>
+      </div>
+      <div class="hud-sub p-3 space-y-2 text-xs">
+        <div class="font-serif-tc font-bold">三場景快速切換</div>
+        <div class="grid grid-cols-3 gap-1.5">
+          <button data-scene-pick="bridge" class="hud-pill !text-xs">櫻橋</button>
+          <button data-scene-pick="crossing" class="hud-pill !text-xs">平交道</button>
+          <button data-scene-pick="veranda" class="hud-pill !text-xs">緣側山嵐</button>
+        </div>
+      </div>
+      <div class="hud-sub p-3 space-y-2 text-xs">
+        <div class="font-serif-tc font-bold">Gemini API Key（全科 AI 拍題與閱測擴充）</div>
+        <div class="flex gap-2">
+          <input id="studio-api-key" type="password" class="hud-input !py-1.5 text-xs flex-1" placeholder="AIzaSy...（可留空用離線引擎）" />
+          <button id="btn-save-studio-key" class="hud-btn-accent !min-h-[32px] text-xs shrink-0">儲存</button>
+        </div>
+      </div>
+      <div class="space-y-1.5">
+        <div class="font-serif-tc text-xs font-bold">15 張圖檔狀態（IMG_4134～4144、IMG_4152～4155）</div>
+        <div id="gallery-asset-list" class="grid grid-cols-2 gap-2 text-[11px]"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inkstone Grinding Focus Modal -->
   <div id="inkstone-modal" class="modal-backdrop">
     <div class="hud-card w-full max-w-[380px] p-4 space-y-3 text-center" style="background:var(--modal-surface);">
       <div class="flex items-center justify-between border-b pb-2" style="border-color:var(--hairline);">
@@ -831,12 +803,12 @@
         <button data-close="inkstone-modal" class="hud-pill !min-h-[28px] text-xs">關閉</button>
       </div>
       <div id="inkstone-grind-zone" class="space-y-2">
-        <p class="text-[11px] opacity-75">指尖在硯池畫圈磨墨，墨濃達 100% 解鎖專注</p>
+        <p class="text-[11px] opacity-75">指尖在硯池順時針畫圈磨墨，達 100% 正式開戰</p>
         <canvas id="inkstone-canvas" width="200" height="200" class="mx-auto w-48 h-48 rounded-2xl border touch-none cursor-crosshair" style="border-color:var(--hairline);"></canvas>
         <div class="flex justify-between text-xs px-2"><span>墨韻濃度</span><strong id="ink-grind-pct" class="font-mono-hud" style="color:var(--accent);">0%</strong></div>
       </div>
       <div id="inkstone-timer-zone" class="hidden py-2 space-y-2.5">
-        <div class="seal-stamp">專注計時中</div>
+        <div class="seal-stamp">文曲星伴讀計時中</div>
         <div id="focus-countdown" class="font-mono-hud text-4xl font-bold">25:00</div>
         <div class="flex justify-center gap-2">
           <button id="btn-focus-pause" class="hud-pill text-xs">暫停</button>
@@ -846,6 +818,7 @@
     </div>
   </div>
 
+  <!-- Veranda Relax Modal -->
   <div id="relax-modal" class="modal-backdrop">
     <div class="hud-card w-full max-w-[400px] p-4 space-y-3" style="background:var(--modal-surface);">
       <div class="flex items-center justify-between border-b pb-2" style="border-color:var(--hairline);">
@@ -853,63 +826,25 @@
         <button data-close="relax-modal" class="hud-pill !min-h-[28px] text-xs">關閉</button>
       </div>
       <div class="hud-sub p-3 space-y-2 text-xs">
-        <div class="flex items-center justify-between">
-          <span class="font-serif-tc font-bold">今日心情小籤</span>
-          <button id="btn-draw-fortune" class="hud-btn-accent !min-h-[28px] !px-2.5 !text-[11px]">抽籤</button>
-        </div>
+        <div class="flex items-center justify-between"><span class="font-serif-tc font-bold">今日心情小籤</span><button id="btn-draw-fortune" class="hud-btn-accent !min-h-[28px] !px-2.5 !text-[11px]">抽籤</button></div>
         <div id="fortune-result" class="p-2 rounded-lg border text-center font-serif-tc text-xs" style="border-color:var(--hairline);">點擊抽籤，聽聽今日緣側微風的建議</div>
       </div>
       <div class="hud-sub p-3 space-y-2 text-xs">
         <div class="flex items-center justify-between">
           <span class="font-serif-tc font-bold">十秒接落櫻</span>
-          <div class="flex items-center gap-2">
-            <span id="mini-score" class="font-mono-hud font-bold" style="color:var(--accent);">0 分</span>
-            <button id="btn-start-mini" class="hud-pill !min-h-[26px] !px-2 !text-[11px]">開始</button>
-          </div>
+          <div class="flex items-center gap-2"><span id="mini-score" class="font-mono-hud font-bold" style="color:var(--accent);">0 分</span><button id="btn-start-mini" class="hud-pill !min-h-[26px] !px-2 !text-[11px]">開始</button></div>
         </div>
         <canvas id="mini-game-canvas" width="320" height="140" class="w-full h-36 rounded-xl border touch-none cursor-pointer" style="border-color:var(--hairline);"></canvas>
       </div>
     </div>
   </div>
 
-  <div id="studio-modal" class="modal-backdrop">
-    <div class="hud-card w-full max-w-[440px] p-4 space-y-3 max-h-[86dvh] overflow-y-auto" style="background:var(--modal-surface);">
-      <div class="flex items-center justify-between border-b pb-2" style="border-color:var(--hairline);">
-        <h3 class="font-serif-tc text-base font-bold">畫室 // 場景、效能與 API</h3>
-        <button data-close="studio-modal" class="hud-pill !min-h-[28px] text-xs">關閉</button>
-      </div>
-      <div class="hud-sub p-3 space-y-2 text-xs">
-        <div class="font-serif-tc font-bold">場景主題切換</div>
-        <div class="grid grid-cols-3 gap-1.5">
-          <button data-theme-pick="wave" class="hud-pill !text-xs">墨浪宣紙</button>
-          <button data-theme-pick="coast" class="hud-pill !text-xs">晴海平交道</button>
-          <button data-theme-pick="bridge" class="hud-pill !text-xs">雨夜櫻橋</button>
-        </div>
-      </div>
-      <div class="hud-sub p-3 space-y-2 text-xs">
-        <div class="flex items-center justify-between">
-          <div>
-            <div class="font-serif-tc font-bold">疊加動態手繪圖層 (IMG_4152~4155)</div>
-            <div class="text-[10px] opacity-65">預設關閉以確保極致流暢與畫面和諧</div>
-          </div>
-          <input type="checkbox" id="toggle-sprites" class="w-4 h-4 accent-[#b8332a]" />
-        </div>
-      </div>
-      <div class="hud-sub p-3 space-y-2 text-xs">
-        <div class="font-serif-tc font-bold">Gemini API Key（全科 AI 拍題與閱測擴充）</div>
-        <div class="flex gap-2">
-          <input id="studio-api-key" type="password" class="hud-input !py-1.5 text-xs flex-1" placeholder="AIzaSy...（可留空使用離線引擎）" />
-          <button id="btn-save-studio-key" class="hud-btn-accent !min-h-[32px] text-xs shrink-0">儲存</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
+  <!-- Daily Reading Nudge Modal -->
   <div id="nudge-modal" class="modal-backdrop">
     <div class="hud-card w-full max-w-[360px] p-4 space-y-3 text-center" style="background:var(--modal-surface);">
       <div class="flex justify-center"><span class="seal-stamp pulse-warn">書齋催書令</span></div>
       <h3 class="font-serif-tc text-base font-bold">今日高難度閱測尚未開卷</h3>
-      <p id="nudge-desc" class="text-xs opacity-80 leading-relaxed">花 8 分鐘完成一篇頂標長文，保持考場手感並獲得 +25 墨幣！</p>
+      <p id="nudge-desc" class="text-xs opacity-80 leading-relaxed">花 8 分鐘完成一篇頂標長文，保持手感並獲得 +25 墨幣！</p>
       <button id="btn-nudge-go" class="hud-btn-accent w-full text-xs">立即進入高難度閱測</button>
       <div class="grid grid-cols-2 gap-2">
         <button id="btn-nudge-snooze" class="hud-pill text-xs">稍後 30 分鐘</button>
@@ -920,10 +855,7 @@
 
   <div id="ai-passage-modal" class="modal-backdrop">
     <div class="hud-card w-full max-w-[400px] p-4 space-y-3" style="background:var(--modal-surface);">
-      <div class="flex items-center justify-between border-b pb-2" style="border-color:var(--hairline);">
-        <h3 class="font-serif-tc text-sm font-bold">AI 擴充頂標閱測</h3>
-        <button data-close="ai-passage-modal" class="hud-pill !min-h-[28px] text-xs">關閉</button>
-      </div>
+      <div class="flex items-center justify-between border-b pb-2" style="border-color:var(--hairline);"><h3 class="font-serif-tc text-sm font-bold">AI 擴充頂標閱測</h3><button data-close="ai-passage-modal" class="hud-pill !min-h-[28px] text-xs">關閉</button></div>
       <div class="grid grid-cols-2 gap-2 text-xs">
         <select id="gen-p-lang" class="hud-input !py-1.5 text-xs"><option value="zh">國文思辨長文</option><option value="en">英文學術長文</option></select>
         <input id="gen-p-topic" class="hud-input !py-1.5 text-xs" placeholder="主題（例：氣候經濟）" />
@@ -937,19 +869,13 @@
     <div class="hud-card w-full max-w-xs p-4 space-y-3" style="background:var(--modal-surface);">
       <h3 class="font-serif-tc text-sm font-bold">設定學測目標日期</h3>
       <input type="date" id="date-modal-input" class="hud-input text-xs" />
-      <div class="flex justify-end gap-2">
-        <button data-close="date-modal" class="hud-pill !min-h-[30px] text-xs">取消</button>
-        <button id="btn-confirm-date" class="hud-btn-accent !min-h-[30px] text-xs">儲存</button>
-      </div>
+      <div class="flex justify-end gap-2"><button data-close="date-modal" class="hud-pill !min-h-[30px] text-xs">取消</button><button id="btn-confirm-date" class="hud-btn-accent !min-h-[30px] text-xs">儲存</button></div>
     </div>
   </div>
 
   <div id="quickref-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/40">
     <div class="w-full max-w-xs h-full flex flex-col p-4 space-y-3" style="background:var(--modal-surface); border-left:1px solid var(--hairline);">
-      <div class="flex items-center justify-between border-b pb-2" style="border-color:var(--hairline);">
-        <h3 class="font-serif-tc text-sm font-bold">寫作速查庫（點擊插入）</h3>
-        <button id="btn-close-quickref" class="hud-pill !min-h-[28px] text-xs">關閉</button>
-      </div>
+      <div class="flex items-center justify-between border-b pb-2" style="border-color:var(--hairline);"><h3 class="font-serif-tc text-sm font-bold">寫作速查庫（點擊插入）</h3><button id="btn-close-quickref" class="hud-pill !min-h-[28px] text-xs">關閉</button></div>
       <div id="quickref-list" class="flex-1 overflow-y-auto space-y-2"></div>
     </div>
   </div>
@@ -963,43 +889,47 @@
 
   <script>
     // =========================================================================
-    // 1. CONSTANTS, INLINE SVGs & DATASETS (ZERO EMOJIS)
+    // 1. CONSTANTS, ASSET MANIFEST (15 FILES) & ZERO-EMOJI DATASETS
     // =========================================================================
-    const STORE_KEY = 'qingmo_60fps_v10';
+    const STORE_KEY = 'qingmo_ultra_v11';
     const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-    const REPO_ASSETS = {
-      bg_wave: './IMG_4134.PNG', bg_coast: './IMG_4135.PNG', bg_bridge: './IMG_4136.PNG',
-      dyn_wave_back: './IMG_4152.PNG', dyn_train_night: './IMG_4153.PNG', dyn_train_day: './IMG_4154.PNG', dyn_wave_front: './IMG_4155.PNG',
-      dog_0: './IMG_4137.PNG', dog_1: './IMG_4138.PNG', dog_2: './IMG_4139.PNG', dog_3: './IMG_4140.PNG',
-      dog_4: './IMG_4141.PNG', dog_5: './IMG_4142.PNG', dog_6: './IMG_4143.PNG', dog_7: './IMG_4144.PNG'
-    };
-    const DOG_POOL = ['./IMG_4137.PNG','./IMG_4138.PNG','./IMG_4139.PNG','./IMG_4140.PNG','./IMG_4141.PNG','./IMG_4142.PNG','./IMG_4143.PNG','./IMG_4144.PNG'];
-    const BREEDS = [
-      { idx: 0, name: '柴犬' }, { idx: 1, name: '邊境牧羊犬' }, { idx: 2, name: '柯基' }, { idx: 3, name: '紅貴賓' },
-      { idx: 4, name: '黃金獵犬' }, { idx: 5, name: '哈士奇' }, { idx: 6, name: '米克斯' }, { idx: 7, name: '法鬥' }
+    const ASSET_MANIFEST = [
+      { key: 'bg_bridge', file: 'IMG_4134', label: '櫻橋背景', type: 'bg' },
+      { key: 'bg_crossing', file: 'IMG_4135', label: '平交道背景', type: 'bg' },
+      { key: 'bg_veranda', file: 'IMG_4136', label: '緣側山嵐背景', type: 'bg' },
+      { key: 'dyn_4152', file: 'IMG_4152', label: '櫻橋動態列車', type: 'dyn' },
+      { key: 'dyn_4153', file: 'IMG_4153', label: '動態景物/流雲', type: 'dyn' },
+      { key: 'dyn_4154', file: 'IMG_4154', label: '平交道動態列車', type: 'dyn' },
+      { key: 'dyn_4155', file: 'IMG_4155', label: '動態飄雲/飛鳥', type: 'dyn' },
+      { key: 'dog_0', file: 'IMG_4137', label: '柴犬', type: 'dog' },
+      { key: 'dog_1', file: 'IMG_4138', label: '邊境牧羊犬', type: 'dog' },
+      { key: 'dog_2', file: 'IMG_4139', label: '柯基', type: 'dog' },
+      { key: 'dog_3', file: 'IMG_4140', label: '紅貴賓', type: 'dog' },
+      { key: 'dog_4', file: 'IMG_4141', label: '黃金獵犬', type: 'dog' },
+      { key: 'dog_5', file: 'IMG_4142', label: '哈士奇', type: 'dog' },
+      { key: 'dog_6', file: 'IMG_4143', label: '米克斯', type: 'dog' },
+      { key: 'dog_7', file: 'IMG_4144', label: '法鬥', type: 'dog' }
+    ];
+    const DOG_FILES = ['IMG_4137','IMG_4138','IMG_4139','IMG_4140','IMG_4141','IMG_4142','IMG_4143','IMG_4144'];
+    const SCENES = [{ id: 'bridge', label: '櫻橋' }, { id: 'crossing', label: '平交道' }, { id: 'veranda', label: '緣側山嵐' }];
+    const SKIES = [{ id: 'dawn', label: '晨曦' }, { id: 'afternoon', label: '午後' }, { id: 'dusk', label: '暮色' }, { id: 'night', label: '深夜' }];
+
+    const TREASURES = [
+      { id: 'chime', name: '浮光鎏金御守風鈴', cost: 0, desc: '懸掛右上角簷下・點擊搖響五聲風鈴＋金光波紋' },
+      { id: 'incense', name: '玄瓷博山焚香爐', cost: 45, desc: '即時裊裊水墨青煙粒子・點擊添香泛出暖紅炭火' },
+      { id: 'koi', name: '青琉璃錦鯉水缽', cost: 60, desc: '雙尾朱墨錦鯉游動・點擊水面泛波驚魚加速轉向' },
+      { id: 'lantern', name: '走馬星輝紙燈籠', cost: 50, desc: '地板暖金徑向光暈・暮色深夜自動聚集繞飛流螢' },
+      { id: 'ball', name: '物理彈跳朱砂線球', cost: 0, desc: '點擊緣側地板拋出彈跳・伴讀犬衝刺追球叼回' }
     ];
 
-    const FALLBACK_DOG_SVG = `<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 46c0-10 6-16 14-16s14 6 14 16H18z" fill="currentColor" fill-opacity="0.14"/><circle cx="38" cy="24" r="9" fill="currentColor" fill-opacity="0.14"/><path d="M33 16l2-7 5 5M42 16l5-5 1 7M18 38c-5-2-7-6-5-9"/><circle cx="36" cy="23" r="1.2" fill="currentColor"/><circle cx="42" cy="23" r="1.2" fill="currentColor"/></svg>`;
-
-    const PROP_SVGS = {
-      bowl: `<svg viewBox="0 0 32 32" class="w-full h-full"><path d="M5 14h22c0 7-4.5 11-11 11S5 21 5 14z" fill="#f4f7fb" stroke="#1d5fd6" stroke-width="1.6"/><path d="M9 19c3 2 11 2 14 0" stroke="#1d5fd6" stroke-width="1.2" fill="none"/></svg>`,
-      ball: `<svg viewBox="0 0 32 32" class="w-full h-full"><circle cx="16" cy="18" r="8.5" fill="#b8332a" stroke="currentColor" stroke-width="1.3"/><path d="M9 15c4 2.5 10 2.5 14 0M9 21c4-2.5 10-2.5 14 0" stroke="#f8f6f0" stroke-width="1.1" fill="none"/></svg>`,
-      cushion: `<svg viewBox="0 0 32 32" class="w-full h-full"><rect x="4" y="15" width="24" height="10" rx="5" fill="#e5ad5c" stroke="currentColor" stroke-width="1.3"/></svg>`,
-      lantern: `<svg viewBox="0 0 32 32" class="w-full h-full"><rect x="10" y="8" width="12" height="16" rx="5" fill="rgba(234,179,100,0.55)" stroke="currentColor" stroke-width="1.4"/><path d="M13 5h6M13 27h6" stroke="currentColor" stroke-width="1.3"/></svg>`,
-      incense: `<svg viewBox="0 0 32 32" class="w-full h-full"><path d="M8 17h16l-2 8H10l-2-8z" fill="#5a544b" stroke="currentColor" stroke-width="1.3"/><path d="M14 14c0-3 3-3 3-7M19 14c0-2.5 2.5-2.5 2.5-5" stroke="currentColor" stroke-width="1.2" fill="none" stroke-linecap="round"/></svg>`,
-      onigiri: `<svg viewBox="0 0 32 32" class="w-full h-full"><path d="M16 5L27 25H5L16 5z" fill="#f8f6f0" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><rect x="12" y="19" width="8" height="6" rx="1" fill="#1c1917"/></svg>`
-    };
-
-    const SHOP_ITEMS = [
-      { id: 'onigiri', type: 'food', name: '和風梅子飯糰', cost: 10, icon: 'onigiri', desc: '飽食 +20%、經驗 +10' },
-      { id: 'bowl', type: 'prop', name: '青花瓷食碗', cost: 35, icon: 'bowl', pos: 'left:10%' },
-      { id: 'ball', type: 'prop', name: '朱砂竹編球', cost: 40, icon: 'ball', pos: 'left:28%' },
-      { id: 'cushion', type: 'prop', name: '水墨捲軸靠墊', cost: 50, icon: 'cushion', pos: 'right:10%' },
-      { id: 'lantern', type: 'prop', name: '暖光紙燈籠', cost: 60, icon: 'lantern', pos: 'left:2%' },
-      { id: 'incense', type: 'prop', name: '青銅燻香爐', cost: 75, icon: 'incense', pos: 'right:26%' }
+    const DOG_QUOTES = [
+      '汪！這題穩穩的，我們一起拿頂標！',
+      '摸摸頭好舒服，等一下幫你守著番茄鐘！',
+      '風鈴響了，深呼吸一口氣再繼續刷題吧。',
+      '我聞到墨香了，今天狀態絕佳！',
+      '再堅持一下，晚點去緣側看錦鯉放空。'
     ];
-
     const FORTUNES = [
       '【上吉．微風】把手機放遠十分鐘，去窗邊看看雲。',
       '【中吉．晴茶】泡一杯溫熱的茶，慢下來的節奏反而走得最遠。',
@@ -1007,10 +937,17 @@
       '【吉．早眠】今晚別熬夜，睡飽的腦袋比多看十頁講義更有用。'
     ];
 
-    const SKY_CYCLE = [
-      { id: 'dawn', label: '晨曦' }, { id: 'afternoon', label: '午後' },
-      { id: 'dusk', label: '暮色' }, { id: 'night', label: '深夜' }
-    ];
+    // Expressive ink-wash Shiba/Border Collie SVG fallback when local dog PNG is absent
+    const LIVING_DOG_SVG = `<svg viewBox="0 0 80 80" class="w-16 h-16" fill="none">
+      <path d="M22 60C22 44 30 36 42 36C54 36 60 44 60 60H22Z" fill="var(--modal-surface)" stroke="var(--ink)" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M22 50C14 48 11 41 15 36C18 33 22 37 22 42" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="48" cy="29" r="13" fill="var(--modal-surface)" stroke="var(--ink)" stroke-width="2.2"/>
+      <path d="M39 19L41 9L48 16M52 16L60 9L59 20" fill="var(--accent-soft)" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/>
+      <circle cx="44" cy="28" r="1.8" fill="var(--ink)"/><circle cx="53" cy="28" r="1.8" fill="var(--ink)"/>
+      <path d="M47 32.5L49 34L51 32.5" stroke="var(--ink)" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M35 39C41 43 52 43 56 39" stroke="var(--accent)" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M30 60V68M40 60V68M52 60V68" stroke="var(--ink)" stroke-width="2.4" stroke-linecap="round"/>
+    </svg>`;
 
     const INITIAL_VOCAB = [
       { id: 'v1', word: 'address', exam: '113學測', basic: '地址；演說', rare: '及物動詞「設法處理、解決」', example: 'Policymakers must urgently address the widening wealth gap.', lapses: 1, nextReview: 0, reps: 0, interval: 0 },
@@ -1035,10 +972,10 @@
         textB: `【乙】傳統知識史常將前現代博物筆記視為零散的「奇聞異事」，認為唯有近代實驗室制度確立後，科學實證方才誕生。然而細察北宋沈括的觀察方法，他不僅主動設計對照實驗——比較水浮、指爪、盌唇與縷懸四種支撐方式對磁針靈敏度與穩定性的影響，更誠實記下「微偏東」的異常數據，而非迎合「正南正北」的傳統宇宙觀強行修正結果。\n\n孔恩（Thomas Kuhn）指出，常態科學往往忽略與既有典範不符的「異例」（anomaly）；唯有捕捉並保留無法被舊理論圓滿解釋的細微偏差，典範轉移的契機才得以萌芽。沈括面對「指南微偏東」坦承「莫可原其理」，既未強附陰陽五行，亦未刪削紀錄，這種「知之為知之，不知為不知」的實證克制，恰是跨越時代的科學精神核心。`,
         glosses: ['惘惘而出：緩慢滲出', '裛（ㄧˋ）：沾取', '縷懸：以單根蠶絲懸掛磁針減少摩擦', '莫可原其理：無法推究原理'],
         questions: [
-          { q: '1. 關於【甲】文沈括對石油與指南針的記述，何者最準確？', opts: ['石油濃煙燻黑帷幕，故沈括主張以松木製墨替代', '比較四種磁針置放法後，認為「縷懸法」兼顧靈敏與穩定', '「磨而指北者」指磁針若未研磨便失去指向功能', '沈括已透過陰陽學說推算出地磁偏角公式'], ans: 1, exp: '正解 (B)。甲文比較水浮、指爪、盌唇與縷懸，結論為「不若縷懸為最善」。', traps: '(A)因果倒置，沈括反利用濃煙製成「延川石液」墨；(C)曲解文意；(D)無中生有，沈括明言「莫可原其理」。' },
-          { q: '2. 【乙】文引用孔恩「異例（anomaly）」概念的主要目的為何？', opts: ['證明北宋已建立近代實驗室與公理體系', '批評沈括未能完成磁學典範轉移', '凸顯沈括誠實保留「微偏東」異常數據的實證視野', '說明傳統博物筆記不具科學史價值'], ans: 2, exp: '正解 (C)。借孔恩「異例」說明沈括不迎合舊觀念、保留偏差的可貴實證精神。', traps: '(A)過度推論；(B)態度誤判；(D)與乙文反駁立場相反。' },
-          { q: '3. 綜合兩文，沈括面對石油與磁石展現何種共通特質？', opts: ['皆將自然異象直接轉化為大規模商業量產', '皆不盲從舊說，透過親身驗證與比較觀察得出洞見', '皆因缺乏儀器而停留在文獻考據階段', '皆將偏差歸咎於操作失誤'], ans: 1, exp: '正解 (B)。甲文「試掃其煤」與對比四種懸掛法皆為親身驗證。', traps: '(A)以偏概全；(C)(D)與原文事實矛盾。' },
-          { q: '4. 關於【乙】文末句「實證克制」的理解，何者最貼切？', opts: ['拒絕一切假設，只記錄肉眼可見現象', '面對未知不強作解人、不偽造數據，為後世留下可靠線索', '必須徹底拋棄傳統典籍才能避免盲點', '唯有完全符合既有理論才值得寫入著作'], ans: 1, exp: '正解 (B)。對應「既未強附陰陽五行，亦未刪削紀錄」。', traps: '(A)(C)(D)皆為過度絕對化或與孔恩論點背道而馳。' }
+          { q: '1. 關於【甲】文沈括對石油與指南針的記述，何者最準確？', opts: ['石油濃煙燻黑帷幕，故沈括主張以松木製墨替代', '比較四種磁針置放法後，認為「縷懸法」兼顧靈敏與穩定', '「磨而指北者」指磁針若未研磨便失去指向功能', '沈括已透過陰陽學說推算出地磁偏角公式'], ans: 1, exp: '正解 (B)。甲文比較水浮、指爪、盌唇與縷懸，結論為「不若縷懸為最善」。', traps: '(A)因果倒置；(C)曲解文意；(D)無中生有。' },
+          { q: '2. 【乙】文引用孔恩「異例（anomaly）」概念的主要目的為何？', opts: ['證明北宋已建立近代實驗室與公理體系', '批評沈括未能完成磁學典範轉移', '凸顯沈括誠實保留「微偏東」異常數據的實證視野', '說明傳統博物筆記不具科學史價值'], ans: 2, exp: '正解 (C)。借孔恩「異例」說明沈括不迎合舊觀念、保留偏差的可貴實證精神。', traps: '(A)過度推論；(B)態度誤判；(D)與乙文立場相反。' },
+          { q: '3. 綜合兩文，沈括面對石油與磁石展現何種共通特質？', opts: ['皆將自然異象直接轉化為大規模商業量產', '皆不盲從舊說，透過親身驗證與比較觀察得出洞見', '皆因缺乏儀器而停留在文獻考據階段', '皆將偏差歸咎於操作失誤'], ans: 1, exp: '正解 (B)。甲文「試掃其煤」與對比四種懸掛法皆為親身驗證。', traps: '(A)以偏概全；(C)(D)與原文矛盾。' },
+          { q: '4. 關於【乙】文末句「實證克制」的理解，何者最貼切？', opts: ['拒絕一切假設，只記錄肉眼可見現象', '面對未知不強作解人、不偽造數據，為後世留下可靠線索', '必須徹底拋棄傳統典籍才能避免盲點', '唯有完全符合既有理論才值得寫入著作'], ans: 1, exp: '正解 (B)。對應「既未強附陰陽五行，亦未刪削紀錄」。', traps: '(A)(C)(D)皆為過度絕對化陷阱。' }
         ]
       },
       {
@@ -1048,8 +985,8 @@
         glosses: ['舞文：玩弄法條徇私', '因緣為市：藉機牟利受賄', '高下其手：任意加重或減輕處罰', '堙塞：堵塞'],
         questions: [
           { q: '1. 作者認為法令條目過度繁密會導致何種最直接官場亂象？', opts: ['官員無法背誦導致行政全面停擺', '清廉官員畏罪不敢任事，狡猾官吏反藉條文矛盾上下其手', '地方豪強公開抗命使朝廷喪失徵稅權', '百姓恐懼嚴法紛紛遷徙導致土地荒蕪'], ans: 1, exp: '正解 (B)。對應「廉吏畏罪而不敢任事，點吏乃得因緣為市，高下其手」。', traps: '(A)過度簡化；(C)(D)無中生有。' },
-          { q: '2. 文中以「禹之疏導」與「鯀之堙塞」設喻，主要論證何種觀點？', opts: ['水利工程應由中央統一規劃', '治國制度應順應人情與風土差異，強求齊一反釀更大禍患', '嚴刑峻法須搭配減稅才能收買民心', '執政者應親自下鄉視察'], ans: 1, exp: '正解 (B)。緊接「制度之設，本以順人情、通物力，非欲削足適履」。', traps: '(A)誤把譬喻當實指；(C)(D)偏離核心論旨。' },
-          { q: '3. 「表面觀之，簿書齊整，考課無闕，然其實則上下相蒙」的修辭與語氣為？', opts: ['客觀肯定當時文書考核嚴謹', '先揚後抑的對比與反諷，揭露僵化制度下的形式主義', '誇飾形容官員日夜辛勞', '以設問句呼籲廢除一切考核'], ans: 1, exp: '正解 (B)。「表面觀之……然其實則……」構成強烈反諷。', traps: '(A)誤判反諷；(C)曲解；(D)原文無設問句。' },
+          { q: '2. 文中以「禹之疏導」與「鯀之堙塞」設喻，主要論證何種觀點？', opts: ['水利工程應由中央統一規劃', '治國制度應順應人情與風土差異，強求齊一反釀更大禍患', '嚴刑峻法須搭配減稅才能收買民心', '執政者應親自下鄉視察'], ans: 1, exp: '正解 (B)。緊接「制度之設，本以順人情、通物力，非欲削足適履」。', traps: '(A)誤把譬喻當實指；(C)(D)偏離核心。' },
+          { q: '3. 「表面觀之，簿書齊整，考課無闕，然其實則上下相蒙」的修辭與語氣為？', opts: ['客觀肯定當時文書考核嚴謹', '先揚後抑的對比與反諷，揭露僵化制度下的形式主義', '誇飾形容官員日夜辛勞', '以設問句呼籲廢除一切考核'], ans: 1, exp: '正解 (B)。「表面觀之……然其實則……」構成強烈反諷。', traps: '(A)誤判反諷；(C)曲解；(D)無設問句。' },
           { q: '4. 文末「得其人則簡法可治，非其人則密法適足為資奸之具耳」與全文關係為何？', opts: ['推翻前文，改稱法律無關緊要', '收束全文，指出制度設計須與任用賢能並重', '主張廢除成文法回歸上古部落', '認為只要選對官員完全不需法令'], ans: 1, exp: '正解 (B)。呼應「舉其大綱」與孟子名言，強調良法與賢人並重。', traps: '(A)(C)(D)皆為過度絕對化陷阱。' }
         ]
       },
@@ -1060,7 +997,7 @@
         textB: `【乙】針對「科技削弱記憶與思辨」的憂慮，認知科學家提出「延展心智」（Extended Mind）理論回應。人類認知從來不只局限於顱骨之內——從結繩記事、紙筆演算到雲端資料庫，外部工具本就是心智運作的有機延伸。將繁瑣事實交由數位系統保存並非退化，而是釋放有限的工作記憶容量，使大腦專注於更高階的跨域整合與創意決策。\n\n問題核心不在「記憶外包」本身，而在使用者是否保有主體意識。與其懷舊地拒絕演算法時代，不如重塑一套「主動製造良性摩擦」的數位閱讀素養。`,
         glosses: ['偶遇（serendipity）：非刻意搜尋卻意外發現珍貴事物的機緣', '認知摩擦：消化困難或異質文本時大腦耗費的思辨阻力', '延展心智：主張外部工具可視為認知系統一部分的理論'],
         questions: [
-          { q: '1. 【甲】文對「降低認知摩擦」感到憂慮的原因不包括下列何者？', opts: ['削弱與陌生觀點偶遇的契機', '演算法會故意散播錯誤科學事實使人無法查證', '易使世界淪為只映照既有偏好的平面鏡', '削弱大腦深層反芻與概念串聯能力'], ans: 1, exp: '正解 (B)。甲文批評同溫層與思考淺化，未指控演算法「故意散播假科學」。', traps: '本題為反向選非題，(A)(C)(D)皆見於甲文。' },
+          { q: '1. 【甲】文對「降低認知摩擦」感到憂慮的原因不包括下列何者？', opts: ['削弱與陌生觀點偶遇的契機', '演算法會故意散播錯誤科學事實使人無法查證', '易使世界淪為只映照既有偏好的平面鏡', '削弱大腦深層反芻與概念串聯能力'], ans: 1, exp: '正解 (B)。甲文批評同溫層與思考淺化，未指控演算法「故意散播假科學」。', traps: '反向選非題，(A)(C)(D)皆見於甲文。' },
           { q: '2. 關於兩文對「記憶外包」的立場比較，何者最準確？', opts: ['甲文肯定效率，乙文主張回歸紙本背誦', '甲文憂慮弱化深層內化，乙文視其為釋放高階思考容量的工具', '兩文皆認為雲端與結繩記事本質完全不同', '兩文皆主張全面關閉推薦演算法'], ans: 1, exp: '正解 (B)。甲文憂慮喪失內化，乙文引延展心智強調釋放工作記憶。', traps: '(A)立場顛倒；(C)(D)與乙文矛盾。' },
           { q: '3. 下列何種行為最符合【乙】文「主動製造良性摩擦」？', opts: ['用三分鐘懶人包取代所有長篇原典', '只追蹤立場一致的專欄作者', '查閱議題時刻意搜尋反方長文並親手整理正反對照表', '徹底戒除數位搜尋引擎只翻舊百科全書'], ans: 2, exp: '正解 (C)。主動跨出同溫層並保留思辨阻力。', traps: '(A)(B)屬無摩擦同溫層；(D)屬乙文反對的懷舊拒絕。' },
           { q: '4. 若【甲】文作者回應【乙】文「延展心智」，最可能提出何種質疑？', opts: ['遠古人類未使用結繩記事', '若大腦缺乏內化知識作為底層支架，單靠外部檢索恐難進行高階跨域整合', '工作記憶容量是無限大的', '實體書店藏書量遠大於雲端資料庫'], ans: 1, exp: '正解 (B)。緊扣甲文「喪失在腦中反芻、串聯異質概念的深層內化能力」。', traps: '(A)(C)(D)違背常識或與原文衝突。' }
@@ -1096,29 +1033,28 @@
       { tag: '國寫情意（五感意象）', b: '「考砸後走在回家的路上非常難過。」', a: '「考卷在書包裡發出細碎摩擦聲，像不斷重複的紅叉。黃昏騎樓下過雨，我踩過積水，看見路燈倒影碎成晃動的光。」' },
       { tag: '英文作文（讓步＋倒裝）', b: '「Smartphones are convenient, but students waste time on them.」', a: '「While smartphones put knowledge at our fingertips, endless alerts silently fracture our focus. Not until I left my phone outside did I reclaim my attention.」' }
     ];
-
     const QUICKREF_BANK = [
       { title: '高階讓步', text: 'Notwithstanding the initial setbacks, ' },
       { title: 'Not until 倒裝', text: 'Not until [事件] did I realize that ' },
       { title: '國寫・辯證轉折', text: '誠然，……有其立竿見影之效；然而，若僅止於此，恐將陷入……的盲區。' },
       { title: '文言・豁達引句', text: '逝者如斯，而未嘗往也；盈虛者如彼，而卒莫消長也。（蘇軾〈赤壁賦〉）' }
     ];
-
     const AI_SUBJECTS = ['國文','英文','數學A','數學B','物理','化學','生物','地科','歷史','地理/公民'];
 
     // =========================================================================
-    // 2. STATE & COMPRESSED INDEXEDDB HELPER (QingMoDB)
+    // 2. STATE & INDEXEDDB (QingMoDB)
     // =========================================================================
     const DEFAULT_STATE = {
-      theme: 'wave', sky: 'afternoon', perf: 'speed', gsatDate: '', coins: 260, geminiKey: '',
-      spritesEnabled: false, slotOverride: {},
-      dog: { name: '小墨', breedIdx: 0, lv: 4, exp: 60, hunger: 84, mood: 90, energy: 88, bond: 72, ownedProps: ['bowl','lantern'], placedProps: ['bowl','lantern'] },
+      scene: 'bridge', sky: 'afternoon', fxMode: 'ultra', gsatDate: '', coins: 320, geminiKey: '',
+      slotOverride: {},
+      dog: { name: '小墨', breedIdx: 0, lv: 4, exp: 60, hunger: 84, mood: 90, energy: 88, bond: 72, ownedTreasures: ['chime','incense','koi','lantern','ball'], activeTreasures: ['chime','incense','koi','lantern','ball'] },
       subjects: [
-        { id:'zh', name:'國文', group:'國文', pct:82 }, { id:'en', name:'英文', group:'英文', pct:80 },
-        { id:'ma', name:'數學A', group:'數學', pct:74 }, { id:'mb', name:'數學B', group:'數學', pct:79 },
-        { id:'ph', name:'物理', group:'自然', pct:76 }, { id:'ch', name:'化學', group:'自然', pct:75 },
-        { id:'es', name:'地科', group:'自然', pct:83 }, { id:'ge', name:'地理', group:'社會', pct:85 }
+        { id:'zh', name:'國文', pct:82 }, { id:'en', name:'英文', pct:80 },
+        { id:'ma', name:'數學A', pct:74 }, { id:'mb', name:'數學B', pct:79 },
+        { id:'ph', name:'物理', pct:76 }, { id:'ch', name:'化學', pct:75 },
+        { id:'es', name:'地科', pct:83 }, { id:'ge', name:'地理', pct:85 }
       ],
+      trend14: [2.5, 3.2, 2.8, 4.0, 3.6, 4.5, 5.1, 3.8, 4.2, 4.8, 5.0, 4.4, 5.5, 4.9],
       errors: [
         { id:'e1', subject:'英文', tag:'熟詞僻義', title:'112學測：compromise 表「危及、損害」', analysis:'compromise safety 意為危及安全，非妥協。', count:3, reviewed:false, imgId:null },
         { id:'e2', subject:'物理', tag:'計算粗心', title:'泰宇物理：度電 (kWh) 換算焦耳漏乘 3600', analysis:'1 kWh = 1000 W × 3600 s = 3.6×10⁶ J。', count:2, reviewed:false, imgId:null }
@@ -1130,9 +1066,7 @@
         { id:'n4', subject:'國文', chapter:'古文十五・虛詞', title:'「之、其、乃」一詞多義辨析', core:'「之」可作代詞、助詞（的／取消獨立性／賓語提前）、動詞（往）。', diff:'師道之不傳（取消獨立性）vs 何陋之有（賓語提前）。', trap:'「乃不知有漢」譯為「竟然」。', imgId:null }
       ],
       vocab: INITIAL_VOCAB,
-      essays: [
-        { id:'es1', mode:'國寫情意', date:'2026-12-08', title:'日常的留白', score:'21.5/25 (A)', content:'傍晚微雨打在廊檐，我合上講義，看見積水裡晃動的街燈。', imgId:null }
-      ],
+      essays: [{ id:'es1', mode:'國寫情意', date:'2026-12-08', title:'日常的留白', score:'21.5/25 (A)', content:'傍晚微雨打在廊檐，我合上講義，看見積水裡晃動的街燈。', imgId:null }],
       readingReminder: { enabled: true, time: '21:00', goal: 1, sound: true, dismissedDate: '', snoozeUntil: 0 },
       readingRecords: {}, readingHistoryDates: {}, customPassages: []
     };
@@ -1143,7 +1077,7 @@
       open() {
         return new Promise((res) => {
           try {
-            const req = indexedDB.open('QingMoDB', 1);
+            const req = indexedDB.open('QingMoDB_v11', 1);
             req.onupgradeneeded = (e) => {
               const d = e.target.result;
               if (!d.objectStoreNames.contains('photos')) d.createObjectStore('photos');
@@ -1154,23 +1088,12 @@
           } catch { res(null); }
         });
       },
-      get(store, k) {
-        return new Promise((res) => {
-          if (!this.db) return res(null);
-          try { const q = this.db.transaction(store, 'readonly').objectStore(store).get(k); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); } catch { res(null); }
-        });
-      },
-      set(store, k, v) {
-        return new Promise((res) => {
-          if (!this.db) return res();
-          try { const tx = this.db.transaction(store, 'readwrite'); tx.objectStore(store).put(v, k); tx.oncomplete = () => res(); tx.onerror = () => res(); } catch { res(); }
-        });
-      }
+      get(store, k) { return new Promise((res) => { if (!this.db) return res(null); try { const q = this.db.transaction(store, 'readonly').objectStore(store).get(k); q.onsuccess = () => res(q.result || null); q.onerror = () => res(null); } catch { res(null); } }); },
+      set(store, k, v) { return new Promise((res) => { if (!this.db) return res(); try { const tx = this.db.transaction(store, 'readwrite'); tx.objectStore(store).put(v, k); tx.oncomplete = () => res(); tx.onerror = () => res(); } catch { res(); } }); }
     };
 
-    const photoCache = {};
-    const pendingPhotos = { err: null, note: null, essay: null, ai: null };
-    const bfsCache = {};
+    const photoCache = {}, pendingPhotos = { err: null, note: null, essay: null, ai: null };
+    const assetCache = {}, assetStatus = {}, assetImgObj = {};
 
     function loadState() {
       try {
@@ -1194,68 +1117,49 @@
       setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.2s'; setTimeout(() => el.remove(), 220); }, 1800);
     }
 
-    // Compressed Photo Pipeline (Max 1024px, JPEG 0.72)
-    function compressPhoto(file, maxW = 1024, quality = 0.72) {
-      return new Promise((resolve, reject) => {
-        const r = new FileReader();
-        r.onload = () => {
-          const img = new Image();
-          img.onload = () => {
-            const sc = Math.min(1, maxW / Math.max(1, img.naturalWidth));
-            const c = document.createElement('canvas');
-            c.width = Math.round(img.naturalWidth * sc);
-            c.height = Math.round(img.naturalHeight * sc);
-            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
-            resolve(c.toDataURL('image/jpeg', quality));
-          };
-          img.onerror = reject; img.src = r.result;
-        };
-        r.onerror = reject; r.readAsDataURL(file);
-      });
-    }
-
-    async function handlePhotoUpload(mod, file) {
-      if (!file) return;
+    // Web Audio Synth: Pentatonic Wind Chime, Dog Pet Chime, Guzheng Nudge
+    function playAudio(type) {
       try {
-        const dataUrl = await compressPhoto(file);
-        const imgId = `ph_${mod}_${Date.now()}`;
-        await QingMoDB.set('photos', imgId, dataUrl);
-        photoCache[imgId] = dataUrl;
-        pendingPhotos[mod] = { imgId, dataUrl };
-        renderPhotoPreview(mod);
-        showToast('照片已壓縮存檔就緒');
-      } catch { showToast('讀取圖片失敗'); }
-    }
-
-    function renderPhotoPreview(mod) {
-      const box = document.getElementById(`photo-preview-${mod}`);
-      if (!box) return;
-      const it = pendingPhotos[mod];
-      if (!it) { box.classList.add('hidden'); box.classList.remove('flex'); box.innerHTML = ''; return; }
-      box.classList.remove('hidden'); box.classList.add('flex');
-      box.innerHTML = `<div class="flex items-center gap-2"><img src="${it.dataUrl}" data-lightbox-src="${it.dataUrl}" class="w-10 h-10 rounded-lg object-cover border cursor-zoom-in" style="border-color:var(--hairline);" /><span>已附照片（點圖放大）</span></div><button data-clear-photo="${mod}" class="hud-pill !min-h-[26px] !px-2 text-[11px]">移除</button>`;
-    }
-
-    async function hydrateThumbs() {
-      for (const el of document.querySelectorAll('img[data-photo-id]')) {
-        const id = el.dataset.photoId;
-        if (!id) continue;
-        if (!photoCache[id]) { const u = await QingMoDB.get('photos', id); if (u) photoCache[id] = u; }
-        if (photoCache[id]) { el.src = photoCache[id]; el.dataset.lightboxSrc = photoCache[id]; el.classList.remove('hidden'); }
-      }
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const now = ctx.currentTime;
+        if (type === 'chime') {
+          [1046.5, 1174.66, 1318.51, 1567.98, 2093].forEach((f, i) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'sine'; o.frequency.setValueAtTime(f, now + i * 0.09);
+            g.gain.setValueAtTime(0.001, now + i * 0.09);
+            g.gain.exponentialRampToValueAtTime(0.09, now + i * 0.09 + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0005, now + i * 0.09 + 1.1);
+            o.connect(g); g.connect(ctx.destination); o.start(now + i * 0.09); o.stop(now + i * 0.09 + 1.15);
+          });
+        } else if (type === 'pet') {
+          [659.25, 880].forEach((f, i) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'triangle'; o.frequency.setValueAtTime(f, now + i * 0.08);
+            g.gain.setValueAtTime(0.08, now + i * 0.08);
+            g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.22);
+            o.connect(g); g.connect(ctx.destination); o.start(now + i * 0.08); o.stop(now + i * 0.08 + 0.25);
+          });
+        } else if (type === 'guzheng' && STATE.readingReminder.sound) {
+          [523.25, 587.33, 659.25, 783.99, 1046.5].forEach((f, i) => {
+            const o = ctx.createOscillator(), g = ctx.createGain();
+            o.type = 'triangle'; o.frequency.setValueAtTime(f, now + i * 0.13);
+            g.gain.setValueAtTime(0.001, now + i * 0.13);
+            g.gain.exponentialRampToValueAtTime(0.11, now + i * 0.13 + 0.03);
+            g.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.13 + 0.8);
+            o.connect(g); g.connect(ctx.destination); o.start(now + i * 0.13); o.stop(now + i * 0.13 + 0.85);
+          });
+        }
+      } catch {}
     }
 
     // =========================================================================
-    // 3. LAZY ON-DEMAND CORNER-BFS (DOWNSCALED BEFORE BFS, CACHED IN MEMORY)
+    // 3. SMART MULTI-EXTENSION ASSET LOADER + ASYNC CORNER-BFS FEATHERING
     // =========================================================================
     function tryLoadImg(url) {
-      return new Promise((res) => {
-        const im = new Image(); im.crossOrigin = 'anonymous';
-        im.onload = () => res(im); im.onerror = () => res(null); im.src = url;
-      });
+      return new Promise((res) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = () => res(null); im.src = url; });
     }
 
-    function downscaledCornerBfs(img, maxDim = 280) {
+    function downscaledCornerBfs(img, maxDim = 320) {
       try {
         const sc = Math.min(1, maxDim / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
         const w = Math.max(1, Math.round((img.naturalWidth || 1) * sc));
@@ -1263,14 +1167,13 @@
         const c = document.createElement('canvas'); c.width = w; c.height = h;
         const ctx = c.getContext('2d', { willReadFrequently: true });
         ctx.drawImage(img, 0, 0, w, h);
-        const imgData = ctx.getImageData(0, 0, w, h);
-        const d = imgData.data;
+        const imgData = ctx.getImageData(0, 0, w, h), d = imgData.data;
         const vis = new Uint8Array(w * h), q = new Int32Array(w * h);
         let hd = 0, tl = 0;
         const isBg = (i4) => {
           if (d[i4 + 3] < 20) return true;
           const r = d[i4], g = d[i4 + 1], b = d[i4 + 2];
-          return r > 224 && g > 224 && b > 224 && (Math.max(r, g, b) - Math.min(r, g, b)) < 26;
+          return r > 224 && g > 224 && b > 224 && (Math.max(r, g, b) - Math.min(r, g, b)) < 28;
         };
         const push = (x, y) => { const p = y * w + x; if (!vis[p] && isBg(p * 4)) { vis[p] = 1; q[tl++] = p; } };
         for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1); }
@@ -1286,236 +1189,468 @@
       } catch { return img.src; }
     }
 
-    async function getProcessedAsset(slotKey, maxDim = 280) {
-      if (bfsCache[slotKey]) return bfsCache[slotKey];
+    async function loadAsset(slotKey) {
+      if (assetCache[slotKey] !== undefined) return assetCache[slotKey];
+      const meta = ASSET_MANIFEST.find(a => a.key === slotKey);
+      if (!meta) return null;
       const custom = await QingMoDB.get('sprites', slotKey);
-      const base = STATE.slotOverride[slotKey] || REPO_ASSETS[slotKey];
-      const stem = base ? base.replace(/\.(png|jpe?g)$/i, '') : '';
-      const cands = custom ? [custom] : (base ? [base, `${stem}.jpeg`, `${stem}.png`, `${stem}.PNG`] : []);
+      const stem = (STATE.slotOverride[slotKey] || meta.file).replace(/\.(png|jpe?g|webp)$/i, '');
+      const cands = custom ? [custom] : ['.png','.PNG','.jpg','.JPG','.jpeg','.webp'].map(ext => `./${stem}${ext}`);
       for (const u of cands) {
         const im = await tryLoadImg(u);
         if (im) {
-          const out = (slotKey.startsWith('dog_') || slotKey.startsWith('dyn_')) ? downscaledCornerBfs(im, maxDim) : u;
-          bfsCache[slotKey] = out;
+          const out = (meta.type === 'dog' || meta.type === 'dyn') ? downscaledCornerBfs(im, meta.type === 'dog' ? 260 : 380) : u;
+          assetCache[slotKey] = out;
+          assetStatus[slotKey] = custom ? '本機覆蓋' : '已載入';
+          if (meta.type === 'dyn') { const pIm = await tryLoadImg(out); if (pIm) assetImgObj[slotKey] = pIm; }
           return out;
         }
       }
+      assetCache[slotKey] = null;
+      assetStatus[slotKey] = '水墨保底';
       return null;
     }
 
-    async function applyTheme(key, persist = true) {
-      STATE.theme = key;
-      document.documentElement.setAttribute('data-theme', key);
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', key === 'bridge' ? '#0d121c' : (key === 'coast' ? '#e8f1fa' : '#f4f0e6'));
-      const bgUrl = await getProcessedAsset(`bg_${key}`, 1024);
-      document.getElementById('scroll-bg').style.backgroundImage = bgUrl ? `url("${bgUrl}")` : 'none';
-      renderOptionalSprites();
+    async function applyScene(sceneId, persist = true) {
+      STATE.scene = sceneId;
+      document.documentElement.setAttribute('data-scene', sceneId);
+      const scObj = SCENES.find(s => s.id === sceneId) || SCENES[0];
+      document.getElementById('btn-cycle-scene').textContent = scObj.label;
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', sceneId === 'bridge' ? '#0e1420' : (sceneId === 'crossing' ? '#e7f0fa' : '#f3efe5'));
+      const bgUrl = await loadAsset(`bg_${sceneId}`);
+      document.getElementById('scene-bg').style.backgroundImage = bgUrl ? `url("${bgUrl}")` : 'none';
+      // Preload scene dynamic sprites asynchronously
+      if (sceneId === 'bridge') { loadAsset('dyn_4152'); loadAsset('dyn_4155'); }
+      else if (sceneId === 'crossing') { loadAsset('dyn_4154'); loadAsset('dyn_4153'); }
+      else { loadAsset('dyn_4153'); loadAsset('dyn_4155'); }
       if (persist) { saveState(); renderDashboard(); }
     }
 
-    async function renderOptionalSprites() {
-      const layer = document.getElementById('sprite-layer');
-      layer.innerHTML = '';
-      if (!STATE.spritesEnabled) return;
-      const map = { wave: 'dyn_wave_front', coast: 'dyn_train_day', bridge: 'dyn_train_night' };
-      const url = await getProcessedAsset(map[STATE.theme], 520);
-      if (url) {
-        const im = document.createElement('img');
-        im.src = url;
-        im.style.cssText = 'position:absolute;left:50%;bottom:8%;transform:translateX(-50%);width:100vw;max-width:500px;opacity:0.62;pointer-events:none;';
-        layer.appendChild(im);
-      }
-    }
-
     // =========================================================================
-    // 4. UNIFIED SINGLE-CANVAS 60FPS FX ENGINE (DPR <= 1.25, ZERO shadowBlur)
+    // 4. UNIFIED 60FPS CANVAS ENGINE (SCENE ANIMATION + STAR MATRIX + BRUSH)
     // =========================================================================
-    const fxCanvas = document.getElementById('unified-fx-canvas');
-    const fxCtx = fxCanvas.getContext('2d', { alpha: true });
-    let vw = window.innerWidth, vh = window.innerHeight;
-    let ambientPts = [], ripples = [], brushPts = [], isScrolling = false, scrollTimeout = null;
+    const bgC = document.getElementById('unified-canvas'), bgCtx = bgC.getContext('2d', { alpha: true });
+    const fgC = document.getElementById('fg-fx-canvas'), fgCtx = fgC.getContext('2d', { alpha: true });
+    let vw = window.innerWidth, vh = window.innerHeight, isScrolling = false, scrollT = null;
+    let ambientPts = [], ripples = [], brushPts = [];
+    const dynState = { trainX: -220, cloudX: 0, craneX: 0, matrixAng: 0, lightTick: 0 };
 
-    function resizeFxCanvas() {
+    function resizeCanvases() {
       const dpr = Math.min(window.devicePixelRatio || 1, 1.25);
       vw = window.innerWidth; vh = window.innerHeight;
-      fxCanvas.width = Math.floor(vw * dpr);
-      fxCanvas.height = Math.floor(vh * dpr);
-      fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      [bgC, fgC].forEach((c, idx) => {
+        c.width = Math.floor(vw * dpr); c.height = Math.floor(vh * dpr);
+        (idx === 0 ? bgCtx : fgCtx).setTransform(dpr, 0, 0, dpr, 0, 0);
+      });
+      const vc = document.getElementById('veranda-canvas');
+      const st = document.getElementById('veranda-stage');
+      if (vc && st) {
+        vc.width = Math.floor(st.clientWidth * dpr); vc.height = Math.floor(st.clientHeight * dpr);
+        vc.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
       initAmbient();
     }
 
     function initAmbient() {
-      const count = STATE.perf === 'speed' ? 10 : 24;
-      ambientPts = Array.from({ length: count }, () => ({
+      const n = STATE.fxMode === 'ultra' ? 26 : 10;
+      ambientPts = Array.from({ length: n }, () => ({
         x: Math.random() * vw, y: Math.random() * vh,
-        vx: (Math.random() - 0.5) * 0.35, vy: 0.3 + Math.random() * 0.55,
-        r: 1.4 + Math.random() * 2.2, a: 0.25 + Math.random() * 0.35
+        vx: (Math.random() - 0.5) * 0.4, vy: 0.25 + Math.random() * 0.6,
+        r: 1.5 + Math.random() * 2.4, a: 0.3 + Math.random() * 0.45
       }));
     }
 
-    function spawnRipple(x, y) {
-      ripples.push({ x, y, r: 4, maxR: 46, a: 0.55 });
+    function spawnRipple(x, y, gold = true) {
+      ripples.push({ x, y, r: 4, maxR: 52, a: 0.65, gold });
+      if (STATE.fxMode === 'ultra') ripples.push({ x, y, r: 2, maxR: 34, a: 0.5, gold: !gold });
     }
 
-    // GPU-composited Veranda Pet Patrol (translate3d ONLY)
-    const petAnim = { x: 180, dir: -1, timer: 0, pawTick: 0 };
-    const petActor = document.getElementById('veranda-pet-actor');
-    const pawLayer = document.getElementById('veranda-paws-layer');
+    // Fallback & Sprite Scene Animator (NEVER BLANK!)
+    function drawSceneLayer() {
+      bgCtx.clearRect(0, 0, vw, vh);
+      const ultra = STATE.fxMode === 'ultra';
+      const isDark = STATE.scene === 'bridge' || STATE.sky === 'night';
 
-    function stepVerandaPet() {
-      const strip = document.getElementById('veranda-strip');
-      if (!strip || strip.classList.contains('collapsed')) return;
-      const maxW = Math.max(120, strip.clientWidth - 72);
-      petAnim.x += petAnim.dir * 0.45;
-      if (petAnim.x < 12) { petAnim.x = 12; petAnim.dir = 1; }
-      if (petAnim.x > maxW) { petAnim.x = maxW; petAnim.dir = -1; }
-      petActor.style.transform = `translate3d(${petAnim.x.toFixed(1)}px, 0, 0) scaleX(${petAnim.dir})`;
+      // 1. Rotating Gold-Ink Star Matrix & Tyndall Beams (Ultra mode)
+      if (ultra) {
+        dynState.matrixAng += 0.0022;
+        bgCtx.save();
+        bgCtx.translate(vw * 0.5, vh * 0.34);
+        bgCtx.rotate(dynState.matrixAng);
+        bgCtx.strokeStyle = isDark ? 'rgba(240,190,110,0.14)' : 'rgba(181,134,54,0.12)';
+        bgCtx.lineWidth = 1;
+        bgCtx.beginPath(); bgCtx.arc(0, 0, Math.min(vw, 380) * 0.36, 0, 6.283); bgCtx.stroke();
+        bgCtx.setLineDash([4, 8]);
+        bgCtx.beginPath(); bgCtx.arc(0, 0, Math.min(vw, 380) * 0.28, 0, 6.283); bgCtx.stroke();
+        bgCtx.setLineDash([]);
+        bgCtx.restore();
 
-      petAnim.pawTick++;
-      if (petAnim.pawTick > 42) {
-        petAnim.pawTick = 0;
-        const dot = document.createElement('span');
-        dot.className = 'paw-dot';
-        dot.style.left = `${(petAnim.x + 28).toFixed(0)}px`;
-        pawLayer.appendChild(dot);
-        setTimeout(() => dot.remove(), 1800);
+        // Diagonal Tyndall Light Beam
+        const g = bgCtx.createLinearGradient(0, 0, vw * 0.7, vh * 0.65);
+        g.addColorStop(0, isDark ? 'rgba(240,190,110,0.09)' : 'rgba(255,236,185,0.22)');
+        g.addColorStop(1, 'transparent');
+        bgCtx.fillStyle = g;
+        bgCtx.beginPath(); bgCtx.moveTo(0, 0); bgCtx.lineTo(vw * 0.55, 0); bgCtx.lineTo(vw * 0.95, vh * 0.75); bgCtx.lineTo(vw * 0.15, vh * 0.75); bgCtx.closePath(); bgCtx.fill();
+      }
+
+      // 2. Three-Scene Dynamic Sprites (with High-Aesthetic Ink Fallback!)
+      dynState.trainX += 1.55; if (dynState.trainX > vw + 260) dynState.trainX = -260;
+      dynState.cloudX += 0.32; if (dynState.cloudX > vw + 180) dynState.cloudX = -180;
+      dynState.lightTick++;
+
+      if (STATE.scene === 'bridge') {
+        const bridgeY = vh * 0.68;
+        // Ink Bridge Fallback Silhouette
+        if (!assetCache.bg_bridge) {
+          bgCtx.fillStyle = 'rgba(20,28,44,0.65)';
+          bgCtx.fillRect(0, bridgeY + 28, vw, 8);
+          for (let x = 20; x < vw; x += 90) bgCtx.fillRect(x, bridgeY + 36, 10, vh - bridgeY);
+        }
+        // Train IMG_4152 or Ink-Wash Animated Train
+        const tIm = assetImgObj.dyn_4152;
+        if (tIm) {
+          bgCtx.drawImage(tIm, dynState.trainX, bridgeY - 12, 220, 44);
+        } else {
+          bgCtx.fillStyle = 'rgba(30,38,56,0.92)';
+          bgCtx.fillRect(dynState.trainX, bridgeY + 4, 210, 24);
+          bgCtx.fillStyle = 'rgba(255,214,120,0.88)';
+          for (let wx = 12; wx < 195; wx += 26) bgCtx.fillRect(dynState.trainX + wx, bridgeY + 10, 16, 10);
+        }
+        // River Window Reflections moving with train
+        bgCtx.fillStyle = 'rgba(245,198,108,0.22)';
+        for (let wx = 12; wx < 195; wx += 26) {
+          const wob = Math.sin(dynState.lightTick * 0.08 + wx) * 4;
+          bgCtx.fillRect(dynState.trainX + wx + wob, bridgeY + 46, 16, 4);
+          bgCtx.fillRect(dynState.trainX + wx - wob, bridgeY + 56, 12, 3);
+        }
+        // Drifting Cloud/Bird IMG_4155 or Ink Cloud
+        const cIm = assetImgObj.dyn_4155;
+        if (cIm) bgCtx.drawImage(cIm, dynState.cloudX, vh * 0.16, 150, 64);
+        else {
+          bgCtx.fillStyle = 'rgba(240,190,110,0.10)';
+          bgCtx.beginPath(); bgCtx.ellipse(dynState.cloudX, vh * 0.2, 68, 16, 0, 0, 6.283); bgCtx.fill();
+        }
+      } else if (STATE.scene === 'crossing') {
+        const trackY = vh * 0.66;
+        const tIm = assetImgObj.dyn_4154;
+        if (tIm) bgCtx.drawImage(tIm, dynState.trainX * 1.15, trackY - 14, 230, 48);
+        else {
+          bgCtx.fillStyle = 'rgba(29,95,214,0.82)';
+          bgCtx.fillRect(dynState.trainX * 1.15, trackY, 220, 28);
+          bgCtx.fillStyle = 'rgba(255,255,255,0.88)';
+          for (let wx = 14; wx < 200; wx += 28) bgCtx.fillRect(dynState.trainX * 1.15 + wx, trackY + 7, 18, 11);
+        }
+        // Alternating Vermilion Crossing Warning Lights
+        const alt = Math.floor(dynState.lightTick / 22) % 2 === 0;
+        bgCtx.fillStyle = alt ? 'rgba(210,48,40,0.75)' : 'rgba(210,48,40,0.18)';
+        bgCtx.beginPath(); bgCtx.arc(vw * 0.18, trackY - 26, 6, 0, 6.283); bgCtx.fill();
+        bgCtx.fillStyle = !alt ? 'rgba(210,48,40,0.75)' : 'rgba(210,48,40,0.18)';
+        bgCtx.beginPath(); bgCtx.arc(vw * 0.18 + 18, trackY - 26, 6, 0, 6.283); bgCtx.fill();
+      } else {
+        // Veranda Mountain Mist: Dual-Parallax Clouds & Flying Ink Cranes
+        const c1 = assetImgObj.dyn_4153, c2 = assetImgObj.dyn_4155;
+        if (c1) bgCtx.drawImage(c1, dynState.cloudX, vh * 0.22, 180, 72);
+        else { bgCtx.fillStyle = 'rgba(28,25,23,0.06)'; bgCtx.beginPath(); bgCtx.ellipse(dynState.cloudX, vh * 0.24, 90, 20, 0, 0, 6.283); bgCtx.fill(); }
+        if (c2) bgCtx.drawImage(c2, vw - dynState.cloudX, vh * 0.14, 140, 56);
+        else {
+          // Animated Ink Crane Silhouette
+          const cx = vw - dynState.cloudX, cy = vh * 0.18 + Math.sin(dynState.lightTick * 0.07) * 5;
+          const flap = Math.sin(dynState.lightTick * 0.14) * 6;
+          bgCtx.strokeStyle = 'rgba(28,25,23,0.45)'; bgCtx.lineWidth = 1.6;
+          bgCtx.beginPath(); bgCtx.moveTo(cx - 12, cy + flap); bgCtx.quadraticCurveTo(cx - 4, cy - 4, cx, cy); bgCtx.quadraticCurveTo(cx + 4, cy - 4, cx + 12, cy + flap); bgCtx.stroke();
+        }
       }
     }
 
-    let lastFrameTs = 0;
-    function unifiedLoop(ts) {
-      const dt = ts - lastFrameTs;
-      lastFrameTs = ts;
-      // Auto-throttle / skip heavy draw if frame exceeded 32ms
-      if (dt <= 32) {
-        fxCtx.clearRect(0, 0, vw, vh);
-        const isNight = STATE.theme === 'bridge' || STATE.sky === 'night';
+    // =========================================================================
+    // 5. VERANDA STAGE: 5 DYNAMIC TREASURES + 2.5D LIVING DOG STATE MACHINE
+    // =========================================================================
+    const vStage = document.getElementById('veranda-stage');
+    const vCanvas = document.getElementById('veranda-canvas');
+    const vCtx = vCanvas.getContext('2d');
+    const dogActor = document.getElementById('dog-actor');
+    const dogBubble = document.getElementById('dog-bubble');
 
-        // 1. Ambient particles (zero shadowBlur)
-        fxCtx.fillStyle = isNight ? 'rgba(240,166,184,0.55)' : 'rgba(218,165,78,0.42)';
+    const smokePts = [], koiRipples = [], dogHearts = [], pawMarks = [];
+    const kois = [
+      { ang: 0, spd: 0.032, col: '#d93829', r: 10 },
+      { ang: 3.1, spd: 0.026, col: '#1c1917', r: 13 }
+    ];
+    let incenseGlow = 0, ball = { active: false, x: 140, y: 100, vx: 0, vy: 0, rot: 0 };
+
+    const dogPhys = {
+      x: 150, dir: 1, state: 'patrol', timer: 0, hopPhase: 0,
+      breathPhase: 0, squashY: 1, squashX: 1, jumpY: 0, tilt: 0, bubbleTimer: 0
+    };
+
+    function sayDog(msg) {
+      dogBubble.textContent = msg;
+      dogBubble.classList.add('show');
+      dogPhys.bubbleTimer = 150;
+    }
+
+    function stepVerandaCanvasAndDog() {
+      const w = vStage.clientWidth || 360, h = vStage.clientHeight || 126;
+      const activeT = STATE.dog.activeTreasures || [];
+      vCtx.clearRect(0, 0, w, h);
+
+      // Update Treasure Hotspots Visibility
+      document.getElementById('wind-chime-btn').style.display = activeT.includes('chime') ? 'block' : 'none';
+      document.getElementById('hs-lantern').classList.toggle('hidden', !activeT.includes('lantern'));
+      document.getElementById('hs-incense').classList.toggle('hidden', !activeT.includes('incense'));
+      document.getElementById('hs-koi').classList.toggle('hidden', !activeT.includes('koi'));
+
+      // 1. Treasure: Walking-Horse Star Lantern (走馬星輝紙燈籠)
+      if (activeT.includes('lantern')) {
+        const lx = 24, ly = h - 24;
+        const lg = vCtx.createRadialGradient(lx, ly + 8, 2, lx, ly + 8, 42);
+        lg.addColorStop(0, 'rgba(245,196,102,0.52)'); lg.addColorStop(1, 'transparent');
+        vCtx.fillStyle = lg; vCtx.beginPath(); vCtx.arc(lx, ly + 8, 42, 0, 6.283); vCtx.fill();
+        vCtx.fillStyle = 'rgba(255,222,148,0.82)'; vCtx.strokeStyle = '#7c5321'; vCtx.lineWidth = 1.3;
+        vCtx.beginPath(); vCtx.roundRect(lx - 9, ly - 14, 18, 24, 6); vCtx.fill(); vCtx.stroke();
+        // Dusk/Night Orbiting Fireflies
+        if (STATE.sky === 'dusk' || STATE.sky === 'night' || STATE.scene === 'bridge') {
+          for (let i = 0; i < 3; i++) {
+            const fa = dynState.lightTick * 0.04 + i * 2.1;
+            const fx = lx + Math.cos(fa) * 20, fy = ly - 6 + Math.sin(fa * 1.4) * 12;
+            vCtx.fillStyle = 'rgba(255,235,140,0.88)';
+            vCtx.beginPath(); vCtx.arc(fx, fy, 1.8, 0, 6.283); vCtx.fill();
+          }
+        }
+      }
+
+      // 2. Treasure: Boshan Incense Burner (玄瓷博山焚香爐 + 裊裊青煙)
+      if (activeT.includes('incense')) {
+        const ix = 68, iy = h - 18;
+        vCtx.fillStyle = '#4a453f'; vCtx.strokeStyle = '#1c1917'; vCtx.lineWidth = 1.2;
+        vCtx.beginPath(); vCtx.arc(ix, iy, 11, 0, Math.PI); vCtx.closePath(); vCtx.fill(); vCtx.stroke();
+        if (incenseGlow > 0) {
+          incenseGlow -= 0.02;
+          vCtx.fillStyle = `rgba(220,70,45,${incenseGlow})`;
+          vCtx.beginPath(); vCtx.arc(ix, iy - 2, 5, 0, 6.283); vCtx.fill();
+        }
+        if (Math.random() < 0.18) smokePts.push({ x: ix + (Math.random() - 0.5) * 4, y: iy - 4, vy: -0.45 - Math.random() * 0.25, ph: Math.random() * 6, r: 2.2, a: 0.45 });
+        for (let i = smokePts.length - 1; i >= 0; i--) {
+          const s = smokePts[i]; s.y += s.vy; s.x += Math.sin(s.ph + s.y * 0.08) * 0.35; s.r += 0.08; s.a -= 0.0055;
+          if (s.a <= 0) { smokePts.splice(i, 1); continue; }
+          vCtx.fillStyle = `rgba(145,155,165,${s.a})`;
+          vCtx.beginPath(); vCtx.arc(s.x, s.y, s.r, 0, 6.283); vCtx.fill();
+        }
+      }
+
+      // 3. Treasure: Celadon Koi Basin (青琉璃錦鯉水缽)
+      if (activeT.includes('koi')) {
+        const kx = w - 38, ky = h - 20;
+        vCtx.fillStyle = 'rgba(72,148,162,0.32)'; vCtx.strokeStyle = '#2d6a78'; vCtx.lineWidth = 1.6;
+        vCtx.beginPath(); vCtx.ellipse(kx, ky, 26, 13, 0, 0, 6.283); vCtx.fill(); vCtx.stroke();
+        // Swimming Koi
+        kois.forEach(k => {
+          k.ang += k.spd; if (k.spd > 0.035) k.spd *= 0.98;
+          const fx = kx + Math.cos(k.ang) * k.r * 1.4, fy = ky + Math.sin(k.ang) * k.r * 0.6;
+          vCtx.fillStyle = k.col;
+          vCtx.beginPath(); vCtx.ellipse(fx, fy, 4.5, 2.2, k.ang + 1.57, 0, 6.283); vCtx.fill();
+        });
+        for (let i = koiRipples.length - 1; i >= 0; i--) {
+          const r = koiRipples[i]; r.r += 0.7; r.a -= 0.03;
+          if (r.a <= 0) { koiRipples.splice(i, 1); continue; }
+          vCtx.strokeStyle = `rgba(255,255,255,${r.a})`; vCtx.lineWidth = 1;
+          vCtx.beginPath(); vCtx.ellipse(kx, ky, r.r, r.r * 0.5, 0, 0, 6.283); vCtx.stroke();
+        }
+      }
+
+      // 4. Ink Plum Pawprints
+      for (let i = pawMarks.length - 1; i >= 0; i--) {
+        const p = pawMarks[i]; p.a -= 0.008;
+        if (p.a <= 0) { pawMarks.splice(i, 1); continue; }
+        vCtx.fillStyle = `rgba(28,25,23,${p.a})`;
+        vCtx.beginPath(); vCtx.arc(p.x, h - 14, 2.5, 0, 6.283); vCtx.fill();
+      }
+
+      // 5. Physics Bouncing Vermilion Ball (物理彈跳朱砂線球)
+      if (ball.active) {
+        ball.vy += 0.42; ball.x += ball.vx; ball.y += ball.vy; ball.rot += ball.vx * 0.08;
+        if (ball.y > h - 16) { ball.y = h - 16; ball.vy *= -0.58; ball.vx *= 0.88; }
+        if (ball.x < 16 || ball.x > w - 16) ball.vx *= -0.8;
+        vCtx.save(); vCtx.translate(ball.x, ball.y); vCtx.rotate(ball.rot);
+        vCtx.fillStyle = '#b8332a'; vCtx.beginPath(); vCtx.arc(0, 0, 7.5, 0, 6.283); vCtx.fill();
+        vCtx.strokeStyle = '#f8f6f0'; vCtx.lineWidth = 1.1;
+        vCtx.beginPath(); vCtx.arc(0, 0, 5, 0.2, 2.5); vCtx.stroke();
+        vCtx.restore();
+      }
+
+      // 6. Pet Hearts / Gold Stars / Zzz Particles
+      for (let i = dogHearts.length - 1; i >= 0; i--) {
+        const p = dogHearts[i]; p.y -= 0.7; p.a -= 0.018;
+        if (p.a <= 0) { dogHearts.splice(i, 1); continue; }
+        vCtx.fillStyle = p.col.replace('ALPHA', p.a.toFixed(2));
+        vCtx.font = 'bold 11px "Noto Serif TC", serif';
+        vCtx.fillText(p.txt, p.x, p.y);
+      }
+
+      // 7. 2.5D Living Companion Dog State Machine
+      dogPhys.breathPhase += 0.065;
+      dogPhys.squashX += (1 - dogPhys.squashX) * 0.14;
+      dogPhys.squashY += (1 - dogPhys.squashY) * 0.14;
+      if (dogPhys.bubbleTimer > 0) { dogPhys.bubbleTimer--; if (dogPhys.bubbleTimer === 0) dogBubble.classList.remove('show'); }
+
+      const isFocus = !!focusTimer;
+      document.getElementById('dog-halo').classList.toggle('active', isFocus);
+
+      if (isFocus) {
+        dogPhys.state = 'focus'; dogPhys.jumpY = 0; dogPhys.tilt = 0;
+      } else if (ball.active) {
+        dogPhys.state = 'chase';
+        const dx = ball.x - (dogPhys.x + 36);
+        dogPhys.dir = dx >= 0 ? 1 : -1;
+        dogPhys.x += Math.sign(dx) * Math.min(Math.abs(dx), 3.4);
+        dogPhys.hopPhase += 0.36;
+        dogPhys.jumpY = Math.abs(Math.sin(dogPhys.hopPhase)) * 11;
+        dogPhys.tilt = dogPhys.dir * 8;
+        if (Math.abs(dx) < 16 && ball.y > h - 34) {
+          ball.active = false; dogPhys.state = 'idle'; dogPhys.timer = 70;
+          dogPhys.squashY = 1.24; dogPhys.squashX = 0.82;
+          dogHearts.push({ x: dogPhys.x + 34, y: h - 68, txt: '★', col: 'rgba(234,179,100,ALPHA)', a: 1 });
+          gainExp(6, 2); sayDog('接到朱砂球了！+6 經驗');
+        }
+      } else if (STATE.dog.energy < 25) {
+        dogPhys.state = 'sleep'; dogPhys.jumpY = 0; dogPhys.tilt = 0;
+        if (Math.random() < 0.025) dogHearts.push({ x: dogPhys.x + 42, y: h - 56, txt: 'Zzz', col: 'rgba(140,140,150,ALPHA)', a: 0.9 });
+      } else if (dogPhys.state === 'eat') {
+        dogPhys.timer--; dogPhys.hopPhase += 0.3; dogPhys.tilt = Math.sin(dogPhys.hopPhase) * 10;
+        if (dogPhys.timer <= 0) { dogPhys.state = 'patrol'; dogPhys.tilt = 0; }
+      } else if (dogPhys.state === 'patrol') {
+        dogPhys.x += dogPhys.dir * 0.65;
+        dogPhys.hopPhase += 0.18;
+        dogPhys.jumpY = Math.abs(Math.sin(dogPhys.hopPhase)) * 5.5;
+        dogPhys.tilt = Math.sin(dogPhys.hopPhase) * 3.5;
+        if (Math.random() < 0.04) pawMarks.push({ x: dogPhys.x + 36, a: 0.34 });
+        if (dogPhys.x < 78) { dogPhys.x = 78; dogPhys.dir = 1; dogPhys.state = 'idle'; dogPhys.timer = 80; }
+        if (dogPhys.x > w - 110) { dogPhys.x = w - 110; dogPhys.dir = -1; dogPhys.state = 'idle'; dogPhys.timer = 80; }
+      } else {
+        // Idle breathing + gentle head tilt
+        dogPhys.jumpY *= 0.82; dogPhys.tilt = Math.sin(dogPhys.breathPhase * 0.5) * 2.5;
+        dogPhys.timer--;
+        if (dogPhys.timer <= 0) { dogPhys.state = 'patrol'; }
+      }
+
+      const breath = 1 + Math.sin(dogPhys.breathPhase) * 0.032;
+      const sx = dogPhys.dir * dogPhys.squashX * (2 - breath);
+      const sy = dogPhys.squashY * breath;
+      dogActor.style.transform = `translate3d(${dogPhys.x.toFixed(1)}px, ${(-dogPhys.jumpY).toFixed(1)}px, 0) rotate(${dogPhys.tilt.toFixed(1)}deg) scale(${sx.toFixed(3)}, ${sy.toFixed(3)})`;
+      dogBubble.style.transform = `translate3d(${Math.max(8, Math.min(w - 165, dogPhys.x - 10)).toFixed(1)}px, 0, 0)`;
+    }
+
+    let lastTs = 0;
+    function mainLoop(ts) {
+      const dt = ts - lastTs; lastTs = ts;
+      if (dt <= 34) {
+        drawSceneLayer();
+        if (!document.getElementById('pane-home').classList.contains('hidden')) stepVerandaCanvasAndDog();
+
+        // Foreground: Ambient Sakura/Fireflies + Brush Trail + Click Ripples
+        fgCtx.clearRect(0, 0, vw, vh);
+        const isDark = STATE.scene === 'bridge' || STATE.sky === 'night';
+        fgCtx.fillStyle = isDark ? 'rgba(244,174,192,0.58)' : 'rgba(218,165,78,0.44)';
         for (let i = 0; i < ambientPts.length; i++) {
-          const p = ambientPts[i];
-          p.x += p.vx; p.y += p.vy;
+          const p = ambientPts[i]; p.x += p.vx; p.y += p.vy;
           if (p.y > vh + 8) { p.y = -8; p.x = Math.random() * vw; }
           if (p.x < -8) p.x = vw + 8; if (p.x > vw + 8) p.x = -8;
-          fxCtx.beginPath(); fxCtx.arc(p.x, p.y, p.r, 0, 6.283); fxCtx.fill();
+          fgCtx.beginPath(); fgCtx.arc(p.x, p.y, p.r, 0, 6.283); fgCtx.fill();
         }
-
-        // 2. Brush Trail
         if (brushPts.length > 1) {
-          fxCtx.lineCap = 'round';
+          fgCtx.lineCap = 'round';
           for (let i = brushPts.length - 1; i >= 0; i--) {
-            const b = brushPts[i]; b.a -= 0.045;
+            const b = brushPts[i]; b.a -= 0.042;
             if (b.a <= 0) { brushPts.splice(i, 1); continue; }
             if (i > 0 && brushPts[i - 1].sid === b.sid) {
-              fxCtx.strokeStyle = isNight ? `rgba(234,179,100,${b.a * 0.5})` : `rgba(28,25,23,${b.a * 0.35})`;
-              fxCtx.lineWidth = b.w;
-              fxCtx.beginPath(); fxCtx.moveTo(brushPts[i - 1].x, brushPts[i - 1].y); fxCtx.lineTo(b.x, b.y); fxCtx.stroke();
+              fgCtx.strokeStyle = isDark ? `rgba(240,190,110,${b.a * 0.58})` : `rgba(28,25,23,${b.a * 0.36})`;
+              fgCtx.lineWidth = b.w;
+              fgCtx.beginPath(); fgCtx.moveTo(brushPts[i - 1].x, brushPts[i - 1].y); fgCtx.lineTo(b.x, b.y); fgCtx.stroke();
             }
           }
         }
-
-        // 3. Ink-Gold Ripples
         for (let i = ripples.length - 1; i >= 0; i--) {
-          const r = ripples[i]; r.r += 1.8; r.a -= 0.022;
+          const r = ripples[i]; r.r += 1.9; r.a -= 0.022;
           if (r.a <= 0 || r.r >= r.maxR) { ripples.splice(i, 1); continue; }
-          fxCtx.strokeStyle = `rgba(218,165,78,${r.a})`;
-          fxCtx.lineWidth = 1.4;
-          fxCtx.beginPath(); fxCtx.arc(r.x, r.y, r.r, 0, 6.283); fxCtx.stroke();
+          fgCtx.strokeStyle = r.gold ? `rgba(234,179,100,${r.a})` : `rgba(184,51,42,${r.a * 0.8})`;
+          fgCtx.lineWidth = 1.5;
+          fgCtx.beginPath(); fgCtx.arc(r.x, r.y, r.r, 0, 6.283); fgCtx.stroke();
         }
-
-        stepVerandaPet();
       }
-      requestAnimationFrame(unifiedLoop);
+      requestAnimationFrame(mainLoop);
     }
 
     // =========================================================================
-    // 5. VERANDA PET & SANCTUARY RENDERER
+    // 6. DOG SANCTUARY, GALLERY MANAGER & DASHBOARD RENDERERS
     // =========================================================================
     const getDogStage = (lv) => lv >= 12 ? '狀元伴讀' : (lv >= 8 ? '舉人伴讀' : (lv >= 4 ? '秀才伴讀' : '童生伴讀'));
-
     function gainExp(exp, coins = 0) {
-      const d = STATE.dog;
-      d.exp += exp; STATE.coins += coins;
+      const d = STATE.dog; d.exp += exp; STATE.coins += coins;
       while (d.exp >= d.lv * 50 && d.lv < 30) { d.exp -= d.lv * 50; d.lv++; showToast(`${d.name} 晉升 Lv.${d.lv}！`); }
-      saveState(); renderVerandaPet(); renderDashboard();
+      saveState(); renderDogVisual(); renderDashboard();
     }
 
-    async function renderVerandaPet() {
+    async function renderDogVisual() {
       const d = STATE.dog;
-      document.getElementById('strip-dog-name').textContent = d.name;
-      document.getElementById('strip-dog-lv').textContent = `Lv.${d.lv}`;
+      document.getElementById('stage-dog-name').textContent = d.name;
+      document.getElementById('stage-dog-lv').textContent = `Lv.${d.lv}`;
       document.getElementById('coins-val').textContent = STATE.coins;
-      const url = await getProcessedAsset(`dog_${d.breedIdx}`, 280);
-      document.getElementById('veranda-pet-img').innerHTML = url
-        ? `<img src="${url}" class="w-14 h-14 object-contain pointer-events-none" alt="${esc(d.name)}" />`
-        : FALLBACK_DOG_SVG;
-
-      // Render floor props on wooden veranda (NO floating accessories on dog!)
-      const placed = d.placedProps || [];
-      document.getElementById('veranda-props-layer').innerHTML = SHOP_ITEMS
-        .filter((it) => it.type === 'prop' && placed.includes(it.id))
-        .map((it) => `<div class="veranda-prop" style="${it.pos}">${PROP_SVGS[it.icon]}</div>`).join('');
+      const url = await loadAsset(`dog_${d.breedIdx}`);
+      document.getElementById('dog-sprite-wrap').innerHTML = url
+        ? `<img src="${url}" class="w-16 h-16 object-contain pointer-events-none" alt="${esc(d.name)}" />`
+        : LIVING_DOG_SVG;
     }
 
     async function renderSanctuary() {
-      const d = STATE.dog;
-      const url = await getProcessedAsset(`dog_${d.breedIdx}`, 280);
-      document.getElementById('sanc-dog-preview').innerHTML = url ? `<img src="${url}" class="w-full h-full object-contain p-1" />` : FALLBACK_DOG_SVG;
+      const d = STATE.dog, url = await loadAsset(`dog_${d.breedIdx}`);
+      document.getElementById('sanc-dog-preview').innerHTML = url ? `<img src="${url}" class="w-full h-full object-contain p-1" />` : LIVING_DOG_SVG;
       document.getElementById('sanc-dog-name').textContent = d.name;
       document.getElementById('sanc-dog-stage').textContent = getDogStage(d.lv);
       const need = d.lv * 50;
       document.getElementById('sanc-dog-lv').textContent = `Lv.${d.lv}`;
       document.getElementById('sanc-dog-exp').textContent = `${d.exp}/${need}`;
-      document.getElementById('sanc-exp-bar').style.width = `${Math.min(100, Math.round((d.exp / need) * 100))}%`;
-      ['hunger','mood','energy','bond'].forEach((k) => { document.getElementById(`v-${k}`).textContent = `${d[k]}%`; });
+      document.getElementById('sanc-exp-bar').style.width = `${Math.min(100, Math.round(d.exp / need * 100))}%`;
+      ['hunger','mood','energy','bond'].forEach(k => document.getElementById(`v-${k}`).textContent = `${d[k]}%`);
       document.getElementById('shop-coins').textContent = STATE.coins;
 
-      document.getElementById('shop-items-list').innerHTML = SHOP_ITEMS.map((it) => {
-        const owned = it.type === 'prop' && (d.ownedProps || []).includes(it.id);
-        const placed = it.type === 'prop' && (d.placedProps || []).includes(it.id);
+      document.getElementById('treasures-list').innerHTML = TREASURES.map(t => {
+        const owned = (d.ownedTreasures || []).includes(t.id), active = (d.activeTreasures || []).includes(t.id);
         return `<div class="hud-sub p-2.5 flex items-center justify-between gap-2 text-xs">
-          <div class="flex items-center gap-2"><div class="w-8 h-8 shrink-0">${PROP_SVGS[it.icon]}</div><div><div class="font-bold">${it.name}</div><div class="text-[10px] opacity-70">${it.desc || '緣側地面擺件'}</div></div></div>
-          <button data-shop-buy="${it.id}" class="${placed ? 'hud-btn-accent' : 'hud-pill'} !min-h-[30px] !px-2.5 !text-xs shrink-0">${placed ? '擺放中' : (owned ? '擺上緣側' : `${it.cost} 幣`)}</button>
+          <div class="min-w-0"><div class="font-bold font-serif-tc">${t.name}</div><div class="text-[10px] opacity-70">${t.desc}</div></div>
+          <button data-toggle-treasure="${t.id}" class="${active ? 'hud-btn-accent' : 'hud-pill'} !min-h-[30px] !px-2.5 !text-[11px] shrink-0">${active ? '展示中' : (owned ? '擺上緣側' : `${t.cost} 幣`)}</button>
         </div>`;
       }).join('');
 
-      document.getElementById('breed-cards-grid').innerHTML = BREEDS.map((b) => {
-        const key = `dog_${b.idx}`, active = d.breedIdx === b.idx;
-        const cur = STATE.slotOverride[key] || REPO_ASSETS[key];
+      document.getElementById('breed-cards-grid').innerHTML = ASSET_MANIFEST.filter(a => a.type === 'dog').map((b, idx) => {
+        const active = d.breedIdx === idx, cur = STATE.slotOverride[b.key] || b.file;
         return `<div class="hud-sub p-2 space-y-1.5" style="border-color:${active ? 'var(--accent)' : 'var(--hairline)'};">
-          <button data-pick-breed="${b.idx}" class="w-full text-center py-1 font-serif-tc text-xs ${active ? 'font-bold' : ''}">${b.name}${active ? '（伴讀中）' : ''}</button>
-          <select data-breed-remap="${key}" class="hud-input !py-1 !text-[10px]">${DOG_POOL.map((f) => `<option value="${f}" ${cur === f ? 'selected' : ''}>${f.replace('./','')}</option>`).join('')}</select>
-          <label class="block text-center text-[10px] underline opacity-75 cursor-pointer">上傳照片<input type="file" data-breed-upload="${key}" accept="image/*" class="hidden" /></label>
+          <button data-pick-breed="${idx}" class="w-full text-center py-1 font-serif-tc text-xs ${active ? 'font-bold' : ''}">${b.label}${active ? '（伴讀中）' : ''}</button>
+          <select data-breed-remap="${b.key}" class="hud-input !py-1 !text-[10px]">${DOG_FILES.map(f => `<option value="${f}" ${cur === f ? 'selected' : ''}>${f}</option>`).join('')}</select>
+          <label class="block text-center text-[10px] underline opacity-75 cursor-pointer">上傳照片覆蓋<input type="file" data-asset-upload="${b.key}" accept="image/*" class="hidden" /></label>
         </div>`;
       }).join('');
     }
 
-    // =========================================================================
-    // 6. TAB 1: DASHBOARD (LIGHTWEIGHT SVG RADAR + PROGRESS RING + READING HUD)
-    // =========================================================================
+    function renderGalleryModal() {
+      document.getElementById('studio-api-key').value = STATE.geminiKey || '';
+      document.getElementById('gallery-asset-list').innerHTML = ASSET_MANIFEST.map(a => `
+        <div class="hud-sub p-2 flex items-center justify-between gap-1">
+          <div class="min-w-0"><div class="font-bold truncate">${a.file}</div><div class="text-[10px] opacity-70 truncate">${a.label}・${assetStatus[a.key] || '待探測'}</div></div>
+          <label class="hud-pill !min-h-[26px] !px-2 !text-[10px] shrink-0 cursor-pointer">覆蓋<input type="file" data-asset-upload="${a.key}" accept="image/*" class="hidden" /></label>
+        </div>`).join('');
+    }
+
+    // Dashboard
     const getTodayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
     const getTodayReadCount = () => Number(STATE.readingHistoryDates[getTodayKey()] || 0);
     function getReadingStreak() {
-      let s = 0, goal = STATE.readingReminder.goal || 1, now = new Date();
+      let s = 0, g = STATE.readingReminder.goal || 1, now = new Date();
       for (let i = 0; i < 60; i++) {
         const d = new Date(now.getTime() - i * 86400000);
         const k = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-        if (Number(STATE.readingHistoryDates[k] || 0) >= goal) s++; else if (i > 0) break;
+        if (Number(STATE.readingHistoryDates[k] || 0) >= g) s++; else if (i > 0) break;
       }
       return s;
-    }
-
-    function renderSvgRadar(vals) {
-      const cx = 80, cy = 72, rMax = 46, labels = ['國文','英文','數學','自然','社會'];
-      const pt = (i, r) => {
-        const a = -Math.PI / 2 + (i * Math.PI * 2) / 5;
-        return [cx + Math.cos(a) * r, cy + Math.sin(a) * r];
-      };
-      const web = [0.4, 0.7, 1].map((s) => `<polygon points="${labels.map((_, i) => pt(i, rMax * s).join(',')).join(' ')}" fill="none" stroke="var(--hairline)" stroke-width="1"/>`).join('');
-      const poly = `<polygon points="${vals.map((v, i) => pt(i, rMax * (v / 100)).join(',')).join(' ')}" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>`;
-      const txt = labels.map((lb, i) => { const [x, y] = pt(i, rMax + 13); return `<text x="${x}" y="${y + 3}" text-anchor="middle" font-size="9.5" fill="var(--ink)">${lb}</text>`; }).join('');
-      document.getElementById('svg-radar').innerHTML = web + poly + txt;
     }
 
     function renderDashboard() {
@@ -1523,7 +1658,6 @@
       document.getElementById('days-left').textContent = isNaN(diff) ? '39' : diff;
       document.getElementById('coins-val').textContent = STATE.coins;
 
-      // Reading Reminder HUD
       const cnt = getTodayReadCount(), goal = STATE.readingReminder.goal || 1, done = cnt >= goal;
       const seal = document.getElementById('dash-read-seal');
       seal.textContent = done ? `今日已開卷 ${cnt}/${goal}` : `今日未完 ${cnt}/${goal}`;
@@ -1544,14 +1678,24 @@
       const avg = STATE.subjects.reduce((a, b) => a + b.pct, 0) / STATE.subjects.length;
       document.getElementById('overall-pct').textContent = `${avg.toFixed(1)}%`;
       document.getElementById('ring-progress').style.strokeDashoffset = 301.59 * (1 - Math.min(100, avg) / 100);
-      renderSvgRadar([
-        STATE.subjects[0].pct, STATE.subjects[1].pct,
-        Math.round((STATE.subjects[2].pct + STATE.subjects[3].pct) / 2),
-        Math.round((STATE.subjects[4].pct + STATE.subjects[5].pct + STATE.subjects[6].pct) / 3),
-        STATE.subjects[7].pct
-      ]);
 
-      document.getElementById('subjects-scroll').innerHTML = STATE.subjects.map((s) => `
+      // SVG 5-Subject Radar
+      const vals = [STATE.subjects[0].pct, STATE.subjects[1].pct, Math.round((STATE.subjects[2].pct+STATE.subjects[3].pct)/2), Math.round((STATE.subjects[4].pct+STATE.subjects[5].pct+STATE.subjects[6].pct)/3), STATE.subjects[7].pct];
+      const cx = 80, cy = 72, rMax = 46, lbs = ['國文','英文','數學','自然','社會'];
+      const pt = (i, r) => { const a = -Math.PI/2 + i*Math.PI*2/5; return [cx + Math.cos(a)*r, cy + Math.sin(a)*r]; };
+      document.getElementById('svg-radar').innerHTML =
+        [0.4,0.7,1].map(s=>`<polygon points="${lbs.map((_,i)=>pt(i,rMax*s).join(',')).join(' ')}" fill="none" stroke="var(--hairline)" stroke-width="1"/>`).join('') +
+        `<polygon points="${vals.map((v,i)=>pt(i,rMax*(v/100)).join(',')).join(' ')}" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.8"/>` +
+        lbs.map((lb,i)=>{ const [x,y]=pt(i,rMax+13); return `<text x="${x}" y="${y+3}" text-anchor="middle" font-size="9.5" fill="var(--ink)">${lb}</text>`; }).join('');
+
+      // SVG 14-Day Trend Line
+      const tr = STATE.trend14 || DEFAULT_STATE.trend14;
+      const pts = tr.map((v, i) => `${(12 + i * (296 / 13)).toFixed(1)},${(64 - (v / 6.5) * 52).toFixed(1)}`);
+      document.getElementById('svg-trend').innerHTML =
+        `<polyline points="${pts.join(' ')}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>` +
+        pts.map(p => { const [x, y] = p.split(','); return `<circle cx="${x}" cy="${y}" r="2.6" fill="var(--gold)"/>`; }).join('');
+
+      document.getElementById('subjects-scroll').innerHTML = STATE.subjects.map(s => `
         <div class="hud-sub px-3 py-1.5 space-y-1 text-xs">
           <div class="flex justify-between"><span class="font-bold">${s.name}</span><span class="font-mono-hud font-bold" style="color:${s.pct >= 85 ? 'var(--accent)' : 'var(--ink)'};">${s.pct}%</span></div>
           <input type="range" data-subj-slider="${s.id}" min="40" max="100" value="${s.pct}" class="w-full h-1.5 accent-[#b8332a]" />
@@ -1559,35 +1703,69 @@
     }
 
     // =========================================================================
-    // 7. TAB 2: HIGH-DIFFICULTY READING + SM-2 VOCAB + DAILY REMINDER
+    // 7. PHOTO UPLOAD PIPELINE & STUDY TABS (READING, ERRORS, AI, NOTES, WRITING/VOCAB)
     // =========================================================================
+    function compressPhoto(file, maxW = 1024, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const r = new FileReader();
+        r.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const sc = Math.min(1, maxW / Math.max(1, img.naturalWidth));
+            const c = document.createElement('canvas'); c.width = Math.round(img.naturalWidth * sc); c.height = Math.round(img.naturalHeight * sc);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject; img.src = r.result;
+        };
+        r.onerror = reject; r.readAsDataURL(file);
+      });
+    }
+    async function handlePhotoUpload(mod, file) {
+      if (!file) return;
+      try {
+        const dataUrl = await compressPhoto(file), imgId = `ph_${mod}_${Date.now()}`;
+        await QingMoDB.set('photos', imgId, dataUrl);
+        photoCache[imgId] = dataUrl; pendingPhotos[mod] = { imgId, dataUrl };
+        renderPhotoPreview(mod); showToast('照片已壓縮存檔就緒');
+      } catch { showToast('讀取圖片失敗'); }
+    }
+    function renderPhotoPreview(mod) {
+      const box = document.getElementById(`photo-preview-${mod}`); if (!box) return;
+      const it = pendingPhotos[mod];
+      if (!it) { box.classList.add('hidden'); box.classList.remove('flex'); box.innerHTML = ''; return; }
+      box.classList.remove('hidden'); box.classList.add('flex');
+      box.innerHTML = `<div class="flex items-center gap-2"><img src="${it.dataUrl}" data-lightbox-src="${it.dataUrl}" class="w-10 h-10 rounded-lg object-cover border cursor-zoom-in" style="border-color:var(--hairline);" /><span>已附照片（點圖放大）</span></div><button data-clear-photo="${mod}" class="hud-pill !min-h-[26px] !px-2 text-[11px]">移除</button>`;
+    }
+    async function hydrateThumbs() {
+      for (const el of document.querySelectorAll('img[data-photo-id]')) {
+        const id = el.dataset.photoId; if (!id) continue;
+        if (!photoCache[id]) { const u = await QingMoDB.get('photos', id); if (u) photoCache[id] = u; }
+        if (photoCache[id]) { el.src = photoCache[id]; el.dataset.lightboxSrc = photoCache[id]; el.classList.remove('hidden'); }
+      }
+    }
+
+    // Reading
     let activeReadId = READING_PASSAGES[0].id, readHl = false, readFs = 'md', readSec = 0, readTimer = null;
     const rAns = {}, rGraded = {};
     const getAllPassages = () => [...(STATE.customPassages || []), ...READING_PASSAGES];
     const fmtClock = (s) => `${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
+    const wrapClauses = (txt) => esc(txt).split(/([。！？\n]|\.\s+)/).map(s => (!s || /^([。！？\n]|\.\s+)$/.test(s)) ? s : `<span class="read-clause">${s}</span>`).join('');
 
-    function startReadTimer(reset = false) {
+    function startReadTimer() {
       if (readTimer) clearInterval(readTimer);
-      if (reset) readSec = 0;
-      const p = getAllPassages().find((x) => x.id === activeReadId);
+      const p = getAllPassages().find(x => x.id === activeReadId);
       if (!p || rGraded[p.id]) return;
       readTimer = setInterval(() => {
         readSec++;
         const el = document.getElementById('read-stopwatch');
-        if (el) {
-          el.textContent = fmtClock(readSec);
-          const over = readSec > (p.targetSec || 480);
-          el.classList.toggle('pulse-warn', over);
-          el.style.color = over ? 'var(--accent)' : 'var(--ink)';
-        }
+        if (el) { el.textContent = fmtClock(readSec); const over = readSec > (p.targetSec || 480); el.classList.toggle('pulse-warn', over); el.style.color = over ? 'var(--accent)' : 'var(--ink)'; }
       }, 1000);
     }
 
-    const wrapClauses = (txt) => esc(txt).split(/([。！？\n]|\.\s+)/).map((s) => (!s || /^([。！？\n]|\.\s+)$/.test(s)) ? s : `<span class="read-clause">${s}</span>`).join('');
-
     function renderReadingTab() {
       const all = getAllPassages();
-      document.getElementById('reading-selector').innerHTML = all.map((r) => {
+      document.getElementById('reading-selector').innerHTML = all.map(r => {
         const rec = STATE.readingRecords[r.id], act = r.id === activeReadId;
         return `<button data-pick-reading="${r.id}" class="shrink-0 w-40 text-left p-2 rounded-xl border" style="border-color:${act ? 'var(--accent)' : 'var(--hairline)'}; background:${act ? 'var(--accent-soft)' : 'var(--ink-faint)'};">
           <div class="flex justify-between"><span class="seal-stamp">${esc(r.difficulty)}</span><span class="font-mono-hud text-[10px] opacity-75">${rec ? `${rec.bestAcc}%` : fmtClock(r.targetSec)}</span></div>
@@ -1595,8 +1773,7 @@
         </button>`;
       }).join('');
 
-      const p = all.find((x) => x.id === activeReadId) || all[0];
-      const ua = rAns[p.id] || {}, graded = !!rGraded[p.id];
+      const p = all.find(x => x.id === activeReadId) || all[0], ua = rAns[p.id] || {}, graded = !!rGraded[p.id];
       const fsCls = readFs === 'sm' ? 'read-fs-sm' : (readFs === 'lg' ? 'read-fs-lg' : 'read-fs-md');
       const bodyHtml = p.dual
         ? `<div class="space-y-2.5 ${fsCls} ${readHl ? 'highlight-mode' : ''}"><div class="hud-sub p-3 whitespace-pre-line">${wrapClauses(p.textA)}</div><div class="hud-sub p-3 whitespace-pre-line">${wrapClauses(p.textB)}</div></div>`
@@ -1607,10 +1784,7 @@
         const ok = p.questions.filter((q, i) => ua[i] === q.ans).length;
         const units = p.lang === 'en' ? `${p.textA} ${p.textB || ''}`.trim().split(/\s+/).length : `${p.textA}${p.textB || ''}`.replace(/\s+/g, '').length;
         const spd = Math.round(units / Math.max(0.25, readSec / 60));
-        scoreHtml = `<div class="hud-sub p-2.5 flex justify-between items-center text-xs" style="border-color:var(--accent); background:var(--accent-soft);">
-          <div><div class="font-bold">答對 ${ok}/${p.questions.length} 題（${Math.round(ok/p.questions.length*100)}%）</div><div class="font-mono-hud text-[10.5px]">耗時 ${fmtClock(readSec)} · ${spd} ${p.lang === 'en' ? 'WPM' : '字/分'}</div></div>
-          <span class="seal-stamp">${ok >= 3 ? '頂標水準' : '建議複盤'}</span>
-        </div>`;
+        scoreHtml = `<div class="hud-sub p-2.5 flex justify-between items-center text-xs" style="border-color:var(--accent); background:var(--accent-soft);"><div><div class="font-bold">答對 ${ok}/${p.questions.length} 題（${Math.round(ok/p.questions.length*100)}%）</div><div class="font-mono-hud text-[10.5px]">耗時 ${fmtClock(readSec)} · ${spd} ${p.lang === 'en' ? 'WPM' : '字/分'}</div></div><span class="seal-stamp">${ok >= 3 ? '頂標水準' : '建議複盤'}</span></div>`;
       }
 
       document.getElementById('reading-stage').innerHTML = `
@@ -1634,11 +1808,29 @@
           </div>`;
         }).join('')}</div>
         <button id="btn-grade-reading" class="hud-btn-accent w-full text-xs">${graded ? '重新作答' : '交卷對答案並記錄'}</button>`;
-      if (!graded) startReadTimer(false);
+      if (!graded) startReadTimer();
     }
 
-    // SM-2 Vocab
+    function triggerNudge(isTest = false) {
+      playAudio('guzheng');
+      sayDog('汪！該做今日高難度閱測囉！');
+      dogPhys.squashY = 1.26; dogPhys.squashX = 0.8;
+      document.getElementById('nudge-desc').textContent = isTest ? '【測試預覽】已達開卷時刻，完成一篇頂標長文可獲 +25 墨幣！' : `今日閱測進度 ${getTodayReadCount()}/${STATE.readingReminder.goal}，伴讀犬正在緣側催你開卷！`;
+      document.getElementById('nudge-modal').classList.add('open');
+      if ('Notification' in window && Notification.permission === 'granted') { try { new Notification('晴墨書齋 // 書齋催書令', { body: '今日高難度閱測尚未開卷！' }); } catch {} }
+    }
+    function downloadIcs() {
+      const [hh, mm] = (STATE.readingReminder.time || '21:00').split(':').map(x=>x.padStart(2,'0'));
+      const d = new Date(), dt = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}T${hh}${mm}00`;
+      const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART:${dt}\r\nDURATION:PT15M\r\nRRULE:FREQ=DAILY\r\nSUMMARY:晴墨書齋｜每日高難度學測閱測\r\nBEGIN:VALARM\r\nTRIGGER:-PT0M\r\nACTION:DISPLAY\r\nDESCRIPTION:該做今日閱測囉！\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR`;
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'qingmo-reading.ics'; a.click();
+      showToast('已下載 .ics，點開即可加入手機每日行事曆');
+    }
+
+    // Errors, Notes, AI, Writing, Vocab
+    let errFilter = 'all', noteSubj = '全部', lastSynth = null, aiSubj = '物理', lastAi = null;
     let vMode = 'flip', vQueue = [], vCurId = null, vFlipped = false;
+
     function buildVQueue() { vQueue = [...STATE.vocab].sort((a,b)=>(b.lapses-a.lapses)||(a.nextReview-b.nextReview)).map(v=>v.id); vCurId = vQueue[0] || null; vFlipped = false; }
     function applySm2(id, q) {
       const c = STATE.vocab.find(v=>v.id===id); if (!c) return;
@@ -1661,53 +1853,17 @@
       }
     }
 
-    // Reminder Chime & .ics
-    function playGuzheng() {
-      if (!STATE.readingReminder.sound) return;
-      try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
-        [523.25, 587.33, 659.25, 783.99, 1046.5].forEach((f, i) => {
-          const o = ctx.createOscillator(), g = ctx.createGain();
-          o.type = 'triangle'; o.frequency.setValueAtTime(f, ctx.currentTime + i * 0.13);
-          g.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.13);
-          g.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + i * 0.13 + 0.03);
-          g.gain.exponentialRampToValueAtTime(0.0008, ctx.currentTime + i * 0.13 + 0.8);
-          o.connect(g); g.connect(ctx.destination); o.start(ctx.currentTime + i * 0.13); o.stop(ctx.currentTime + i * 0.13 + 0.85);
-        });
-      } catch {}
-    }
-    function triggerNudge(isTest = false) {
-      playGuzheng();
-      document.getElementById('nudge-desc').textContent = isTest ? '【測試預覽】已達開卷時刻，完成一篇頂標長文可獲 +25 墨幣！' : `今日閱測進度 ${getTodayReadCount()}/${STATE.readingReminder.goal}，伴讀犬正在緣側等你開卷！`;
-      document.getElementById('nudge-modal').classList.add('open');
-      if ('Notification' in window && Notification.permission === 'granted') { try { new Notification('晴墨書齋 // 書齋催書令', { body: '今日高難度閱測尚未開卷！' }); } catch {} }
-    }
-    function downloadIcs() {
-      const [hh, mm] = (STATE.readingReminder.time || '21:00').split(':').map(x=>x.padStart(2,'0'));
-      const d = new Date(), dt = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}T${hh}${mm}00`;
-      const ics = `BEGIN:VCALENDAR\r\nVERSION:2.0\r\nBEGIN:VEVENT\r\nDTSTART:${dt}\r\nDURATION:PT15M\r\nRRULE:FREQ=DAILY\r\nSUMMARY:晴墨書齋｜每日高難度學測閱測\r\nBEGIN:VALARM\r\nTRIGGER:-PT0M\r\nACTION:DISPLAY\r\nDESCRIPTION:該做今日閱測囉！\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR`;
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar' })); a.download = 'qingmo-reading.ics'; a.click();
-      showToast('已下載 .ics，點開即可加入手機每日行事曆');
-    }
-
-    // =========================================================================
-    // 8. TABS 3~6: ERRORS, NOTES, WRITING, ALL-SUBJECT AI
-    // =========================================================================
-    let errFilter = 'all', noteSubj = '全部', lastSynth = null, aiSubj = '物理', lastAi = null;
-
     function renderErrorsTab() {
       const counts = {}; STATE.errors.forEach(e => { counts[e.tag] = (counts[e.tag] || 0) + e.count; });
       const top = Object.entries(counts).sort((a,b)=>b[1]-a[1])[0];
       document.getElementById('top-weakness-badge').textContent = top ? `最弱：${top[0]}` : '尚無錯題';
       const maxC = top ? top[1] : 1;
       document.getElementById('weakness-bars').innerHTML = Object.entries(counts).slice(0,3).map(([t,c]) => `<div class="text-[11px] flex items-center gap-2"><span class="w-16 truncate">${esc(t)}</span><div class="flex-1 h-1.5 rounded-full overflow-hidden" style="background:var(--hairline);"><div class="h-full rounded-full" style="width:${Math.round(c/maxC*100)}%; background:var(--accent);"></div></div><span class="font-mono-hud">${c}</span></div>`).join('');
-
       const list = STATE.errors.filter(e => errFilter === 'hot' ? e.count >= 2 : (errFilter === 'unreviewed' ? !e.reviewed : true));
       document.getElementById('error-list').innerHTML = list.map(e => `
         <div class="hud-card p-3 space-y-2 text-xs">
           <div class="flex justify-between items-center"><div class="flex gap-1.5"><span class="seal-stamp">${esc(e.subject)}</span><span class="px-1.5 py-0.5 rounded bg-black/5">${esc(e.tag)}</span></div><span class="font-mono-hud opacity-70">錯 ${e.count} 次</span></div>
-          <div class="font-bold">${esc(e.title)}</div>
-          <div class="opacity-85">${esc(e.analysis)}</div>
+          <div class="font-bold">${esc(e.title)}</div><div class="opacity-85">${esc(e.analysis)}</div>
           ${e.imgId ? `<img data-photo-id="${e.imgId}" class="hidden w-full max-h-40 object-cover rounded-xl border cursor-zoom-in" style="border-color:var(--hairline);" />` : ''}
           <div class="flex justify-end gap-2 pt-1"><button data-err-rev="${e.id}" class="hud-pill !min-h-[28px] !text-[11px]">${e.reviewed ? '已掌握' : '標記掌握'}</button><button data-err-del="${e.id}" class="hud-pill !min-h-[28px] !text-[11px]">刪除</button></div>
         </div>`).join('') || `<div class="hud-card p-4 text-center text-xs opacity-65">目前沒有符合的錯題。</div>`;
@@ -1754,9 +1910,7 @@
       return d?.candidates?.[0]?.content?.parts?.[0]?.text || null;
     }
 
-    // =========================================================================
-    // 9. INKSTONE GRINDING & 10s SAKURA MINI-GAME
-    // =========================================================================
+    // Inkstone & 10s Mini-Game
     let grindPct = 0, grinding = false, focusSec = 1500, focusTimer = null;
     const inkC = document.getElementById('inkstone-canvas'), inkCtx = inkC.getContext('2d');
     function drawInkstone() {
@@ -1793,125 +1947,112 @@
     }
 
     // =========================================================================
-    // 10. EVENT BINDINGS (PASSIVE SCROLL/TOUCH FOR ZERO LAG)
+    // 8. EVENT BINDINGS (PASSIVE SCROLL & TOUCH FOR 60FPS)
     // =========================================================================
     function bindEvents() {
-      window.addEventListener('resize', resizeFxCanvas, { passive: true });
+      window.addEventListener('resize', resizeCanvases, { passive: true });
       const scrollEl = document.getElementById('main-scroll');
-      scrollEl.addEventListener('scroll', () => {
-        isScrolling = true;
-        clearTimeout(scrollTimeout);
-        scrollTimeout = setTimeout(() => { isScrolling = false; }, 140);
-      }, { passive: true });
+      scrollEl.addEventListener('scroll', () => { isScrolling = true; clearTimeout(scrollT); scrollT = setTimeout(() => { isScrolling = false; }, 130); }, { passive: true });
 
       let sid = 0, lastP = null;
       document.addEventListener('pointerdown', (e) => {
         sid++; lastP = { x: e.clientX, y: e.clientY };
-        if (!e.target.closest('button, input, textarea, select, label')) spawnRipple(e.clientX, e.clientY);
+        if (!e.target.closest('button, input, textarea, select, label')) spawnRipple(e.clientX, e.clientY, true);
       }, { passive: true });
-
       document.addEventListener('touchmove', (e) => {
-        if (isScrolling || STATE.perf === 'speed') return;
+        if (isScrolling || STATE.fxMode !== 'ultra') return;
         const t = e.touches[0]; if (!t) return;
         const d = lastP ? Math.hypot(t.clientX - lastP.x, t.clientY - lastP.y) : 0;
-        if (d > 5) { brushPts.push({ x: t.clientX, y: t.clientY, w: Math.max(1.5, Math.min(5, 6 - d * 0.1)), a: 0.75, sid }); lastP = { x: t.clientX, y: t.clientY }; }
+        if (d > 5) { brushPts.push({ x: t.clientX, y: t.clientY, w: Math.max(1.5, Math.min(5.2, 6 - d * 0.1)), a: 0.78, sid }); lastP = { x: t.clientX, y: t.clientY }; }
       }, { passive: true });
 
-      // Top HUD Controls
-      document.getElementById('btn-cycle-sky').addEventListener('click', () => {
-        const idx = (SKY_CYCLE.findIndex(s => s.id === STATE.sky) + 1) % SKY_CYCLE.length;
-        STATE.sky = SKY_CYCLE[idx].id;
-        document.documentElement.setAttribute('data-sky', STATE.sky);
-        document.getElementById('sky-label').textContent = SKY_CYCLE[idx].label;
+      // Treasure #1: Wind Chime Tap
+      document.getElementById('wind-chime-btn').addEventListener('click', (e) => {
+        const btn = e.currentTarget;
+        btn.classList.remove('ringing'); void btn.offsetWidth; btn.classList.add('ringing');
+        const r = btn.getBoundingClientRect();
+        spawnRipple(r.left + r.width / 2, r.top + 36, true);
+        playAudio('chime'); sayDog('風鈴響了，祝你學測必勝！');
+      });
+
+      // Treasure #2~5: Veranda Stage Interactions
+      document.getElementById('hs-incense').addEventListener('click', (e) => {
+        e.stopPropagation(); incenseGlow = 1;
+        for (let i = 0; i < 6; i++) smokePts.push({ x: 68 + (Math.random() - 0.5) * 10, y: 102, vy: -0.7, ph: Math.random() * 6, r: 3, a: 0.65 });
+        showToast('已添一縷沉香，寧心靜氣');
+      });
+      document.getElementById('hs-koi').addEventListener('click', (e) => {
+        e.stopPropagation();
+        koiRipples.push({ r: 4, a: 0.85 }); kois.forEach(k => { k.spd = 0.12; });
+        playAudio('pet'); showToast('錦鯉受驚加速轉向，泛起漣漪');
+      });
+      document.getElementById('hs-lantern').addEventListener('click', (e) => {
+        e.stopPropagation(); showToast('走馬星輝燈籠暖光搖曳');
+      });
+      document.getElementById('dog-actor').addEventListener('click', (e) => {
+        e.stopPropagation();
+        dogPhys.squashY = 0.76; dogPhys.squashX = 1.24;
+        playAudio('pet');
+        dogHearts.push({ x: dogPhys.x + 36, y: 58, txt: '♥', col: 'rgba(184,51,42,ALPHA)', a: 1 });
+        dogHearts.push({ x: dogPhys.x + 22, y: 66, txt: '★', col: 'rgba(234,179,100,ALPHA)', a: 1 });
+        STATE.dog.mood = Math.min(100, STATE.dog.mood + 5); STATE.dog.bond = Math.min(100, STATE.dog.bond + 3);
+        sayDog(DOG_QUOTES[Math.floor(Math.random() * DOG_QUOTES.length)]);
         saveState();
       });
-      document.getElementById('btn-perf-toggle').addEventListener('click', () => {
-        STATE.perf = STATE.perf === 'speed' ? 'quality' : 'speed';
-        document.getElementById('btn-perf-toggle').textContent = STATE.perf === 'speed' ? '極速 60fps' : '精緻光影';
-        saveState(); initAmbient(); showToast(`已切換：${STATE.perf === 'speed' ? '極速 60fps' : '精緻光影'}`);
+      vStage.addEventListener('click', (e) => {
+        if (e.target.closest('button') || !(STATE.dog.activeTreasures || []).includes('ball')) return;
+        const r = vStage.getBoundingClientRect(), tx = e.clientX - r.left, ty = e.clientY - r.top;
+        ball = { active: true, x: Math.max(20, Math.min(r.width - 20, tx)), y: Math.max(24, ty - 14), vx: (Math.random() - 0.5) * 5, vy: -4.2, rot: 0 };
+        dogPhys.squashY = 1.22; dogPhys.squashX = 0.85;
+        sayDog('朱砂球！我去接！');
       });
-      document.getElementById('btn-studio').addEventListener('click', () => {
-        document.getElementById('studio-api-key').value = STATE.geminiKey || '';
-        document.getElementById('toggle-sprites').checked = !!STATE.spritesEnabled;
-        document.getElementById('studio-modal').classList.add('open');
+
+      // Top HUD
+      document.getElementById('btn-cycle-scene').addEventListener('click', () => {
+        const idx = (SCENES.findIndex(s => s.id === STATE.scene) + 1) % SCENES.length;
+        applyScene(SCENES[idx].id);
       });
+      document.getElementById('btn-cycle-sky').addEventListener('click', () => {
+        const idx = (SKIES.findIndex(s => s.id === STATE.sky) + 1) % SKIES.length;
+        STATE.sky = SKIES[idx].id; document.documentElement.setAttribute('data-sky', STATE.sky);
+        document.getElementById('btn-cycle-sky').textContent = SKIES[idx].label; saveState();
+      });
+      document.getElementById('btn-fx-toggle').addEventListener('click', () => {
+        STATE.fxMode = STATE.fxMode === 'ultra' ? 'speed' : 'ultra';
+        document.getElementById('btn-fx-toggle').textContent = STATE.fxMode === 'ultra' ? '極炫光影' : '極速 60fps';
+        saveState(); initAmbient(); showToast(`已切換：${STATE.fxMode === 'ultra' ? '極炫光影' : '極速 60fps'}`);
+      });
+      document.getElementById('btn-gallery').addEventListener('click', () => { renderGalleryModal(); document.getElementById('gallery-modal').classList.add('open'); });
+      document.getElementById('btn-open-sanctuary').addEventListener('click', () => { renderSanctuary(); document.getElementById('sanctuary-modal').classList.add('open'); });
       document.getElementById('btn-edit-date').addEventListener('click', () => { document.getElementById('date-modal-input').value = STATE.gsatDate; document.getElementById('date-modal').classList.add('open'); });
       document.getElementById('btn-confirm-date').addEventListener('click', () => { const v = document.getElementById('date-modal-input').value; if (v) { STATE.gsatDate = v; saveState(); renderDashboard(); } document.getElementById('date-modal').classList.remove('open'); });
 
-      // Veranda Strip
-      document.getElementById('btn-toggle-veranda').addEventListener('click', (e) => {
-        const st = document.getElementById('veranda-strip');
-        const col = st.classList.toggle('collapsed');
-        e.target.textContent = col ? '展開' : '收合';
-      });
-      const openSanc = () => { renderSanctuary(); document.getElementById('sanctuary-modal').classList.add('open'); };
-      document.getElementById('btn-open-sanctuary').addEventListener('click', openSanc);
-      document.getElementById('veranda-pet-actor').addEventListener('click', openSanc);
-
-      // Bottom 6-Tab Navigation
-      document.querySelectorAll('.dock-btn').forEach((b) => b.addEventListener('click', () => {
+      // 6-Tab Navigation
+      document.querySelectorAll('.dock-btn').forEach(b => b.addEventListener('click', () => {
         const tab = b.dataset.tab;
-        document.querySelectorAll('.dock-btn').forEach((x) => x.classList.toggle('active', x === b));
-        document.querySelectorAll('.tab-pane').forEach((p) => p.classList.toggle('hidden', p.id !== `pane-${tab}`));
+        document.querySelectorAll('.dock-btn').forEach(x => x.classList.toggle('active', x === b));
+        document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('hidden', p.id !== `pane-${tab}`));
         document.getElementById('quickref-tab').classList.toggle('show', tab === 'writing');
         scrollEl.scrollTop = 0;
       }));
 
       // Sub-tabs
-      const bindSub = (cls, prefix, keys) => document.querySelectorAll(cls).forEach(b => b.addEventListener('click', () => {
-        const v = b.dataset[prefix];
+      const bindSub = (cls, pre, keys) => document.querySelectorAll(cls).forEach(b => b.addEventListener('click', () => {
+        const v = b.dataset[pre];
         document.querySelectorAll(cls).forEach(x => x.classList.toggle('active', x === b));
-        keys.forEach(k => document.getElementById(`${prefix}-${k}`).classList.toggle('hidden', k !== v));
+        keys.forEach(k => document.getElementById(`${pre}-${k}`).classList.toggle('hidden', k !== v));
       }));
-      bindSub('.vrsub-btn', 'vrsub', ['reading','vocab','remind']);
+      bindSub('.rsub-btn', 'rsub', ['practice','remind']);
       bindSub('.nsub-btn', 'nsub', ['vault','synth']);
-      bindSub('.wsub-btn', 'wsub', ['grader','training','history']);
-      bindSub('.psub-btn', 'psub', ['care','props','breeds']);
+      bindSub('.wsub-btn', 'wsub', ['grader','training','history','vocab']);
+      bindSub('.psub-btn', 'psub', ['care','treasures','breeds']);
 
-      // Dashboard Quick Actions
-      const goRead = () => { document.getElementById('nudge-modal').classList.remove('open'); document.querySelector('[data-tab="vocabread"]').click(); document.querySelector('[data-vrsub="reading"]').click(); };
+      // Go Read & Reminder
+      const goRead = () => { document.getElementById('nudge-modal').classList.remove('open'); document.querySelector('[data-tab="reading"]').click(); document.querySelector('[data-rsub="practice"]').click(); };
       document.getElementById('btn-dash-go-read').addEventListener('click', goRead);
       document.getElementById('btn-nudge-go').addEventListener('click', goRead);
       document.getElementById('btn-nudge-snooze').addEventListener('click', () => { STATE.readingReminder.snoozeUntil = Date.now() + 1800000; saveState(); document.getElementById('nudge-modal').classList.remove('open'); });
       document.getElementById('btn-nudge-dismiss').addEventListener('click', () => { STATE.readingReminder.dismissedDate = getTodayKey(); saveState(); document.getElementById('nudge-modal').classList.remove('open'); });
-
-      // Inkstone & Relax
-      document.getElementById('btn-open-inkstone').addEventListener('click', () => { drawInkstone(); document.getElementById('inkstone-modal').classList.add('open'); });
-      inkC.addEventListener('pointerdown', () => { grinding = true; });
-      window.addEventListener('pointerup', () => { grinding = false; });
-      inkC.addEventListener('pointermove', () => {
-        if (!grinding || grindPct >= 100) return;
-        grindPct = Math.min(100, grindPct + 2.2);
-        document.getElementById('ink-grind-pct').textContent = `${Math.round(grindPct)}%`;
-        drawInkstone();
-        if (grindPct >= 100) { grinding = false; showToast('墨濃百成，專注啟動！'); startFocus(); }
-      });
-      document.getElementById('btn-focus-pause').addEventListener('click', () => { if (focusTimer) { clearInterval(focusTimer); focusTimer = null; } else startFocus(); });
-      document.getElementById('btn-focus-reset').addEventListener('click', () => { if (focusTimer) clearInterval(focusTimer); focusTimer = null; focusSec = 1500; grindPct = 0; document.getElementById('ink-grind-pct').textContent = '0%'; document.getElementById('inkstone-grind-zone').classList.remove('hidden'); document.getElementById('inkstone-timer-zone').classList.add('hidden'); drawInkstone(); });
-
-      document.getElementById('btn-open-relax').addEventListener('click', () => document.getElementById('relax-modal').classList.add('open'));
-      document.getElementById('btn-draw-fortune').addEventListener('click', () => { document.getElementById('fortune-result').textContent = FORTUNES[Math.floor(Math.random() * FORTUNES.length)]; });
-      document.getElementById('btn-start-mini').addEventListener('click', () => {
-        miniOn = true; miniSc = 0; miniT = 10; miniPts = [];
-        if (miniClk) clearInterval(miniClk);
-        miniClk = setInterval(() => {
-          miniT--; document.getElementById('mini-score').textContent = `${miniSc} 分 (${miniT}s)`;
-          if (miniT <= 0) { clearInterval(miniClk); miniOn = false; gainExp(5, Math.min(15, miniSc * 2)); showToast(`小憩完成！得 ${miniSc} 分`); }
-        }, 1000);
-        runMini();
-      });
-      mC.addEventListener('pointerdown', (e) => {
-        if (!miniOn) return;
-        const r = mC.getBoundingClientRect(), x = ((e.clientX - r.left) / r.width) * 320, y = ((e.clientY - r.top) / r.height) * 140;
-        for (let i = miniPts.length - 1; i >= 0; i--) { if (Math.hypot(miniPts[i].x - x, miniPts[i].y - y) < 28) { miniPts.splice(i, 1); miniSc++; break; } }
-      });
-
-      // Sanctuary Actions
-      document.getElementById('btn-act-feed').addEventListener('click', () => { if (STATE.coins < 5) { showToast('墨幣不足'); return; } STATE.coins -= 5; STATE.dog.hunger = Math.min(100, STATE.dog.hunger + 18); gainExp(10, 0); renderSanctuary(); });
-      document.getElementById('btn-act-pet').addEventListener('click', () => { STATE.dog.mood = Math.min(100, STATE.dog.mood + 8); STATE.dog.bond = Math.min(100, STATE.dog.bond + 5); gainExp(5, 0); renderSanctuary(); });
-      document.getElementById('btn-act-play').addEventListener('click', () => { STATE.dog.energy = Math.max(0, STATE.dog.energy - 8); STATE.dog.mood = Math.min(100, STATE.dog.mood + 12); gainExp(12, 0); renderSanctuary(); });
-
-      // Reminder Settings
       document.getElementById('btn-save-reminder').addEventListener('click', () => {
         STATE.readingReminder.enabled = document.getElementById('rem-enabled').checked;
         STATE.readingReminder.time = document.getElementById('rem-time').value || '21:00';
@@ -1924,9 +2065,34 @@
       document.getElementById('btn-test-reminder').addEventListener('click', () => triggerNudge(true));
       document.getElementById('btn-export-ics').addEventListener('click', downloadIcs);
 
-      // Studio
-      document.querySelectorAll('[data-theme-pick]').forEach(b => b.addEventListener('click', () => applyTheme(b.dataset.themePick)));
-      document.getElementById('toggle-sprites').addEventListener('change', (e) => { STATE.spritesEnabled = e.target.checked; saveState(); renderOptionalSprites(); });
+      // Inkstone & Relax
+      document.getElementById('btn-open-inkstone').addEventListener('click', () => { drawInkstone(); document.getElementById('inkstone-modal').classList.add('open'); });
+      inkC.addEventListener('pointerdown', () => { grinding = true; });
+      window.addEventListener('pointerup', () => { grinding = false; });
+      inkC.addEventListener('pointermove', () => {
+        if (!grinding || grindPct >= 100) return;
+        grindPct = Math.min(100, grindPct + 2.4);
+        document.getElementById('ink-grind-pct').textContent = `${Math.round(grindPct)}%`;
+        drawInkstone();
+        if (grindPct >= 100) { grinding = false; showToast('墨濃百成，文曲星伴讀啟動！'); startFocus(); }
+      });
+      document.getElementById('btn-focus-pause').addEventListener('click', () => { if (focusTimer) { clearInterval(focusTimer); focusTimer = null; } else startFocus(); });
+      document.getElementById('btn-focus-reset').addEventListener('click', () => { if (focusTimer) clearInterval(focusTimer); focusTimer = null; focusSec = 1500; grindPct = 0; document.getElementById('ink-grind-pct').textContent = '0%'; document.getElementById('inkstone-grind-zone').classList.remove('hidden'); document.getElementById('inkstone-timer-zone').classList.add('hidden'); drawInkstone(); });
+      document.getElementById('btn-open-relax').addEventListener('click', () => document.getElementById('relax-modal').classList.add('open'));
+      document.getElementById('btn-draw-fortune').addEventListener('click', () => { document.getElementById('fortune-result').textContent = FORTUNES[Math.floor(Math.random() * FORTUNES.length)]; });
+      document.getElementById('btn-start-mini').addEventListener('click', () => {
+        miniOn = true; miniSc = 0; miniT = 10; miniPts = []; if (miniClk) clearInterval(miniClk);
+        miniClk = setInterval(() => { miniT--; document.getElementById('mini-score').textContent = `${miniSc} 分 (${miniT}s)`; if (miniT <= 0) { clearInterval(miniClk); miniOn = false; gainExp(5, Math.min(15, miniSc * 2)); showToast(`小憩完成！得 ${miniSc} 分`); } }, 1000);
+        runMini();
+      });
+      mC.addEventListener('pointerdown', (e) => {
+        if (!miniOn) return;
+        const r = mC.getBoundingClientRect(), x = ((e.clientX - r.left) / r.width) * 320, y = ((e.clientY - r.top) / r.height) * 140;
+        for (let i = miniPts.length - 1; i >= 0; i--) { if (Math.hypot(miniPts[i].x - x, miniPts[i].y - y) < 28) { miniPts.splice(i, 1); miniSc++; break; } }
+      });
+
+      // Studio / Gallery
+      document.querySelectorAll('[data-scene-pick]').forEach(b => b.addEventListener('click', () => { applyScene(b.dataset.scenePick); showToast(`已切換場景：${b.textContent}`); }));
       document.getElementById('btn-save-studio-key').addEventListener('click', () => { STATE.geminiKey = document.getElementById('studio-api-key').value.trim(); saveState(); renderAiTab(); showToast('API Key 已儲存'); });
 
       // AI Passage Expansion
@@ -1934,7 +2100,7 @@
       document.getElementById('btn-run-gen-passage').addEventListener('click', async () => {
         const lang = document.getElementById('gen-p-lang').value, topic = document.getElementById('gen-p-topic').value.trim() || '氣候經濟';
         const st = document.getElementById('gen-p-status');
-        if (!STATE.geminiKey) { st.textContent = '請先於「畫室」填入 Gemini API Key。'; return; }
+        if (!STATE.geminiKey) { st.textContent = '請先於「圖庫管理」填入 Gemini API Key。'; return; }
         st.textContent = '生成中…';
         try {
           const raw = await callGemini(`Generate a hard GSAT ${lang==='zh'?'Traditional Chinese':'English'} reading passage about "${topic}" with 4 MCQs. Return JSON only: {"title":"","tag":"AI 擴充","difficulty":"魔王","textA":"","glosses":[""],"questions":[{"q":"","opts":["","","",""],"ans":0,"exp":"","traps":""}]}`);
@@ -2000,7 +2166,7 @@
         card.classList.remove('hidden'); document.getElementById('ai-resp-subj').textContent = aiSubj; body.textContent = '書僮解析中…';
         let ans = null;
         try { ans = await callGemini(`你是台灣學測${aiSubj}頂標家教，請以「核心考點」「解題步驟」「陷阱排雷」三段詳解：\n${q}`, pendingPhotos.ai?.dataUrl); } catch {}
-        if (!ans) ans = `【${aiSubj}・離線書僮拆解】\n1. 核心考點：先圈出題幹限制詞與單位條件。\n2. 解題步驟：列出對應公式或上下文因果轉折，排除過度推論選項。\n3. 陷阱排雷：檢查正負號、絕對化字眼與偷換概念。\n（於「畫室」填入 Gemini API Key 即可啟用真題看圖辨識）`;
+        if (!ans) ans = `【${aiSubj}・離線書僮拆解】\n1. 核心考點：先圈出題幹限制詞與單位條件。\n2. 解題步驟：列出對應公式或上下文因果轉折，排除過度推論選項。\n3. 陷阱排雷：檢查正負號、絕對化字眼與偷換概念。\n（於「圖庫管理」填入 Gemini API Key 即可啟用真題看圖辨識）`;
         body.textContent = ans;
         lastAi = { subject: aiSubj, title: q.slice(0, 28) || `${aiSubj}拍題解析`, analysis: ans, imgId: pendingPhotos.ai?.imgId || null };
         pendingPhotos.ai = null; renderPhotoPreview('ai');
@@ -2016,21 +2182,21 @@
         saveState(); renderNotesTab(); showToast('已附圖存入筆記庫');
       });
 
-      // QuickRef & Lightbox
       document.getElementById('quickref-tab').addEventListener('click', () => { document.getElementById('quickref-drawer').classList.remove('hidden'); document.getElementById('quickref-drawer').classList.add('flex'); });
       document.getElementById('btn-close-quickref').addEventListener('click', () => { document.getElementById('quickref-drawer').classList.add('hidden'); document.getElementById('quickref-drawer').classList.remove('flex'); });
       document.getElementById('btn-close-lightbox').addEventListener('click', () => { document.getElementById('lightbox-modal').classList.add('hidden'); document.getElementById('lightbox-modal').classList.remove('flex'); });
 
-      // Change & Input Delegation
+      // Global Change / Input / Click Delegation
       document.addEventListener('change', async (e) => {
         const ph = e.target.closest('[data-photo-input]');
         if (ph && ph.files?.[0]) { await handlePhotoUpload(ph.dataset.photoInput, ph.files[0]); ph.value = ''; return; }
         const rm = e.target.closest('[data-breed-remap]');
-        if (rm) { const k = rm.dataset.breedRemap; STATE.slotOverride[k] = rm.value; delete bfsCache[k]; saveState(); renderVerandaPet(); renderSanctuary(); showToast('已對調品種圖檔'); return; }
-        const up = e.target.closest('[data-breed-upload]');
+        if (rm) { const k = rm.dataset.breedRemap; STATE.slotOverride[k] = rm.value; delete assetCache[k]; saveState(); renderDogVisual(); renderSanctuary(); showToast('已對調品種圖檔'); return; }
+        const up = e.target.closest('[data-asset-upload]');
         if (up && up.files?.[0]) {
-          const k = up.dataset.breedUpload, url = await compressPhoto(up.files[0], 420, 0.85);
-          await QingMoDB.set('sprites', k, url); delete bfsCache[k]; renderVerandaPet(); renderSanctuary(); showToast('已永久保存照片');
+          const k = up.dataset.assetUpload, url = await compressPhoto(up.files[0], 640, 0.85);
+          await QingMoDB.set('sprites', k, url); delete assetCache[k]; delete assetImgObj[k];
+          await loadAsset(k); applyScene(STATE.scene, false); renderDogVisual(); renderSanctuary(); renderGalleryModal(); showToast('已永久覆蓋圖檔');
         }
       });
       document.addEventListener('input', (e) => {
@@ -2038,12 +2204,31 @@
         if (sl) { const s = STATE.subjects.find(x => x.id === sl.dataset.subjSlider); if (s) { s.pct = Number(sl.value); saveState(); renderDashboard(); } }
       });
 
-      // Click Delegation
       document.addEventListener('click', (e) => {
         const cl = e.target.closest('[data-close]'); if (cl) { document.getElementById(cl.dataset.close)?.classList.remove('open'); return; }
         const lb = e.target.closest('[data-lightbox-src]'); if (lb) { document.getElementById('lightbox-img').src = lb.dataset.lightboxSrc; const m = document.getElementById('lightbox-modal'); m.classList.remove('hidden'); m.classList.add('flex'); return; }
         const cp = e.target.closest('[data-clear-photo]'); if (cp) { pendingPhotos[cp.dataset.clearPhoto] = null; renderPhotoPreview(cp.dataset.clearPhoto); return; }
 
+        // Sanctuary Feed & Treasures
+        const fd = e.target.closest('[data-feed]');
+        if (fd) {
+          const map = { onigiri: [10,18,12,'和風飯糰真香！'], taiyaki: [20,30,22,'鯛魚燒太好吃了！'], wagyu: [40,50,40,'特選和牛御膳！'] };
+          const [cost, hun, exp, msg] = map[fd.dataset.feed];
+          if (STATE.coins < cost) { showToast('墨幣不足'); return; }
+          STATE.coins -= cost; STATE.dog.hunger = Math.min(100, STATE.dog.hunger + hun); STATE.dog.mood = Math.min(100, STATE.dog.mood + 10);
+          dogPhys.state = 'eat'; dogPhys.timer = 90; sayDog(msg); gainExp(exp, 0); renderSanctuary(); return;
+        }
+        const tt = e.target.closest('[data-toggle-treasure]');
+        if (tt) {
+          const id = tt.dataset.toggleTreasure, t = TREASURES.find(x => x.id === id); if (!t) return;
+          const owned = (STATE.dog.ownedTreasures || []).includes(id);
+          if (!owned) { if (STATE.coins < t.cost) { showToast('墨幣不足'); return; } STATE.coins -= t.cost; STATE.dog.ownedTreasures.push(id); STATE.dog.activeTreasures.push(id); }
+          else { const i = STATE.dog.activeTreasures.indexOf(id); if (i >= 0) STATE.dog.activeTreasures.splice(i, 1); else STATE.dog.activeTreasures.push(id); }
+          saveState(); renderSanctuary(); showToast('已更新緣側動態珍寶'); return;
+        }
+        const pb = e.target.closest('[data-pick-breed]'); if (pb) { STATE.dog.breedIdx = Number(pb.dataset.pickBreed); saveState(); renderDogVisual(); renderSanctuary(); showToast('已切換伴讀犬品種'); return; }
+
+        // Reading
         const pr = e.target.closest('[data-pick-reading]'); if (pr) { activeReadId = pr.dataset.pickReading; readSec = 0; renderReadingTab(); return; }
         if (e.target.id === 'btn-toggle-hl') { readHl = !readHl; renderReadingTab(); return; }
         const rfs = e.target.closest('[data-read-fs]'); if (rfs) { readFs = rfs.dataset.readFs; renderReadingTab(); return; }
@@ -2056,7 +2241,7 @@
             const ok = p.questions.filter((q,i) => (rAns[p.id]||{})[i] === q.ans).length;
             STATE.readingRecords[p.id] = { bestAcc: Math.max(STATE.readingRecords[p.id]?.bestAcc || 0, Math.round(ok/p.questions.length*100)) };
             const tk = getTodayKey(); STATE.readingHistoryDates[tk] = (STATE.readingHistoryDates[tk] || 0) + 1;
-            gainExp(25, 25); showToast(`閱測完成！+25 犬經驗、+25 墨幣`);
+            gainExp(25, 25); showToast('閱測完成！+25 犬經驗、+25 墨幣');
           } else { rGraded[p.id] = false; rAns[p.id] = {}; readSec = 0; }
           renderReadingTab(); return;
         }
@@ -2067,26 +2252,13 @@
           return;
         }
 
+        // Vocab, Errors, Notes, AI, QuickRef
         const vm = e.target.closest('.vmode-btn'); if (vm) { vMode = vm.dataset.vmode; vFlipped = false; document.querySelectorAll('.vmode-btn').forEach(x=>x.classList.toggle('active',x===vm)); renderVocabTab(); return; }
         if (e.target.id === 'btn-flip-v') { vFlipped = true; renderVocabTab(); return; }
         if (e.target.id === 'btn-rebuild-vq') { buildVQueue(); renderVocabTab(); return; }
         const vq = e.target.closest('[data-vq-pick]'); if (vq) { vFlipped = true; renderVocabTab(); showToast(vq.dataset.vqPick==='ok'?'答對了！':'再看一次考點'); return; }
         if (e.target.id === 'btn-v-spell') { vFlipped = true; renderVocabTab(); return; }
         const sm2 = e.target.closest('[data-sm2]'); if (sm2 && vCurId) { applySm2(vCurId, Number(sm2.dataset.sm2)); return; }
-
-        const sb = e.target.closest('[data-shop-buy]');
-        if (sb) {
-          const it = SHOP_ITEMS.find(x => x.id === sb.dataset.shopBuy); if (!it) return;
-          if (it.type === 'food') { if (STATE.coins < it.cost) { showToast('墨幣不足'); return; } STATE.coins -= it.cost; STATE.dog.hunger = Math.min(100, STATE.dog.hunger + 20); gainExp(10, 0); renderSanctuary(); }
-          else {
-            const owned = (STATE.dog.ownedProps || []).includes(it.id);
-            if (!owned) { if (STATE.coins < it.cost) { showToast('墨幣不足'); return; } STATE.coins -= it.cost; STATE.dog.ownedProps.push(it.id); STATE.dog.placedProps.push(it.id); }
-            else { const i = STATE.dog.placedProps.indexOf(it.id); if (i >= 0) STATE.dog.placedProps.splice(i, 1); else STATE.dog.placedProps.push(it.id); }
-            saveState(); renderVerandaPet(); renderSanctuary();
-          }
-          return;
-        }
-        const pb = e.target.closest('[data-pick-breed]'); if (pb) { STATE.dog.breedIdx = Number(pb.dataset.pickBreed); saveState(); renderVerandaPet(); renderSanctuary(); showToast('已切換伴讀犬品種'); return; }
 
         const er = e.target.closest('[data-err-rev]'); if (er) { const x = STATE.errors.find(i=>i.id===er.dataset.errRev); if (x) { x.reviewed = !x.reviewed; saveState(); renderErrorsTab(); } return; }
         const ed = e.target.closest('[data-err-del]'); if (ed) { STATE.errors = STATE.errors.filter(i=>i.id!==ed.dataset.errDel); saveState(); renderErrorsTab(); return; }
@@ -2099,20 +2271,20 @@
     }
 
     // =========================================================================
-    // 11. FAST INITIAL PAINT & BOOTSTRAP
+    // 9. BOOTSTRAP
     // =========================================================================
     window.onload = async function () {
       loadState();
       await QingMoDB.open();
       document.documentElement.setAttribute('data-sky', STATE.sky || 'afternoon');
-      document.getElementById('sky-label').textContent = (SKY_CYCLE.find(s => s.id === STATE.sky) || SKY_CYCLE[1]).label;
-      document.getElementById('btn-perf-toggle').textContent = STATE.perf === 'speed' ? '極速 60fps' : '精緻光影';
+      document.getElementById('btn-cycle-sky').textContent = (SKIES.find(s => s.id === STATE.sky) || SKIES[1]).label;
+      document.getElementById('btn-fx-toggle').textContent = STATE.fxMode === 'ultra' ? '極炫光影' : '極速 60fps';
       document.getElementById('rem-enabled').checked = !!STATE.readingReminder.enabled;
       document.getElementById('rem-time').value = STATE.readingReminder.time || '21:00';
       document.getElementById('rem-goal').value = String(STATE.readingReminder.goal || 1);
       document.getElementById('rem-sound').checked = !!STATE.readingReminder.sound;
 
-      resizeFxCanvas();
+      resizeCanvases();
       buildVQueue();
       bindEvents();
       renderDashboard();
@@ -2123,9 +2295,8 @@
       renderWritingTab();
       renderAiTab();
 
-      // Lazy on-demand asset load (only active scene + active dog, never all 15 at once)
-      applyTheme(STATE.theme || 'wave', false);
-      renderVerandaPet();
+      applyScene(STATE.scene || 'bridge', false);
+      renderDogVisual();
 
       setInterval(() => {
         const r = STATE.readingReminder;
@@ -2134,7 +2305,7 @@
         if (now.getHours() > hh || (now.getHours() === hh && now.getMinutes() >= mm)) { r.snoozeUntil = Date.now() + 1800000; saveState(); triggerNudge(false); }
       }, 20000);
 
-      requestAnimationFrame(unifiedLoop);
+      requestAnimationFrame(mainLoop);
     };
   </script>
 </body>
