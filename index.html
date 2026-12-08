@@ -1,0 +1,2809 @@
+<!DOCTYPE html>
+<html lang="zh-Hant" data-theme="wave">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f0e6" />
+  <title>晴墨書齋 // 學測手繪水墨伴讀戰情</title>
+
+  <!-- Fonts: Noto Serif TC (Editorial Headings) + Noto Sans TC (Crisp UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    /* =========================================================================
+       1. JAPANESE STATIONERY & SUMI-E DESIGN TOKENS (Craft / Things 3 inspired)
+       ========================================================================= */
+    :root {
+      --paper: #f5f0e6;
+      --ink: #1e1e1e;
+      --ink-muted: #5a5750;
+      --ink-faint: rgba(30, 30, 30, 0.14);
+      --ink-strong: rgba(30, 30, 30, 0.34);
+      --cinnabar: #b23a2e;
+      --cinnabar-soft: rgba(178, 58, 46, 0.11);
+      --card-bg: rgba(248, 244, 236, 0.78);
+      --card-strong: rgba(250, 247, 240, 0.94);
+      --nav-bg: rgba(246, 241, 232, 0.90);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    [data-theme="bridge"] {
+      --paper: #171b22;
+      --ink: #ece7dc;
+      --ink-muted: #b5afa2;
+      --ink-faint: rgba(236, 231, 220, 0.16);
+      --ink-strong: rgba(236, 231, 220, 0.36);
+      --cinnabar: #d15245;
+      --cinnabar-soft: rgba(209, 82, 69, 0.18);
+      --card-bg: rgba(24, 29, 38, 0.74);
+      --card-strong: rgba(26, 32, 42, 0.94);
+      --nav-bg: rgba(22, 27, 35, 0.92);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.4s ease, color 0.3s ease;
+    }
+
+    .font-serif-tc { font-family: 'Noto Serif TC', Georgia, serif; }
+
+    /* =========================================================================
+       2. CRISP BACKGROUND STAGE + REAL PHYSICAL DYNAMIC LAYERS (NO THICK FOG!)
+       ========================================================================= */
+    #bg-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    #bg-photo {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center bottom;
+      background-repeat: no-repeat;
+      transition: opacity 0.55s ease;
+    }
+
+    /* Subtle Xuan paper grain only — zero opaque white veil */
+    #bg-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* 60fps Canvas for dynamic waves, trains, crossing lights, rain, sakura, sea spray */
+    #scene-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    /* =========================================================================
+       3. HIGH-CLARITY STATIONERY CARDS, HAIRLINES & CINNABAR SEALS
+       ========================================================================= */
+    .ink-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      border: 1px solid var(--ink-faint);
+      border-radius: 10px;
+      transition: background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .seal-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 6px;
+      font-family: 'Noto Serif TC', serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--cinnabar);
+      border: 1.25px solid var(--cinnabar);
+      border-radius: 4px;
+      background: var(--cinnabar-soft);
+      line-height: 1.15;
+    }
+
+    .seal-solid {
+      background: var(--cinnabar);
+      color: #faf6ee;
+      border-color: var(--cinnabar);
+    }
+
+    .btn-ink {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 40px;
+      padding: 0.45rem 0.85rem;
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--ink);
+      background: rgba(128, 122, 110, 0.08);
+      border: 1px solid var(--ink-faint);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .btn-ink:hover { border-color: var(--ink-strong); }
+    .btn-ink:active { transform: scale(0.97); }
+    .btn-ink.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+      font-weight: 600;
+    }
+
+    .btn-cinnabar {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 40px;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #faf6ee;
+      background: var(--cinnabar);
+      border: 1px solid var(--cinnabar);
+      border-radius: 8px;
+      cursor: pointer;
+      transition: opacity 0.16s ease, transform 0.12s ease;
+    }
+    .btn-cinnabar:active { transform: scale(0.97); }
+
+    .input-ink {
+      width: 100%;
+      background: var(--card-strong);
+      color: var(--ink);
+      border: 1px solid var(--ink-faint);
+      border-radius: 8px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .input-ink:focus { border-color: var(--ink); }
+    .input-ink::placeholder { color: var(--ink-muted); opacity: 0.75; }
+
+    /* =========================================================================
+       4. LAYOUT SHELL — MOBILE 9:16 VERTICAL + DESKTOP ADAPTIVE
+       ========================================================================= */
+    #top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding-top: calc(0.45rem + var(--safe-top));
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--ink-faint);
+    }
+
+    #main-shell {
+      position: relative;
+      z-index: 15;
+      width: 100%;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 0.8rem 0.85rem calc(14.5rem + var(--safe-bottom));
+      transition: opacity 0.38s ease, transform 0.38s ease;
+    }
+
+    /* Bottom 5-Tab Bar */
+    #bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 35;
+      padding-bottom: var(--safe-bottom);
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--ink-faint);
+      transition: transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .nav-btn {
+      flex: 1;
+      min-height: 54px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      font-size: 11px;
+      color: var(--ink-muted);
+      background: transparent;
+      border: none;
+      position: relative;
+      cursor: pointer;
+    }
+    .nav-btn.active {
+      color: var(--ink);
+      font-weight: 700;
+    }
+    .nav-btn.active::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 22%;
+      right: 22%;
+      height: 2.5px;
+      background: var(--cinnabar);
+      border-radius: 0 0 2px 2px;
+    }
+
+    /* Companion Dog Engawa Porch (Lower-right anchored, non-blocking) */
+    #dog-dock {
+      position: fixed;
+      right: 0.65rem;
+      bottom: calc(60px + var(--safe-bottom));
+      z-index: 24;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      pointer-events: none;
+      transition: bottom 0.35s ease;
+    }
+
+    #dog-canvas {
+      width: 168px;
+      height: 132px;
+      pointer-events: auto;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    #dog-controls {
+      pointer-events: auto;
+      display: flex;
+      gap: 4px;
+      padding: 4px 6px;
+      border-radius: 8px;
+      background: var(--card-strong);
+      border: 1px solid var(--ink-faint);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .dog-pill {
+      padding: 4px 8px;
+      min-height: 28px;
+      font-size: 11px;
+      border-radius: 6px;
+      border: 1px solid var(--ink-faint);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .dog-pill:active { transform: scale(0.95); }
+
+    /* Pure View / 賞景 Mode */
+    body.pure-view #main-shell {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(14px);
+    }
+    body.pure-view #bottom-nav {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(100%);
+    }
+    body.pure-view #dog-dock {
+      bottom: calc(18px + var(--safe-bottom));
+    }
+
+    #pure-view-exit {
+      position: fixed;
+      top: calc(4.2rem + var(--safe-top));
+      right: 0.9rem;
+      z-index: 45;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-6px);
+      transition: all 0.25s ease;
+    }
+    body.pure-view #pure-view-exit {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* Floating Side Cinnabar Tab for 「寫作速查庫」 */
+    #quickref-trigger {
+      position: fixed;
+      right: 0;
+      top: 42%;
+      z-index: 32;
+      writing-mode: vertical-rl;
+      padding: 10px 6px;
+      font-family: 'Noto Serif TC', serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #faf6ee;
+      background: var(--cinnabar);
+      border-radius: 8px 0 0 8px;
+      border: none;
+      box-shadow: -2px 4px 12px rgba(178, 58, 46, 0.28);
+      cursor: pointer;
+    }
+
+    /* Desktop Enhancement */
+    @media (min-width: 920px) {
+      #main-shell {
+        max-width: 780px;
+        padding-bottom: 6.5rem;
+      }
+      #bottom-nav-inner {
+        max-width: 620px;
+        margin: 0 auto;
+      }
+      #dog-dock {
+        right: 1.5rem;
+        bottom: 68px;
+      }
+      #dog-canvas {
+        width: 210px;
+        height: 162px;
+      }
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. CRISP FIXED BACKGROUND STAGE -->
+  <div id="bg-stage" aria-hidden="true">
+    <div id="bg-photo"></div>
+    <div id="bg-grain"></div>
+  </div>
+
+  <!-- 2. 60FPS PHYSICAL DYNAMIC ANIMATION CANVAS (Waves, Trains, Crossing Lights, Rain, Sakura) -->
+  <canvas id="scene-canvas" aria-hidden="true"></canvas>
+
+  <!-- 3. TOP BAR -->
+  <header id="top-bar" class="px-3 pb-2">
+    <div class="max-w-[960px] mx-auto flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="seal-badge seal-solid">學測</span>
+        <div>
+          <h1 class="font-serif-tc text-sm sm:text-base font-bold leading-tight tracking-wide">晴墨書齋</h1>
+          <div class="text-[10px] opacity-65 leading-none mt-0.5">手繪水墨伴讀戰情</div>
+        </div>
+      </div>
+
+      <!-- 3 Hand-Drawn Theme Switcher -->
+      <div class="flex items-center gap-0.5 p-0.5 rounded-lg border shrink-0" style="border-color: var(--ink-faint); background: rgba(128,122,110,0.08);">
+        <button data-theme-pick="wave" class="theme-pill px-2 py-1 text-[11px] rounded-md transition-all">墨浪</button>
+        <button data-theme-pick="coast" class="theme-pill px-2 py-1 text-[11px] rounded-md transition-all">平交道</button>
+        <button data-theme-pick="bridge" class="theme-pill px-2 py-1 text-[11px] rounded-md transition-all">櫻橋</button>
+      </div>
+
+      <!-- Actions: Trigger Train / Pure View / Atelier -->
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="btn-trigger-train" class="hidden px-2 py-1 text-[11px] rounded-md border" style="border-color: var(--ink-faint);" title="呼叫火車通過">🚃</button>
+        <button id="btn-pure-view" class="px-2.5 py-1.5 text-[11px] font-medium rounded-md border" style="border-color: var(--ink-faint);">賞景</button>
+        <button id="btn-open-atelier" class="px-2.5 py-1.5 text-[11px] font-medium rounded-md border" style="border-color: var(--ink-faint);">畫室</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Exit Pure View Button -->
+  <button id="pure-view-exit" class="btn-cinnabar !min-h-[36px] !text-xs shadow-lg">返回書齋 ✕</button>
+
+  <!-- Floating Quick-Reference Cinnabar Tab -->
+  <button id="quickref-trigger" aria-label="開啟寫作速查庫">寫作速查庫</button>
+
+  <!-- 4. MAIN WORKSPACE -->
+  <main id="main-shell">
+
+    <!-- ==================== TAB 1: 戰情與錯題 (Dashboard & Weakness Diagnosis) ==================== -->
+    <section id="pane-errors" class="tab-pane space-y-3">
+      <!-- Top Status Strip -->
+      <div class="ink-card px-3.5 py-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-2">
+          <span class="seal-badge">倒數</span>
+          <span>學測剩 <strong id="days-left" class="font-serif-tc text-base" style="color: var(--cinnabar);">--</strong> 天</span>
+          <button id="btn-edit-date" class="underline opacity-65 text-[11px]">改期</button>
+        </div>
+        <div class="flex items-center gap-3">
+          <span>連續 <strong id="streak-val">7</strong> 日</span>
+          <span>墨幣 <strong id="coins-val" style="color: var(--cinnabar);">150</strong></span>
+        </div>
+      </div>
+
+      <!-- Weakness Distribution Analytics -->
+      <div class="ink-card p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="font-serif-tc text-sm font-bold">錯題弱點診斷分佈</h2>
+            <p class="text-[11px] opacity-70 mt-0.5">自動統計各類失分佔比，鎖定頭號弱點</p>
+          </div>
+          <span id="top-weakness-badge" class="seal-badge">分析中</span>
+        </div>
+        <div id="weakness-bars" class="space-y-2"></div>
+      </div>
+
+      <!-- One-Click Sprint Filters + Error List -->
+      <div class="ink-card p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="font-serif-tc text-sm font-bold">考前衝刺錯題清單</h2>
+          <button id="btn-toggle-add-err" class="btn-cinnabar !min-h-[34px] !py-1 !px-3 !text-xs">＋ 記一題錯題</button>
+        </div>
+
+        <!-- Sprint Filter Pills -->
+        <div class="flex flex-wrap gap-1.5">
+          <button data-err-filter="all" class="err-filter-btn btn-ink !min-h-[34px] !py-1 !px-2.5 !text-xs active">全部錯題</button>
+          <button data-err-filter="hot7" class="err-filter-btn btn-ink !min-h-[34px] !py-1 !px-2.5 !text-xs">🔥 近 7 天錯 2 次以上</button>
+          <button data-err-filter="unreviewed" class="err-filter-btn btn-ink !min-h-[34px] !py-1 !px-2.5 !text-xs">📌 尚未複習</button>
+        </div>
+
+        <!-- Collapsible Add Error Form -->
+        <div id="add-err-form" class="hidden p-3 rounded-lg border space-y-2.5" style="border-color: var(--ink-faint); background: var(--card-strong);">
+          <div class="grid grid-cols-2 gap-2">
+            <select id="err-subj" class="input-ink !py-1.5 text-xs">
+              <option value="英文">英文</option><option value="國文">國文</option><option value="數學">數學</option>
+              <option value="物理">物理</option><option value="化學">化學</option><option value="地理">地理</option><option value="地科">地科</option>
+            </select>
+            <select id="err-tag" class="input-ink !py-1.5 text-xs">
+              <option value="時態錯誤">時態錯誤</option>
+              <option value="連接詞誤用">連接詞誤用</option>
+              <option value="熟詞僻義">熟詞僻義</option>
+              <option value="文言虛詞">文言虛詞</option>
+              <option value="論證跳躍">論證跳躍</option>
+              <option value="公式觀念混淆">公式觀念混淆</option>
+            </select>
+          </div>
+          <input id="err-title" class="input-ink !py-1.5 text-xs" placeholder="題目摘要 / 錯題重點（例：112學測第18題 — address 熟詞僻義）" />
+          <textarea id="err-analysis" rows="2" class="input-ink text-xs" placeholder="正解解析與避免再錯的關鍵提醒…"></textarea>
+          <div class="flex justify-end gap-2">
+            <button id="btn-cancel-err" class="btn-ink !min-h-[34px] !py-1 text-xs">取消</button>
+            <button id="btn-save-err" class="btn-cinnabar !min-h-[34px] !py-1 text-xs">收入錯題本</button>
+          </div>
+        </div>
+
+        <div id="error-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 單字文法 (SM-2 + 3 Modes + GSAT/GEPT Usage) ==================== -->
+    <section id="pane-vocab" class="tab-pane hidden space-y-3">
+      <!-- SM-2 Daily Queue Header & Mode Switcher -->
+      <div class="ink-card p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-serif-tc text-sm font-bold">SM-2 每日錯字強化與文法庫</h2>
+            <p id="sm2-queue-info" class="text-[11px] opacity-70 mt-0.5">優先排程：曾錯單字 → 到期複習 → 新詞</p>
+          </div>
+          <button id="btn-toggle-add-vocab" class="btn-ink !min-h-[34px] !py-1 !px-2.5 !text-xs">＋ 自訂卡片</button>
+        </div>
+
+        <!-- 3 Study Mode Tabs -->
+        <div class="grid grid-cols-3 gap-1.5">
+          <button data-vmode="flip" class="vmode-btn btn-ink !min-h-[36px] !py-1 !text-xs active">翻卡認讀</button>
+          <button data-vmode="dictation" class="vmode-btn btn-ink !min-h-[36px] !py-1 !text-xs">🎧 聽寫拼字</button>
+          <button data-vmode="cloze" class="vmode-btn btn-ink !min-h-[36px] !py-1 !text-xs">✍️ 例句挖空</button>
+        </div>
+
+        <!-- Add Custom Vocab Form -->
+        <div id="add-vocab-form" class="hidden p-3 rounded-lg border space-y-2" style="border-color: var(--ink-faint); background: var(--card-strong);">
+          <div class="grid grid-cols-2 gap-2">
+            <input id="nv-word" class="input-ink !py-1.5 text-xs" placeholder="英文單字或句型" />
+            <input id="nv-pos" class="input-ink !py-1.5 text-xs" placeholder="詞性 / 音標（選填）" />
+          </div>
+          <input id="nv-basic" class="input-ink !py-1.5 text-xs" placeholder="常見字義" />
+          <input id="nv-rare" class="input-ink !py-1.5 text-xs" placeholder="🔥 學測/英檢生僻用法或考點" />
+          <input id="nv-ex" class="input-ink !py-1.5 text-xs" placeholder="例句（包含該單字以利自動挖空）" />
+          <div class="flex justify-end gap-2">
+            <button id="btn-cancel-vocab" class="btn-ink !min-h-[34px] !py-1 text-xs">取消</button>
+            <button id="btn-save-vocab" class="btn-cinnabar !min-h-[34px] !py-1 text-xs">加入字庫</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Active Study Card Stage -->
+      <div id="vocab-stage" class="ink-card p-4 space-y-3.5"></div>
+
+      <!-- Browse All Cards Quick List -->
+      <div class="ink-card p-4 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="font-serif-tc text-xs font-bold">收錄總覽（學測 7000 熟詞僻義＋高頻文法）</h3>
+          <span id="vocab-total-badge" class="text-[11px] opacity-70"></span>
+        </div>
+        <div id="vocab-bank-list" class="flex flex-wrap gap-1.5 max-h-36 overflow-y-auto"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 學測選文 (Authentic GSAT Long Reading) ==================== -->
+    <section id="pane-reading" class="tab-pane hidden space-y-3">
+      <div class="ink-card p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h2 class="font-serif-tc text-sm font-bold">學測長文實戰選讀</h2>
+          <span class="seal-badge">真題難度</span>
+        </div>
+        <div id="reading-selector" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+      </div>
+
+      <div id="reading-stage" class="ink-card p-4 space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 4: A+ 作文與批改 (Grader + A+ Training) ==================== -->
+    <section id="pane-writing" class="tab-pane hidden space-y-3">
+      <!-- Sub-tab Switcher -->
+      <div class="ink-card p-2 grid grid-cols-2 gap-1.5">
+        <button data-wsub="grader" class="wsub-btn btn-ink !min-h-[38px] !py-1 !text-xs active">嚴格批改機器人</button>
+        <button data-wsub="training" class="wsub-btn btn-ink !min-h-[38px] !py-1 !text-xs">A+ 奪分特訓營</button>
+      </div>
+
+      <!-- Sub-tab A: Strict Grader -->
+      <div id="wsub-grader" class="space-y-3">
+        <div class="ink-card p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <select id="grader-mode" class="input-ink !w-auto !py-1.5 text-xs font-semibold">
+              <option value="國寫知性">國寫・知性題 (25分)</option>
+              <option value="國寫情意">國寫・情意題 (25分)</option>
+              <option value="英文作文">學測英文作文 (20分)</option>
+              <option value="學測中翻英">學測中翻英實戰 (8分)</option>
+            </select>
+            <button id="btn-toggle-apikey" class="text-[11px] underline opacity-75">設定 Gemini API Key</button>
+          </div>
+
+          <!-- Collapsible Gemini API Key Box -->
+          <div id="apikey-box" class="hidden p-2.5 rounded-lg border space-y-1.5 text-xs" style="border-color: var(--ink-faint); background: var(--card-strong);">
+            <div class="opacity-80">填入 Google Gemini API Key 啟用大考中心嚴格 AI 批改（未填則自動使用內建離線深度診斷）：</div>
+            <div class="flex gap-2">
+              <input id="gemini-key-input" type="password" class="input-ink !py-1 text-xs flex-1" placeholder="AIzaSy..." />
+              <button id="btn-save-apikey" class="btn-ink !min-h-[32px] !py-1 text-xs shrink-0">儲存</button>
+            </div>
+          </div>
+
+          <input id="essay-prompt-input" class="input-ink !py-1.5 text-xs" placeholder="題目或翻譯原句（例：面對資訊焦慮，我們該如何自處？）" />
+          <textarea id="essay-editor" rows="7" class="input-ink text-xs leading-relaxed" placeholder="在此輸入你的作文或翻譯（隨時可點右側紅色「寫作速查庫」直接插入高分句型）…"></textarea>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+            <span id="essay-stats" class="opacity-75">0 字 / 0 詞 · 0 段</span>
+            <label class="btn-ink !min-h-[32px] !py-1 !px-2.5 text-[11px] cursor-pointer">
+              📷 附手寫稿照片
+              <input type="file" id="essay-img-input" accept="image/*" class="hidden" />
+            </label>
+          </div>
+
+          <div id="essay-img-preview-wrap" class="hidden relative">
+            <img id="essay-img-preview" class="w-full max-h-44 object-contain rounded-lg border bg-black/5" style="border-color: var(--ink-faint);" alt="手寫稿預覽" />
+            <button id="btn-clear-essay-img" class="absolute top-1.5 right-1.5 px-2 py-0.5 text-[10px] rounded bg-black/70 text-white">移除</button>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2 pt-1">
+            <button id="btn-run-grader" class="btn-cinnabar !text-xs">開始嚴格批改</button>
+            <button id="btn-save-archive" class="btn-ink !text-xs">儲存至作品庫</button>
+          </div>
+        </div>
+
+        <!-- Grader Output Box -->
+        <div id="grader-output" class="hidden ink-card p-4 space-y-3 text-xs leading-relaxed"></div>
+      </div>
+
+      <!-- Sub-tab B: A+ Training Lab -->
+      <div id="wsub-training" class="hidden space-y-3">
+        <!-- B -> A+ Concrete Upgrade Comparisons -->
+        <div class="ink-card p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="font-serif-tc text-sm font-bold">B 級平庸 → A+ 頂標改寫對照</h2>
+            <span class="seal-badge">實戰心法</span>
+          </div>
+          <div id="aplus-comparisons" class="space-y-3"></div>
+        </div>
+
+        <!-- Interactive Micro-Drills -->
+        <div class="ink-card p-4 space-y-3">
+          <h2 class="font-serif-tc text-sm font-bold">A+ 微型特訓（意象化改寫 & 中翻英高分句型）</h2>
+          <div id="aplus-drills" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: 作品紀錄 (History Archive & Backup) ==================== -->
+    <section id="pane-archive" class="tab-pane hidden space-y-3">
+      <div class="ink-card p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-serif-tc text-sm font-bold">歷史作品與作答檔案庫</h2>
+            <p class="text-[11px] opacity-70 mt-0.5">永久保存曾經做過的作文、翻譯、特訓與閱讀紀錄</p>
+          </div>
+          <div class="flex gap-1.5">
+            <button id="btn-export-json" class="btn-ink !min-h-[32px] !py-1 !px-2.5 !text-[11px]">匯出備份</button>
+            <label class="btn-ink !min-h-[32px] !py-1 !px-2.5 !text-[11px] cursor-pointer">
+              匯入
+              <input type="file" id="input-import-json" accept="application/json" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5">
+          <button data-arch-filter="all" class="arch-filter-btn btn-ink !min-h-[32px] !py-1 !px-2.5 !text-xs active">全部</button>
+          <button data-arch-filter="essay" class="arch-filter-btn btn-ink !min-h-[32px] !py-1 !px-2.5 !text-xs">作文與翻譯</button>
+          <button data-arch-filter="reading" class="arch-filter-btn btn-ink !min-h-[32px] !py-1 !px-2.5 !text-xs">選文作答</button>
+          <button data-arch-filter="drill" class="arch-filter-btn btn-ink !min-h-[32px] !py-1 !px-2.5 !text-xs">A+ 特訓</button>
+        </div>
+
+        <div id="archive-list" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 5. COMPANION DOG PORCH DOCK (Lower-right) -->
+  <div id="dog-dock">
+    <canvas id="dog-canvas"></canvas>
+    <div id="dog-controls">
+      <button id="btn-dog-pet" class="dog-pill">摸摸</button>
+      <button id="btn-dog-feed" class="dog-pill">餵食</button>
+      <button id="btn-dog-ball" class="dog-pill">丟球</button>
+      <button id="btn-dog-breed" class="dog-pill font-semibold" style="color: var(--cinnabar);">換品種</button>
+    </div>
+  </div>
+
+  <!-- 6. BOTTOM 5-TAB NAVIGATION -->
+  <nav id="bottom-nav" aria-label="主導覽">
+    <div id="bottom-nav-inner" class="flex items-stretch">
+      <button data-tab="errors" class="nav-btn active"><span>戰情錯題</span></button>
+      <button data-tab="vocab" class="nav-btn"><span>單字文法</span></button>
+      <button data-tab="reading" class="nav-btn"><span>學測選文</span></button>
+      <button data-tab="writing" class="nav-btn"><span>A+ 作文</span></button>
+      <button data-tab="archive" class="nav-btn"><span>作品紀錄</span></button>
+    </div>
+  </nav>
+
+  <!-- 7. SLIDE-OVER DRAWER: 「寫作速查庫」 -->
+  <div id="quickref-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/40 backdrop-blur-[2px]">
+    <div class="w-full max-w-sm h-full flex flex-col p-4 space-y-3 overflow-hidden" style="background: var(--card-strong); border-left: 1px solid var(--ink-faint);">
+      <div class="flex items-center justify-between border-b pb-2.5" style="border-color: var(--ink-faint);">
+        <div>
+          <h3 class="font-serif-tc text-sm font-bold">國英寫作高頻句型與修辭速查庫</h3>
+          <p class="text-[11px] opacity-70">點擊任一句型即可複製（若在作文頁會直接插入）</p>
+        </div>
+        <button id="btn-close-quickref" class="btn-ink !min-h-[32px] !py-1 !px-2.5 text-xs">關閉</button>
+      </div>
+      <input id="quickref-search" class="input-ink !py-1.5 text-xs" placeholder="搜尋轉折、倒裝、假設、起承轉合、修辭…" />
+      <div class="flex gap-1.5 overflow-x-auto no-scrollbar shrink-0">
+        <button data-qr-cat="all" class="qr-cat-btn btn-ink !min-h-[30px] !py-0.5 !px-2.5 !text-[11px] shrink-0 active">全部</button>
+        <button data-qr-cat="en-trans" class="qr-cat-btn btn-ink !min-h-[30px] !py-0.5 !px-2.5 !text-[11px] shrink-0">英文轉折讓步</button>
+        <button data-qr-cat="en-struct" class="qr-cat-btn btn-ink !min-h-[30px] !py-0.5 !px-2.5 !text-[11px] shrink-0">倒裝與假設</button>
+        <button data-qr-cat="zh-logic" class="qr-cat-btn btn-ink !min-h-[30px] !py-0.5 !px-2.5 !text-[11px] shrink-0">國寫知性論證</button>
+        <button data-qr-cat="zh-rhetoric" class="qr-cat-btn btn-ink !min-h-[30px] !py-0.5 !px-2.5 !text-[11px] shrink-0">情意與文言修辭</button>
+      </div>
+      <div id="quickref-list" class="flex-1 overflow-y-auto space-y-2 pr-0.5"></div>
+    </div>
+  </div>
+
+  <!-- 8. MODAL: 伴讀犬品種切換 -->
+  <div id="breed-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/45 p-3">
+    <div class="ink-card w-full max-w-md p-4 space-y-3" style="background: var(--card-strong);">
+      <div class="flex items-center justify-between border-b pb-2" style="border-color: var(--ink-faint);">
+        <h3 class="font-serif-tc text-sm font-bold">切換八大品種伴讀犬（自動去背）</h3>
+        <button data-close="breed-modal" class="btn-ink !min-h-[30px] !py-0.5 !px-2.5 text-xs">關閉</button>
+      </div>
+      <div id="breed-grid" class="grid grid-cols-4 gap-2"></div>
+    </div>
+  </div>
+
+  <!-- 9. MODAL: 畫室 (15-File Atelier Asset Manager) -->
+  <div id="atelier-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/45 p-3">
+    <div class="ink-card w-full max-w-lg p-4 space-y-3 max-h-[85vh] overflow-y-auto" style="background: var(--card-strong);">
+      <div class="flex items-center justify-between border-b pb-2" style="border-color: var(--ink-faint);">
+        <div>
+          <h3 class="font-serif-tc text-sm font-bold">畫室 // 15 張根目錄水墨素材管理</h3>
+          <p class="text-[11px] opacity-70">檢視載入狀態、自由對調編號或上傳本機覆蓋圖</p>
+        </div>
+        <button data-close="atelier-modal" class="btn-ink !min-h-[30px] !py-0.5 !px-2.5 text-xs">關閉</button>
+      </div>
+
+      <div id="atelier-list" class="space-y-2 max-h-72 overflow-y-auto pr-0.5"></div>
+
+      <div class="pt-2 border-t space-y-2 text-xs" style="border-color: var(--ink-faint);">
+        <div class="font-semibold">上傳本機圖片覆蓋任一圖層（自動存於本機）</div>
+        <div class="flex flex-wrap gap-2">
+          <select id="atelier-upload-slot" class="input-ink !w-auto !py-1 text-xs flex-1"></select>
+          <label class="btn-cinnabar !min-h-[34px] !py-1 !px-3 text-xs cursor-pointer">
+            選擇圖片
+            <input type="file" id="atelier-upload-input" accept="image/*" class="hidden" />
+          </label>
+          <button id="btn-reset-atelier" class="btn-ink !min-h-[34px] !py-1 !px-2.5 text-xs">還原預設</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 10. MODAL: 改期 (No browser prompt) -->
+  <div id="date-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-4">
+    <div class="ink-card w-full max-w-xs p-4 space-y-3" style="background: var(--card-strong);">
+      <h3 class="font-serif-tc text-sm font-bold">設定學測目標日期</h3>
+      <input type="date" id="date-modal-input" class="input-ink text-xs" />
+      <div class="flex justify-end gap-2">
+        <button data-close="date-modal" class="btn-ink !min-h-[34px] !py-1 text-xs">取消</button>
+        <button id="btn-confirm-date" class="btn-cinnabar !min-h-[34px] !py-1 text-xs">儲存</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST STACK -->
+  <div id="toast-stack" class="fixed top-16 left-1/2 -translate-x-1/2 z-[70] flex flex-col items-center gap-2 pointer-events-none w-full max-w-xs px-3"></div>
+
+  <script>
+    // =========================================================================
+    // 1. CONSTANTS, 15 ROOT FILES & CURATED GSAT DATASETS
+    // =========================================================================
+    const STORE_KEY = 'qingmo_gsat_hub_v3';
+    const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    const DEFAULT_SLOTS = {
+      'bg:wave': './IMG_4134.jpeg',
+      'bg:coast': './IMG_4135.jpeg',
+      'bg:bridge': './IMG_4136.jpeg',
+      'dyn:waveBack': './wave-back.jpg',
+      'dyn:waveFront': './wave-front.jpg',
+      'dyn:trainDay': './train-day.jpg',
+      'dyn:trainNight': './train-night.jpg',
+      'dog:0': './IMG_4139.png',
+      'dog:1': './IMG_4140.png',
+      'dog:2': './IMG_4141.png',
+      'dog:3': './IMG_4142.png',
+      'dog:4': './IMG_4143.png',
+      'dog:5': './IMG_4144.png',
+      'dog:6': './IMG_4137.jpeg',
+      'dog:7': './IMG_4138.jpeg'
+    };
+
+    const ALL_15_FILES = [
+      './IMG_4134.jpeg', './IMG_4135.jpeg', './IMG_4136.jpeg', './IMG_4137.jpeg', './IMG_4138.jpeg',
+      './IMG_4139.png', './IMG_4140.png', './IMG_4141.png', './IMG_4142.png', './IMG_4143.png', './IMG_4144.png',
+      './wave-back.jpg', './wave-front.jpg', './train-day.jpg', './train-night.jpg'
+    ];
+
+    const SLOT_LABELS = {
+      'bg:wave': '背景 1：宣紙墨浪',
+      'bg:coast': '背景 2：晴海平交道',
+      'bg:bridge': '背景 3：雨夜櫻橋',
+      'dyn:waveBack': '動態：後層大浪',
+      'dyn:waveFront': '動態：前層細浪',
+      'dyn:trainDay': '動態：日間電車',
+      'dyn:trainNight': '動態：夜行列車',
+      'dog:0': '犬 1：邊境牧羊犬',
+      'dog:1': '犬 2：柴犬',
+      'dog:2': '犬 3：黃金獵犬',
+      'dog:3': '犬 4：柯基犬',
+      'dog:4': '犬 5：貴賓狗',
+      'dog:5': '犬 6：台灣犬/黑狗',
+      'dog:6': '犬 7：哈士奇',
+      'dog:7': '犬 8：比熊犬'
+    };
+
+    const BREEDS = [
+      { idx: 0, name: '邊境牧羊犬', coat: '#242220' },
+      { idx: 1, name: '柴犬', coat: '#c68346' },
+      { idx: 2, name: '黃金獵犬', coat: '#d5a762' },
+      { idx: 3, name: '柯基犬', coat: '#cd8848' },
+      { idx: 4, name: '貴賓狗', coat: '#9e6b46' },
+      { idx: 5, name: '台灣犬', coat: '#2b2928' },
+      { idx: 6, name: '哈士奇', coat: '#4c5158' },
+      { idx: 7, name: '比熊犬', coat: '#ebe6dc' }
+    ];
+
+    const ERROR_TAGS = ['時態錯誤', '連接詞誤用', '熟詞僻義', '文言虛詞', '論證跳躍', '公式觀念混淆'];
+
+    // 5 Realistic Pre-populated GSAT Sample Errors
+    const SAMPLE_ERRORS = [
+      {
+        id: 'e1', subject: '英文', tag: '熟詞僻義',
+        title: '112 學測克漏字：compromise 的動詞引申義',
+        analysis: 'compromise 作及物動詞時，學測與英檢高頻考「危及、損害」（如 compromise security / health），而非「妥協」。',
+        count: 3, lastMistakeDate: Date.now() - 86400000 * 1, reviewed: false
+      },
+      {
+        id: 'e2', subject: '國文', tag: '文言虛詞',
+        title: '〈赤壁賦〉與〈諫逐客書〉「之」字結構助詞 vs 代詞',
+        analysis: '「客亦知夫水與月乎」後的「耳得之而為聲」之為代詞；「師道之不傳也久矣」之為取消句子獨立性，切勿混淆。',
+        count: 2, lastMistakeDate: Date.now() - 86400000 * 2, reviewed: false
+      },
+      {
+        id: 'e3', subject: '英文', tag: '連接詞誤用',
+        title: 'Despite vs Although / Notwithstanding 詞性誤判',
+        analysis: 'despite / notwithstanding 為介系詞，後接名詞片語或 V-ing，不可直接接完整子句（需改為 despite the fact that）。',
+        count: 2, lastMistakeDate: Date.now() - 86400000 * 3, reviewed: false
+      },
+      {
+        id: 'e4', subject: '英文', tag: '時態錯誤',
+        title: 'By the time + 過去式，主句誤用過去式而非過去完成式',
+        analysis: 'By the time the rescue team arrived, the floodwaters had already subsided. 截止於過去某時點前已完成的動作用 had + p.p.。',
+        count: 1, lastMistakeDate: Date.now() - 86400000 * 5, reviewed: true
+      },
+      {
+        id: 'e5', subject: '國文', tag: '論證跳躍',
+        title: '國寫知性題：舉例後直接下結論，缺少機制闡釋',
+        analysis: '舉完社群演算法例子後，須先解釋「為何回音室效應會削弱公共理性」，再承接觀點，避免因果跳躍。',
+        count: 2, lastMistakeDate: Date.now() - 86400000 * 1, reviewed: false
+      }
+    ];
+
+    // 16 Curated GSAT 7000 + GEPT Deep Usage & Grammar Cards
+    const INITIAL_VOCAB = [
+      {
+        id: 'v1', word: 'address', pos: 'v. / n. /əˈdres/', basic: '地址；演說',
+        rare: '🔥 歷屆學測高頻：設法解決、處理（問題）；向……致詞',
+        collocations: 'address the issue / address a concern / address the audience',
+        grammar: '作「處理」解時為及物動詞，直接接受詞，不可加 to（❌ address to the problem）。',
+        example: 'Policymakers must urgently address the widening wealth gap before social trust erodes further.',
+        zhHint: '政策制定者必須迫切「處理」日益擴大的貧富差距。',
+        ef: 2.5, interval: 0, reps: 0, lapses: 1, nextReview: 0
+      },
+      {
+        id: 'v2', word: 'yield', pos: 'v. / n. /jiːld/', basic: '產出；產量',
+        rare: '🔥 學測/中高級英檢：屈服、讓步（yield to）；禮讓行人',
+        collocations: 'yield results / yield to pressure / high-yield crops',
+        grammar: '作「屈服」解時為不及物動詞，必搭配介系詞 to（yield to temptation）。',
+        example: 'Despite months of intense lobbying, the committee refused to yield to corporate pressure.',
+        zhHint: '儘管面臨數月遊說，委員會仍拒絕向企業壓力「屈服」。',
+        ef: 2.5, interval: 0, reps: 0, lapses: 1, nextReview: 0
+      },
+      {
+        id: 'v3', word: 'compromise', pos: 'v. / n. /ˈkɑːmprəmaɪz/', basic: '妥協、折衷',
+        rare: '🔥 學測熟詞僻義：危及、損害（安全、名譽、免疫系統）',
+        collocations: 'compromise one’s integrity / compromised immune system / reach a compromise',
+        grammar: '表「妥協」常為不及物（compromise with sb. on sth.）；表「危及」則為及物動詞。',
+        example: 'Cutting corners on safety inspections could seriously compromise the structural integrity of the bridge.',
+        zhHint: '在安全檢查上偷工減料可能嚴重「危及」橋梁的結構安全。',
+        ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0
+      },
+      {
+        id: 'v4', word: 'harbor', pos: 'v. / n. /ˈhɑːrbər/', basic: '海港、港灣',
+        rare: '🔥 學測/指考閱讀：心懷（怨恨、懷疑、希望）；窩藏',
+        collocations: 'harbor a grudge / harbor doubts / harbor ambitions',
+        grammar: '作動詞時為及物動詞，後接抽象情緒或想法名詞。',
+        example: 'Even years after the dispute, he continued to harbor deep resentment toward his former partner.',
+        zhHint: '即使爭執過了多年，他仍對前合夥人「心懷」深深的怨恨。',
+        ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0
+      },
+      {
+        id: 'v5', word: 'weather', pos: 'v. / n. /ˈweðər/', basic: '天氣',
+        rare: '🔥 學測/TOEIC 必考：經受住、安全度過（危機、風暴）；風化',
+        collocations: 'weather the storm / weather an economic downturn / weathered wood',
+        grammar: '作及物動詞表「安然度過困境」，過去分詞 weathered 可作形容詞表「飽經風霜的」。',
+        example: 'Small family businesses struggled to weather the prolonged supply-chain disruption.',
+        zhHint: '小型家族企業艱難地試圖「度過」長期的供應鏈中斷危機。',
+        ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0
+      },
+      {
+        id: 'v6', word: 'subject', pos: 'adj. / v. /ˈsʌbdʒekt/', basic: '科目；主題',
+        rare: '🔥 學測極高頻：易遭受……的（be subject to）；使遭受（subject A to B）',
+        collocations: 'be subject to change / subject specimens to extreme heat',
+        grammar: 'be subject to 中的 to 為介系詞，後接名詞或 V-ing。',
+        example: 'Outdoor ferry schedules are strictly subject to sudden changes in coastal wind conditions.',
+        zhHint: '戶外渡輪時刻表極易「受限於／遭受」突發的沿海風況變化。',
+        ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0
+      },
+      {
+        id: 'v7', word: 'novel', pos: 'adj. / n. /ˈnɑːvəl/', basic: '長篇小說',
+        rare: '🔥 學測科普閱讀：新穎的、前所未見的（= innovative）',
+        collocations: 'a novel approach / novel coronavirus / novel solution',
+        grammar: '作形容詞時置於名詞前，名詞形為 novelty（新奇事物）。',
+        example: 'The research team proposed a novel method for capturing atmospheric carbon using volcanic rock.',
+        zhHint: '研究團隊提出了一種利用火山岩捕捉大氣碳的「新穎」方法。',
+        ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0
+      },
+      {
+        id: 'v8', word: 'minute', pos: 'adj. /maɪˈnjuːt/', basic: '分鐘 /ˈmɪnɪt/',
+        rare: '🔥 熟詞僻義（注意重音在後）：微小的、極細微的；詳盡的',
+        collocations: 'minute particles / in minute detail / minute differences',
+        grammar: '作形容詞讀 /maɪˈnjuːt/，同義於 tiny, microscopic。',
+        example: 'High-resolution microscopes allow biologists to observe minute changes inside living cells.',
+        zhHint: '高解析度顯微鏡讓生物學家能觀察活細胞內「極微小的」變化。',
+        ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0
+      },
+      {
+        id: 'v9', word: 'assume', pos: 'v. /əˈsuːm/', basic: '假定、以為',
+        rare: '🔥 學測/英檢中高級：承擔（責任、職務）；呈現（外觀）',
+        collocations: 'assume responsibility / assume office / assume a new form',
+        grammar: 'assume + N（承擔/呈現）；assume + that 子句（假定）。',
+        example: 'Upon the director’s retirement, Dr. Lin will formally assume responsibility for the entire archive.',
+        zhHint: '館長退休後，林博士將正式「承擔」整座檔案館的職責。',
+        ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0
+      },
+      {
+        id: 'v10', word: 'project', pos: 'v. /prəˈdʒekt/', basic: '計畫、專案 /ˈprɑːdʒekt/',
+        rare: '🔥 學測圖表題常客：預測、推估；投射；展現形象',
+        collocations: 'be projected to rise / project confidence / project an image',
+        grammar: '常用被動語態 be projected to + V 表「預計將……」。',
+        example: 'Renewable energy capacity is projected to surpass coal generation within the next decade.',
+        zhHint: '再生能源發電量「預計」將在未來十年內超越燃煤發電。',
+        ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0
+      },
+      {
+        id: 'v11', word: 'exploit', pos: 'v. /ɪkˈsplɔɪt/', basic: '剝削（負面）',
+        rare: '🔥 學測中立用法：開發、善加利用（資源、技術優勢）',
+        collocations: 'exploit natural resources / exploit a loophole / exploit solar potential',
+        grammar: '依上下文判斷正負面：對人多為「剝削」，對資源/機會常為「開發利用」。',
+        example: 'Engineers are designing smarter grids to fully exploit Taiwan’s offshore wind potential.',
+        zhHint: '工程師正設計更智慧的電網，以充分「開發利用」台灣的離岸風電潛力。',
+        ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0
+      },
+      {
+        id: 'v12', word: 'suspend', pos: 'v. /səˈspend/', basic: '懸掛',
+        rare: '🔥 學測高頻：暫停、中止；使停學／停職',
+        collocations: 'suspend operations / suspend disbelief / suspended in midair',
+        grammar: 'be suspended from school（遭停學）；suspend + N（暫停某業務）。',
+        example: 'Authorities decided to suspend railway services along the east coast until landslides were cleared.',
+        zhHint: '當局決定「暫停」東海岸鐵路服務，直到土石流清除為止。',
+        ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0
+      },
+      {
+        id: 'v13', word: 'Not until', pos: '文法句型（倒裝）', basic: '直到……才……',
+        rare: '🔥 學測翻譯與作文 A+ 必殺技：Not until 置句首，後方主要子句須倒裝',
+        collocations: 'Not until + 時間副詞/子句 + 助動詞 + S + V',
+        grammar: '注意：倒裝發生在「主要子句」，Not until 引導的從屬子句本身不可倒裝！',
+        example: 'Not until he lost his health did he realize the true value of a balanced routine.',
+        zhHint: '「直到」失去健康，他才體會到規律作息的真正價值。',
+        ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0
+      },
+      {
+        id: 'v14', word: 'Had it not been for', pos: '文法句型（假設語氣）', basic: '若非當時有……（與過去事實相反）',
+        rare: '🔥 學測中翻英與英文作文滿分句型：省略 if 的倒裝假設語氣',
+        collocations: 'Had it not been for + N, S + would/could + have + p.p.',
+        grammar: '原形為 If it had not been for + N；若與現在事實相反則用 Were it not for + N。',
+        example: 'Had it not been for her timely warning, the entire experiment would have failed.',
+        zhHint: '「若非當時有」她及時的提醒，整場實驗就會失敗。',
+        ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0
+      },
+      {
+        id: 'v15', word: 'Were I', pos: '文法句型（假設倒裝）', basic: '如果我是……（與現在事實相反）',
+        rare: '🔥 學測進階語法：if 省略後將 were 提前至主詞前',
+        collocations: 'Were I in your shoes, I would... / Were it to rain tomorrow...',
+        grammar: '只限 were, had, should 三個助動詞可省略 if 並移至句首倒裝。',
+        example: 'Were I given another chance to plan my study schedule, I would prioritize active recall.',
+        zhHint: '「如果我」再有一次機會規劃讀書進度，我會優先採用主動提取。',
+        ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0
+      },
+      {
+        id: 'v16', word: '분詞構句 (Driven by)', pos: '文法句型（分詞構句）', basic: '受……驅使而……（精簡主詞相同的副詞子句）',
+        rare: '🔥 英文作文句型多樣性核心：被動關係用 V-pp 開頭，主動用 V-ing 開頭',
+        collocations: 'Driven by curiosity, ... / Faced with adversity, ... / Taking everything into account, ...',
+        grammar: '前後主詞必須一致！❌ Walking down the street, a tree fell.（樹不會走路，為懸垂分詞錯誤）。',
+        example: 'Driven by an insatiable curiosity, the young botanist cataloged over three hundred alpine species.',
+        zhHint: '「受」無盡的好奇心「驅使」，這位年輕植物學家記錄了超過三百種高山物種。',
+        ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0
+      }
+    ];
+
+    // 4 Authentic GSAT-Length, GSAT-Difficulty Reading Passages (2 Chinese + 2 English)
+    const READING_PASSAGES = [
+      {
+        id: 'r-zh-1',
+        tag: '國文・古今對讀',
+        title: '【甲】蘇轍〈上樞密韓太尉書〉節錄 × 【乙】現代論「行萬里路與文化視域」',
+        text: `【甲】
+太尉執事：轍生好為文，思之至深。以為文者氣之所形，然文不可以學而能，氣可以養而致。孟子曰：「我善養吾浩然之氣。」今觀其文章，寬厚宏博，充乎天地之間，稱其氣之小大。太史公行天下，周覽四海名山大川，與燕、趙間豪俊交游，故其文疏蕩，頗有奇氣。此二子者，豈嘗執筆學為如此之文哉？其氣充乎其中而溢乎其貌，動乎其言而見乎其文，而不自知也。
+
+【乙】
+當代閱讀理論指出，文本的理解從來不是封閉於紙頁內的靜態解碼，而是讀者將自身生命經驗投射至符號系統的動態協商。古人所謂「讀萬卷書，行萬里路」，並非將書本知識與實地遊歷視為兩條平行線，而是強調「身體在場」對抽象概念的修正力量。當一個人僅透過二手轉述認識邊疆、市井或異質社群時，其思維容易陷入概念化的扁平想像；唯有在真實場域中遭遇氣候的凜冽、人群的喧囂與制度的摩擦，原有的知識框架才會被迫重組，進而孕育出兼具厚度與溫度的判斷力。這也說明了何以許多偉大的創作者，其筆鋒的開闊往往不源於修辭技巧的堆砌，而源於其生命視域曾真實地被世界撐開。`,
+        questions: [
+          {
+            q: '1. 關於【甲】文蘇轍論「文」與「氣」的關係，下列敘述何者最為準確？',
+            opts: [
+              '文章的格局高低全賴日夜執筆臨摹前人佳作，與作者涵養無關',
+              '文章是內在「氣」的外顯，氣須透過內在修養與閱歷積累而自然流露',
+              '孟子與司馬遷皆因刻意追求奇崛文風，方能使文章充塞於天地之間',
+              '蘇轍認為「氣」既不可學亦不可養，全憑天生稟賦決定'
+            ],
+            ans: 1,
+            errTag: '文言虛詞',
+            exp: '【甲】文明言「文不可以學而能，氣可以養而致」，並以孟子養浩然之氣、太史公周覽名山大川為例，說明氣充於內而自然溢於文，故選 B。'
+          },
+          {
+            q: '2. 綜合【甲】【乙】兩文，司馬遷「周覽四海名山大川，與燕、趙間豪俊交游」的意義，最接近【乙】文中的哪一概念？',
+            opts: [
+              '透過二手轉述快速建立概念化的扁平想像',
+              '封閉於紙頁內的靜態符號解碼過程',
+              '以「身體在場」的真實遭遇撐開生命視域，重組知識框架',
+              '藉由堆砌華麗修辭技巧以彌補閱歷的不足'
+            ],
+            ans: 2,
+            errTag: '論證跳躍',
+            exp: '【乙】文指出身體在場能修正抽象概念、撐開生命視域，正呼應【甲】文司馬遷實地遊歷交游使文章疏蕩有奇氣的論點。'
+          },
+          {
+            q: '3. 【甲】文「稱其氣之小大」的「稱」字，其讀音與意義與下列何者相同？',
+            opts: [
+              '「稱」兄道弟（ㄔㄥ，叫作）',
+              '「稱」心如意（ㄔㄣˋ，符合、相配）',
+              '交口「稱」譽（ㄔㄥ，讚揚）',
+              '「稱」斤論兩（ㄔㄥ，衡量重量）'
+            ],
+            ans: 1,
+            errTag: '文言虛詞',
+            exp: '「稱其氣之小大」意為「與他的氣度大小相稱、相配」，讀ㄔㄣˋ，與「稱心如意」相同。'
+          }
+        ]
+      },
+      {
+        id: 'r-zh-2',
+        tag: '國文・科普人文長文',
+        title: '演算法時代的「注意力經濟」與深度閱讀的退場',
+        text: `在印刷術普及後的數百年間，線性閱讀曾是人類建構抽象邏輯與長程思考的主要載體。當讀者翻開一部數百頁的著作，大腦必須主動抑制外界干擾，在緩慢的字句推進中建立因果鏈結、推敲反例，並將新資訊整合進既有的長期記憶網路。神經科學家瑪麗安・沃爾夫（Maryanne Wolf）稱此為「深度閱讀迴路」——它並非人類與生俱來的本能，而是透過長期練習才得以維持的可塑性神經路徑。
+
+然而，智慧型手機與推薦演算法的興起，徹底重塑了資訊流通的底層邏輯。為了最大化使用者的停留時間，數位平台傾向推送高情緒張力、短平快且符合既有偏好的內容。當大腦習慣以「掃描關鍵字、快速滑動、即時獲得多巴胺回饋」的方式處理資訊時，原本負責深度推論的前額葉耐受力便會逐漸鈍化。許多學生在面對學測長篇文本時，並非「看不懂字面意思」，而是讀到第二段便開始焦躁，無法在腦中同時握住多層次的論證結構。
+
+值得深思的是，解方並非全盤排斥數位工具，而是有意識地實踐「雙腦閱讀」（bi-literate brain）：在檢索資訊時善用數位工具的高效，但在面對複雜觀念與人文經典時，刻意回歸紙本或無干擾介面，放慢節奏、動筆批註、練習用自己的語言重述段落主旨。唯有重奪注意力的主導權，閱讀才不會淪為被演算法牽引的反射動作。`,
+        questions: [
+          {
+            q: '1. 根據本文，下列關於「深度閱讀迴路」的敘述何者正確？',
+            opts: [
+              '是人類演化過程中與生俱來、無須訓練即可永久保留的本能',
+              '具有神經可塑性，若長期缺乏長文推論練習，其耐受力會逐漸鈍化',
+              '只要完全禁用智慧型手機，即可在短期內自動恢復至巔峰狀態',
+              '僅適用於自然科學公式推導，與人文文本理解無關'
+            ],
+            ans: 1,
+            errTag: '論證跳躍',
+            exp: '第一段明確指出深度閱讀迴路「並非與生俱來的本能，而是透過長期練習才得以維持的可塑性神經路徑」，第二段指出習慣短平快滑動會使其耐受力鈍化。'
+          },
+          {
+            q: '2. 作者認為當代學生面對學測長文時，最常見的瓶頸為何？',
+            opts: [
+              '完全不認識文章中的基本詞彙與字面含義',
+              '缺乏搜尋引擎輔助導致無法查閱背景知識',
+              '因習慣即時回饋而缺乏耐心，難以同時掌握多層次論證結構',
+              '紙本印刷字體過小造成視覺疲勞'
+            ],
+            ans: 2,
+            errTag: '論證跳躍',
+            exp: '第二段末句指出：並非看不懂字面意思，而是讀到第二段便焦躁，無法在腦中同時握住多層次論證結構。'
+          },
+          {
+            q: '3. 本文最後一段提出「雙腦閱讀」的用意為何？',
+            opts: [
+              '主張在所有學習情境下全面以紙本取代數位螢幕',
+              '強調依任務性質切換閱讀策略，在效率檢索與深度思考間取得平衡',
+              '建議學生同時開啟兩個螢幕一邊查資料一邊滑社群',
+              '證明演算法最終將完全取代人類的長期記憶能力'
+            ],
+            ans: 1,
+            errTag: '論證跳躍',
+            exp: '最後一段主張「並非全盤排斥數位工具」，而是檢索時善用數位高效、面對複雜觀念時回歸無干擾深度批註，即依任務切換策略。'
+          }
+        ]
+      },
+      {
+        id: 'r-en-1',
+        tag: '英文・學測長篇科普 (340 words)',
+        title: 'The Hidden Architecture of Urban Sponge Cities',
+        text: `For more than a century, conventional urban engineering treated rainwater as a nuisance to be expelled as swiftly as possible. Vast expanses of impermeable concrete, asphalt roads, and subterranean concrete pipes were constructed to channel storm runoff away from residential quarters. Yet as climate change intensifies the frequency of extreme downpours, this "gray infrastructure" has increasingly revealed its fatal limitations. When rainfall exceeds pipe capacity, water has nowhere to go, resulting in catastrophic flash floods that paralyze transit systems and compromise urban sanitation.
+
+In response, landscape architects and hydrologists have championed the concept of the "sponge city." Rather than fighting water with rigid barriers, a sponge city mimics natural ecosystems by absorbing, filtering, and storing rainwater where it falls. Permeable pavements allow storm surges to seep directly into underlying soil layers, while sunken bioswales—shallow vegetated channels lined with native plants—slow down surface runoff and trap heavy-metal pollutants before they reach local rivers. Restored wetlands and rooftop gardens further act as decentralized reservoirs, gradually releasing stored moisture during dry spells to mitigate the urban heat island effect.
+
+Nevertheless, transitioning an established metropolis into a sponge city is neither inexpensive nor straightforward. Retrofitting dense historical districts requires complex coordination among municipal agencies, private developers, and local residents, many of whom are reluctant to bear short-term construction disruptions. Moreover, experts caution that green infrastructure alone cannot weather unprecedented hundred-year typhoons; it must be integrated with upgraded drainage networks to form a hybrid defense. Still, cities that have piloted such projects report not only reduced flood damage, but also revitalized public parks and richer urban biodiversity—proving that resilience and livability can reinforce one another.`,
+        questions: [
+          {
+            q: '1. What is the primary weakness of "gray infrastructure" mentioned in the first paragraph?',
+            opts: [
+              'It absorbs too much rainwater and damages building foundations.',
+              'It cannot cope when extreme rainfall overwhelms its fixed drainage capacity.',
+              'It is far more expensive to maintain than rooftop gardens and wetlands.',
+              'It prevents municipal agencies from building underground transit lines.'
+            ],
+            ans: 1,
+            errTag: '論證跳躍',
+            exp: '第一段指出當極端暴雨超過管線容量（exceeds pipe capacity）時，不透水鋪面導致水無處可去，引發嚴重淹水。'
+          },
+          {
+            q: '2. In paragraph 3, the word "weather" ("cannot weather unprecedented hundred-year typhoons") is closest in meaning to:',
+            opts: [
+              'predict accurately',
+              'survive or withstand',
+              'trigger suddenly',
+              'measure scientifically'
+            ],
+            ans: 1,
+            errTag: '熟詞僻義',
+            exp: '學測高頻熟詞僻義：weather 作及物動詞意為「經受住、安然度過（風暴／危機）」，同 survive or withstand。'
+          },
+          {
+            q: '3. Which of the following best reflects the experts’ attitude toward sponge cities in the final paragraph?',
+            opts: [
+              'Completely skeptical because green infrastructure is ineffective in dense cities.',
+              'Overly optimistic, claiming wetlands will eliminate all future flood risks.',
+              'Cautiously supportive, advocating a hybrid approach combining green and gray systems.',
+              'Indifferent, as they believe biodiversity is unrelated to urban livability.'
+            ],
+            ans: 2,
+            errTag: '連接詞誤用',
+            exp: '第三段以 Nevertheless 與 Moreover 帶出限制，強調需結合升級排水網形成混合防禦（hybrid defense），同時肯定其防洪與生態效益，屬審慎支持。'
+          }
+        ]
+      },
+      {
+        id: 'r-en-2',
+        tag: '英文・學測人文心理長文 (330 words)',
+        title: 'Why Desirable Difficulties Forge Stronger Memory',
+        text: `When preparing for high-stakes examinations, most students gravitate toward study techniques that feel smooth and effortless—highlighting textbooks in bright neon colors, rereading chapter summaries, or watching lecture recordings at double speed. Because the material looks increasingly familiar on the third or fourth pass, learners fall prey to what cognitive psychologists term the "illusion of competence." Familiarity, however, is a notoriously unreliable indicator of whether one can actually retrieve an idea under exam pressure.
+
+Decades of empirical research led by Robert Bjork reveal a counterintuitive principle: conditions that make initial learning feel slower and more frustrating often produce far more durable long-term retention. Bjork coined the phrase "desirable difficulties" to describe such productive struggles. Chief among them are spaced repetition—distributing review sessions across expanding intervals rather than cramming overnight—and active recall, which forces the brain to reconstruct an answer from scratch without peeking at notes.
+
+Every time a learner struggles to pull a forgotten vocabulary word or mathematical theorem out of memory, the neural pathways associated with that knowledge are actively strengthened. Even making an error, provided it is followed by immediate corrective feedback, accelerates learning more effectively than passively reading the right answer. Of course, not all difficulties are desirable: tackling a problem far beyond one’s foundational background merely induces anxiety and helplessness. Yet when calibrated to the edge of one’s current ability, effortful retrieval transforms fragile short-term recognition into resilient mastery that endures well beyond test day.`,
+        questions: [
+          {
+            q: '1. According to the passage, what causes the "illusion of competence"?',
+            opts: [
+              'Mistaking the feeling of familiarity from repeated rereading for true mastery.',
+              'Spending too much time on spaced repetition without highlighting textbooks.',
+              'Attempting problems that are far above one’s foundational knowledge.',
+              'Receiving immediate corrective feedback after making a mistake.'
+            ],
+            ans: 0,
+            errTag: '論證跳躍',
+            exp: '第一段指出反覆畫重點與重讀會讓內容顯得熟悉（familiar），使學習者誤以為自己已經精通，產生勝任錯覺。'
+          },
+          {
+            q: '2. Why does the author mention "making an error" in paragraph 3?',
+            opts: [
+              'To warn students that errors permanently weaken neural pathways.',
+              'To illustrate that errors combined with immediate feedback can boost learning.',
+              'To prove that cramming overnight reduces the number of exam mistakes.',
+              'To argue that passive reading is safer than active recall.'
+            ],
+            ans: 1,
+            errTag: '連接詞誤用',
+            exp: '第三段以 provided it is followed by immediate corrective feedback 說明：只要搭配即時回饋，犯錯反而比被動閱讀正解更能加速學習。'
+          },
+          {
+            q: '3. What makes a difficulty "undesirable" according to the final paragraph?',
+            opts: [
+              'Spacing review sessions across several days.',
+              'Reconstructing answers without looking at one’s notes.',
+              'Facing tasks so far beyond one’s foundation that they trigger helplessness.',
+              'Feeling slightly frustrated during initial practice.'
+            ],
+            ans: 2,
+            errTag: '熟詞僻義',
+            exp: '末段指出若題目遠超出自身基礎（far beyond one’s foundational background），只會引發焦慮與無助，便屬於「非良性困難」。'
+          }
+        ]
+      }
+    ];
+
+    // A+ Comparisons & Interactive Micro-Drills
+    const APLUS_COMPARISONS = [
+      {
+        tag: '國寫・情意題（具體意象取代空泛抒情）',
+        bText: '「那天考試考砸了，我走在回家的路上覺得非常難過，心中充滿了無力感，覺得自己很沒用。」',
+        aText: '「考卷在書包夾層裡發出細碎的摩擦聲，像不斷重複的紅叉。黃昏的騎樓剛下過雨，我踩過積水，看見路燈倒影碎成一片晃動的光，忽然明白原來挫敗不是靜止的，它只是暫時把世界晃花了。」',
+        why: 'A+ 關鍵：完全不寫「難過、無力」，改以聽覺（考卷摩擦聲）、視覺（積水晃動的倒影）承載情緒，並在尾句自然昇華。'
+      },
+      {
+        tag: '國寫・知性題（層次讓步＋精準破題）',
+        bText: '「我覺得 AI 很好用，可以幫我們省很多時間，但是如果太依賴 AI 也不好，所以我們要小心使用。」',
+        aText: '「誠然，生成式 AI 大幅壓縮了資訊整理的邊際成本；然而，當『代勞』悄悄越界成為『代思』，人類便可能喪失在試錯中鍛造判斷力的契機。因此，真正的課題不在於排拒科技，而在於為思考劃定不可外包的底線。」',
+        why: 'A+ 關鍵：使用「誠然……然而……因此……」三段式推進，以「代勞 vs. 代思」精準對比取代籠統的「好用／不好」。'
+      },
+      {
+        tag: '英文作文（主題句＋具體細節＋倒裝強調）',
+        bText: '「Smartphones are very convenient, but many students spend too much time on them. This is bad for their grades and sleep.」',
+        aText: '「While smartphones put a universe of knowledge at our fingertips, their endless notifications silently fracture our attention. Not until I left my phone in another room during evening study sessions did I realize how deeply fragmented my focus had become.」',
+        why: 'A+ 關鍵：第一句用 While 讓步＋精準動詞 fracture（撕裂）；第二句以 Not until 倒裝句結合個人真實細節，瞬間拉開與 B 級的差距。'
+      }
+    ];
+
+    const APLUS_DRILLS = [
+      {
+        id: 'd1',
+        title: '特訓一・國寫情意意象化',
+        prompt: '請將這句抽象的 B 級句子改寫成具畫面感與五感細節的 A+ 句子：「深夜一個人讀書很孤單，但我還是努力堅持下去。」',
+        model: '「檯燈在書桌邊緣畫出一圈孤島似的暖黃，窗外偶爾駛過末班公車的低鳴。我把寫乾墨水的藍筆換上新筆芯，聽見筆尖重新劃過紙面的沙沙聲——原來陪伴我的，從來是這份不肯熄滅的微光。」'
+      },
+      {
+        id: 'd2',
+        title: '特訓二・學測中翻英高分句型',
+        prompt: '請翻譯：「若非當時有這份錯題本，我不可能在這麼短的時間內克服自己的盲點。」（提示：使用 Had it not been for...）',
+        model: 'Had it not been for this error log, I could never have overcome my blind spots in such a short period of time.'
+      }
+    ];
+
+    // Quick-Reference Phrase Bank (「寫作速查庫」)
+    const QUICKREF_BANK = [
+      { cat: 'en-trans', title: '讓步轉折（高階）', text: 'Notwithstanding the initial setbacks, ...', note: '儘管初期遭遇挫折，（後接名詞片語）' },
+      { cat: 'en-trans', title: '精簡讓步', text: 'Albeit challenging, this approach yields lasting results.', note: '雖然充滿挑戰，但此法能帶來持久成效' },
+      { cat: 'en-trans', title: '倒裝讓步', text: 'Much as I admire digital convenience, I still value paper notes.', note: '雖然我很欣賞數位便利，但仍珍視紙本筆記' },
+      { cat: 'en-trans', title: '遞進補充', text: 'Equally noteworthy is the fact that...', note: '同樣值得注意的是……（避免只會寫 Also / Besides）' },
+      { cat: 'en-struct', title: 'Not until 倒裝', text: 'Not until [時間/事件] did I realize that...', note: '直到……我才體會到……（學測作文 A+ 必殺）' },
+      { cat: 'en-struct', title: 'Not only 倒裝', text: 'Not only does it sharpen our focus, but it also cultivates patience.', note: '它不僅磨礪專注力，更培養耐心' },
+      { cat: 'en-struct', title: '過去假設省略 if', text: 'Had it not been for [名詞], S would have + p.p.', note: '若非當時有……，主詞早就……' },
+      { cat: 'en-struct', title: '現在假設省略 if', text: 'Were it not for [名詞], S would + V.', note: '若非現在有……，主詞就會……' },
+      { cat: 'en-struct', title: '強調句型', text: 'It is precisely through adversity that we discover our resilience.', note: '正是透過逆境，我們才發現自己的韌性' },
+      { cat: 'zh-logic', title: '知性・讓步轉折', text: '誠然，……有其立竿見影之效；然而，若僅止於此，恐將陷入……的盲區。', note: '知性題中段最穩健的辯證骨架' },
+      { cat: 'zh-logic', title: '知性・雙面破題', text: '……看似是一道非黑即白的選擇題，實則考驗我們如何在「甲」與「乙」之間校準平衡。', note: '破題即展現高階思辨視野' },
+      { cat: 'zh-logic', title: '知性・層進結尾', text: '由此觀之，真正的關鍵不在於排拒……，而在於建立……的自覺與界線。', note: '收束有力、避免空喊口號' },
+      { cat: 'zh-rhetoric', title: '情意・物我映照', text: '窗外微雨未歇，簷下滴水如計時器般敲打著靜夜，也敲鬆了我緊繃多日的思緒。', note: '以景襯情，取代「我好累／我放鬆了」' },
+      { cat: 'zh-rhetoric', title: '文言修辭・對偶層遞', text: '不積跬步，無以至千里；不積小流，無以成江海。（《荀子・勸學》）', note: '論述累積與堅持之經典引句' },
+      { cat: 'zh-rhetoric', title: '文言修辭・轉化借景', text: '逝者如斯，而未嘗往也；盈虛者如彼，而卒莫消長也。（蘇軾〈赤壁賦〉）', note: '論述變與不變、面對得失的豁達心境' }
+    ];
+
+    // =========================================================================
+    // 2. STATE & PERSISTENCE
+    // =========================================================================
+    const DEFAULT_STATE = {
+      theme: 'wave',
+      gsatDate: '2027-01-16',
+      coins: 150,
+      streak: 7,
+      breedIdx: 0,
+      geminiKey: '',
+      slotMap: { ...DEFAULT_SLOTS },
+      customUploads: {},
+      errors: SAMPLE_ERRORS,
+      vocab: INITIAL_VOCAB,
+      archive: [
+        {
+          id: 'a1', type: 'essay', mode: '國寫・情意', date: '2026-12-07',
+          title: '日常的留白', score: '21.5 / 25 (A)',
+          content: '傍晚微雨打在廊檐，我合上寫滿紅字的數學講義，看見積水裡晃動的街燈。原來趕路時最難的不是奔跑，而是容許自己停頓一息。',
+          feedback: '意象具體自然，首尾呼應得宜；中段可再補一段具體的模考挫敗細節，即可衝刺 A+。'
+        }
+      ]
+    };
+
+    let STATE = JSON.parse(JSON.stringify(DEFAULT_STATE));
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) {
+          const p = JSON.parse(raw);
+          STATE = {
+            ...DEFAULT_STATE,
+            ...p,
+            slotMap: { ...DEFAULT_SLOTS, ...(p.slotMap || {}) },
+            customUploads: { ...(p.customUploads || {}) }
+          };
+          if (!Array.isArray(STATE.errors)) STATE.errors = SAMPLE_ERRORS;
+          if (!Array.isArray(STATE.vocab) || !STATE.vocab.length) STATE.vocab = INITIAL_VOCAB;
+          if (!Array.isArray(STATE.archive)) STATE.archive = [];
+        }
+      } catch {}
+    }
+
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(STATE)); } catch {}
+    }
+
+    function showToast(msg) {
+      const stack = document.getElementById('toast-stack');
+      const el = document.createElement('div');
+      el.className = 'ink-card px-3.5 py-2 text-xs font-medium text-center shadow-md';
+      el.style.background = 'var(--card-strong)';
+      el.textContent = msg;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2200);
+    }
+
+    // =========================================================================
+    // 3. IMAGE LOADER + AUTOMATIC CORNER-BFS WHITE-BACKGROUND REMOVAL
+    // =========================================================================
+    const imgCache = {};       // slotKey -> HTMLImageElement (raw)
+    const cutoutCache = {};    // slotKey -> HTMLImageElement (white-bg removed via Corner-BFS)
+    const fileStatus = {};     // path -> { ok, w, h }
+
+    function getSlotSrc(slotKey) {
+      return STATE.customUploads[slotKey] || STATE.slotMap[slotKey] || DEFAULT_SLOTS[slotKey];
+    }
+
+    /**
+     * Automatic 4-Corner + Perimeter BFS Flood-Fill White Background Removal
+     * Removes outer white/near-white background while keeping interior white fur or warm train windows intact.
+     */
+    function cornerBfsCutout(img, maxDim = 520, threshold = 224) {
+      return new Promise((resolve) => {
+        try {
+          const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+          const w = Math.max(1, Math.round((img.naturalWidth || 1) * scale));
+          const h = Math.max(1, Math.round((img.naturalHeight || 1) * scale));
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          const ctx = c.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(img, 0, 0, w, h);
+
+          const dataObj = ctx.getImageData(0, 0, w, h);
+          const d = dataObj.data;
+          const visited = new Uint8Array(w * h);
+          const removed = new Uint8Array(w * h);
+          const queue = new Int32Array(w * h);
+          let head = 0, tail = 0;
+
+          const isOuterWhite = (i4) => {
+            if (d[i4 + 3] < 20) return true;
+            const r = d[i4], g = d[i4 + 1], b = d[i4 + 2];
+            const mx = r > g ? (r > b ? r : b) : (g > b ? g : b);
+            const mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
+            return r > threshold && g > threshold && b > threshold && (mx - mn) < 28;
+          };
+
+          const push = (x, y) => {
+            const p = y * w + x;
+            if (!visited[p] && isOuterWhite(p * 4)) {
+              visited[p] = 1;
+              queue[tail++] = p;
+            }
+          };
+
+          for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1); }
+          for (let y = 0; y < h; y++) { push(0, y); push(w - 1, y); }
+
+          while (head < tail) {
+            const p = queue[head++];
+            removed[p] = 1;
+            d[p * 4 + 3] = 0;
+            const x = p % w;
+            const y = (p - x) / w;
+            if (x > 0) push(x - 1, y);
+            if (x < w - 1) push(x + 1, y);
+            if (y > 0) push(x, y - 1);
+            if (y < h - 1) push(x, y + 1);
+          }
+
+          // 1px soft anti-aliased edge feathering
+          for (let y = 1; y < h - 1; y++) {
+            for (let x = 1; x < w - 1; x++) {
+              const p = y * w + x;
+              if (removed[p]) continue;
+              const adj = removed[p - 1] + removed[p + 1] + removed[p - w] + removed[p + w];
+              if (adj > 0) {
+                const i4 = p * 4;
+                const lum = (d[i4] + d[i4 + 1] + d[i4 + 2]) / 3;
+                if (lum > 195) {
+                  const f = Math.max(0, 1 - (lum - 195) / 60) * (adj >= 3 ? 0.35 : 0.65);
+                  d[i4 + 3] = Math.round(d[i4 + 3] * f);
+                }
+              }
+            }
+          }
+
+          ctx.putImageData(dataObj, 0, 0);
+          const out = new Image();
+          out.onload = () => resolve(out);
+          out.onerror = () => resolve(img);
+          out.src = c.toDataURL('image/png');
+        } catch {
+          resolve(img);
+        }
+      });
+    }
+
+    function loadSlotImage(slotKey) {
+      return new Promise((resolve) => {
+        const src = getSlotSrc(slotKey);
+        if (!src) { imgCache[slotKey] = null; cutoutCache[slotKey] = null; resolve(null); return; }
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = async () => {
+          imgCache[slotKey] = img;
+          fileStatus[src] = { ok: true, w: img.naturalWidth, h: img.naturalHeight };
+          if (slotKey.startsWith('dog:') || slotKey === 'dyn:trainNight') {
+            cutoutCache[slotKey] = await cornerBfsCutout(img, slotKey === 'dyn:trainNight' ? 680 : 420, 222);
+          }
+          resolve(img);
+        };
+        img.onerror = () => {
+          imgCache[slotKey] = null;
+          cutoutCache[slotKey] = null;
+          fileStatus[src] = { ok: false, w: 0, h: 0 };
+          resolve(null);
+        };
+        img.src = src;
+      });
+    }
+
+    async function preloadAllAssets() {
+      const keys = Object.keys(DEFAULT_SLOTS);
+      await Promise.all(keys.map(loadSlotImage));
+      applyTheme(STATE.theme, false);
+      renderBreedGrid();
+    }
+
+    // =========================================================================
+    // 4. 60FPS PHYSICAL DYNAMIC SCENE ENGINE (Waves, Trains, Crossing Lights, Rain)
+    // =========================================================================
+    const sceneCanvas = document.getElementById('scene-canvas');
+    const sCtx = sceneCanvas.getContext('2d');
+    let vw = window.innerWidth, vh = window.innerHeight;
+    let tSec = 0;
+
+    // Train animation state for coast & bridge
+    const trainState = {
+      coastX: -360, coastActive: true, coastCooldown: 0,
+      bridgeX: -360, bridgeActive: true, bridgeCooldown: 0
+    };
+
+    // Particles (sea spray, dust, rain, sakura)
+    let sprayDots = [];
+    let weatherDrops = [];
+
+    function initSceneParticles() {
+      weatherDrops = Array.from({ length: 28 }, () => ({
+        x: Math.random() * vw,
+        y: Math.random() * vh,
+        vx: -0.6 - Math.random() * 0.6,
+        vy: 0.6 + Math.random() * 0.8,
+        sz: 2 + Math.random() * 3,
+        rot: Math.random() * Math.PI * 2,
+        phase: Math.random() * Math.PI * 2
+      }));
+    }
+
+    function drawProceduralWave(ctx, yBase, amp, freq, phase, color, lw) {
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = lw;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      for (let x = -20; x <= vw + 20; x += 18) {
+        const y = yBase + Math.sin(x * freq + phase) * amp + Math.cos(x * freq * 0.5 - phase) * (amp * 0.4);
+        if (x === -20) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawProceduralTrain(ctx, x, y, w, h, isNight) {
+      ctx.save();
+      ctx.fillStyle = isNight ? '#1c2028' : '#3a4a42';
+      ctx.strokeStyle = isNight ? '#3c4352' : '#1e1e1e';
+      ctx.lineWidth = 1.5;
+      // 2 coupled cars
+      for (let c = 0; c < 2; c++) {
+        const cx = x + c * (w * 0.51);
+        const cw = w * 0.48;
+        ctx.beginPath();
+        ctx.roundRect(cx, y, cw, h, 4);
+        ctx.fill(); ctx.stroke();
+        // Windows
+        ctx.fillStyle = isNight ? 'rgba(246, 206, 120, 0.92)' : 'rgba(240, 236, 224, 0.82)';
+        for (let i = 0; i < 5; i++) {
+          ctx.fillRect(cx + 8 + i * ((cw - 16) / 5), y + h * 0.24, (cw - 32) / 5, h * 0.34);
+        }
+        ctx.fillStyle = isNight ? '#1c2028' : '#3a4a42';
+      }
+      ctx.restore();
+    }
+
+    function renderScene() {
+      sCtx.clearRect(0, 0, vw, vh);
+      const theme = STATE.theme;
+
+      if (theme === 'wave') {
+        // 1. Back Wave Layer (multiply blend so white bg disappears cleanly)
+        const wBack = imgCache['dyn:waveBack'];
+        const wFront = imgCache['dyn:waveFront'];
+        const waveH = Math.min(vh * 0.34, 290);
+
+        sCtx.save();
+        sCtx.globalCompositeOperation = 'multiply';
+        if (wBack) {
+          const bw = Math.max(vw * 1.18, waveH * (wBack.naturalWidth / Math.max(1, wBack.naturalHeight)));
+          const bx = (vw - bw) / 2 + Math.sin(tSec * 0.65) * 26;
+          const by = vh - waveH + Math.cos(tSec * 0.85) * 8 + 14;
+          sCtx.globalAlpha = 0.78;
+          sCtx.drawImage(wBack, bx, by, bw, waveH);
+        } else {
+          drawProceduralWave(sCtx, vh * 0.84, 10, 0.012, tSec * 1.1, 'rgba(30,30,30,0.22)', 6);
+        }
+
+        if (wFront) {
+          const fh = waveH * 0.78;
+          const fw = Math.max(vw * 1.15, fh * (wFront.naturalWidth / Math.max(1, wFront.naturalHeight)));
+          const fx = (vw - fw) / 2 - Math.sin(tSec * 1.15) * 32;
+          const fy = vh - fh + Math.sin(tSec * 1.45) * 9 + 18;
+          sCtx.globalAlpha = 0.88;
+          sCtx.drawImage(wFront, fx, fy, fw, fh);
+        } else {
+          drawProceduralWave(sCtx, vh * 0.89, 8, 0.018, -tSec * 1.6, 'rgba(30,30,30,0.34)', 4);
+        }
+        sCtx.restore();
+
+        // Ink-droplet sea spray bursts
+        if (Math.random() < 0.14) {
+          sprayDots.push({
+            x: vw * (0.2 + Math.random() * 0.6),
+            y: vh * (0.76 + Math.random() * 0.12),
+            vx: (Math.random() - 0.5) * 1.6,
+            vy: -1.4 - Math.random() * 1.6,
+            r: 1.3 + Math.random() * 2,
+            a: 0.65
+          });
+        }
+        for (let i = sprayDots.length - 1; i >= 0; i--) {
+          const d = sprayDots[i];
+          d.x += d.vx; d.y += d.vy; d.vy += 0.06; d.a -= 0.014;
+          if (d.a <= 0) { sprayDots.splice(i, 1); continue; }
+          sCtx.fillStyle = `rgba(30, 30, 30, ${d.a})`;
+          sCtx.beginPath(); sCtx.arc(d.x, d.y, d.r, 0, Math.PI * 2); sCtx.fill();
+        }
+      } else if (theme === 'coast') {
+        // 2. Coastal Railway Train (multiply blend) + Flashing Red Crossing Lights
+        const tImg = imgCache['dyn:trainDay'];
+        const trainW = Math.min(vw * 0.68, 320);
+        const trainH = tImg ? trainW * (tImg.naturalHeight / Math.max(1, tImg.naturalWidth)) : 54;
+        const trackY = vh * 0.82 - trainH * 0.55;
+
+        if (trainState.coastActive) {
+          trainState.coastX += 2.35;
+          if (trainState.coastX > vw + 80) {
+            trainState.coastActive = false;
+            trainState.coastCooldown = 240;
+          }
+          sCtx.save();
+          if (tImg) {
+            sCtx.globalCompositeOperation = 'multiply';
+            sCtx.drawImage(tImg, trainState.coastX, trackY + Math.sin(tSec * 12) * 0.6, trainW, trainH);
+          } else {
+            drawProceduralTrain(sCtx, trainState.coastX, trackY, trainW, 44, false);
+          }
+          sCtx.restore();
+        } else {
+          trainState.coastCooldown--;
+          if (trainState.coastCooldown <= 0) {
+            trainState.coastX = -trainW - 40;
+            trainState.coastActive = true;
+          }
+        }
+
+        // Alternating flashing red railway crossing lights on lower-left
+        const blink = Math.floor(tSec * 2.8) % 2 === 0;
+        const lx = vw * 0.16, ly = vh * 0.79;
+        [0, 1].forEach((idx) => {
+          const on = (idx === 0 && blink) || (idx === 1 && !blink);
+          const gx = lx + idx * 16;
+          if (on) {
+            const g = sCtx.createRadialGradient(gx, ly, 1, gx, ly, 14);
+            g.addColorStop(0, 'rgba(215, 45, 38, 0.95)');
+            g.addColorStop(1, 'rgba(215, 45, 38, 0)');
+            sCtx.fillStyle = g;
+            sCtx.beginPath(); sCtx.arc(gx, ly, 14, 0, Math.PI * 2); sCtx.fill();
+          }
+          sCtx.fillStyle = on ? '#d93226' : 'rgba(60,30,30,0.35)';
+          sCtx.beginPath(); sCtx.arc(gx, ly, 3.2, 0, Math.PI * 2); sCtx.fill();
+        });
+
+        // Subtle sea-breeze dust particles
+        weatherDrops.forEach((p) => {
+          p.x += 0.55; p.y += Math.sin(tSec + p.phase) * 0.25;
+          if (p.x > vw + 10) p.x = -10;
+          sCtx.fillStyle = 'rgba(255, 250, 235, 0.45)';
+          sCtx.beginPath(); sCtx.arc(p.x, p.y, p.sz * 0.45, 0, Math.PI * 2); sCtx.fill();
+        });
+      } else {
+        // 3. Rainy Moonlit Bridge: Corner-BFS Night Train + Water Reflection + Ink Rain + Sakura
+        const tCut = cutoutCache['dyn:trainNight'] || imgCache['dyn:trainNight'];
+        const trainW = Math.min(vw * 0.66, 310);
+        const trainH = tCut ? trainW * (tCut.naturalHeight / Math.max(1, tCut.naturalWidth)) : 52;
+        const bridgeY = vh * 0.77 - trainH * 0.52;
+
+        if (trainState.bridgeActive) {
+          trainState.bridgeX += 1.65;
+          if (trainState.bridgeX > vw + 70) {
+            trainState.bridgeActive = false;
+            trainState.bridgeCooldown = 210;
+          }
+          if (tCut) {
+            sCtx.drawImage(tCut, trainState.bridgeX, bridgeY, trainW, trainH);
+          } else {
+            drawProceduralTrain(sCtx, trainState.bridgeX, bridgeY, trainW, 42, true);
+          }
+          // Warm shimmering amber water reflection below bridge
+          sCtx.save();
+          const ry = vh * 0.85;
+          for (let i = 0; i < 8; i++) {
+            const rx = trainState.bridgeX + 20 + i * (trainW / 9) + Math.sin(tSec * 4 + i) * 4;
+            sCtx.fillStyle = `rgba(246, 206, 120, ${0.22 + 0.14 * Math.sin(tSec * 5 + i)})`;
+            sCtx.fillRect(rx, ry + (i % 3) * 6, 14, 2.2);
+          }
+          sCtx.restore();
+        } else {
+          trainState.bridgeCooldown--;
+          if (trainState.bridgeCooldown <= 0) {
+            trainState.bridgeX = -trainW - 40;
+            trainState.bridgeActive = true;
+          }
+        }
+
+        // Slanted ink rain + drifting pale sakura petals
+        weatherDrops.forEach((p, idx) => {
+          if (idx % 3 !== 0) {
+            p.x -= 1.4; p.y += 6.2;
+            if (p.y > vh) { p.y = -15; p.x = Math.random() * (vw + 60); }
+            sCtx.strokeStyle = 'rgba(220, 228, 240, 0.22)';
+            sCtx.lineWidth = 1;
+            sCtx.beginPath(); sCtx.moveTo(p.x, p.y); sCtx.lineTo(p.x - 4, p.y + 15); sCtx.stroke();
+          } else {
+            p.x -= 0.55; p.y += 0.9; p.rot += 0.03;
+            if (p.y > vh) { p.y = -10; p.x = Math.random() * vw; }
+            sCtx.save();
+            sCtx.translate(p.x, p.y); sCtx.rotate(p.rot);
+            sCtx.fillStyle = 'rgba(242, 198, 208, 0.65)';
+            sCtx.beginPath(); sCtx.ellipse(0, 0, p.sz * 1.2, p.sz * 0.6, 0, 0, Math.PI * 2); sCtx.fill();
+            sCtx.restore();
+          }
+        });
+      }
+    }
+
+    // =========================================================================
+    // 5. COMPANION DOG INTERACTIVE CANVAS (Corner-BFS Cutout + Ball + Speech)
+    // =========================================================================
+    const dogCanvas = document.getElementById('dog-canvas');
+    const dCtx = dogCanvas.getContext('2d');
+    const dogState = {
+      hopY: 0, hopV: 0, speech: '', speechTimer: 0,
+      ball: null, hearts: []
+    };
+    const DOG_QUOTES = [
+      '汪！這題熟詞僻義背起來！',
+      '穩住節奏，學測 A+ 就在眼前！',
+      '累了就點「賞景」看會兒水墨吧～',
+      '錯題多刷一次，考場少掉一分！'
+    ];
+
+    function dogReact(msg, count = 4) {
+      dogState.hopV = -6.5;
+      dogState.speech = msg;
+      dogState.speechTimer = 150;
+      for (let i = 0; i < count; i++) {
+        dogState.hearts.push({
+          x: 70 + Math.random() * 40,
+          y: 44 + Math.random() * 14,
+          vy: -0.9 - Math.random() * 0.6,
+          a: 1
+        });
+      }
+    }
+
+    function renderDog() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const cw = dogCanvas.clientWidth || 168;
+      const ch = dogCanvas.clientHeight || 132;
+      if (dogCanvas.width !== Math.floor(cw * dpr)) {
+        dogCanvas.width = Math.floor(cw * dpr);
+        dogCanvas.height = Math.floor(ch * dpr);
+      }
+      dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dCtx.clearRect(0, 0, cw, ch);
+
+      if (dogState.hopY < 0 || dogState.hopV < 0) {
+        dogState.hopY += dogState.hopV;
+        dogState.hopV += 0.45;
+        if (dogState.hopY > 0) { dogState.hopY = 0; dogState.hopV = 0; }
+      }
+
+      const gy = ch - 12;
+      const cx = cw * 0.56;
+      const breath = 1 + Math.sin(tSec * 2.6) * 0.02;
+
+      // Ground contact shadow
+      dCtx.fillStyle = STATE.theme === 'bridge' ? 'rgba(0,0,0,0.45)' : 'rgba(30,30,30,0.18)';
+      dCtx.beginPath(); dCtx.ellipse(cx, gy, 34, 6, 0, 0, Math.PI * 2); dCtx.fill();
+
+      // Dog Sprite (Corner-BFS Cutout)
+      const slot = `dog:${STATE.breedIdx}`;
+      const sprite = cutoutCache[slot] || imgCache[slot];
+      dCtx.save();
+      dCtx.translate(cx, gy + dogState.hopY);
+      dCtx.scale(breath, 2 - breath);
+      if (sprite) {
+        const sh = ch * 0.74;
+        const sw = sh * (sprite.naturalWidth / Math.max(1, sprite.naturalHeight));
+        dCtx.drawImage(sprite, -sw / 2, -sh + 4, sw, sh);
+      } else {
+        // Minimalist brush fallback
+        const b = BREEDS[STATE.breedIdx] || BREEDS[0];
+        dCtx.fillStyle = b.coat;
+        dCtx.beginPath(); dCtx.arc(0, -36, 22, 0, Math.PI * 2); dCtx.fill();
+        dCtx.fillStyle = '#fff';
+        dCtx.beginPath(); dCtx.arc(-7, -40, 3, 0, Math.PI * 2); dCtx.arc(7, -40, 3, 0, Math.PI * 2); dCtx.fill();
+      }
+      dCtx.restore();
+
+      // Mini bouncing red ball
+      if (dogState.ball) {
+        const b = dogState.ball;
+        b.x += b.vx; b.y += b.vy; b.vy += 0.4; b.life--;
+        if (b.y > gy - 6) { b.y = gy - 6; b.vy *= -0.65; }
+        if (b.x < 10 || b.x > cw - 10) b.vx *= -0.8;
+        dCtx.fillStyle = '#b23a2e';
+        dCtx.beginPath(); dCtx.arc(b.x, b.y, 6, 0, Math.PI * 2); dCtx.fill();
+        if (b.life <= 0) dogState.ball = null;
+      }
+
+      // Floating hearts
+      for (let i = dogState.hearts.length - 1; i >= 0; i--) {
+        const h = dogState.hearts[i];
+        h.y += h.vy; h.a -= 0.018;
+        if (h.a <= 0) { dogState.hearts.splice(i, 1); continue; }
+        dCtx.fillStyle = `rgba(178, 58, 46, ${h.a})`;
+        dCtx.font = '700 13px serif';
+        dCtx.fillText('♥', h.x, h.y);
+      }
+
+      // Speech Bubble
+      if (dogState.speechTimer > 0) {
+        dogState.speechTimer--;
+        dCtx.font = '500 11px "Noto Sans TC", sans-serif';
+        const tw = Math.min(cw - 8, dCtx.measureText(dogState.speech).width + 14);
+        const bx = Math.max(4, cw - tw - 4);
+        dCtx.fillStyle = STATE.theme === 'bridge' ? 'rgba(26,32,42,0.95)' : 'rgba(250,247,240,0.96)';
+        dCtx.strokeStyle = 'rgba(178,58,46,0.45)';
+        dCtx.lineWidth = 1;
+        dCtx.beginPath(); dCtx.roundRect(bx, 4, tw, 24, 6); dCtx.fill(); dCtx.stroke();
+        dCtx.fillStyle = STATE.theme === 'bridge' ? '#ece7dc' : '#1e1e1e';
+        dCtx.fillText(dogState.speech, bx + 7, 20, tw - 14);
+      }
+    }
+
+    function mainLoop() {
+      tSec += 0.016;
+      renderScene();
+      renderDog();
+      requestAnimationFrame(mainLoop);
+    }
+
+    function handleResize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      vw = window.innerWidth; vh = window.innerHeight;
+      sceneCanvas.width = Math.floor(vw * dpr);
+      sceneCanvas.height = Math.floor(vh * dpr);
+      sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      initSceneParticles();
+    }
+
+    // =========================================================================
+    // 6. THEME & TAB 1: ERROR WEAKNESS DIAGNOSIS + SPRINT LIST
+    // =========================================================================
+    function applyTheme(themeKey, persist = true) {
+      STATE.theme = themeKey;
+      document.documentElement.setAttribute('data-theme', themeKey);
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', themeKey === 'bridge' ? '#171b22' : '#f5f0e6');
+
+      const bgSrc = getSlotSrc(`bg:${themeKey}`);
+      document.getElementById('bg-photo').style.backgroundImage = bgSrc ? `url("${bgSrc}")` : 'none';
+
+      document.querySelectorAll('[data-theme-pick]').forEach((b) => {
+        const on = b.dataset.themePick === themeKey;
+        b.style.background = on ? 'var(--ink)' : 'transparent';
+        b.style.color = on ? 'var(--paper)' : 'var(--ink-muted)';
+        b.style.fontWeight = on ? '700' : '400';
+      });
+
+      const trig = document.getElementById('btn-trigger-train');
+      trig.classList.toggle('hidden', themeKey === 'wave');
+
+      if (persist) saveState();
+    }
+
+    let errFilter = 'all';
+    function renderErrorsTab() {
+      const diff = Math.max(0, Math.ceil((new Date(STATE.gsatDate + 'T00:00:00') - new Date()) / 86400000));
+      document.getElementById('days-left').textContent = isNaN(diff) ? '--' : diff;
+      document.getElementById('streak-val').textContent = STATE.streak;
+      document.getElementById('coins-val').textContent = STATE.coins;
+
+      // Weakness distribution by error tag
+      const counts = {};
+      ERROR_TAGS.forEach((t) => (counts[t] = 0));
+      let totalWeight = 0;
+      STATE.errors.forEach((e) => {
+        counts[e.tag] = (counts[e.tag] || 0) + e.count;
+        totalWeight += e.count;
+      });
+
+      const sortedTags = Object.entries(counts).filter(([, c]) => c > 0).sort((a, b) => b[1] - a[1]);
+      document.getElementById('top-weakness-badge').textContent = sortedTags.length ? `頭號弱點：${sortedTags[0][0]}` : '尚無紀錄';
+
+      document.getElementById('weakness-bars').innerHTML = sortedTags.length
+        ? sortedTags.map(([tag, cnt]) => {
+            const pct = Math.round((cnt / Math.max(1, totalWeight)) * 100);
+            return `
+              <div class="space-y-1 text-xs">
+                <div class="flex justify-between">
+                  <span class="font-medium">${esc(tag)}</span>
+                  <span class="opacity-75">累計 ${cnt} 次（${pct}%）</span>
+                </div>
+                <div class="h-1.5 rounded-full overflow-hidden" style="background: var(--ink-faint);">
+                  <div class="h-full rounded-full" style="width:${pct}%; background: ${tag === sortedTags[0][0] ? 'var(--cinnabar)' : 'var(--ink)'};"></div>
+                </div>
+              </div>
+            `;
+          }).join('')
+        : `<div class="text-xs opacity-65">目前尚無錯題紀錄。</div>`;
+
+      // Filter sprint list
+      const now = Date.now();
+      const sevenDays = 7 * 86400000;
+      const list = STATE.errors.filter((e) => {
+        if (errFilter === 'hot7') return e.count >= 2 && (now - e.lastMistakeDate) <= sevenDays;
+        if (errFilter === 'unreviewed') return !e.reviewed;
+        return true;
+      });
+
+      document.getElementById('error-list').innerHTML = list.length
+        ? list.map((e) => `
+            <div class="p-3 rounded-lg border space-y-2 text-xs" style="border-color: var(--ink-faint); background: var(--card-strong);">
+              <div class="flex flex-wrap items-center justify-between gap-1.5">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-1.5 py-0.5 rounded border text-[10px] font-semibold" style="border-color: var(--ink-faint);">${esc(e.subject)}</span>
+                  <span class="seal-badge">${esc(e.tag)}</span>
+                  <span class="text-[11px] font-semibold" style="color: var(--cinnabar);">錯 ${e.count} 次</span>
+                </div>
+                <div class="flex items-center gap-1">
+                  <button data-err-inc="${e.id}" class="px-2 py-1 rounded border text-[11px]" style="border-color: var(--ink-faint);">+1 再錯</button>
+                  <button data-err-rev="${e.id}" class="px-2 py-1 rounded border text-[11px] ${e.reviewed ? 'opacity-60' : 'font-semibold'}" style="border-color: var(--ink-faint);">${e.reviewed ? '✓ 已複習' : '標記已複習'}</button>
+                  <button data-err-del="${e.id}" class="px-1.5 py-1 text-[11px] opacity-55">刪</button>
+                </div>
+              </div>
+              <div class="font-semibold ${e.reviewed ? 'line-through opacity-65' : ''}">${esc(e.title)}</div>
+              <div class="opacity-80 leading-relaxed">${esc(e.analysis)}</div>
+            </div>
+          `).join('')
+        : `<div class="text-xs opacity-65 text-center py-6">此衝刺條件下沒有待處理錯題，太棒了！</div>`;
+    }
+
+    // =========================================================================
+    // 7. TAB 2: SM-2 SPACED REPETITION + 3 MODES (Flip / Dictation / Cloze)
+    // =========================================================================
+    let vocabMode = 'flip';
+    let sessionQueue = [];
+    let currentCardId = null;
+    let cardFlipped = false;
+    let speechRate = 0.95;
+
+    function buildDailyQueue() {
+      const now = Date.now();
+      const sorted = [...STATE.vocab].sort((a, b) => {
+        // Priority 1: previously missed (lapses > 0)
+        if ((b.lapses > 0 ? 1 : 0) !== (a.lapses > 0 ? 1 : 0)) return b.lapses - a.lapses;
+        // Priority 2: overdue
+        const aDue = a.nextReview <= now ? 0 : 1;
+        const bDue = b.nextReview <= now ? 0 : 1;
+        if (aDue !== bDue) return aDue - bDue;
+        return a.nextReview - b.nextReview;
+      });
+      sessionQueue = sorted.map((v) => v.id);
+      currentCardId = sessionQueue[0] || null;
+      cardFlipped = false;
+    }
+
+    function speakWord(text, rate = 0.95) {
+      if (!('speechSynthesis' in window)) { showToast('此瀏覽器不支援語音朗讀'); return; }
+      window.speechSynthesis.cancel();
+      const clean = text.replace(/\(.*?\)/g, '').trim();
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = 'en-US';
+      u.rate = rate;
+      window.speechSynthesis.speak(u);
+    }
+
+    function applySm2Rating(cardId, quality) {
+      // Real SuperMemo SM-2 algorithm (quality: 1=Again, 3=Hard, 4=Good, 5=Easy)
+      const c = STATE.vocab.find((v) => v.id === cardId);
+      if (!c) return;
+      if (quality < 3) {
+        c.reps = 0;
+        c.interval = 0;
+        c.lapses = (c.lapses || 0) + 1;
+        c.nextReview = Date.now();
+        // Intra-session active recall re-queue: put 2 cards later
+        sessionQueue.shift();
+        const insertAt = Math.min(2, sessionQueue.length);
+        sessionQueue.splice(insertAt, 0, cardId);
+        showToast(`已排入本輪短時強化重考（累計失誤 ${c.lapses} 次）`);
+      } else {
+        if (c.reps === 0) c.interval = 1;
+        else if (c.reps === 1) c.interval = 6;
+        else c.interval = Math.round(c.interval * c.ef);
+        c.reps += 1;
+        c.ef = Math.max(1.3, c.ef + (0.1 - (5 - quality) * (0.08 + (5 - quality) * 0.02)));
+        c.nextReview = Date.now() + c.interval * 86400000;
+        sessionQueue.shift();
+        STATE.coins += 3;
+        showToast(`記憶強化成功！下次複習：${c.interval} 天後（+3 墨幣）`);
+      }
+      saveState();
+      currentCardId = sessionQueue[0] || null;
+      cardFlipped = false;
+      renderVocabTab();
+      renderErrorsTab();
+    }
+
+    function renderVocabTab() {
+      if (!sessionQueue.length && STATE.vocab.length) buildDailyQueue();
+      const c = STATE.vocab.find((v) => v.id === currentCardId);
+      document.getElementById('vocab-total-badge').textContent = `共 ${STATE.vocab.length} 張 · 本輪剩 ${sessionQueue.length} 張`;
+
+      const stage = document.getElementById('vocab-stage');
+      if (!c) {
+        stage.innerHTML = `<div class="text-center py-6 space-y-3 text-xs"><p class="font-serif-tc text-sm font-bold">今日 SM-2 複習隊列已清空！</p><button id="btn-rebuild-queue" class="btn-cinnabar text-xs">重新開始一輪複習</button></div>`;
+      } else {
+        const usageHtml = `
+          <div class="pt-3 border-t space-y-2 text-xs leading-relaxed" style="border-color: var(--ink-faint);">
+            <div><strong>常見字義：</strong>${esc(c.basic)}</div>
+            <div class="p-2 rounded-md" style="background: var(--cinnabar-soft); color: var(--cinnabar);"><strong>${esc(c.rare)}</strong></div>
+            ${c.collocations ? `<div><strong>固定搭配：</strong><span class="opacity-85">${esc(c.collocations)}</span></div>` : ''}
+            ${c.grammar ? `<div><strong>文法解析：</strong><span class="opacity-85">${esc(c.grammar)}</span></div>` : ''}
+            <div class="p-2.5 rounded-md border" style="border-color: var(--ink-faint); background: var(--card-strong);">
+              <div class="font-medium">${esc(c.example)}</div>
+              <div class="opacity-75 mt-1">${esc(c.zhHint)}</div>
+            </div>
+            <div class="grid grid-cols-4 gap-1.5 pt-2">
+              <button data-sm2="1" class="btn-ink !min-h-[38px] !px-1 !text-[11px]" style="color: var(--cinnabar);">忘了<br/>(重考)</button>
+              <button data-sm2="3" class="btn-ink !min-h-[38px] !px-1 !text-[11px]">困難<br/>(1日)</button>
+              <button data-sm2="4" class="btn-ink !min-h-[38px] !px-1 !text-[11px]">熟練<br/>(${c.reps ? Math.max(1, Math.round((c.interval || 1) * c.ef)) : 1}日)</button>
+              <button data-sm2="5" class="btn-cinnabar !min-h-[38px] !px-1 !text-[11px]">秒殺<br/>(拉長)</button>
+            </div>
+          </div>
+        `;
+
+        if (vocabMode === 'flip') {
+          stage.innerHTML = `
+            <div class="flex items-center justify-between text-[11px] opacity-70">
+              <span>${c.lapses > 0 ? `🔥 曾錯 ${c.lapses} 次（優先強化）` : '一般排程'}</span>
+              <span>間隔 ${c.interval} 天 · EF ${c.ef.toFixed(2)}</span>
+            </div>
+            <div class="py-4 text-center space-y-1.5">
+              <div class="font-serif-tc text-2xl font-bold tracking-wide">${esc(c.word)}</div>
+              <div class="text-xs opacity-70">${esc(c.pos)}</div>
+              <button id="btn-speak-normal" class="btn-ink !min-h-[32px] !py-1 !px-3 !text-xs mt-2">🔊 朗讀發音</button>
+            </div>
+            ${cardFlipped ? usageHtml : `<button id="btn-flip-card" class="btn-cinnabar w-full text-xs">翻開學測／英檢深度解析</button>`}
+          `;
+        } else if (vocabMode === 'dictation') {
+          stage.innerHTML = `
+            <div class="text-center space-y-2.5 py-2">
+              <div class="text-xs opacity-75">聽音拼字模式（提示：${esc(c.basic)}）</div>
+              <div class="flex justify-center gap-2">
+                <button id="btn-speak-normal" class="btn-cinnabar !min-h-[36px] !text-xs">🔊 正常語速</button>
+                <button id="btn-speak-slow" class="btn-ink !min-h-[36px] !text-xs">🐢 慢速朗讀</button>
+              </div>
+              <div class="flex gap-2 pt-2">
+                <input id="dictation-input" class="input-ink text-xs flex-1" placeholder="輸入聽到的英文單字或句型…" autocomplete="off" />
+                <button id="btn-check-dictation" class="btn-ink !min-h-[38px] text-xs shrink-0">驗證</button>
+              </div>
+              <div id="dictation-fb" class="text-xs min-h-[18px]"></div>
+            </div>
+            ${cardFlipped ? usageHtml : ''}
+          `;
+        } else {
+          // Cloze mode: blank out target word in example
+          const targetWord = c.word.replace(/\(.*?\)/g, '').trim();
+          const regex = new RegExp(targetWord.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+          const clozeSent = regex.test(c.example)
+            ? c.example.replace(regex, ' ________ ')
+            : `________ : ${c.example}`;
+          stage.innerHTML = `
+            <div class="space-y-2.5">
+              <div class="text-[11px] opacity-75">例句挖空填詞（首字母提示：<strong>${esc(targetWord.slice(0, 2))}...</strong>）</div>
+              <div class="p-3 rounded-lg border text-sm leading-relaxed" style="border-color: var(--ink-faint); background: var(--card-strong);">${esc(clozeSent)}</div>
+              <div class="text-xs opacity-80">中文線索：${esc(c.zhHint)}</div>
+              <div class="flex gap-2">
+                <input id="cloze-input" class="input-ink text-xs flex-1" placeholder="填入正確英文單字或句型…" autocomplete="off" />
+                <button id="btn-check-cloze" class="btn-cinnabar !min-h-[38px] text-xs shrink-0">核對</button>
+              </div>
+              <div id="cloze-fb" class="text-xs min-h-[18px]"></div>
+            </div>
+            ${cardFlipped ? usageHtml : ''}
+          `;
+        }
+      }
+
+      // Bank list chips
+      document.getElementById('vocab-bank-list').innerHTML = STATE.vocab.map((v) => `
+        <button data-jump-vocab="${v.id}" class="px-2 py-1 text-[11px] rounded border ${v.id === currentCardId ? 'font-bold' : ''}"
+                style="border-color: ${v.id === currentCardId ? 'var(--cinnabar)' : 'var(--ink-faint)'}; background: ${v.lapses > 0 ? 'var(--cinnabar-soft)' : 'transparent'};">
+          ${esc(v.word)}
+        </button>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 8. TAB 3: AUTHENTIC GSAT LONG READING COMPREHENSION
+    // =========================================================================
+    let activeReadingId = READING_PASSAGES[0].id;
+    const readingAnswers = {}; // passageId -> { qIdx: optIdx }
+    const readingGraded = {};  // passageId -> boolean
+
+    function renderReadingTab() {
+      document.getElementById('reading-selector').innerHTML = READING_PASSAGES.map((r) => `
+        <button data-pick-reading="${r.id}" class="btn-ink !min-h-[34px] !py-1 !px-2.5 !text-xs shrink-0 ${r.id === activeReadingId ? 'active' : ''}">
+          ${esc(r.tag)}
+        </button>
+      `).join('');
+
+      const p = READING_PASSAGES.find((x) => x.id === activeReadingId) || READING_PASSAGES[0];
+      const userAns = readingAnswers[p.id] || {};
+      const isGraded = !!readingGraded[p.id];
+
+      document.getElementById('reading-stage').innerHTML = `
+        <div class="space-y-1">
+          <span class="seal-badge">${esc(p.tag)}</span>
+          <h3 class="font-serif-tc text-base font-bold leading-snug pt-1">${esc(p.title)}</h3>
+        </div>
+        <div class="text-xs sm:text-[13px] leading-[1.85] whitespace-pre-line p-3.5 rounded-lg border" style="border-color: var(--ink-faint); background: var(--card-strong);">
+          ${esc(p.text)}
+        </div>
+        <div class="space-y-3.5 pt-2">
+          ${p.questions.map((q, qi) => {
+            const picked = userAns[qi];
+            const correct = picked === q.ans;
+            return `
+              <div class="p-3 rounded-lg border space-y-2 text-xs" style="border-color: var(--ink-faint); background: var(--card-strong);">
+                <div class="font-semibold leading-relaxed">${esc(q.q)}</div>
+                <div class="space-y-1.5">
+                  ${q.opts.map((opt, oi) => {
+                    let cls = 'border-color: var(--ink-faint);';
+                    if (isGraded) {
+                      if (oi === q.ans) cls = 'border-color: #2e7d52; background: rgba(46,125,82,0.12); font-weight: 600;';
+                      else if (oi === picked) cls = 'border-color: var(--cinnabar); background: var(--cinnabar-soft);';
+                    } else if (oi === picked) {
+                      cls = 'border-color: var(--ink); background: rgba(128,122,110,0.16); font-weight: 600;';
+                    }
+                    return `
+                      <button data-r-ans="${p.id}:${qi}:${oi}" class="w-full text-left p-2.5 rounded-md border leading-relaxed" style="${cls}">
+                        (${String.fromCharCode(65 + oi)}) ${esc(opt)}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+                ${isGraded ? `
+                  <div class="pt-2 border-t space-y-1.5" style="border-color: var(--ink-faint);">
+                    <div class="font-semibold" style="color: ${correct ? '#2e7d52' : 'var(--cinnabar)'};">${correct ? '✓ 答對了！' : `✕ 答錯（正解：${String.fromCharCode(65 + q.ans)}）`}</div>
+                    <div class="opacity-85 leading-relaxed">${esc(q.exp)}</div>
+                    ${!correct ? `<button data-r-to-err="${p.id}:${qi}" class="btn-ink !min-h-[30px] !py-0.5 !px-2.5 !text-[11px] mt-1">＋ 一鍵收入錯題本</button>` : ''}
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+        <div class="flex gap-2">
+          <button id="btn-grade-reading" class="btn-cinnabar flex-1 text-xs">${isGraded ? '重新作答' : '交卷對答案並存紀錄'}</button>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 9. TAB 4: STRICT ESSAY GRADER (Gemini API + Offline Diagnostic) & A+ LAB
+    // =========================================================================
+    let essayImgBase64 = null;
+    let lastGraderFeedback = '';
+    let lastGraderScore = '';
+
+    function updateEssayStats() {
+      const txt = document.getElementById('essay-editor').value.trim();
+      const chars = txt.replace(/\s+/g, '').length;
+      const words = txt ? txt.split(/\s+/).length : 0;
+      const paras = txt ? txt.split(/\n+/).filter((x) => x.trim()).length : 0;
+      document.getElementById('essay-stats').textContent = `${chars} 字 / ${words} 詞 · ${paras} 段`;
+    }
+
+    function runOfflineStrictDiagnostic(mode, text) {
+      const isEn = mode.includes('英文') || mode.includes('翻英');
+      const chars = text.replace(/\s+/g, '').length;
+      const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+      const paras = text.trim() ? text.trim().split(/\n+/).filter((x) => x.trim()).length : 0;
+      const issues = [];
+      let score = isEn ? 15 : 18;
+
+      if (mode === '英文作文' && words < 120) { issues.push(`字數僅 ${words} 詞，未達學測英文作文建議最低門檻（120 詞以上），結構展開不足。`); score -= 3; }
+      if (mode.includes('國寫') && chars < 400) { issues.push(`字數僅 ${chars} 字，國寫衝刺 A+ 建議 550～750 字並具完整起承轉合。`); score -= 3; }
+      if (paras < 2 && mode !== '學測中翻英') { issues.push('全文僅 1 段，缺少段落層次與視覺呼吸感。'); score -= 2; }
+
+      // Detect vague/filler words
+      const vagueZh = ['我覺得', '非常', '很好', '不好', '很多', '其實', '然後'];
+      const vagueEn = ['very', 'good', 'bad', 'a lot of', 'things', 'really'];
+      const foundVague = (isEn ? vagueEn : vagueZh).filter((w) => text.toLowerCase().includes(w));
+      if (foundVague.length) {
+        issues.push(`偵測到高頻空泛詞彙：${foundVague.map((x) => `「${x}」`).join('、')}，建議改為具體動詞或五感細節。`);
+        score -= 1.5;
+      }
+
+      // Check transition markers
+      const transList = isEn
+        ? ['however', 'nevertheless', 'although', 'while', 'not only', 'therefore', 'consequently']
+        : ['然而', '誠然', '因此', '由此觀之', '反觀', '不僅', '更甚者'];
+      const usedTrans = transList.filter((w) => text.toLowerCase().includes(w));
+      if (!usedTrans.length && mode !== '學測中翻英') {
+        issues.push('缺少明顯邏輯轉承詞，建議開啟右側「寫作速查庫」加入讓步或倒裝句型。');
+        score -= 1.5;
+      }
+
+      const maxPt = mode === '學測中翻英' ? 8 : (isEn ? 20 : 25);
+      const finalPt = Math.max(4, Math.min(maxPt, score)).toFixed(1);
+      lastGraderScore = `${finalPt} / ${maxPt}（離線嚴格診斷）`;
+      lastGraderFeedback = issues.length ? issues.join('；') : '篇幅與轉承結構穩健，建議接入 Gemini API 進行逐句 A+ 潤飾。';
+
+      return `
+        <div class="flex items-center justify-between border-b pb-2" style="border-color: var(--ink-faint);">
+          <span class="font-serif-tc text-sm font-bold">離線嚴格診斷報告</span>
+          <span class="seal-badge seal-solid">${esc(lastGraderScore)}</span>
+        </div>
+        <div class="space-y-1.5">
+          <div class="font-semibold">失分與改進點：</div>
+          <ul class="list-disc pl-4 space-y-1 opacity-90">
+            ${(issues.length ? issues : ['基本篇幅與轉承詞達標，可進一步強化意象具體度與反面論證。']).map((i) => `<li>${esc(i)}</li>`).join('')}
+          </ul>
+        </div>
+        <div class="p-2.5 rounded-lg border text-[11px] opacity-80" style="border-color: var(--ink-faint); background: var(--card-strong);">
+          提示：於上方填入 Gemini API Key 後，將由 AI 閱卷官直接逐句挑錯並幫你改寫一段 A+ 示範範文。
+        </div>
+      `;
+    }
+
+    async function runStrictGrader() {
+      const mode = document.getElementById('grader-mode').value;
+      const promptTxt = document.getElementById('essay-prompt-input').value.trim();
+      const text = document.getElementById('essay-editor').value.trim();
+      if (!text && !essayImgBase64) { showToast('請先輸入作文／翻譯內容或上傳手寫稿照片'); return; }
+
+      const out = document.getElementById('grader-output');
+      out.classList.remove('hidden');
+
+      if (!STATE.geminiKey) {
+        out.innerHTML = runOfflineStrictDiagnostic(mode, text);
+        return;
+      }
+
+      out.innerHTML = `<div class="py-4 text-center opacity-75">大考中心嚴格閱卷官批改中，請稍候…</div>`;
+      const sysPrompt = `你是台灣大考中心（CEEC）最嚴格的學測閱卷教授。請針對「${mode}」進行嚴苛批改（絕不給廉價高分）。請務必以繁體中文分項輸出：
+1. 【預估分數與等第】（例：18/25 B+ 或 15/20）
+2. 【致命扣分點】（逐條指出空泛詞彙、邏輯跳躍、文法錯誤、中式英文或平庸句式）
+3. 【A+ 頂標改寫示範】（挑選學生最弱的一段，直接改寫成 A+ 滿分水準並說明好在哪裡）`;
+
+      const parts = [{ text: `${sysPrompt}\n\n題目：${promptTxt || '自訂題目'}\n\n學生作答：\n${text || '（請見附圖手寫稿）'}` }];
+      if (essayImgBase64) {
+        const [meta, b64] = essayImgBase64.split(',');
+        const mime = (meta.match(/data:(.*?);/) || [])[1] || 'image/jpeg';
+        parts.push({ inline_data: { mime_type: mime, data: b64 } });
+      }
+
+      try {
+        const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(STATE.geminiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ contents: [{ parts }] })
+        });
+        const data = await res.json();
+        const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+        if (!reply) throw new Error(data?.error?.message || 'API 無回應');
+        lastGraderScore = `${mode} · AI 嚴格批改`;
+        lastGraderFeedback = reply;
+        out.innerHTML = `
+          <div class="flex items-center justify-between border-b pb-2" style="border-color: var(--ink-faint);">
+            <span class="font-serif-tc text-sm font-bold">AI 嚴格閱卷官報告</span>
+            <span class="seal-badge seal-solid">已批改</span>
+          </div>
+          <div class="whitespace-pre-line leading-relaxed">${esc(reply)}</div>
+        `;
+      } catch (err) {
+        out.innerHTML = `<div class="text-xs mb-2" style="color: var(--cinnabar);">API 呼叫失敗（${esc(err.message)}），已自動切換為離線診斷：</div>` + runOfflineStrictDiagnostic(mode, text);
+      }
+    }
+
+    function renderAPlusTraining() {
+      document.getElementById('aplus-comparisons').innerHTML = APLUS_COMPARISONS.map((c) => `
+        <div class="p-3 rounded-lg border space-y-2 text-xs leading-relaxed" style="border-color: var(--ink-faint); background: var(--card-strong);">
+          <span class="seal-badge">${esc(c.tag)}</span>
+          <div class="opacity-70"><strong class="line-through">B 級寫法：</strong>${esc(c.bText)}</div>
+          <div class="p-2.5 rounded-md border" style="border-color: var(--cinnabar); background: var(--cinnabar-soft);">
+            <strong>A+ 改寫：</strong>${esc(c.aText)}
+          </div>
+          <div class="text-[11px] opacity-85">💡 ${esc(c.why)}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('aplus-drills').innerHTML = APLUS_DRILLS.map((d) => `
+        <div class="p-3 rounded-lg border space-y-2 text-xs" style="border-color: var(--ink-faint); background: var(--card-strong);">
+          <div class="font-bold">${esc(d.title)}</div>
+          <div class="opacity-85 leading-relaxed">${esc(d.prompt)}</div>
+          <textarea id="drill-in-${d.id}" rows="3" class="input-ink text-xs" placeholder="寫下你的 A+ 改寫或翻譯…"></textarea>
+          <div class="flex gap-2">
+            <button data-drill-model="${d.id}" class="btn-ink !min-h-[34px] !py-1 text-xs">看 A+ 示範</button>
+            <button data-drill-save="${d.id}" class="btn-cinnabar !min-h-[34px] !py-1 text-xs">存進作品庫</button>
+          </div>
+          <div id="drill-out-${d.id}" class="hidden p-2.5 rounded-md border leading-relaxed" style="border-color: var(--ink-faint); background: var(--cinnabar-soft);">
+            <strong>A+ 參考示範：</strong>${esc(d.model)}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 10. TAB 5: HISTORY ARCHIVE + QUICKREF DRAWER + ATELIER + BREED MODAL
+    // =========================================================================
+    let archFilter = 'all';
+    function renderArchiveTab() {
+      const list = STATE.archive.filter((a) => archFilter === 'all' || a.type === archFilter);
+      document.getElementById('archive-list').innerHTML = list.length
+        ? list.map((a) => `
+            <div class="p-3 rounded-lg border space-y-1.5 text-xs" style="border-color: var(--ink-faint); background: var(--card-strong);">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="seal-badge shrink-0">${esc(a.mode || a.type)}</span>
+                  <span class="font-bold truncate">${esc(a.title)}</span>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-[11px] font-semibold" style="color: var(--cinnabar);">${esc(a.score || '')}</span>
+                  <button data-arch-del="${a.id}" class="text-[11px] opacity-55">刪</button>
+                </div>
+              </div>
+              <div class="text-[10px] opacity-60">${esc(a.date)}</div>
+              <div class="leading-relaxed whitespace-pre-line opacity-90">${esc(a.content)}</div>
+              ${a.feedback ? `<div class="pt-1.5 border-t text-[11px] opacity-80 whitespace-pre-line" style="border-color: var(--ink-faint);">批改回饋：${esc(a.feedback)}</div>` : ''}
+            </div>
+          `).join('')
+        : `<div class="text-xs opacity-65 text-center py-6">此分類尚無歷史紀錄。</div>`;
+    }
+
+    let qrCat = 'all';
+    function renderQuickRef() {
+      const q = document.getElementById('quickref-search').value.trim().toLowerCase();
+      const list = QUICKREF_BANK.filter((x) =>
+        (qrCat === 'all' || x.cat === qrCat) &&
+        (!q || x.title.toLowerCase().includes(q) || x.text.toLowerCase().includes(q) || x.note.toLowerCase().includes(q))
+      );
+      document.getElementById('quickref-list').innerHTML = list.map((x, idx) => `
+        <button data-qr-copy="${idx}" data-qr-text="${esc(x.text)}" class="w-full text-left p-2.5 rounded-lg border space-y-1 text-xs hover:opacity-90" style="border-color: var(--ink-faint); background: var(--card-bg);">
+          <div class="flex items-center justify-between">
+            <span class="font-bold">${esc(x.title)}</span>
+            <span class="text-[10px]" style="color: var(--cinnabar);">點擊複製/插入</span>
+          </div>
+          <div class="font-medium leading-snug">${esc(x.text)}</div>
+          <div class="text-[11px] opacity-70">${esc(x.note)}</div>
+        </button>
+      `).join('');
+    }
+
+    function renderBreedGrid() {
+      const grid = document.getElementById('breed-grid');
+      if (!grid) return;
+      grid.innerHTML = BREEDS.map((b) => {
+        const slot = `dog:${b.idx}`;
+        const spr = cutoutCache[slot] || imgCache[slot];
+        const on = STATE.breedIdx === b.idx;
+        return `
+          <button data-pick-breed="${b.idx}" class="p-2 rounded-lg border flex flex-col items-center gap-1 text-[11px]"
+                  style="border-color: ${on ? 'var(--cinnabar)' : 'var(--ink-faint)'}; background: ${on ? 'var(--cinnabar-soft)' : 'transparent'};">
+            <div class="w-12 h-12 flex items-center justify-center overflow-hidden">
+              ${spr ? `<img src="${spr.src}" class="w-full h-full object-contain" alt="${b.name}" />` : `<span class="w-7 h-7 rounded-full" style="background:${b.coat};"></span>`}
+            </div>
+            <span class="truncate w-full text-center ${on ? 'font-bold' : ''}">${b.name}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderAtelierModal() {
+      const list = document.getElementById('atelier-list');
+      const uploadSel = document.getElementById('atelier-upload-slot');
+      const keys = Object.keys(DEFAULT_SLOTS);
+      uploadSel.innerHTML = keys.map((k) => `<option value="${k}">${SLOT_LABELS[k]}</option>`).join('');
+
+      list.innerHTML = keys.map((k) => {
+        const src = getSlotSrc(k);
+        const ok = !!imgCache[k];
+        const isCustom = !!STATE.customUploads[k];
+        return `
+          <div class="p-2 rounded-lg border flex items-center justify-between gap-2 text-xs" style="border-color: var(--ink-faint);">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-10 h-10 rounded border overflow-hidden shrink-0 flex items-center justify-center bg-black/5" style="border-color: var(--ink-faint);">
+                ${ok ? `<img src="${src}" class="w-full h-full object-cover" alt="" />` : `<span class="text-[9px] opacity-60">備援</span>`}
+              </div>
+              <div class="min-w-0">
+                <div class="font-semibold truncate">${SLOT_LABELS[k]}</div>
+                <div class="text-[10px] opacity-70 truncate">${isCustom ? '本機自訂圖' : esc(src.replace('./', ''))} · ${ok ? '已載入' : '使用水墨備援'}</div>
+              </div>
+            </div>
+            <select data-atelier-map="${k}" class="input-ink !w-auto !py-1 text-[11px] shrink-0">
+              ${ALL_15_FILES.map((f) => `<option value="${f}" ${STATE.slotMap[k] === f ? 'selected' : ''}>${f.replace('./', '')}</option>`).join('')}
+            </select>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function copyTextSafe(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch {}
+      ta.remove();
+    }
+
+    // =========================================================================
+    // 11. EVENT BINDINGS
+    // =========================================================================
+    function bindEvents() {
+      window.addEventListener('resize', handleResize);
+
+      // Theme switcher
+      document.querySelectorAll('[data-theme-pick]').forEach((b) => {
+        b.addEventListener('click', () => applyTheme(b.dataset.themePick));
+      });
+
+      // Trigger train on demand
+      document.getElementById('btn-trigger-train').addEventListener('click', () => {
+        if (STATE.theme === 'coast') { trainState.coastX = -320; trainState.coastActive = true; }
+        if (STATE.theme === 'bridge') { trainState.bridgeX = -320; trainState.bridgeActive = true; }
+        showToast('電車已出發！');
+      });
+
+      // Pure View (賞景)
+      const togglePure = () => {
+        document.body.classList.toggle('pure-view');
+        const on = document.body.classList.contains('pure-view');
+        if (on) showToast('進入賞景模式，盡情欣賞動態水墨與伴讀犬');
+      };
+      document.getElementById('btn-pure-view').addEventListener('click', togglePure);
+      document.getElementById('pure-view-exit').addEventListener('click', togglePure);
+
+      // Bottom 5-tab navigation
+      document.querySelectorAll('[data-tab]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const t = btn.dataset.tab;
+          document.querySelectorAll('[data-tab]').forEach((x) => x.classList.toggle('active', x === btn));
+          document.querySelectorAll('.tab-pane').forEach((p) => p.classList.toggle('hidden', p.id !== `pane-${t}`));
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+
+      // Date modal
+      document.getElementById('btn-edit-date').addEventListener('click', () => {
+        document.getElementById('date-modal-input').value = STATE.gsatDate;
+        const m = document.getElementById('date-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+      });
+      document.getElementById('btn-confirm-date').addEventListener('click', () => {
+        const v = document.getElementById('date-modal-input').value;
+        if (v) { STATE.gsatDate = v; saveState(); renderErrorsTab(); showToast('已更新學測日期'); }
+        document.getElementById('date-modal').classList.add('hidden');
+      });
+
+      // Tab 1 Errors
+      document.getElementById('btn-toggle-add-err').addEventListener('click', () => document.getElementById('add-err-form').classList.toggle('hidden'));
+      document.getElementById('btn-cancel-err').addEventListener('click', () => document.getElementById('add-err-form').classList.add('hidden'));
+      document.getElementById('btn-save-err').addEventListener('click', () => {
+        const title = document.getElementById('err-title').value.trim();
+        if (!title) { showToast('請輸入題目摘要'); return; }
+        STATE.errors.unshift({
+          id: 'e_' + Date.now(),
+          subject: document.getElementById('err-subj').value,
+          tag: document.getElementById('err-tag').value,
+          title,
+          analysis: document.getElementById('err-analysis').value.trim() || '務必於考前再次複習。',
+          count: 1, lastMistakeDate: Date.now(), reviewed: false
+        });
+        document.getElementById('err-title').value = '';
+        document.getElementById('err-analysis').value = '';
+        document.getElementById('add-err-form').classList.add('hidden');
+        saveState(); renderErrorsTab(); showToast('已收入錯題本');
+      });
+      document.querySelectorAll('.err-filter-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          errFilter = b.dataset.errFilter;
+          document.querySelectorAll('.err-filter-btn').forEach((x) => x.classList.toggle('active', x === b));
+          renderErrorsTab();
+        });
+      });
+
+      // Tab 2 Vocab
+      document.querySelectorAll('.vmode-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          vocabMode = b.dataset.vmode; cardFlipped = false;
+          document.querySelectorAll('.vmode-btn').forEach((x) => x.classList.toggle('active', x === b));
+          renderVocabTab();
+        });
+      });
+      document.getElementById('btn-toggle-add-vocab').addEventListener('click', () => document.getElementById('add-vocab-form').classList.toggle('hidden'));
+      document.getElementById('btn-cancel-vocab').addEventListener('click', () => document.getElementById('add-vocab-form').classList.add('hidden'));
+      document.getElementById('btn-save-vocab').addEventListener('click', () => {
+        const word = document.getElementById('nv-word').value.trim();
+        if (!word) { showToast('請輸入單字或句型'); return; }
+        const id = 'v_' + Date.now();
+        STATE.vocab.unshift({
+          id, word, pos: document.getElementById('nv-pos').value.trim() || '詞彙/句型',
+          basic: document.getElementById('nv-basic').value.trim() || '自訂重點',
+          rare: document.getElementById('nv-rare').value.trim() || '🔥 自訂考點',
+          collocations: '', grammar: '',
+          example: document.getElementById('nv-ex').value.trim() || `Example using ${word}.`,
+          zhHint: document.getElementById('nv-basic').value.trim() || '',
+          ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0
+        });
+        ['nv-word', 'nv-pos', 'nv-basic', 'nv-rare', 'nv-ex'].forEach((k) => (document.getElementById(k).value = ''));
+        document.getElementById('add-vocab-form').classList.add('hidden');
+        sessionQueue.unshift(id); currentCardId = id; cardFlipped = false;
+        saveState(); renderVocabTab(); showToast('已加入 SM-2 字庫');
+      });
+
+      // Tab 4 Writing
+      document.querySelectorAll('.wsub-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          const s = b.dataset.wsub;
+          document.querySelectorAll('.wsub-btn').forEach((x) => x.classList.toggle('active', x === b));
+          document.getElementById('wsub-grader').classList.toggle('hidden', s !== 'grader');
+          document.getElementById('wsub-training').classList.toggle('hidden', s !== 'training');
+        });
+      });
+      document.getElementById('btn-toggle-apikey').addEventListener('click', () => {
+        document.getElementById('gemini-key-input').value = STATE.geminiKey || '';
+        document.getElementById('apikey-box').classList.toggle('hidden');
+      });
+      document.getElementById('btn-save-apikey').addEventListener('click', () => {
+        STATE.geminiKey = document.getElementById('gemini-key-input').value.trim();
+        saveState(); document.getElementById('apikey-box').classList.add('hidden');
+        showToast(STATE.geminiKey ? 'Gemini API Key 已儲存' : '已切換為離線診斷模式');
+      });
+      document.getElementById('essay-editor').addEventListener('input', updateEssayStats);
+      document.getElementById('essay-img-input').addEventListener('change', (e) => {
+        const f = e.target.files?.[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          essayImgBase64 = r.result;
+          document.getElementById('essay-img-preview').src = r.result;
+          document.getElementById('essay-img-preview-wrap').classList.remove('hidden');
+        };
+        r.readAsDataURL(f);
+      });
+      document.getElementById('btn-clear-essay-img').addEventListener('click', () => {
+        essayImgBase64 = null;
+        document.getElementById('essay-img-preview-wrap').classList.add('hidden');
+        document.getElementById('essay-img-input').value = '';
+      });
+      document.getElementById('btn-run-grader').addEventListener('click', runStrictGrader);
+      document.getElementById('btn-save-archive').addEventListener('click', () => {
+        const content = document.getElementById('essay-editor').value.trim();
+        if (!content && !essayImgBase64) { showToast('請先輸入內容再儲存'); return; }
+        STATE.archive.unshift({
+          id: 'a_' + Date.now(), type: 'essay',
+          mode: document.getElementById('grader-mode').value,
+          title: document.getElementById('essay-prompt-input').value.trim() || '無題習作',
+          date: new Date().toISOString().slice(0, 10),
+          score: lastGraderScore || '待批改',
+          content: content || '（手寫稿照片存檔）',
+          feedback: lastGraderFeedback
+        });
+        STATE.coins += 10; saveState(); renderArchiveTab(); renderErrorsTab();
+        showToast('已儲存至作品庫（+10 墨幣）');
+      });
+
+      // Tab 5 Archive
+      document.querySelectorAll('.arch-filter-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          archFilter = b.dataset.archFilter;
+          document.querySelectorAll('.arch-filter-btn').forEach((x) => x.classList.toggle('active', x === b));
+          renderArchiveTab();
+        });
+      });
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(STATE, null, 2)], { type: 'application/json' });
+        const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+        a.download = `qingmo-gsat-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click(); showToast('已匯出 JSON 備份');
+      });
+      document.getElementById('input-import-json').addEventListener('change', (e) => {
+        const f = e.target.files?.[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const p = JSON.parse(r.result);
+            STATE = { ...DEFAULT_STATE, ...p };
+            saveState(); renderAll(); showToast('備份還原成功');
+          } catch { showToast('JSON 格式不正確'); }
+        };
+        r.readAsText(f); e.target.value = '';
+      });
+
+      // Dog Controls
+      const petDog = () => dogReact(DOG_QUOTES[Math.floor(Math.random() * DOG_QUOTES.length)], 5);
+      dogCanvas.addEventListener('click', petDog);
+      document.getElementById('btn-dog-pet').addEventListener('click', petDog);
+      document.getElementById('btn-dog-feed').addEventListener('click', () => {
+        if (STATE.coins < 5) { showToast('墨幣不足（需 5 幣）'); return; }
+        STATE.coins -= 5; saveState(); renderErrorsTab();
+        dogReact('嚼嚼嚼～好香！繼續加油！', 7);
+      });
+      document.getElementById('btn-dog-ball').addEventListener('click', () => {
+        dogState.ball = { x: 24, y: 40, vx: 3.2, vy: -4.5, life: 110 };
+        dogReact('接球去！汪！', 3);
+      });
+      document.getElementById('btn-dog-breed').addEventListener('click', () => {
+        renderBreedGrid();
+        const m = document.getElementById('breed-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+      });
+
+      // QuickRef Drawer
+      document.getElementById('quickref-trigger').addEventListener('click', () => {
+        renderQuickRef();
+        const d = document.getElementById('quickref-drawer'); d.classList.remove('hidden'); d.classList.add('flex');
+      });
+      document.getElementById('btn-close-quickref').addEventListener('click', () => {
+        document.getElementById('quickref-drawer').classList.add('hidden');
+      });
+      document.getElementById('quickref-search').addEventListener('input', renderQuickRef);
+      document.querySelectorAll('.qr-cat-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          qrCat = b.dataset.qrCat;
+          document.querySelectorAll('.qr-cat-btn').forEach((x) => x.classList.toggle('active', x === b));
+          renderQuickRef();
+        });
+      });
+
+      // Atelier Modal
+      document.getElementById('btn-open-atelier').addEventListener('click', () => {
+        renderAtelierModal();
+        const m = document.getElementById('atelier-modal'); m.classList.remove('hidden'); m.classList.add('flex');
+      });
+      document.getElementById('atelier-upload-input').addEventListener('change', (e) => {
+        const f = e.target.files?.[0]; if (!f) return;
+        const slot = document.getElementById('atelier-upload-slot').value;
+        const r = new FileReader();
+        r.onload = async () => {
+          STATE.customUploads[slot] = r.result;
+          saveState();
+          await loadSlotImage(slot);
+          applyTheme(STATE.theme, false);
+          renderAtelierModal(); renderBreedGrid();
+          showToast('自訂圖片已套用');
+        };
+        r.readAsDataURL(f); e.target.value = '';
+      });
+      document.getElementById('btn-reset-atelier').addEventListener('click', async () => {
+        STATE.slotMap = { ...DEFAULT_SLOTS };
+        STATE.customUploads = {};
+        saveState();
+        await preloadAllAssets();
+        renderAtelierModal();
+        showToast('已還原 15 張預設圖檔對應');
+      });
+      document.addEventListener('change', async (e) => {
+        const sel = e.target.closest('[data-atelier-map]');
+        if (!sel) return;
+        const slot = sel.dataset.atelierMap;
+        STATE.slotMap[slot] = sel.value;
+        delete STATE.customUploads[slot];
+        saveState();
+        await loadSlotImage(slot);
+        applyTheme(STATE.theme, false);
+        renderAtelierModal(); renderBreedGrid();
+        showToast('已更新圖檔配對');
+      });
+
+      // Delegated Clicks
+      document.addEventListener('click', (e) => {
+        const closeId = e.target.closest('[data-close]')?.dataset.close;
+        if (closeId) { document.getElementById(closeId)?.classList.add('hidden'); return; }
+
+        // Error list actions
+        const eInc = e.target.closest('[data-err-inc]');
+        if (eInc) {
+          const item = STATE.errors.find((x) => x.id === eInc.dataset.errInc);
+          if (item) { item.count++; item.lastMistakeDate = Date.now(); item.reviewed = false; saveState(); renderErrorsTab(); }
+          return;
+        }
+        const eRev = e.target.closest('[data-err-rev]');
+        if (eRev) {
+          const item = STATE.errors.find((x) => x.id === eRev.dataset.errRev);
+          if (item) { item.reviewed = !item.reviewed; if (item.reviewed) STATE.coins += 5; saveState(); renderErrorsTab(); }
+          return;
+        }
+        const eDel = e.target.closest('[data-err-del]');
+        if (eDel) {
+          STATE.errors = STATE.errors.filter((x) => x.id !== eDel.dataset.errDel);
+          saveState(); renderErrorsTab(); return;
+        }
+
+        // Vocab actions
+        if (e.target.id === 'btn-flip-card') { cardFlipped = true; renderVocabTab(); return; }
+        if (e.target.id === 'btn-rebuild-queue') { buildDailyQueue(); renderVocabTab(); return; }
+        if (e.target.id === 'btn-speak-normal') {
+          const c = STATE.vocab.find((v) => v.id === currentCardId);
+          if (c) speakWord(c.word, 0.95);
+          return;
+        }
+        if (e.target.id === 'btn-speak-slow') {
+          const c = STATE.vocab.find((v) => v.id === currentCardId);
+          if (c) speakWord(c.word, 0.65);
+          return;
+        }
+        if (e.target.id === 'btn-check-dictation' || e.target.id === 'btn-check-cloze') {
+          const c = STATE.vocab.find((v) => v.id === currentCardId);
+          if (!c) return;
+          const inp = document.getElementById(e.target.id === 'btn-check-dictation' ? 'dictation-input' : 'cloze-input');
+          const fb = document.getElementById(e.target.id === 'btn-check-dictation' ? 'dictation-fb' : 'cloze-fb');
+          const target = c.word.replace(/\(.*?\)/g, '').trim().toLowerCase();
+          const ans = (inp?.value || '').trim().toLowerCase();
+          if (ans === target) {
+            fb.innerHTML = `<strong style="color:#2e7d52;">✓ 拼寫完全正確！請點下方按鈕記錄熟練度</strong>`;
+          } else {
+            fb.innerHTML = `<strong style="color:var(--cinnabar);">✕ 正解為「${esc(c.word)}」，建議點下方「忘了」短時重考</strong>`;
+          }
+          cardFlipped = true;
+          renderVocabTab();
+          const fb2 = document.getElementById(e.target.id === 'btn-check-dictation' ? 'dictation-fb' : 'cloze-fb');
+          if (fb2) fb2.innerHTML = ans === target
+            ? `<strong style="color:#2e7d52;">✓ 完全正確！</strong>`
+            : `<strong style="color:var(--cinnabar);">✕ 正解：${esc(c.word)}</strong>`;
+          return;
+        }
+        const sm2Btn = e.target.closest('[data-sm2]');
+        if (sm2Btn && currentCardId) { applySm2Rating(currentCardId, Number(sm2Btn.dataset.sm2)); return; }
+        const jumpV = e.target.closest('[data-jump-vocab]');
+        if (jumpV) { currentCardId = jumpV.dataset.jumpVocab; cardFlipped = false; renderVocabTab(); return; }
+
+        // Reading actions
+        const pickR = e.target.closest('[data-pick-reading]');
+        if (pickR) { activeReadingId = pickR.dataset.pickReading; renderReadingTab(); return; }
+        const rAns = e.target.closest('[data-r-ans]');
+        if (rAns) {
+          const [pid, qi, oi] = rAns.dataset.rAns.split(':');
+          if (readingGraded[pid]) return;
+          if (!readingAnswers[pid]) readingAnswers[pid] = {};
+          readingAnswers[pid][Number(qi)] = Number(oi);
+          renderReadingTab(); return;
+        }
+        if (e.target.id === 'btn-grade-reading') {
+          const p = READING_PASSAGES.find((x) => x.id === activeReadingId);
+          if (!p) return;
+          if (readingGraded[p.id]) {
+            readingGraded[p.id] = false; readingAnswers[p.id] = {};
+            renderReadingTab(); return;
+          }
+          readingGraded[p.id] = true;
+          const ua = readingAnswers[p.id] || {};
+          let right = 0;
+          p.questions.forEach((q, i) => { if (ua[i] === q.ans) right++; });
+          STATE.archive.unshift({
+            id: 'ar_' + Date.now(), type: 'reading', mode: p.tag, title: p.title,
+            date: new Date().toISOString().slice(0, 10),
+            score: `${right} / ${p.questions.length} 題答對`,
+            content: `完成學測長文實戰練習，共答對 ${right} 題。`, feedback: ''
+          });
+          STATE.coins += right * 5;
+          saveState(); renderReadingTab(); renderArchiveTab(); renderErrorsTab();
+          showToast(`對答案完成！答對 ${right}/${p.questions.length} 題（+${right * 5} 墨幣）`);
+          return;
+        }
+        const rErr = e.target.closest('[data-r-to-err]');
+        if (rErr) {
+          const [pid, qi] = rErr.dataset.rToErr.split(':');
+          const p = READING_PASSAGES.find((x) => x.id === pid);
+          const q = p?.questions[Number(qi)];
+          if (q) {
+            STATE.errors.unshift({
+              id: 'e_' + Date.now(),
+              subject: p.tag.includes('英文') ? '英文' : '國文',
+              tag: q.errTag || '論證跳躍',
+              title: `${p.title.slice(0, 18)}… — ${q.q.slice(0, 26)}`,
+              analysis: q.exp, count: 1, lastMistakeDate: Date.now(), reviewed: false
+            });
+            saveState(); renderErrorsTab(); showToast('已一鍵收入錯題本！');
+          }
+          return;
+        }
+
+        // A+ Drills
+        const dMod = e.target.closest('[data-drill-model]');
+        if (dMod) { document.getElementById(`drill-out-${dMod.dataset.drillModel}`)?.classList.toggle('hidden'); return; }
+        const dSave = e.target.closest('[data-drill-save]');
+        if (dSave) {
+          const d = APLUS_DRILLS.find((x) => x.id === dSave.dataset.drillSave);
+          const val = document.getElementById(`drill-in-${d.id}`)?.value.trim();
+          if (!val) { showToast('請先寫下你的改寫或翻譯'); return; }
+          STATE.archive.unshift({
+            id: 'ad_' + Date.now(), type: 'drill', mode: 'A+ 特訓', title: d.title,
+            date: new Date().toISOString().slice(0, 10), score: '已完訓',
+            content: val, feedback: `A+ 參考示範：${d.model}`
+          });
+          STATE.coins += 8; saveState(); renderArchiveTab(); renderErrorsTab();
+          showToast('特訓成果已存進作品庫（+8 墨幣）');
+          return;
+        }
+
+        // Archive delete
+        const aDel = e.target.closest('[data-arch-del]');
+        if (aDel) {
+          STATE.archive = STATE.archive.filter((x) => x.id !== aDel.dataset.archDel);
+          saveState(); renderArchiveTab(); return;
+        }
+
+        // QuickRef copy or insert into essay editor
+        const qrBtn = e.target.closest('[data-qr-text]');
+        if (qrBtn) {
+          const txt = qrBtn.dataset.qrText;
+          copyTextSafe(txt);
+          const editor = document.getElementById('essay-editor');
+          const writingVisible = !document.getElementById('pane-writing').classList.contains('hidden');
+          if (writingVisible && editor) {
+            editor.value = (editor.value ? editor.value + '\n' : '') + txt;
+            updateEssayStats();
+            showToast('已直接插入作文編輯區！');
+          } else {
+            showToast('已複製句型至剪貼簿！');
+          }
+          return;
+        }
+
+        // Breed pick
+        const bPick = e.target.closest('[data-pick-breed]');
+        if (bPick) {
+          STATE.breedIdx = Number(bPick.dataset.pickBreed);
+          saveState(); renderBreedGrid();
+          document.getElementById('breed-modal').classList.add('hidden');
+          dogReact(`汪！我是${BREEDS[STATE.breedIdx].name}～`, 5);
+          return;
+        }
+      });
+    }
+
+    function renderAll() {
+      renderErrorsTab();
+      renderVocabTab();
+      renderReadingTab();
+      renderAPlusTraining();
+      renderArchiveTab();
+      renderBreedGrid();
+    }
+
+    // =========================================================================
+    // 12. BOOTSTRAP
+    // =========================================================================
+    window.onload = function () {
+      loadState();
+      handleResize();
+      buildDailyQueue();
+      bindEvents();
+      renderAll();
+      applyTheme(STATE.theme || 'wave', false);
+      preloadAllAssets();
+      mainLoop();
+    };
+  </script>
+</body>
+</html>
