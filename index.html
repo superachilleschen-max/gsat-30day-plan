@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-Hant" data-scene="bridge" data-sky="afternoon" data-fx="ultra">
+<html lang="zh-Hant" data-scene="veranda" data-sky="afternoon" data-fx="ultra">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
@@ -8,6 +8,11 @@
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Firebase v10 Compat CDN (safely guarded in JS for offline/sandbox preview) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js" defer></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js" defer></script>
 
   <!-- Fonts: Noto Serif TC + Noto Sans TC + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -20,57 +25,57 @@
       --accent-bright: #ffefc8;
       --jade: #7ec4b6;
       --vermilion: #d6493e;
-      --border-ink: rgba(255, 224, 170, 0.34);
-      --glass-card: rgba(14, 20, 30, 0.38);
-      --glass-sub: rgba(12, 18, 28, 0.44);
-      --glass-nav: rgba(12, 17, 26, 0.62);
+      --border-ink: rgba(255, 245, 225, 0.22);
+      --glass-card: rgba(20, 26, 36, 0.44);
+      --glass-sub: rgba(14, 20, 30, 0.46);
+      --glass-nav: rgba(14, 19, 28, 0.62);
       --text-main: #f6f8fc;
       --text-sub: #d4deec;
-      --sky-tint: rgba(224, 162, 84, 0.08);
-      --dog-bright: 1.28;
+      --sky-tint: rgba(224, 162, 84, 0.06);
+      --dog-bright: 1.24;
     }
 
     html[data-scene="bridge"] {
       --accent: #f2b8c6;
       --accent-bright: #ffe6ed;
-      --border-ink: rgba(255, 208, 220, 0.34);
+      --border-ink: rgba(255, 220, 230, 0.24);
     }
     html[data-scene="crossing"] {
       --accent: #f2c879;
       --accent-bright: #ffefc8;
-      --border-ink: rgba(255, 224, 170, 0.36);
+      --border-ink: rgba(255, 232, 185, 0.24);
     }
     html[data-scene="veranda"] {
       --accent: #9be0d4;
-      --accent-bright: #e0fcf7;
-      --border-ink: rgba(175, 235, 225, 0.34);
+      --accent-bright: #e6fcf7;
+      --border-ink: rgba(215, 245, 238, 0.24);
     }
 
-    html[data-sky="dawn"] { --sky-tint: rgba(74, 152, 168, 0.14); }
-    html[data-sky="afternoon"] { --sky-tint: rgba(224, 162, 84, 0.08); }
-    html[data-sky="dusk"] { --sky-tint: rgba(204, 86, 64, 0.18); }
-    html[data-sky="midnight"] { --sky-tint: rgba(10, 18, 42, 0.34); }
+    html[data-sky="dawn"] { --sky-tint: rgba(74, 152, 168, 0.10); }
+    html[data-sky="afternoon"] { --sky-tint: rgba(224, 162, 84, 0.05); }
+    html[data-sky="dusk"] { --sky-tint: rgba(204, 86, 64, 0.14); }
+    html[data-sky="midnight"] { --sky-tint: rgba(10, 18, 42, 0.28); }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body, #app, main, .tab-panel { background: transparent !important; }
     html, body {
-      margin: 0; padding: 0; width: 100%; min-height: 100%;
+      margin: 0; padding: 0; width: 100%; min-height: 100dvh;
       color: var(--text-main);
       font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
       overflow-x: hidden;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.62);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.56);
     }
     .font-serif-tc { font-family: 'Noto Serif TC', serif; }
     .font-mono-hud { font-family: 'JetBrains Mono', monospace; }
     button, a, input, select, textarea, label { touch-action: manipulation; }
 
     /* =======================================================
-       FIXED FULL-BLEED BACKGROUND STAGE + DUAL CANVAS FX
+       1. FULL-BLEED FIXED BACKGROUND + DUAL 60FPS FX CANVASES
        ======================================================= */
     #bg-stage {
-      position: fixed; inset: 0; z-index: 0; overflow: hidden;
-      background: #0e141e;
+      position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 0; overflow: hidden;
+      background: #161f2c;
     }
     #bg-fallback-canvas {
       position: absolute; inset: 0; width: 100%; height: 100%; display: block;
@@ -78,46 +83,48 @@
     #bg-img {
       position: absolute; inset: -2%; width: 104%; height: 104%;
       object-fit: cover; object-position: center;
-      opacity: 0; transition: opacity 0.55s ease;
-      animation: kenBurns 34s ease-in-out infinite alternate;
+      opacity: 0; transition: opacity 0.6s ease;
+      animation: kenBurns 36s ease-in-out infinite alternate;
       will-change: transform, opacity;
     }
     #bg-img.visible { opacity: 1; }
     @keyframes kenBurns {
       0% { transform: scale(1.0) translate3d(0, 0, 0); }
-      100% { transform: scale(1.055) translate3d(-0.8%, -0.6%, 0); }
+      100% { transform: scale(1.05) translate3d(-0.7%, -0.5%, 0); }
     }
     #sky-veil {
       position: fixed; inset: 0; z-index: 1; pointer-events: none;
       background:
-        linear-gradient(180deg, rgba(10,14,22,0.22) 0%, rgba(10,14,22,0.02) 28%, rgba(10,14,22,0.06) 62%, rgba(8,12,18,0.42) 100%),
+        linear-gradient(180deg, rgba(12,16,24,0.12) 0%, rgba(12,16,24,0.03) 34%, rgba(12,16,24,0.10) 70%, rgba(10,14,22,0.30) 100%),
         linear-gradient(180deg, var(--sky-tint) 0%, transparent 72%);
       transition: background 0.5s ease;
     }
+    /* Atmospheric weather + continuous swallows canvas */
     #fx-bg-canvas {
       position: fixed; inset: 0; z-index: 2; pointer-events: none; width: 100%; height: 100%;
     }
+    /* Interactive ink-blade swipe + tap splash canvas */
     #fx-fg-canvas {
       position: fixed; inset: 0; z-index: 60; pointer-events: none; width: 100%; height: 100%;
     }
 
     /* =======================================================
-       TRANSLUCENT SMOKED-GLASS INK-WASH CARDS + LIGHT SWEEP
+       2. SMOKY TRANSPARENT INK-GLASS CARDS + GOLD BRACKETS
        ======================================================= */
     .ink-card {
       position: relative;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.08) 0%, var(--glass-card) 48%, rgba(12, 18, 28, 0.44) 100%);
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.07) 0%, var(--glass-card) 48%, rgba(14, 20, 30, 0.48) 100%);
       border: 1px solid var(--border-ink);
       border-radius: 16px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.20), inset 0 1px 0 rgba(255, 255, 255, 0.12);
       overflow: hidden;
     }
     html[data-fx="ultra"] .ink-card {
-      backdrop-filter: blur(9px);
-      -webkit-backdrop-filter: blur(9px);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
     .ink-card::before, .ink-card::after {
-      content: ''; position: absolute; width: 13px; height: 13px; pointer-events: none; opacity: 0.88;
+      content: ''; position: absolute; width: 12px; height: 12px; pointer-events: none; opacity: 0.85;
     }
     .ink-card::before {
       top: 4px; left: 4px;
@@ -140,19 +147,19 @@
     /* Controls & Pills */
     .hud-pill {
       display: inline-flex; align-items: center; justify-content: center; gap: 4px;
-      min-height: 30px; padding: 4px 10px; border-radius: 999px;
-      font-size: 11.5px; font-weight: 500; color: var(--text-main);
-      background: rgba(14, 20, 30, 0.48); border: 1px solid var(--border-ink);
+      min-height: 29px; padding: 4px 10px; border-radius: 999px;
+      font-size: 11px; font-weight: 500; color: var(--text-main);
+      background: rgba(16, 22, 32, 0.46); border: 1px solid var(--border-ink);
       transition: transform 0.12s ease, border-color 0.2s ease, background 0.2s ease;
       cursor: pointer; user-select: none;
     }
     .hud-pill:active { transform: scale(0.95); }
     .hud-pill.active {
-      background: linear-gradient(135deg, rgba(242, 200, 121, 0.36), rgba(126, 196, 182, 0.28));
+      background: linear-gradient(135deg, rgba(242, 200, 121, 0.34), rgba(126, 196, 182, 0.26));
       border-color: var(--accent-bright); color: var(--accent-bright);
     }
     .hud-btn-primary {
-      background: linear-gradient(135deg, rgba(214, 73, 62, 0.88), rgba(160, 38, 32, 0.92));
+      background: linear-gradient(135deg, rgba(214, 73, 62, 0.90), rgba(160, 38, 32, 0.94));
       border-color: rgba(255, 200, 190, 0.56); color: #fff;
     }
     .hud-btn-gold {
@@ -164,7 +171,7 @@
       border-color: var(--jade); color: #e4fcf6;
     }
     .hud-input {
-      width: 100%; background: rgba(10, 14, 22, 0.56); color: var(--text-main);
+      width: 100%; background: rgba(10, 14, 22, 0.54); color: var(--text-main);
       border: 1px solid var(--border-ink); border-radius: 10px;
       padding: 8px 10px; font-size: 13px; outline: none;
     }
@@ -183,8 +190,8 @@
     #app {
       position: relative; z-index: 10;
       max-width: 540px; margin: 0 auto;
-      padding: calc(54px + env(safe-area-inset-top)) 12px calc(92px + env(safe-area-inset-bottom));
-      min-height: 100vh;
+      padding: calc(52px + env(safe-area-inset-top)) 12px calc(92px + env(safe-area-inset-bottom));
+      min-height: 100dvh;
     }
     #app-nav {
       position: fixed; bottom: max(8px, env(safe-area-inset-bottom)); left: 10px; right: 10px; z-index: 40;
@@ -207,53 +214,38 @@
     }
 
     /* =======================================================
-       ANIME-STYLE HORIZONTAL INK BRUSH CUT-IN BANNER
+       3. ANIME-STYLE INK BRUSH CUT-IN BANNER
        ======================================================= */
     #cutin-overlay {
       position: fixed; inset: 0; z-index: 120; pointer-events: none;
       display: flex; align-items: center; justify-content: center;
-      opacity: 0; transition: opacity 0.2s ease;
+      opacity: 0; transition: opacity 0.18s ease;
     }
     #cutin-overlay.active { opacity: 1; }
     .cutin-band {
-      width: 100%; padding: 18px 0; text-align: center;
+      width: 100%; padding: 16px 0; text-align: center;
       background: linear-gradient(90deg, transparent 0%, rgba(10,14,22,0.92) 18%, rgba(22,28,40,0.96) 50%, rgba(10,14,22,0.92) 82%, transparent 100%);
       border-top: 2px solid var(--accent-bright);
       border-bottom: 2px solid var(--accent-bright);
       box-shadow: 0 0 36px rgba(242, 200, 121, 0.38);
-      transform: scaleX(0.2); transition: transform 0.28s cubic-bezier(0.18, 0.9, 0.32, 1.15);
+      transform: scaleX(0.2); transition: transform 0.24s cubic-bezier(0.18, 0.9, 0.32, 1.15);
     }
     #cutin-overlay.active .cutin-band { transform: scaleX(1); }
 
     /* =======================================================
-       HOME TOP OPEN SKY SCENIC STAGE (100% TRANSPARENT, NO VERANDA)
+       4. OPEN TRANSPARENT HERO SKY (ZERO STAGE BOX / ZERO FLOOR)
        ======================================================= */
-    #home-scenic-stage {
+    #home-open-sky {
       position: relative;
-      height: clamp(275px, 36vh, 345px);
+      height: 248px;
       display: flex; flex-direction: column; justify-content: space-between;
       padding: 6px 2px 4px;
       background: transparent !important;
+      border: none !important;
       overflow: visible;
     }
-    .motto-slip {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 4px 10px; border-radius: 999px;
-      background: rgba(14, 20, 30, 0.36);
-      border: 1px solid rgba(255, 232, 188, 0.30);
-      font-size: 11px; color: #fff4dd;
-      cursor: pointer; transition: transform 0.15s ease;
-    }
-    .motto-slip:active { transform: scale(0.96); }
-    .vermilion-seal {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 17px; height: 17px; border-radius: 3px;
-      background: rgba(214, 73, 62, 0.88); color: #fff5e6;
-      font-size: 9.5px; font-weight: 700; line-height: 1;
-      border: 1px solid rgba(255, 220, 210, 0.5);
-    }
     #home-dog-actor {
-      position: absolute; bottom: 44px; left: 50%; z-index: 12;
+      position: absolute; bottom: 48px; left: 48%; z-index: 12;
       transform: translate3d(-50%, 0, 0);
       cursor: pointer; display: flex; flex-direction: column; align-items: center;
       transition: left 0.72s linear;
@@ -261,122 +253,76 @@
     }
     #home-dog-rig {
       position: relative; z-index: 5;
-      height: clamp(148px, 22vh, 200px);
+      height: 132px; max-width: 155px;
       display: flex; align-items: flex-end; justify-content: center;
       transform-origin: bottom center; will-change: transform;
     }
     #home-dog-rig img, #home-dog-rig svg {
-      max-height: clamp(148px, 22vh, 200px); max-width: 220px; width: auto; height: 100%;
+      height: 132px; max-width: 155px; width: auto;
       object-fit: contain; pointer-events: none;
     }
     #home-dog-rig img {
-      filter: brightness(var(--dog-bright)) contrast(1.06) saturate(1.08) drop-shadow(0 0 12px rgba(255, 248, 224, 0.36));
-    }
-    .home-dog-shadow {
-      position: absolute; bottom: -2px; left: 50%; transform: translateX(-50%);
-      width: 118px; height: 14px; border-radius: 50%; pointer-events: none; z-index: 2;
-      background: radial-gradient(ellipse, rgba(10, 12, 18, 0.38) 0%, rgba(10, 12, 18, 0.10) 55%, transparent 78%);
+      filter: brightness(var(--dog-bright)) contrast(1.04) saturate(1.06) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.28));
     }
     .dog-bubble {
       position: absolute; bottom: calc(100% + 4px); left: 50%; transform: translateX(-50%);
-      white-space: nowrap; max-width: 240px; overflow: hidden; text-overflow: ellipsis;
+      white-space: nowrap; max-width: 230px; overflow: hidden; text-overflow: ellipsis;
       padding: 4px 10px; border-radius: 999px; font-size: 10.5px;
-      background: rgba(14, 20, 30, 0.80); border: 1px solid var(--accent-bright);
+      background: rgba(14, 20, 30, 0.78); border: 1px solid var(--accent-bright);
       color: #fff6e0; pointer-events: none; opacity: 0; transition: opacity 0.25s ease;
     }
     .dog-bubble.show { opacity: 1; }
 
     /* =======================================================
-       BRIGHT SOFTBOX KENNEL STAGE (ZERO DARK MASK)
+       5. BRIGHT NON-DARK KENNEL SHOWCASE (ZERO DARK OVERLAY)
        ======================================================= */
-    #kennel-stage {
-      position: relative; height: 325px; border-radius: 18px;
+    #kennel-showcase {
+      position: relative; height: 268px; border-radius: 18px;
       overflow: hidden; user-select: none;
-      background: radial-gradient(ellipse 94% 66% at 50% 16%, rgba(255, 253, 245, 0.86) 0%, rgba(255, 248, 232, 0.56) 54%, rgba(246, 238, 222, 0.34) 100%);
-      border: 1px solid rgba(255, 240, 205, 0.72);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.80), 0 10px 26px rgba(0, 0, 0, 0.18);
+      background: transparent;
+      border: 1px solid rgba(255, 245, 225, 0.24);
     }
-    html[data-fx="ultra"] #kennel-stage {
-      backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-    }
-    .kennel-softbox {
+    /* Soft warm-white radial softbox strictly BEHIND the dog (z-index: 1) */
+    .kennel-softbox-glow {
       position: absolute; inset: 0; pointer-events: none; z-index: 1;
-      background: radial-gradient(circle at 50% 34%, rgba(255, 255, 255, 0.72) 0%, rgba(255, 246, 224, 0.26) 48%, transparent 78%);
-    }
-    .kennel-rim-glow {
-      position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
-      width: 265px; height: 245px; border-radius: 50%; pointer-events: none; z-index: 2;
-      background: radial-gradient(circle at 50% 42%, rgba(255, 255, 250, 0.94) 0%, rgba(255, 244, 214, 0.45) 48%, transparent 76%);
-    }
-    .kennel-contact-shadow {
-      position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
-      width: 152px; height: 18px; border-radius: 50%; pointer-events: none; z-index: 3;
-      background: radial-gradient(ellipse, rgba(60, 48, 34, 0.26) 0%, rgba(60, 48, 34, 0.08) 58%, transparent 80%);
+      background: radial-gradient(circle at 50% 50%, rgba(255, 250, 240, 0.42) 0%, rgba(255, 248, 235, 0.14) 55%, transparent 78%);
     }
     #kennel-dog-actor {
-      position: absolute; bottom: 18px; left: 50%; z-index: 5;
+      position: absolute; bottom: 18px; left: 50%; z-index: 2;
       transform: translate3d(-50%, 0, 0);
       cursor: pointer; display: flex; align-items: flex-end; justify-content: center;
-      transition: left 0.78s cubic-bezier(0.25, 0.85, 0.35, 1);
+      transition: left 0.72s cubic-bezier(0.25, 0.85, 0.35, 1);
       will-change: left, transform;
     }
     #kennel-dog-rig {
-      position: relative; z-index: 5;
-      height: clamp(195px, 29vh, 255px);
+      position: relative; z-index: 2;
+      height: 196px; max-width: 225px;
       display: flex; align-items: flex-end; justify-content: center;
       transform-origin: bottom center; will-change: transform;
     }
     #kennel-dog-rig img, #kennel-dog-rig svg {
-      max-height: clamp(195px, 29vh, 255px); max-width: 264px; width: auto; height: 100%;
+      height: 196px; max-width: 225px; width: auto;
       object-fit: contain; pointer-events: none;
     }
     #kennel-dog-rig img {
-      filter: brightness(var(--dog-bright)) contrast(1.06) saturate(1.08);
-    }
-    .seal-feather {
-      border-radius: 50% !important;
-      -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 62%, transparent 98%);
-      mask-image: radial-gradient(circle at 50% 50%, #000 62%, transparent 98%);
+      filter: brightness(var(--dog-bright)) contrast(1.04) saturate(1.06) drop-shadow(0 6px 14px rgba(0, 0, 0, 0.28));
     }
 
     /* Dog Animations */
     .pose-sit { animation: poseSit 3.2s ease-in-out infinite; }
     .pose-patrol { animation: poseTrot 0.56s ease-in-out infinite; }
-    .pose-nap { animation: poseNap 3.8s ease-in-out infinite; }
-    .pose-play { animation: posePlay 0.88s cubic-bezier(0.24, 1.32, 0.36, 1) infinite; }
-    .pose-book { animation: poseBook 3.2s ease-in-out infinite; }
-    .pose-chomp { animation: poseChomp 0.38s ease-in-out 3; }
+    .pose-play { animation: posePlay 0.84s cubic-bezier(0.24, 1.32, 0.36, 1) infinite; }
+    .pose-chomp { animation: poseChomp 0.36s ease-in-out 3; }
 
-    @keyframes poseSit { 0%, 100% { transform: scale(1, 1) translate3d(0, 0, 0); } 50% { transform: scale(1.016, 1.032) translate3d(0, -2px, 0); } }
-    @keyframes poseTrot { 0%, 100% { transform: translate3d(0, 0, 0) scale(1.02, 0.96) rotate(-1.5deg); } 50% { transform: translate3d(0, -10px, 0) scale(0.98, 1.04) rotate(2deg); } }
-    @keyframes poseNap { 0%, 100% { transform: scale(1.08, 0.84) translate3d(0, 12px, 0) rotate(-1.5deg); } 50% { transform: scale(1.11, 0.86) translate3d(0, 10px, 0) rotate(-0.5deg); } }
-    @keyframes posePlay { 0%, 100% { transform: scale(1.05, 0.92) translate3d(0, 3px, 0); } 40% { transform: scale(0.96, 1.08) translate3d(0, -18px, 0) rotate(-4deg); } 70% { transform: scale(1.04, 0.95) translate3d(0, 0, 0) rotate(3deg); } }
-    @keyframes poseBook { 0%, 100% { transform: scale(1, 1) translate3d(0, 0, 0); } 50% { transform: scale(1.02, 1.03) translate3d(0, -4px, 0); } }
-    @keyframes poseChomp { 0%, 100% { transform: scale(1, 1) translate3d(0, 0, 0); } 45% { transform: scale(1.08, 0.91) translate3d(0, 5px, 0); } }
+    @keyframes poseSit { 0%, 100% { transform: scale(1, 1) translate3d(0, 0, 0); } 50% { transform: scale(1.015, 1.03) translate3d(0, -2px, 0); } }
+    @keyframes poseTrot { 0%, 100% { transform: translate3d(0, 0, 0) scale(1.02, 0.96) rotate(-1.5deg); } 50% { transform: translate3d(0, -8px, 0) scale(0.98, 1.04) rotate(2deg); } }
+    @keyframes posePlay { 0%, 100% { transform: scale(1.04, 0.92) translate3d(0, 2px, 0); } 40% { transform: scale(0.96, 1.08) translate3d(0, -16px, 0) rotate(-3deg); } 70% { transform: scale(1.03, 0.96) translate3d(0, 0, 0) rotate(2deg); } }
+    @keyframes poseChomp { 0%, 100% { transform: scale(1, 1) translate3d(0, 0, 0); } 45% { transform: scale(1.07, 0.92) translate3d(0, 4px, 0); } }
 
-    /* Sky & Treasure Animations */
-    .chime-swing { transform-origin: top center; animation: chimeSwing 4.2s ease-in-out infinite; }
-    .chime-ring-fast { animation: chimeRingFast 0.45s ease-in-out 3 !important; }
-    @keyframes chimeSwing { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
-    @keyframes chimeRingFast { 0%, 100% { transform: rotate(-16deg); } 50% { transform: rotate(16deg); } }
-    .sky-mist-drift { animation: skyMistDrift 26s ease-in-out infinite alternate; }
-    @keyframes skyMistDrift { 0% { transform: translate3d(-16px, 0, 0); opacity: 0.30; } 100% { transform: translate3d(20px, 4px, 0); opacity: 0.52; } }
-    .sky-swallow-glide { animation: skySwallowGlide 22s linear infinite; }
-    @keyframes skySwallowGlide {
-      0% { transform: translate3d(-40px, 6px, 0) scale(0.92); opacity: 0; }
-      12% { opacity: 0.78; }
-      50% { transform: translate3d(150px, -6px, 0) scale(1); opacity: 0.86; }
-      88% { opacity: 0.72; }
-      100% { transform: translate3d(340px, 2px, 0) scale(0.9); opacity: 0; }
-    }
-    .smoke-wisp { animation: smokeRise 2.8s ease-out infinite; transform-origin: bottom center; }
-    @keyframes smokeRise { 0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.7); } 30% { opacity: 0.65; } 100% { opacity: 0; transform: translate3d(6px, -26px, 0) scale(1.4); } }
-    .koi-swim { animation: koiSwim 5.5s ease-in-out infinite alternate; }
-    @keyframes koiSwim { 0% { transform: translate3d(-8px, 0, 0) rotate(-6deg); } 100% { transform: translate3d(8px, -2px, 0) rotate(6deg); } }
-    .ink-paw-print { position: absolute; bottom: 44px; pointer-events: none; z-index: 6; animation: pawFade 2.0s ease-out forwards; }
-    @keyframes pawFade { 0% { opacity: 0.48; transform: scale(0.85); } 100% { opacity: 0; transform: scale(1.1); } }
-    .yarn-ball-fx { position: absolute; bottom: 22px; width: 22px; height: 22px; z-index: 8; pointer-events: none; transition: left 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.15); }
-    .float-petal { position: absolute; pointer-events: none; z-index: 20; animation: floatUp 1.1s ease-out forwards; }
+    .ink-paw-print { position: absolute; bottom: 48px; pointer-events: none; z-index: 6; animation: pawFade 2.0s ease-out forwards; }
+    @keyframes pawFade { 0% { opacity: 0.45; transform: scale(0.85); } 100% { opacity: 0; transform: scale(1.1); } }
+    .yarn-ball-fx { position: absolute; bottom: 24px; width: 22px; height: 22px; z-index: 8; pointer-events: none; transition: left 0.52s cubic-bezier(0.2, 0.9, 0.3, 1.15); }
+    .float-petal { position: absolute; pointer-events: none; z-index: 20; animation: floatUp 1.05s ease-out forwards; }
     @keyframes floatUp { 0% { opacity: 1; transform: translate3d(0,0,0) scale(0.85); } 100% { opacity: 0; transform: translate3d(0,-42px,0) scale(1.25); } }
 
     /* Modals & Lightbox */
@@ -387,7 +333,7 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      width: 100%; max-width: 480px; max-height: 86vh; overflow-y: auto;
+      width: 100%; max-width: 480px; max-height: 86dvh; overflow-y: auto;
       background: rgba(14, 20, 30, 0.96); border: 1px solid var(--accent);
       border-radius: 18px; padding: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.65);
     }
@@ -423,7 +369,7 @@
   </div>
   <div id="sky-veil"></div>
 
-  <!-- DUAL-LAYER 60FPS SHINKAI × WUXIA INK FX CANVASES -->
+  <!-- DUAL-LAYER 60FPS SHINKAI × INK-WASH + CONTINUOUS SWALLOWS CANVASES -->
   <canvas id="fx-bg-canvas"></canvas>
   <canvas id="fx-fg-canvas"></canvas>
 
@@ -438,7 +384,7 @@
   <!-- TOAST -->
   <div id="toast-box"></div>
 
-  <!-- COMPACT TOP NAVIGATION BAR -->
+  <!-- COMPACT TOP STICKY GLASS BAR -->
   <header id="app-header">
     <div class="max-w-[540px] mx-auto flex items-center justify-between gap-1.5">
       <button id="btn-open-cloud" class="hud-pill !min-h-[28px] !px-2.5 !text-[10.5px] shrink-0">
@@ -446,11 +392,11 @@
         <span id="cloud-avatar-wrap" class="inline-flex items-center">
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>
         </span>
-        <span id="cloud-btn-label">登入同步</span>
+        <span id="cloud-btn-label">Google 登入</span>
       </button>
 
       <div class="flex items-center gap-1 shrink-0 overflow-x-auto no-scrollbar">
-        <button id="btn-scene-cycle" class="hud-pill !min-h-[28px] !px-2 !text-[10.5px]">櫻橋</button>
+        <button id="btn-scene-cycle" class="hud-pill !min-h-[28px] !px-2 !text-[10.5px]">緣側</button>
         <button id="btn-sky-cycle" class="hud-pill !min-h-[28px] !px-2 !text-[10.5px]">午後</button>
         <button id="btn-ambient-cycle" class="hud-pill !min-h-[28px] !px-2 !text-[10.5px]">靜音</button>
         <button id="btn-fx-cycle" class="hud-pill !min-h-[28px] !px-2 !text-[10.5px]">華麗</button>
@@ -569,12 +515,13 @@
           <input id="ai-cfg-key" type="password" class="hud-input font-mono-hud !text-xs" placeholder="貼上 AIza... 開頭金鑰" />
         </div>
         <div>
-          <label class="block font-serif-tc font-bold mb-1">主力模型（遇 404/429 自動多模型備援）</label>
+          <label class="block font-serif-tc font-bold mb-1">主力模型（遇 404/429 自動備援鏈）</label>
           <select id="ai-cfg-model" class="hud-input !text-xs">
             <option value="gemini-3.8-flash">gemini-3.8-flash（主力推薦）</option>
             <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite（極速輕量）</option>
-            <option value="gemini-2.5-flash">gemini-2.5-flash（穩定備援）</option>
-            <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite（高配額備援）</option>
+            <option value="gemini-4-hydrogen">gemini-4-hydrogen（深度推理）</option>
+            <option value="gemini-4-neon">gemini-4-neon（多模態強化）</option>
+            <option value="gemini-4-carbon">gemini-4-carbon（旗艦備援）</option>
           </select>
         </div>
         <div class="grid grid-cols-2 gap-2">
@@ -587,7 +534,7 @@
     </div>
   </div>
 
-  <!-- MODAL: Gallery Manager (11 Assets + Breed Swap + Reset) -->
+  <!-- MODAL: Gallery Manager (11 Assets + Live Cutout Controls + Breed Swap) -->
   <div id="modal-gallery" class="modal-backdrop">
     <div class="modal-box space-y-3">
       <div class="flex items-center justify-between">
@@ -596,8 +543,17 @@
       </div>
       <div class="hud-sub p-2.5 space-y-2 text-xs">
         <div class="flex items-center justify-between gap-2">
-          <span class="font-serif-tc font-bold text-amber-200">並行多路徑＋GitHub API 探測</span>
+          <span class="font-serif-tc font-bold text-amber-200">GitHub API ＋ 並行多路徑探測</span>
           <button id="btn-reprobe-all" class="hud-pill hud-btn-gold !min-h-[24px] !px-2 !text-[10px]">重新探測全部</button>
+        </div>
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <span class="text-[11px] text-slate-300">去背容差 <span class="font-mono-hud text-amber-200" id="gal-cutout-val">44</span></span>
+          <input id="gal-cutout-slider" type="range" min="15" max="85" value="44" class="flex-1 accent-amber-400 h-1.5" />
+          <div class="flex gap-1">
+            <button data-dog-mode="cutout" class="hud-pill !min-h-[22px] !px-2 !text-[10px]">智慧去背</button>
+            <button data-dog-mode="raw" class="hud-pill !min-h-[22px] !px-2 !text-[10px]">原圖</button>
+            <button data-dog-mode="svg" class="hud-pill !min-h-[22px] !px-2 !text-[10px]">水墨繪</button>
+          </div>
         </div>
         <div class="grid grid-cols-3 gap-1.5 pt-1">
           <select id="swap-dog-a" class="hud-input !py-1 !text-[11px]"></select>
@@ -616,7 +572,7 @@
         <h3 class="font-serif-tc font-bold text-base text-amber-100">硯台磨墨・入定專注</h3>
         <button data-close-modal="modal-inkstone" class="hud-pill !min-h-[26px] !px-2.5">關閉</button>
       </div>
-      <p class="text-xs text-slate-300">手指於硯池畫圈磨墨，墨韻達 100% 即解鎖專注倒數與「入定・破卷」橫幅</p>
+      <p class="text-xs text-slate-300">手指於硯池畫圈磨墨，墨韻達 100% 即觸發「入定・破卷」並啟動倒數</p>
       <div class="flex justify-center gap-1.5">
         <button data-focus-min="25" class="hud-pill active !text-[11px]">番茄 25分</button>
         <button data-focus-min="50" class="hud-pill !text-[11px]">深讀 50分</button>
@@ -648,7 +604,7 @@
     </div>
   </div>
 
-  <!-- MODAL: Daily Reading Reminder (書齋催書令) -->
+  <!-- MODAL: Daily Reading Reminder -->
   <div id="modal-reminder" class="modal-backdrop">
     <div class="modal-box space-y-3 text-center">
       <div class="font-serif-tc font-black text-xl text-amber-200 tracking-widest">書齋催書令</div>
@@ -664,7 +620,7 @@
   <div id="modal-lightbox" class="modal-backdrop" style="z-index:140;">
     <div class="relative w-full h-full flex flex-col items-center justify-center p-4">
       <button id="btn-close-lightbox" class="hud-pill hud-btn-primary absolute top-5 right-5 z-10">關閉預覽</button>
-      <img id="lightbox-img" class="max-w-full max-h-[82vh] rounded-xl border border-amber-200/40 object-contain transition-transform duration-200" alt="放大檢視" />
+      <img id="lightbox-img" class="max-w-full max-h-[82dvh] rounded-xl border border-amber-200/40 object-contain transition-transform duration-200" alt="放大檢視" />
       <div class="flex gap-2 mt-3">
         <button id="btn-lb-zoom-in" class="hud-pill">放大</button>
         <button id="btn-lb-zoom-reset" class="hud-pill">原比例</button>
@@ -679,7 +635,7 @@
   /* =========================================================
      1. CONSTANTS, PRE-FILLED FIREBASE CONFIG & SAFE STORAGE
      ========================================================= */
-  const STORE_KEY = 'qingmo_gsat_ultimate_v2026';
+  const STORE_KEY = 'qingmo_gsat_v2026_clean';
   const FB_CFG_KEY = 'qingmo_fb_cfg_v2026';
   const FB_USER_CACHE_KEY = 'qingmo_fb_user_v2026';
   const GH_ASSET_CACHE_KEY = 'qingmo_gh_assets_v2026';
@@ -696,22 +652,15 @@
   const SCENE_META = [
     { id: 'bridge', name: '櫻橋夜雨', short: '櫻橋', imgId: 'IMG_4134' },
     { id: 'crossing', name: '平交道光影', short: '平交道', imgId: 'IMG_4135' },
-    { id: 'veranda', name: '海濱緣側', short: '海濱', imgId: 'IMG_4136' }
+    { id: 'veranda', name: '海濱緣側', short: '緣側', imgId: 'IMG_4136' }
   ];
   const SKY_LIST = [
-    { id: 'dawn', name: '晨曦' }, { id: 'afternoon', name: '午後' },
-    { id: 'dusk', name: '暮色' }, { id: 'midnight', name: '深夜' }
+    { id: 'dawn', name: '晨' }, { id: 'afternoon', name: '午後' },
+    { id: 'dusk', name: '暮' }, { id: 'midnight', name: '夜' }
   ];
   const AMBIENT_LIST = [
     { id: 'mute', name: '靜音' }, { id: 'rain', name: '夜雨' },
     { id: 'sea', name: '海潮' }, { id: 'wind', name: '晚風' }
-  ];
-  const MOTTOS = [
-    '落筆成鋒・破卷在今朝',
-    '靜氣凝神・一題定乾坤',
-    '積跬步以至千里・守心如明鏡',
-    '晴墨伴讀・頂標之路不孤行',
-    '樞得環中・以應無窮考題'
   ];
   const DOG_BREEDS = [
     { id: 'IMG_4137', name: '柴犬・晴墨', coat: '#d99b52', belly: '#f6ebd4', ear: '#b87634', quote: '今日份的長文，我們一起拆解完再去吹晚風。' },
@@ -730,12 +679,11 @@
   const SUBJECTS = ['國文', '英文', '數學', '物理', '化學', '生物', '地科', '社會'];
 
   const DEFAULT_STATE = {
-    scene: 'bridge',
+    scene: 'veranda',
     sky: 'afternoon',
     ambient: 'mute',
     fxMode: 'ultra',
     gsatDate: '2027-01-17',
-    mottoIdx: 0,
     coins: 360,
     exp: 140,
     geminiKey: '',
@@ -746,11 +694,10 @@
     homeDogVisible: true,
     dog: {
       breedIdx: 0, affection: 78, hunger: 88, moveEnabled: true,
-      displayMode: 'cutout', // 'cutout' | 'seal' | 'raw' | 'svg'
-      cutoutStrength: 45,
-      brightness: 128
+      displayMode: 'cutout', // 'cutout' | 'raw' | 'svg'
+      cutoutStrength: 44,
+      brightness: 124
     },
-    treasures: { chime: true, incense: true, koi: true, lantern: true },
     breedImgMap: {
       IMG_4137: 'IMG_4137', IMG_4138: 'IMG_4138', IMG_4139: 'IMG_4139', IMG_4140: 'IMG_4140',
       IMG_4141: 'IMG_4141', IMG_4142: 'IMG_4142', IMG_4143: 'IMG_4143', IMG_4144: 'IMG_4144'
@@ -791,7 +738,6 @@
       return {
         ...deepClone(DEFAULT_STATE), ...p,
         dog: { ...DEFAULT_STATE.dog, ...(p.dog || {}) },
-        treasures: { ...DEFAULT_STATE.treasures, ...(p.treasures || {}) },
         reading: { ...DEFAULT_STATE.reading, ...(p.reading || {}) },
         subjectProgress: { ...DEFAULT_STATE.subjectProgress, ...(p.subjectProgress || {}) },
         breedImgMap: { ...DEFAULT_STATE.breedImgMap, ...(p.breedImgMap || {}) }
@@ -808,7 +754,7 @@
     }
   }
 
-  /* IndexedDB: QingmoDB (wrapped safely for restricted preview iframes) */
+  /* IndexedDB: QingmoDB */
   const memFallbackDB = { photos: {}, assets: {} };
   const QingmoDB = {
     db: null,
@@ -862,7 +808,7 @@
     }
   };
 
-  function compressImageFile(file, maxW = 1280, quality = 0.80) {
+  function compressImageFile(file, maxW = 1200, quality = 0.80) {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = () => {
@@ -894,7 +840,7 @@
     document.getElementById('cutin-title').textContent = title;
     document.getElementById('cutin-sub').textContent = sub;
     ov.classList.add('active');
-    setTimeout(() => ov.classList.remove('active'), 1050);
+    setTimeout(() => ov.classList.remove('active'), 920);
   }
   function openModal(id) { document.getElementById(id)?.classList.add('open'); }
   function closeModal(id) { document.getElementById(id)?.classList.remove('open'); }
@@ -974,13 +920,13 @@
   };
 
   /* =========================================================
-     3. PARALLEL 11-ASSET PROBER + GITHUB CONTENTS API
+     3. BULLETPROOF 11-IMAGE PROBING (GITHUB API + PARALLEL)
      ========================================================= */
   const ASSET_IDS = [
     ...SCENE_META.map(s => ({ id: s.imgId, label: `場景：${s.name}`, type: 'scene' })),
     ...DOG_BREEDS.map(d => ({ id: d.id, label: `伴讀犬：${d.name}`, type: 'dog' }))
   ];
-  const PROBE_PREFIXES = ['./', '', './images/', './assets/'];
+  const PROBE_PREFIXES = ['./', './images/', './assets/'];
   const PROBE_EXTS = ['.JPG', '.jpg', '.PNG', '.png', '.JPEG', '.jpeg', '.webp'];
   const ASSET_CACHE = {};
   const CUTOUT_CACHE = {};
@@ -994,28 +940,8 @@
     });
   }
 
-  async function probeAsset(id) {
-    const custom = await QingmoDB.get('assets', id);
-    if (custom) { ASSET_CACHE[id] = { url: custom, status: '自訂上傳', source: 'IndexedDB' }; return ASSET_CACHE[id]; }
-    try {
-      const ghCache = JSON.parse(safeLSGet(GH_ASSET_CACHE_KEY) || '{}');
-      if (ghCache[id]) {
-        const hit = await probeSingleUrl(ghCache[id]);
-        if (hit) { ASSET_CACHE[id] = { url: hit, status: '已偵測(快取)', source: hit }; return ASSET_CACHE[id]; }
-      }
-    } catch {}
-    const candidates = [];
-    for (const p of PROBE_PREFIXES) for (const e of PROBE_EXTS) candidates.push(`${p}${id}${e}`);
-    const results = await Promise.all(candidates.map(probeSingleUrl));
-    const found = results.find(Boolean);
-    ASSET_CACHE[id] = found ? { url: found, status: '已偵測', source: found } : { url: null, status: '水墨保底', source: '程式繪製' };
-    return ASSET_CACHE[id];
-  }
-
   async function probeViaGitHubAPI() {
     if (!location.hostname.endsWith('.github.io')) return false;
-    const missed = ASSET_IDS.filter(a => !ASSET_CACHE[a.id]?.url);
-    if (!missed.length) return false;
     const owner = location.hostname.replace('.github.io', '');
     const segs = location.pathname.split('/').filter(Boolean);
     const repo = segs[0] || `${owner}.github.io`;
@@ -1031,14 +957,14 @@
         for (const item of items) {
           if (item.type !== 'file' || !item.name) continue;
           const upper = item.name.toUpperCase();
-          for (const m of missed) {
-            if (ASSET_CACHE[m.id]?.url) continue;
-            if (upper.includes(m.id)) {
+          for (const a of ASSET_IDS) {
+            if (ASSET_CACHE[a.id]?.url) continue;
+            if (upper.includes(a.id)) {
               const relUrl = `./${item.path}`;
               const finalUrl = (await probeSingleUrl(relUrl)) || item.download_url;
               if (finalUrl) {
-                ASSET_CACHE[m.id] = { url: finalUrl, status: 'GitHub API', source: relUrl };
-                ghCache[m.id] = finalUrl; updated = true;
+                ASSET_CACHE[a.id] = { url: finalUrl, status: 'GitHub API', source: relUrl };
+                ghCache[a.id] = finalUrl; updated = true;
               }
             }
           }
@@ -1049,37 +975,70 @@
     return updated;
   }
 
+  async function probeAsset(id) {
+    const custom = await QingmoDB.get('assets', id);
+    if (custom) { ASSET_CACHE[id] = { url: custom, status: '自訂上傳', source: 'IndexedDB' }; return ASSET_CACHE[id]; }
+    if (ASSET_CACHE[id]?.url) return ASSET_CACHE[id];
+    try {
+      const ghCache = JSON.parse(safeLSGet(GH_ASSET_CACHE_KEY) || '{}');
+      if (ghCache[id]) {
+        const hit = await probeSingleUrl(ghCache[id]);
+        if (hit) { ASSET_CACHE[id] = { url: hit, status: '已偵測(快取)', source: hit }; return ASSET_CACHE[id]; }
+      }
+    } catch {}
+    const candidates = [];
+    for (const p of PROBE_PREFIXES) for (const e of PROBE_EXTS) candidates.push(`${p}${id}${e}`);
+    const results = await Promise.all(candidates.map(probeSingleUrl));
+    const found = results.find(Boolean);
+    ASSET_CACHE[id] = found ? { url: found, status: '已偵測', source: found } : { url: null, status: '水墨保底', source: '程式繪製' };
+    return ASSET_CACHE[id];
+  }
+
   async function probeAllAssets() {
-    await Promise.all(ASSET_IDS.map(a => probeAsset(a.id)));
     await probeViaGitHubAPI();
+    await Promise.all(ASSET_IDS.map(a => probeAsset(a.id)));
   }
 
   /* =========================================================
-     4. TRUE AUTOMATIC BACKGROUND REMOVAL (smartCutoutImage)
+     4. TRUE CLIENT-SIDE CUTOUT (FETCH->BLOB, NEVER CORS TAINT)
      ========================================================= */
-  async function loadBitmapSafe(url) {
+  async function loadCleanImage(url) {
+    let objUrl = null;
     try {
       const res = await fetch(url);
       if (res.ok) {
         const blob = await res.blob();
-        if (typeof createImageBitmap === 'function') return await createImageBitmap(blob);
+        objUrl = URL.createObjectURL(blob);
+        const img = await new Promise((resolve, reject) => {
+          const el = new Image();
+          el.onload = () => resolve(el);
+          el.onerror = reject;
+          el.src = objUrl;
+        });
+        return { img, cleanup: () => URL.revokeObjectURL(objUrl) };
       }
-    } catch {}
-    return new Promise((resolve, reject) => {
-      const img = new Image();
-      img.onload = () => resolve(img);
-      img.onerror = reject;
-      img.src = url;
+    } catch {
+      if (objUrl) URL.revokeObjectURL(objUrl);
+    }
+    const img = await new Promise((resolve, reject) => {
+      const el = new Image();
+      el.crossOrigin = 'anonymous';
+      el.onload = () => resolve(el);
+      el.onerror = reject;
+      el.src = url;
     });
+    return { img, cleanup: () => {} };
   }
 
-  async function smartCutoutImage(imgUrl, tolerance = 45, brightnessBoost = 1.0) {
-    const cacheKey = `${imgUrl}|${tolerance}|${brightnessBoost}`;
+  async function cutoutDogImage(imgUrl, tolerance = 44) {
+    const cacheKey = `${imgUrl}|${tolerance}`;
     if (CUTOUT_CACHE[cacheKey]) return CUTOUT_CACHE[cacheKey];
+    let loaded = null;
     try {
-      const bmp = await loadBitmapSafe(imgUrl);
-      const maxD = 480;
-      const bw = bmp.width || bmp.naturalWidth, bh = bmp.height || bmp.naturalHeight;
+      loaded = await loadCleanImage(imgUrl);
+      const bmp = loaded.img;
+      const maxD = 512;
+      const bw = bmp.naturalWidth || bmp.width, bh = bmp.naturalHeight || bmp.height;
       const sc = Math.min(1, maxD / Math.max(bw, bh));
       const w = Math.max(2, Math.round(bw * sc)), h = Math.max(2, Math.round(bh * sc));
       const c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -1088,56 +1047,111 @@
       const idata = ctx.getImageData(0, 0, w, h);
       const d = idata.data;
 
-      // Check if already transparent PNG
+      // Check if PNG already has transparent borders
       let bTotal = 0, bAlpha = 0;
       for (let x = 0; x < w; x++) {
         bTotal += 2;
         if (d[x * 4 + 3] < 24) bAlpha++;
         if (d[((h - 1) * w + x) * 4 + 3] < 24) bAlpha++;
       }
-      if (bAlpha / Math.max(1, bTotal) <= 0.40) {
-        const inset = Math.min(2, Math.floor(Math.min(w, h) / 4));
-        let sr = 0, sg = 0, sb = 0, scnt = 0;
-        for (let x = inset; x < w - inset; x += 2) {
-          for (const y of [inset, h - 1 - inset]) {
-            const i = (y * w + x) * 4; sr += d[i]; sg += d[i + 1]; sb += d[i + 2]; scnt++;
+
+      if (bAlpha / Math.max(1, bTotal) <= 0.38) {
+        // 1. Sample all 4 borders every 2px -> build up to 4 dominant background clusters
+        const clusters = [];
+        const addSample = (r, g, b) => {
+          for (const cl of clusters) {
+            const dr = r - cl.r, dg = g - cl.g, db = b - cl.b;
+            if (Math.sqrt(dr * dr * 0.30 + dg * dg * 0.59 + db * db * 0.11) < 28) {
+              cl.r = (cl.r * cl.n + r) / (cl.n + 1);
+              cl.g = (cl.g * cl.n + g) / (cl.n + 1);
+              cl.b = (cl.b * cl.n + b) / (cl.n + 1);
+              cl.n++; return;
+            }
           }
+          if (clusters.length < 4) clusters.push({ r, g, b, n: 1 });
+        };
+        for (let x = 0; x < w; x += 2) {
+          const i1 = x * 4, i2 = ((h - 1) * w + x) * 4;
+          addSample(d[i1], d[i1 + 1], d[i1 + 2]);
+          addSample(d[i2], d[i2 + 1], d[i2 + 2]);
         }
-        for (let y = inset; y < h - inset; y += 2) {
-          for (const x of [inset, w - 1 - inset]) {
-            const i = (y * w + x) * 4; sr += d[i]; sg += d[i + 1]; sb += d[i + 2]; scnt++;
+        for (let y = 0; y < h; y += 2) {
+          const i1 = (y * w) * 4, i2 = (y * w + (w - 1)) * 4;
+          addSample(d[i1], d[i1 + 1], d[i1 + 2]);
+          addSample(d[i2], d[i2 + 1], d[i2 + 2]);
+        }
+        clusters.sort((a, b) => b.n - a.n);
+
+        const distToCluster = (r, g, b) => {
+          let best = 999;
+          for (const cl of clusters) {
+            const dr = r - cl.r, dg = g - cl.g, db = b - cl.b;
+            const dist = Math.sqrt(dr * dr * 0.30 + dg * dg * 0.59 + db * db * 0.11);
+            if (dist < best) best = dist;
           }
-        }
-        const bgR = sr / Math.max(1, scnt), bgG = sg / Math.max(1, scnt), bgB = sb / Math.max(1, scnt);
-        const tol = 20 + tolerance * 1.45;
+          return best;
+        };
+
+        // 2. Edge-seeded BFS flood-fill
         const vis = new Uint8Array(w * h);
+        const isBg = new Uint8Array(w * h);
         const q = [];
-        for (let x = 0; x < w; x++) { q.push(x); vis[x] = 1; const bot = (h - 1) * w + x; q.push(bot); vis[bot] = 1; }
-        for (let y = 1; y < h - 1; y++) { const l = y * w, r = y * w + (w - 1); q.push(l); vis[l] = 1; q.push(r); vis[r] = 1; }
+        for (let x = 0; x < w; x++) {
+          q.push(x); vis[x] = 1;
+          const bot = (h - 1) * w + x; q.push(bot); vis[bot] = 1;
+        }
+        for (let y = 1; y < h - 1; y++) {
+          const l = y * w, r = y * w + (w - 1);
+          q.push(l); vis[l] = 1; q.push(r); vis[r] = 1;
+        }
 
         let head = 0, removed = 0;
-        const isBg = new Uint8Array(w * h);
+        const gradTol = tolerance * 0.42;
         while (head < q.length) {
           const pos = q[head++], idx = pos * 4;
           const r = d[idx], g = d[idx + 1], b = d[idx + 2];
-          const dr = r - bgR, dg = g - bgG, db = b - bgB;
-          const dist = Math.sqrt(dr * dr * 0.30 + dg * dg * 0.59 + db * db * 0.11);
-          const maxC = Math.max(r, g, b), minC = Math.min(r, g, b);
-          const sat = maxC > 0 ? (maxC - minC) / maxC : 0;
-          const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-          const match = dist <= tol || (sat < 0.10 && lum > 224 && Math.abs(lum - (0.299 * bgR + 0.587 * bgG + 0.114 * bgB)) < tol * 0.85);
-          if (match) {
+          if (distToCluster(r, g, b) <= tolerance) {
             isBg[pos] = 1; removed++;
             const x = pos % w, y = (pos - x) / w;
-            if (x > 0 && !vis[pos - 1]) { vis[pos - 1] = 1; q.push(pos - 1); }
-            if (x < w - 1 && !vis[pos + 1]) { vis[pos + 1] = 1; q.push(pos + 1); }
-            if (y > 0 && !vis[pos - w]) { vis[pos - w] = 1; q.push(pos - w); }
-            if (y < h - 1 && !vis[pos + w]) { vis[pos + w] = 1; q.push(pos + w); }
+            const tryPush = (np) => {
+              if (vis[np]) return;
+              const ni = np * 4;
+              const nr = d[ni], ng = d[ni + 1], nb = d[ni + 2];
+              const cDist = distToCluster(nr, ng, nb);
+              const nDist = Math.sqrt((nr - r) ** 2 * 0.30 + (ng - g) ** 2 * 0.59 + (nb - b) ** 2 * 0.11);
+              if (cDist <= tolerance || (nDist < gradTol && cDist < tolerance * 1.35)) {
+                vis[np] = 1; q.push(np);
+              }
+            };
+            if (x > 0) tryPush(pos - 1);
+            if (x < w - 1) tryPush(pos + 1);
+            if (y > 0) tryPush(pos - w);
+            if (y < h - 1) tryPush(pos + w);
           }
         }
-        // 68% White-Fur Guard
-        if (removed / (w * h) <= 0.68) {
+
+        // 3. Clean enclosed background pockets (e.g. between legs in lower half)
+        const pocketTol = tolerance * 0.72;
+        for (let y = Math.floor(h * 0.45); y < h - 2; y++) {
+          for (let x = 2; x < w - 2; x++) {
+            const p = y * w + x;
+            if (isBg[p]) continue;
+            const i = p * 4;
+            const r = d[i], g = d[i + 1], b = d[i + 2];
+            const maxC = Math.max(r, g, b), minC = Math.min(r, g, b);
+            const sat = maxC > 0 ? (maxC - minC) / maxC : 0;
+            if (sat < 0.16 && distToCluster(r, g, b) < pocketTol) {
+              isBg[p] = 1; removed++;
+            }
+          }
+        }
+
+        // Apply transparency if not eating whole dog
+        if (removed / (w * h) <= 0.74) {
           for (let p = 0; p < w * h; p++) if (isBg[p]) d[p * 4 + 3] = 0;
+
+          // 4. 2-pass alpha feathering + edge color decontamination
+          const mainBg = clusters[0] || { r: 240, g: 240, b: 240 };
           for (let pass = 0; pass < 2; pass++) {
             for (let y = 1; y < h - 1; y++) {
               for (let x = 1; x < w - 1; x++) {
@@ -1149,8 +1163,12 @@
                 if (d[(p - w) * 4 + 3] === 0) nb++;
                 if (d[(p + w) * 4 + 3] === 0) nb++;
                 if (nb > 0) {
-                  const f = pass === 0 ? (nb >= 3 ? 0.35 : 0.68) : 0.86;
+                  const f = pass === 0 ? (nb >= 3 ? 0.34 : 0.66) : 0.85;
                   d[i + 3] = Math.round(d[i + 3] * f);
+                  // Decontaminate halo color
+                  d[i] = Math.max(0, Math.min(255, Math.round(d[i] + (d[i] - mainBg.r) * 0.14)));
+                  d[i + 1] = Math.max(0, Math.min(255, Math.round(d[i + 1] + (d[i + 1] - mainBg.g) * 0.14)));
+                  d[i + 2] = Math.max(0, Math.min(255, Math.round(d[i + 2] + (d[i + 2] - mainBg.b) * 0.14)));
                 }
               }
             }
@@ -1158,27 +1176,31 @@
         }
       }
 
-      // Automatic Gamma Shadow-Lift Curve for dark/backlit dog faces
-      let fgLum = 0, fgCnt = 0;
+      // 5. AUTOMATIC FACE & DARK-FUR SHADOW-LIFT CURVE (preserves white highlights)
       for (let i = 0; i < w * h * 4; i += 4) {
-        if (d[i + 3] > 60) { fgLum += 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; fgCnt++; }
-      }
-      const avgLum = fgCnt > 0 ? fgLum / fgCnt : 128;
-      const gamma = avgLum < 105 ? 0.70 : avgLum < 140 ? 0.82 : 0.90;
-      const lut = new Uint8Array(256);
-      for (let v = 0; v < 256; v++) lut[v] = Math.min(255, Math.round(255 * Math.pow(v / 255, gamma) * 1.06 * brightnessBoost));
-      for (let i = 0; i < w * h * 4; i += 4) {
-        if (d[i + 3] > 0) { d[i] = lut[d[i]]; d[i + 1] = lut[d[i + 1]]; d[i + 2] = lut[d[i + 2]]; }
+        if (d[i + 3] === 0) continue;
+        const r = d[i], g = d[i + 1], b = d[i + 2];
+        const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+        if (lum < 140) {
+          const wgt = Math.min(1, (140 - lum) / 140);
+          const lift = (v) => Math.min(255, Math.round(v * (1 - wgt) + Math.pow(v / 255, 0.80) * 255 * wgt));
+          d[i] = lift(r); d[i + 1] = lift(g); d[i + 2] = lift(b);
+        }
       }
 
       ctx.putImageData(idata, 0, 0);
-      const trimmed = autoTrimCanvas(c, d, w, h);
+      // 6. Tight auto-crop with +6px margin
+      const trimmed = autoTrimCanvas(c, d, w, h, 6);
       CUTOUT_CACHE[cacheKey] = trimmed;
       return trimmed;
-    } catch { return null; }
+    } catch {
+      return null;
+    } finally {
+      if (loaded) loaded.cleanup();
+    }
   }
 
-  function autoTrimCanvas(srcCanvas, d, w, h) {
+  function autoTrimCanvas(srcCanvas, d, w, h, pad = 6) {
     let minX = w, minY = h, maxX = 0, maxY = 0;
     for (let y = 0; y < h; y++) {
       for (let x = 0; x < w; x++) {
@@ -1189,7 +1211,6 @@
       }
     }
     if (maxX <= minX || maxY <= minY) return srcCanvas.toDataURL('image/png');
-    const pad = 4;
     minX = Math.max(0, minX - pad); minY = Math.max(0, minY - pad);
     maxX = Math.min(w - 1, maxX + pad); maxY = Math.min(h - 1, maxY + pad);
     const tw = maxX - minX + 1, th = maxY - minY + 1;
@@ -1205,32 +1226,32 @@
     const ctx = c.getContext('2d');
     const g = ctx.createLinearGradient(0, 0, 0, h);
     if (sceneId === 'bridge') {
-      g.addColorStop(0, '#16223a'); g.addColorStop(0.45, '#3b4266'); g.addColorStop(0.75, '#222840'); g.addColorStop(1, '#0e1320');
+      g.addColorStop(0, '#18243c'); g.addColorStop(0.45, '#3f466a'); g.addColorStop(0.76, '#232a42'); g.addColorStop(1, '#101624');
     } else if (sceneId === 'crossing') {
       g.addColorStop(0, '#d8c4a0'); g.addColorStop(0.32, '#e8d4b0'); g.addColorStop(0.62, '#a48462'); g.addColorStop(1, '#262b36');
     } else {
-      g.addColorStop(0, '#26546e'); g.addColorStop(0.42, '#56909c'); g.addColorStop(0.72, '#346672'); g.addColorStop(1, '#10202a');
+      g.addColorStop(0, '#2b5870'); g.addColorStop(0.42, '#5e96a2'); g.addColorStop(0.72, '#386b76'); g.addColorStop(1, '#142430');
     }
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
 
-    const rg = ctx.createRadialGradient(w * 0.72, h * 0.20, 8, w * 0.72, h * 0.20, 160);
-    rg.addColorStop(0, 'rgba(255, 244, 214, 0.58)'); rg.addColorStop(1, 'rgba(255, 244, 214, 0)');
-    ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(w * 0.72, h * 0.20, 160, 0, 6.28); ctx.fill();
+    const rg = ctx.createRadialGradient(w * 0.72, h * 0.18, 8, w * 0.72, h * 0.18, 160);
+    rg.addColorStop(0, 'rgba(255, 246, 220, 0.56)'); rg.addColorStop(1, 'rgba(255, 246, 220, 0)');
+    ctx.fillStyle = rg; ctx.beginPath(); ctx.arc(w * 0.72, h * 0.18, 160, 0, 6.28); ctx.fill();
 
-    ctx.fillStyle = sceneId === 'crossing' ? 'rgba(62, 54, 46, 0.28)' : 'rgba(14, 20, 32, 0.36)';
+    ctx.fillStyle = sceneId === 'crossing' ? 'rgba(62, 54, 46, 0.24)' : 'rgba(14, 20, 32, 0.30)';
     ctx.beginPath(); ctx.moveTo(0, h * 0.58);
-    ctx.quadraticCurveTo(w * 0.26, h * 0.44, w * 0.54, h * 0.54);
-    ctx.quadraticCurveTo(w * 0.80, h * 0.46, w, h * 0.52);
+    ctx.quadraticCurveTo(w * 0.26, h * 0.45, w * 0.54, h * 0.54);
+    ctx.quadraticCurveTo(w * 0.80, h * 0.47, w, h * 0.52);
     ctx.lineTo(w, h); ctx.lineTo(0, h); ctx.closePath(); ctx.fill();
   }
 
   /* =========================================================
-     5. VISIBLE 60FPS DUAL-CANVAS SHINKAI × WUXIA FX ENGINE
+     5. VISIBLE 60FPS SHINKAI × INK-WASH + CONTINUOUS SWALLOWS
      ========================================================= */
   const CinemaFX = {
     bgC: null, bgCtx: null, fgC: null, fgCtx: null,
     w: 0, h: 0, dpr: 1, t: 0,
-    particles: [], bokeh: [], ripples: [], trail: [], sparks: [],
+    particles: [], bokeh: [], swallows: [], ripples: [], trail: [], sparks: [],
     init() {
       this.bgC = document.getElementById('fx-bg-canvas');
       this.fgC = document.getElementById('fx-fg-canvas');
@@ -1240,8 +1261,8 @@
       this.resize();
       window.addEventListener('resize', () => this.resize(), { passive: true });
       this.seedParticles();
+      this.seedSwallows();
 
-      // Interactive Ink-Blade Swipe Trail & Tap Splash
       let drawing = false;
       window.addEventListener('pointerdown', (e) => {
         drawing = true;
@@ -1267,7 +1288,7 @@
       requestAnimationFrame(loop);
     },
     resize() {
-      this.dpr = Math.min(window.devicePixelRatio || 1, 1.25);
+      this.dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       this.w = window.innerWidth; this.h = window.innerHeight;
       for (const c of [this.bgC, this.fgC]) {
         c.width = Math.floor(this.w * this.dpr); c.height = Math.floor(this.h * this.dpr);
@@ -1275,16 +1296,44 @@
       this.bgCtx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
       this.fgCtx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     },
+    seedSwallows() {
+      // 5 continuous non-stop staggered ink swallows across the upper sky
+      const W = this.w || 400;
+      this.swallows = Array.from({ length: 5 }, (_, i) => ({
+        x: (W / 5) * i,
+        y: 66 + (i % 3) * 38 + Math.random() * 18,
+        sp: 0.72 + (i % 3) * 0.24,
+        scale: 0.68 + (i % 3) * 0.22,
+        phase: i * 1.35,
+        amp: 6 + (i % 2) * 5
+      }));
+    },
     seedParticles() {
       const cnt = STATE.fxMode === 'ultra' ? 48 : 16;
       this.particles = Array.from({ length: cnt }, (_, i) => ({
         x: Math.random() * (this.w || 400), y: Math.random() * (this.h || 800),
-        a: Math.random() * 6.28, r: 1.6 + Math.random() * 3.6, kind: i % 4
+        a: Math.random() * 6.28, r: 1.6 + Math.random() * 3.4, kind: i % 4
       }));
       this.bokeh = Array.from({ length: STATE.fxMode === 'ultra' ? 12 : 4 }, () => ({
         x: Math.random() * (this.w || 400), y: Math.random() * (this.h || 800),
-        r: 14 + Math.random() * 26, a: 0.10 + Math.random() * 0.16, sp: 0.15 + Math.random() * 0.3
+        r: 14 + Math.random() * 24, a: 0.11 + Math.random() * 0.16, sp: 0.16 + Math.random() * 0.28
       }));
+    },
+    drawSwallow(ctx, s) {
+      const flap = Math.sin(this.t * 6.2 + s.phase) * 5.5;
+      const y = s.y + Math.sin(this.t * 1.4 + s.phase) * s.amp;
+      ctx.save();
+      ctx.translate(s.x, y);
+      ctx.scale(s.scale, s.scale);
+      ctx.strokeStyle = 'rgba(24, 30, 42, 0.78)';
+      ctx.lineWidth = 2.0;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(-14, flap);
+      ctx.quadraticCurveTo(-6, -5 - flap * 0.35, 0, 1);
+      ctx.quadraticCurveTo(6, -5 - flap * 0.35, 14, flap);
+      ctx.stroke();
+      ctx.restore();
     },
     step() {
       this.t += 0.016;
@@ -1292,11 +1341,11 @@
       bg.clearRect(0, 0, this.w, this.h);
       fg.clearRect(0, 0, this.w, this.h);
 
-      // Background Atmosphere Layer
+      // 1. Scene Atmospheric Layer
       if (sc === 'crossing') {
-        // Strong angled warm-gold Tyndall light beams + horizontal anamorphic lens flare
+        // Warm golden diagonal Tyndall light beams + horizontal blue-gold anamorphic lens flare
         const g = bg.createLinearGradient(0, 0, this.w * 0.85, this.h * 0.72);
-        g.addColorStop(0, 'rgba(255, 232, 168, 0.32)'); g.addColorStop(0.55, 'rgba(255, 206, 120, 0.08)'); g.addColorStop(1, 'rgba(255, 206, 120, 0)');
+        g.addColorStop(0, 'rgba(255, 232, 168, 0.34)'); g.addColorStop(0.55, 'rgba(255, 206, 120, 0.09)'); g.addColorStop(1, 'rgba(255, 206, 120, 0)');
         bg.fillStyle = g;
         for (let i = 0; i < 3; i++) {
           const sh = Math.sin(this.t * 0.35 + i) * 20;
@@ -1310,14 +1359,13 @@
         fl.addColorStop(0.5, 'rgba(255, 244, 210, 0.52)'); fl.addColorStop(0.65, 'rgba(130, 205, 255, 0.28)'); fl.addColorStop(1, 'rgba(110, 190, 255, 0)');
         bg.fillStyle = fl; bg.fillRect(0, fy - 2, this.w, 4);
       } else if (sc === 'bridge') {
-        // Warm amber bokeh orbs
         for (const b of this.bokeh) {
           b.y -= b.sp; if (b.y < -40) b.y = this.h + 40;
           bg.fillStyle = `rgba(255, 205, 130, ${b.a})`;
           bg.beginPath(); bg.arc(b.x, b.y, b.r, 0, 6.28); bg.fill();
         }
       } else {
-        // Sea star-glints
+        // 4-point starlight water glints
         for (let i = 0; i < 12; i++) {
           const sx = (i * 79 + this.t * 14) % this.w, sy = this.h * 0.42 + (i % 5) * 42;
           const tw = 0.3 + 0.7 * Math.abs(Math.sin(this.t * 2.2 + i));
@@ -1326,13 +1374,20 @@
         }
       }
 
-      // Foreground Weather Particles (clearly visible over cards)
+      // 2. Continuous Non-Stop Ink Swallows across Upper Sky
+      for (const s of this.swallows) {
+        s.x += s.sp;
+        if (s.x > this.w + 30) { s.x = -30; s.y = 64 + Math.random() * 96; }
+        this.drawSwallow(bg, s);
+      }
+
+      // 3. Foreground Weather Particles
       for (const p of this.particles) {
         if (sc === 'bridge') {
           if (p.kind !== 0) {
             p.x -= 2.4; p.y += 11.5;
             if (p.y > this.h) { p.y = -20; p.x = Math.random() * (this.w + 100); }
-            fg.strokeStyle = 'rgba(225, 240, 255, 0.48)'; fg.lineWidth = 1.15;
+            fg.strokeStyle = 'rgba(225, 240, 255, 0.50)'; fg.lineWidth = 1.15;
             fg.beginPath(); fg.moveTo(p.x, p.y); fg.lineTo(p.x - 4.5, p.y + 18); fg.stroke();
           } else {
             p.x += Math.sin(this.t + p.a) * 0.9 - 0.55; p.y += 1.45; p.a += 0.04;
@@ -1350,7 +1405,7 @@
         }
       }
 
-      // Interactive Ink-Blade Swipe Trail ("疾風墨刃劍氣")
+      // 4. Interactive Ink-Blade Swipe Trail (疾風墨刃)
       if (this.trail.length > 1) {
         for (let i = 1; i < this.trail.length; i++) {
           const p0 = this.trail[i - 1], p1 = this.trail[i];
@@ -1365,7 +1420,6 @@
         this.trail = this.trail.filter(p => p.a > 0.04);
       }
 
-      // Tap Ink-Splash + Gold-Foil Ripples
       for (const rp of this.ripples) {
         rp.r += 2.6; rp.a -= 0.032;
         fg.strokeStyle = `rgba(255, 228, 156, ${Math.max(0, rp.a)})`; fg.lineWidth = 1.6;
@@ -1373,7 +1427,6 @@
       }
       this.ripples = this.ripples.filter(r => r.a > 0.03);
 
-      // Golden Sparks
       for (const sp of this.sparks) {
         sp.x += sp.vx; sp.y += sp.vy; sp.a -= 0.035;
         fg.fillStyle = `rgba(255, 232, 164, ${Math.max(0, sp.a)})`;
@@ -1386,7 +1439,7 @@
   /* =========================================================
      6. ORIGINAL INK-WASH SVG COMPANION FALLBACK
      ========================================================= */
-  function getInkDogSVG(breed, size = 200) {
+  function getInkDogSVG(breed, size = 150) {
     const c = breed.coat, b = breed.belly, e = breed.ear;
     return `<svg viewBox="0 0 180 180" width="${size}" height="${size}" fill="none">
       <path d="M122 134 C146 124 152 102 138 94" stroke="${c}" stroke-width="8" stroke-linecap="round"/>
@@ -1402,7 +1455,7 @@
   }
 
   /* =========================================================
-     7. FIREBASE V10 MODULAR ESM LAZY LOGIN & CLOUD SYNC
+     7. FIREBASE V10 COMPAT GOOGLE LOGIN & CLOUD SYNC
      ========================================================= */
   const FIRESTORE_RULES_TEXT = `rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    match /users/{userId}/{document=**} {\n      allow read, write: if request.auth != null && request.auth.uid == userId;\n    }\n  }\n}`;
 
@@ -1419,7 +1472,7 @@
   }
 
   const CloudSync = {
-    sdk: null, auth: null, db: null, user: null, cachedUser: null,
+    auth: null, db: null, user: null, cachedUser: null,
     getSavedConfig() {
       try { const r = safeLSGet(FB_CFG_KEY); if (r) return JSON.parse(r); } catch {}
       return DEFAULT_FIREBASE_CONFIG;
@@ -1446,24 +1499,17 @@
       if (c === 'auth/operation-not-allowed') return `Google 登入未啟用 (${c})：請至 Authentication → Sign-in method 啟用 Google。`;
       return `錯誤 (${c || 'unknown'})：${err?.message || '請確認網路與 Firebase 設定'}`;
     },
-    async init(cfg) {
+    init(cfg) {
       this.cachedUser = this.loadCachedUser();
       this.updateUI();
       try {
-        if (!cfg?.apiKey || !cfg?.projectId) return false;
-        const [appMod, authMod, fsMod] = await Promise.all([
-          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'),
-          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js'),
-          import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js')
-        ]);
-        this.sdk = { appMod, authMod, fsMod };
-        const apps = appMod.getApps();
-        const app = apps.length ? apps[0] : appMod.initializeApp(cfg);
-        this.auth = authMod.getAuth(app);
-        this.db = fsMod.getFirestore(app);
-        try { await authMod.setPersistence(this.auth, authMod.browserLocalPersistence); } catch {}
-        authMod.onAuthStateChanged(this.auth, (u) => { this.user = u || null; this.saveCachedUser(this.user); this.updateUI(); });
-        authMod.getRedirectResult(this.auth).then((res) => {
+        if (typeof firebase === 'undefined' || !cfg?.apiKey || !cfg?.projectId) return false;
+        const app = firebase.apps.length ? firebase.apps[0] : firebase.initializeApp(cfg);
+        this.auth = firebase.auth(app);
+        this.db = firebase.firestore(app);
+        this.auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
+        this.auth.onAuthStateChanged((u) => { this.user = u || null; this.saveCachedUser(this.user); this.updateUI(); });
+        this.auth.getRedirectResult().then((res) => {
           if (res?.user) {
             this.user = res.user; this.saveCachedUser(res.user); this.updateUI();
             this.setDiag('Google 跳轉登入成功並已記住登入狀態！', true);
@@ -1498,52 +1544,48 @@
         btnOut?.classList.remove('hidden'); syncBox?.classList.remove('hidden');
       } else {
         dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400';
-        lbl.textContent = '登入同步';
+        lbl.textContent = 'Google 登入';
         if (av) av.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`;
         if (info) info.textContent = 'Firebase 已預填（gsat-study-hub-b2d10），請點擊登入';
         btnIn?.classList.remove('hidden'); btnRed?.classList.remove('hidden');
         btnOut?.classList.add('hidden'); syncBox?.classList.add('hidden');
       }
     },
-    async signIn(forceRedirect = false) {
-      if (!this.auth || !this.sdk) {
-        const ok = await this.init(this.getSavedConfig());
-        if (!ok || !this.auth) return showToast('目前預覽環境暫不支援外部登入，部署後即可登入');
+    signIn(forceRedirect = false) {
+      if (!this.auth) {
+        if (!this.init(this.getSavedConfig())) return showToast('目前預覽環境暫不支援外部登入，部署後即可登入');
       }
       this.setDiag('');
-      const { authMod } = this.sdk;
-      const provider = new authMod.GoogleAuthProvider();
-      if (forceRedirect) { authMod.signInWithRedirect(this.auth, provider).catch((e) => this.setDiag(this.formatErr(e), false)); return; }
-      authMod.signInWithPopup(this.auth, provider).then(() => {
+      const provider = new firebase.auth.GoogleAuthProvider();
+      if (forceRedirect) { this.auth.signInWithRedirect(provider).catch((e) => this.setDiag(this.formatErr(e), false)); return; }
+      this.auth.signInWithPopup(provider).then(() => {
         this.setDiag('Google 登入成功並已永久記住登入狀態！', true);
         showToast('Google 帳號登入成功');
       }).catch((err) => {
         const c = err?.code || '';
         if (c === 'auth/popup-blocked' || c === 'auth/operation-not-supported-in-this-environment') {
           this.setDiag('手機阻擋彈窗，自動改用跳轉登入...', false);
-          authMod.signInWithRedirect(this.auth, provider).catch((e2) => this.setDiag(this.formatErr(e2), false));
+          this.auth.signInWithRedirect(provider).catch((e2) => this.setDiag(this.formatErr(e2), false));
         } else { this.setDiag(this.formatErr(err), false); }
       });
     },
-    async signOut() {
-      try { if (this.auth && this.sdk) await this.sdk.authMod.signOut(this.auth); } catch {}
+    signOut() {
+      try { if (this.auth) this.auth.signOut(); } catch {}
       this.user = null; this.saveCachedUser(null); this.updateUI(); this.setDiag('');
       showToast('已登出 Google 帳號');
     },
     async push(silent = false) {
-      if (!this.user || !this.db || !this.sdk) return silent ? null : showToast('請先登入 Google');
+      if (!this.user || !this.db) return silent ? null : showToast('請先登入 Google');
       try {
-        const { doc, setDoc } = this.sdk.fsMod;
-        await setDoc(doc(this.db, 'users', this.user.uid, 'studyData', 'main'), { state: STATE, updatedAt: new Date().toISOString() });
+        await this.db.collection('users').doc(this.user.uid).collection('studyData').doc('main').set({ state: STATE, updatedAt: new Date().toISOString() });
         if (!silent) { this.setDiag('已成功上傳備份至 Firestore！', true); showToast('已上傳至雲端'); }
       } catch (err) { if (!silent) this.setDiag(this.formatErr(err), false); }
     },
     async pull() {
-      if (!this.user || !this.db || !this.sdk) return showToast('請先登入 Google');
+      if (!this.user || !this.db) return showToast('請先登入 Google');
       try {
-        const { doc, getDoc } = this.sdk.fsMod;
-        const snap = await getDoc(doc(this.db, 'users', this.user.uid, 'studyData', 'main'));
-        if (!snap.exists() || !snap.data()?.state) return showToast('雲端尚無備份紀錄');
+        const snap = await this.db.collection('users').doc(this.user.uid).collection('studyData').doc('main').get();
+        if (!snap.exists || !snap.data()?.state) return showToast('雲端尚無備份紀錄');
         STATE = { ...deepClone(DEFAULT_STATE), ...snap.data().state };
         saveState(); applyScene(STATE.scene, false); applySky(STATE.sky, false);
         updateReadingDot(); switchTab(STATE.activeTab || 'dashboard');
@@ -1555,7 +1597,7 @@
   /* =========================================================
      8. 2026 GEMINI AI ENGINE & DIAGNOSTICS
      ========================================================= */
-  const FALLBACK_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.5-flash-lite'];
+  const FALLBACK_MODELS = ['gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-4-hydrogen', 'gemini-4-neon', 'gemini-4-carbon'];
   function formatGeminiErr(status, detail) {
     if (status === 400) return `HTTP 400 金鑰或格式錯誤：請確認 Gemini API Key 無空白。${detail ? `\n${detail}` : ''}`;
     if (status === 403) return `HTTP 403 權限遭拒：請確認金鑰未受網域限制。`;
@@ -1570,7 +1612,7 @@
     const parts = [{ text: prompt }];
     if (imageDataUrl && imageDataUrl.startsWith('data:image/')) {
       const m = imageDataUrl.match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,(.+)$/);
-      if (m) parts.push({ inline_data: { mime_type: m[1], data: m[2] } });
+      if (m) parts.push({ inlineData: { mimeType: m[1], data: m[2] } });
     }
     const sel = STATE.geminiModel || 'gemini-3.8-flash';
     const chain = [sel, ...FALLBACK_MODELS.filter(m => m !== sel)];
@@ -1720,7 +1762,7 @@
   }
 
   /* =========================================================
-     11. TAB 1: DASHBOARD (OPEN SKY + BIG DOG + NO VERANDA)
+     11. TAB 1: DASHBOARD (OPEN TRANSPARENT SKY, NO STAGE BOX)
      ========================================================= */
   function buildRingSVG(avg) {
     const r = 34, c = 2 * Math.PI * r, off = c * (1 - avg / 100);
@@ -1769,61 +1811,17 @@
     const gsatDays = Math.max(0, Math.ceil((targetDate - new Date()) / 86400000));
     const streak = (STATE.reading.streakDates || []).length;
     const avg = Math.round(SUBJECTS.reduce((a, s) => a + (STATE.subjectProgress[s] || 70), 0) / SUBJECTS.length);
-    const scName = (SCENE_META.find(s => s.id === STATE.scene) || SCENE_META[0]).name;
-    const motto = MOTTOS[STATE.mottoIdx % MOTTOS.length];
-
-    const last7 = Array.from({ length: 7 }, (_, i) => {
-      const d = new Date(); d.setDate(d.getDate() - (6 - i));
-      const iso = d.toISOString().slice(0, 10);
-      return { lbl: `${d.getMonth() + 1}/${d.getDate()}`, done: (STATE.reading.streakDates || []).includes(iso) };
-    });
+    const scName = (SCENE_META.find(s => s.id === STATE.scene) || SCENE_META[2]).name;
 
     document.getElementById('tab-dashboard').innerHTML = `
-      <!-- OPEN TRANSPARENT SCENIC UPPER SPACE (NO VERANDA / NO FLOOR) -->
-      <div id="home-scenic-stage">
-        <!-- Upper Sky Poetic Clouds + Swallows -->
-        <div class="pointer-events-none absolute inset-x-0 -top-2 h-[96px] overflow-hidden">
-          <svg class="sky-mist-drift w-full h-16 opacity-45" viewBox="0 0 400 64" fill="none" preserveAspectRatio="none">
-            <path d="M-20 38 Q95 14 210 34 T430 28 L430 64 L-20 64 Z" fill="url(#skyMistGrad)"/>
-            <defs>
-              <linearGradient id="skyMistGrad" x1="0" y1="0" x2="400" y2="0" gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stop-color="#fff0d8" stop-opacity="0"/>
-                <stop offset="50%" stop-color="#fff0d8" stop-opacity="0.28"/>
-                <stop offset="100%" stop-color="#fff0d8" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-          </svg>
-          <svg class="sky-swallow-glide absolute top-5 left-0 w-20 h-9 opacity-80" viewBox="0 0 80 36" fill="none">
-            <path d="M6 16 Q13 10 18 15 Q23 10 30 16" stroke="#fff4e4" stroke-width="1.4" stroke-linecap="round"/>
-            <path d="M36 22 Q41 18 45 21 Q49 18 54 22" stroke="#fff4e4" stroke-width="1.15" stroke-linecap="round" opacity="0.85"/>
-            <path d="M58 12 Q62 9 65 11 Q68 9 72 12" stroke="#fff4e4" stroke-width="1.0" stroke-linecap="round" opacity="0.7"/>
-          </svg>
-        </div>
-
-        <!-- Top-Right Hanging 晴墨流蘇風鈴 -->
-        <button id="btn-home-sky-chime" class="chime-swing absolute -top-2 right-0 z-20 p-1 opacity-95" title="輕觸晴墨流蘇風鈴">
-          <svg width="24" height="54" viewBox="0 0 24 54" fill="none">
-            <line x1="12" y1="0" x2="12" y2="11" stroke="#f8e2b0" stroke-width="1.2"/>
-            <path d="M5 20 C5 12 19 12 19 20 Z" fill="rgba(248,226,176,0.34)" stroke="#f8e2b0" stroke-width="1.3"/>
-            <line x1="12" y1="20" x2="12" y2="26" stroke="#f8e2b0" stroke-width="1.1"/>
-            <rect x="8.5" y="26" width="7" height="22" rx="1.5" fill="rgba(214,73,62,0.84)" stroke="#f8e2b0" stroke-width="1"/>
-            <text x="12" y="39" text-anchor="middle" fill="#fff4d8" font-size="5.5" font-family="Noto Serif TC">晴墨</text>
-          </svg>
-        </button>
-
-        <!-- Top Row: Title + Daily Motto Slip + Dual Dog Toggles -->
-        <div class="relative z-10 flex items-start justify-between gap-2 pr-7">
-          <div class="space-y-1.5">
-            <div>
-              <div class="font-serif-tc font-black text-xl tracking-wider text-amber-100">晴墨書齋</div>
-              <div class="text-[11px] text-slate-100/90">${scName}・墨幣 ${STATE.coins}・${getScholarRank().name}</div>
-            </div>
-            <button id="btn-next-motto" class="motto-slip" title="點擊更換今日書齋勉語箋">
-              <span class="vermilion-seal">墨</span>
-              <span class="font-serif-tc">${motto}</span>
-            </button>
+      <!-- COMPLETELY OPEN TRANSPARENT SKY HERO (NO STAGE BOX / NO FLOOR) -->
+      <div id="home-open-sky">
+        <div class="relative z-10 flex items-start justify-between gap-2">
+          <div>
+            <div class="font-serif-tc font-black text-xl tracking-wider text-amber-100">晴墨書齋</div>
+            <div class="text-[11px] text-slate-100/90">${scName} · 墨幣 ${STATE.coins} · ${getScholarRank().name}</div>
           </div>
-          <div class="flex flex-col items-end gap-1.5 pt-0.5">
+          <div class="flex flex-col items-end gap-1">
             <button id="btn-toggle-home-dog" class="hud-pill ${STATE.homeDogVisible ? 'active' : ''} !min-h-[26px] !px-2.5 !text-[10.5px]">
               伴讀犬：${STATE.homeDogVisible ? '顯' : '隱'}
             </button>
@@ -1833,16 +1831,15 @@
           </div>
         </div>
 
-        <!-- LARGE ANIMATED COMPANION DOG IN OPEN SCENIC SPACE -->
+        <!-- COMPANION DOG DIRECTLY IN OPEN TRANSPARENT SPACE -->
         ${STATE.homeDogVisible ? `
           <div id="home-dog-actor" title="點擊撫摸伴讀犬">
             <div id="home-dog-bubble" class="dog-bubble">${DOG_BREEDS[STATE.dog.breedIdx].quote}</div>
-            <div class="home-dog-shadow"></div>
             <div id="home-dog-rig" class="${STATE.dog.moveEnabled ? 'pose-patrol' : 'pose-sit'}"></div>
           </div>
         ` : ''}
 
-        <!-- Bottom Row: GSAT Countdown + Inkstone Focus + Reading Shortcut -->
+        <!-- Bottom Row: GSAT Countdown + Inkstone Focus + Daily Reading -->
         <div class="relative z-10 flex items-end justify-between gap-2">
           <button id="btn-edit-gsat-date" class="ink-card px-3 py-1.5 text-left" title="點擊修改學測日期">
             <div class="text-[9.5px] text-amber-200/90">學測倒數</div>
@@ -1855,28 +1852,18 @@
         </div>
       </div>
 
-      <!-- Today Overview + 7-Day Ink Seal Calendar -->
-      <div class="ink-card p-3.5 space-y-2.5">
-        <div class="flex items-center justify-between gap-3">
-          <div class="space-y-1 text-xs">
-            <div class="font-serif-tc font-bold text-sm text-amber-100">今日開卷與戰情總覽</div>
-            <div class="flex items-center gap-2 text-slate-100">
-              <span>開卷連勝 <b class="font-mono-hud text-amber-200">${streak}</b> 日</span>
-              <span class="opacity-40">|</span>
-              <span>今日閱測：<b class="${doneToday ? 'text-emerald-300' : 'text-red-300'}">${doneToday ? '已開卷' : '待開卷'}</b></span>
-            </div>
-            <div class="text-[11px] text-slate-200/85">八科綜合掌握率達 ${avg}%，持續穩步推進</div>
+      <!-- Today Overview -->
+      <div class="ink-card p-3.5 flex items-center justify-between gap-3">
+        <div class="space-y-1 text-xs">
+          <div class="font-serif-tc font-bold text-sm text-amber-100">今日開卷與戰情總覽</div>
+          <div class="flex items-center gap-2 text-slate-100">
+            <span>開卷連勝 <b class="font-mono-hud text-amber-200">${streak}</b> 日</span>
+            <span class="opacity-40">|</span>
+            <span>今日閱測：<b class="${doneToday ? 'text-emerald-300' : 'text-red-300'}">${doneToday ? '已開卷' : '待開卷'}</b></span>
           </div>
-          ${buildRingSVG(avg)}
+          <div class="text-[11px] text-slate-200/85">八科綜合掌握率達 ${avg}%，持續穩步推進</div>
         </div>
-        <div class="grid grid-cols-7 gap-1 pt-1 border-t border-amber-200/15 text-center">
-          ${last7.map(d => `
-            <div class="flex flex-col items-center gap-0.5">
-              <span class="text-[9px] text-slate-300">${d.lbl}</span>
-              <span class="w-6 h-6 rounded-md flex items-center justify-center text-[10px] font-serif-tc font-bold ${d.done ? 'bg-red-700/85 text-amber-100 border border-amber-200/60' : 'bg-black/30 text-slate-500 border border-white/10'}">${d.done ? '卷' : '·'}</span>
-            </div>
-          `).join('')}
-        </div>
+        ${buildRingSVG(avg)}
       </div>
 
       <!-- 5-Subject Radar & 14-Day Focus Curve -->
@@ -1906,7 +1893,7 @@
       </div>
     `;
 
-    if (STATE.homeDogVisible) { hydrateDogTarget('home-dog-rig', 180); startHomeDogPatrol(); }
+    if (STATE.homeDogVisible) { hydrateDogTarget('home-dog-rig', 132); startHomeDogPatrol(); }
     else stopHomeDogPatrol();
   }
 
@@ -1960,7 +1947,7 @@
   }
 
   /* =========================================================
-     13. TAB 3: ALL-SUBJECT AI TUTOR (CAMERA + ARCHIVE WITH PHOTO)
+     13. TAB 3: ALL-SUBJECT AI TUTOR
      ========================================================= */
   let pendingAiPhoto = null;
   async function renderAiTab() {
@@ -2003,7 +1990,7 @@
     const sub = STATE.readNotesSub || 'reading';
     const seg = `
       <div class="ink-card p-2 grid grid-cols-2 gap-1.5">
-        <button data-rn-sub="reading" class="hud-pill w-full font-serif-tc font-bold ${sub === 'reading' ? 'active' : ''}">頂標學測閱測</button>
+        <button data-rn-sub="reading" class="hud-pill w-full font-serif-tc font-bold ${sub === 'reading' ? 'active' : ''}">頂標長文閱測</button>
         <button data-rn-sub="notes" class="hud-pill w-full font-serif-tc font-bold ${sub === 'notes' ? 'active' : ''}">筆記統整</button>
       </div>
     `;
@@ -2022,10 +2009,7 @@
           </div>
           <div class="flex flex-wrap items-center justify-between gap-2">
             <label class="flex items-center gap-1.5"><span>催書時間</span><input id="rd-rem-time" type="time" value="${STATE.reading.reminderTime}" class="hud-input !w-auto !py-1 !px-2 !text-xs" /></label>
-            <div class="flex gap-1">
-              <button id="btn-test-notify" class="hud-pill !min-h-[26px] !text-[10.5px]">測試通知</button>
-              <button id="btn-ai-gen-rd" class="hud-pill hud-btn-jade !min-h-[26px] !text-[10.5px]">AI 擴充題組</button>
-            </div>
+            <button id="btn-test-notify" class="hud-pill !min-h-[26px] !text-[10.5px]">測試提醒</button>
           </div>
         </div>
 
@@ -2128,7 +2112,7 @@
   }
 
   /* =========================================================
-     15. TAB 5: STRICT GSAT ESSAY GRADER (CAMERA + UPLOAD)
+     15. TAB 5: STRICT GSAT ESSAY GRADER
      ========================================================= */
   let pendingEssayPhoto = null;
   async function renderEssayTab() {
@@ -2159,10 +2143,10 @@
   }
 
   /* =========================================================
-     16. TAB 6: BRIGHT SOFTBOX KENNEL + 4 TREASURES + SM-2 VOCAB
+     16. TAB 6: BRIGHT NON-DARK KENNEL + SM-2 7000-WORD FLASHCARDS
      ========================================================= */
   let vocabIdx = 0, vocabFlipped = false;
-  let homePatrolTimer = null, homeDogX = 50, homeDogDir = -1;
+  let homePatrolTimer = null, homeDogX = 48, homeDogDir = -1;
 
   function stopHomeDogPatrol() {
     if (homePatrolTimer) { clearInterval(homePatrolTimer); homePatrolTimer = null; }
@@ -2172,7 +2156,7 @@
     const st = document.getElementById(stageId); if (!st) return;
     const paw = document.createElement('div');
     paw.className = 'ink-paw-print'; paw.style.left = `${pctX}%`;
-    paw.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="rgba(24,20,16,0.44)"><circle cx="12" cy="15" r="4"/><circle cx="7" cy="10" r="1.8"/><circle cx="12" cy="8" r="1.8"/><circle cx="17" cy="10" r="1.8"/></svg>`;
+    paw.innerHTML = `<svg width="13" height="13" viewBox="0 0 24 24" fill="rgba(24,20,16,0.42)"><circle cx="12" cy="15" r="4"/><circle cx="7" cy="10" r="1.8"/><circle cx="12" cy="8" r="1.8"/><circle cx="17" cy="10" r="1.8"/></svg>`;
     st.appendChild(paw); setTimeout(() => paw.remove(), 2000);
   }
 
@@ -2194,111 +2178,87 @@
         stopHomeDogPatrol(); return;
       }
       homeDogX += homeDogDir * 5.2;
-      if (homeDogX <= 20) { homeDogX = 20; homeDogDir = 1; }
-      else if (homeDogX >= 80) { homeDogX = 80; homeDogDir = -1; }
+      if (homeDogX <= 12) { homeDogX = 12; homeDogDir = 1; }
+      else if (homeDogX >= 76) { homeDogX = 76; homeDogDir = -1; }
       a.style.left = `${homeDogX}%`;
       a.style.transform = `translate3d(-50%, 0, 0) scaleX(${homeDogDir < 0 ? 1 : -1})`;
-      if (Math.random() < 0.45) spawnInkPaw('home-scenic-stage', homeDogX);
+      if (Math.random() < 0.45) spawnInkPaw('home-open-sky', homeDogX);
     }, 720);
   }
 
-  async function hydrateDogTarget(elId, size = 210) {
+  async function hydrateDogTarget(elId, size = 196) {
     const el = document.getElementById(elId); if (!el) return;
     const breed = DOG_BREEDS[STATE.dog.breedIdx] || DOG_BREEDS[0];
     const mappedId = STATE.breedImgMap[breed.id] || breed.id;
     const mode = STATE.dog.displayMode || 'cutout';
+    const badge = document.getElementById('kennel-cutout-badge');
 
-    if (mode === 'svg') { el.innerHTML = getInkDogSVG(breed, size); return; }
+    if (mode === 'svg') {
+      el.innerHTML = getInkDogSVG(breed, size);
+      if (badge) badge.textContent = '水墨繪';
+      return;
+    }
     const rawUrl = ASSET_CACHE[mappedId]?.url || null;
-    if (!rawUrl) { el.innerHTML = getInkDogSVG(breed, size); return; }
-    if (mode === 'raw') { el.innerHTML = `<img src="${rawUrl}" alt="${breed.name}" class="rounded-2xl" />`; return; }
-    if (mode === 'seal') { el.innerHTML = `<img src="${rawUrl}" alt="${breed.name}" class="seal-feather" />`; return; }
-    const cleanUrl = await smartCutoutImage(rawUrl, STATE.dog.cutoutStrength, 1.0);
+    if (!rawUrl) {
+      el.innerHTML = getInkDogSVG(breed, size);
+      if (badge) badge.textContent = '水墨保底';
+      return;
+    }
+    if (mode === 'raw') {
+      el.innerHTML = `<img src="${rawUrl}" alt="${breed.name}" class="rounded-2xl" />`;
+      if (badge) badge.textContent = '原圖模式';
+      return;
+    }
+    const cleanUrl = await cutoutDogImage(rawUrl, STATE.dog.cutoutStrength);
     const curEl = document.getElementById(elId);
     if (!curEl) return;
-    curEl.innerHTML = cleanUrl
-      ? `<img src="${cleanUrl}" alt="${breed.name}" />`
-      : `<img src="${rawUrl}" alt="${breed.name}" class="seal-feather" />`;
+    if (cleanUrl) {
+      curEl.innerHTML = `<img src="${cleanUrl}" alt="${breed.name}" />`;
+      if (badge) badge.textContent = '已自動去背';
+    } else {
+      curEl.innerHTML = `<img src="${rawUrl}" alt="${breed.name}" class="rounded-2xl" />`;
+      if (badge) badge.textContent = '原圖模式';
+    }
   }
 
   function renderKennelTab() {
     const breed = DOG_BREEDS[STATE.dog.breedIdx] || DOG_BREEDS[0];
     const rank = getScholarRank();
-    const tr = STATE.treasures;
     const deck = STATE.vocab, item = deck[vocabIdx % deck.length] || deck[0];
 
     document.getElementById('tab-kennel').innerHTML = `
-      <!-- BRIGHT SOFTBOX STUDIO STAGE (FIXING DARK FACES) -->
-      <div id="kennel-stage">
-        <div class="kennel-softbox"></div>
-        <div class="absolute top-2.5 left-3 z-10 max-w-[74%] px-3 py-1.5 rounded-full text-[11px] bg-slate-900/72 border border-amber-200/50 text-amber-50">
+      <!-- BRIGHT, NON-DARK KENNEL SHOWCASE (SOFTBOX STRICTLY BEHIND DOG) -->
+      <div id="kennel-showcase">
+        <div class="kennel-softbox-glow"></div>
+        <div class="absolute top-2.5 left-3 z-10 max-w-[70%] px-3 py-1 rounded-full text-[11px] bg-slate-900/68 border border-amber-200/40 text-amber-50">
           ${breed.name}：${breed.quote}
         </div>
-
-        <!-- 4 Interactive Study Treasures -->
-        ${tr.chime ? `
-          <button id="tr-chime-btn" class="chime-swing absolute top-0 right-3 z-10 p-1" title="點擊鎏金風鈴">
-            <svg width="22" height="48" viewBox="0 0 24 54" fill="none"><line x1="12" y1="0" x2="12" y2="11" stroke="#b08230" stroke-width="1.3"/><path d="M5 20 C5 12 19 12 19 20 Z" fill="rgba(232,190,104,0.55)" stroke="#9a6b20" stroke-width="1.3"/><rect x="8.5" y="25" width="7" height="20" rx="1.5" fill="#d6493e" stroke="#f8e2b0" stroke-width="1"/></svg>
-          </button>` : ''}
-        ${tr.incense ? `
-          <div class="absolute bottom-4 left-4 z-10 pointer-events-none" title="玄瓷博山焚香爐">
-            <svg width="34" height="44" viewBox="0 0 36 48" fill="none">
-              <path class="smoke-wisp" d="M18 22 C14 14 22 10 18 2" stroke="rgba(120,130,145,0.65)" stroke-width="2" stroke-linecap="round"/>
-              <path d="M10 30 Q18 20 26 30 Z" fill="#3a4c56" stroke="#202a30" stroke-width="1.2"/>
-              <ellipse cx="18" cy="34" rx="10" ry="5" fill="#2d3c46" stroke="#c8a868" stroke-width="1.2"/>
-              <path d="M14 39 L12 44 M22 39 L24 44" stroke="#202a30" stroke-width="2" stroke-linecap="round"/>
-            </svg>
-          </div>` : ''}
-        ${tr.koi ? `
-          <button id="tr-koi-btn" class="absolute bottom-3 right-3 z-10" title="點擊青琉璃錦鯉水缽">
-            <svg width="46" height="32" viewBox="0 0 50 36" fill="none">
-              <ellipse cx="25" cy="18" rx="22" ry="12" fill="rgba(126,196,182,0.55)" stroke="#3a7c74" stroke-width="2"/>
-              <g class="koi-swim">
-                <ellipse cx="23" cy="17" rx="6" ry="2.6" fill="#d6493e"/>
-                <path d="M17 17 L13 14 L13 20 Z" fill="#f28478"/>
-              </g>
-            </svg>
-          </button>` : ''}
-        ${tr.lantern ? `
-          <div class="absolute bottom-14 right-4 z-10 pointer-events-none" title="走馬星輝紙燈籠">
-            <svg width="26" height="38" viewBox="0 0 28 40" fill="none">
-              <rect x="6" y="8" width="16" height="22" rx="4" fill="rgba(255,226,156,0.85)" stroke="#a67228" stroke-width="1.4"/>
-              <line x1="10" y1="8" x2="10" y2="30" stroke="#c48e3c" stroke-width="0.9"/>
-              <line x1="18" y1="8" x2="18" y2="30" stroke="#c48e3c" stroke-width="0.9"/>
-              <rect x="9" y="5" width="10" height="3" fill="#4a3824"/><rect x="9" y="30" width="10" height="3" fill="#4a3824"/>
-            </svg>
-          </div>` : ''}
-
-        <!-- Hero Companion Dog -->
-        <div id="kennel-dog-actor">
-          <div class="kennel-rim-glow"></div>
-          <div class="kennel-contact-shadow"></div>
-          <div id="kennel-dog-rig" class="${STATE.dog.moveEnabled ? 'pose-sit' : 'pose-sit'}"></div>
+        <div id="kennel-cutout-badge" class="absolute top-2.5 right-3 z-10 px-2.5 py-0.5 rounded-full text-[10px] bg-emerald-900/70 border border-emerald-300/50 text-emerald-100">
+          去背中...
         </div>
-
-        <div class="absolute bottom-2 left-1/2 -translate-x-1/2 z-10 text-[9.5px] px-2.5 py-0.5 rounded-full bg-slate-900/55 text-amber-100 pointer-events-none">
-          點擊舞臺拋出朱砂線球追逐
+        <div id="kennel-dog-actor">
+          <div id="kennel-dog-rig" class="pose-sit"></div>
         </div>
       </div>
 
-      <!-- IMMEDIATE FACE BRIGHTNESS, CUTOUT & RENDER MODE CONTROLS -->
+      <!-- INLINE QUICK-CONTROL BAR: FACE BRIGHTNESS + CUTOUT TOLERANCE + MODE -->
       <div class="ink-card p-3 space-y-2 text-xs">
         <div class="flex items-center justify-between gap-2">
-          <span class="font-serif-tc font-bold text-amber-200" id="kennel-bright-lbl">犬臉補光（${STATE.dog.brightness || 128}%）</span>
+          <span class="font-serif-tc font-bold text-amber-200" id="kennel-bright-lbl">犬臉提亮（${STATE.dog.brightness || 124}%）</span>
           <div class="flex gap-1">
-            ${[['cutout', '智慧去背'], ['seal', '柔邊'], ['raw', '原圖'], ['svg', '水墨']].map(([m, lbl]) => `
+            ${[['cutout', '智慧去背'], ['raw', '原圖'], ['svg', '水墨繪']].map(([m, lbl]) => `
               <button data-dog-mode="${m}" class="hud-pill !min-h-[24px] !px-2 !text-[10px] ${STATE.dog.displayMode === m ? 'active' : ''}">${lbl}</button>
             `).join('')}
           </div>
         </div>
-        <input id="dog-bright-slider" type="range" min="100" max="160" value="${STATE.dog.brightness || 128}" class="w-full accent-amber-400 h-1.5" />
+        <input id="dog-bright-slider" type="range" min="100" max="165" value="${STATE.dog.brightness || 124}" class="w-full accent-amber-400 h-1.5" />
         <div class="flex items-center justify-between gap-2 pt-0.5">
           <span class="text-[11px] text-slate-300">去背強度 <span class="font-mono-hud text-amber-200" id="cutout-str-val">${STATE.dog.cutoutStrength}</span></span>
-          <input id="cutout-str-slider" type="range" min="15" max="75" value="${STATE.dog.cutoutStrength}" class="flex-1 accent-amber-400 h-1.5" />
+          <input id="cutout-str-slider" type="range" min="15" max="85" value="${STATE.dog.cutoutStrength}" class="flex-1 accent-amber-400 h-1.5" />
         </div>
       </div>
 
-      <!-- INTERACTION, 4 TREASURES TOGGLES & 8 BREEDS -->
+      <!-- INTERACTIONS & 8-BREED SELECTOR -->
       <div class="ink-card p-3.5 space-y-3 text-xs">
         <div class="flex items-center justify-between gap-2">
           <div>
@@ -2307,50 +2267,39 @@
           </div>
           <div class="flex gap-1 shrink-0">
             <button id="btn-kennel-pet" class="hud-pill hud-btn-gold !min-h-[28px] !px-2.5">撫摸</button>
-            <button id="btn-kennel-feed" class="hud-pill hud-btn-primary !min-h-[28px] !px-2.5">投餵墨餅</button>
+            <button id="btn-kennel-feed" class="hud-pill hud-btn-primary !min-h-[28px] !px-2.5">餵食</button>
             <button id="btn-throw-ball" class="hud-pill hud-btn-jade !min-h-[28px] !px-2.5">拋球</button>
           </div>
         </div>
 
         <div class="space-y-1">
-          <div class="flex items-center justify-between">
-            <span class="font-serif-tc font-bold text-amber-200">書齋珍寶擺件開關</span>
-            <button id="btn-toggle-dog-move-kennel" class="hud-pill ${STATE.dog.moveEnabled ? 'active' : ''} !min-h-[24px] !px-2 !text-[10px]">走動：${STATE.dog.moveEnabled ? '開' : '關'}</button>
-          </div>
-          <div class="grid grid-cols-4 gap-1">
-            ${[['chime', '鎏金風鈴'], ['incense', '博山香爐'], ['koi', '錦鯉水缽'], ['lantern', '星輝燈籠']].map(([k, lbl]) => `
-              <button data-toggle-tr="${k}" class="hud-pill !min-h-[26px] !text-[10px] ${tr[k] ? 'active' : ''}">${lbl}</button>
-            `).join('')}
-          </div>
-        </div>
-
-        <div class="space-y-1">
-          <div class="font-serif-tc font-bold text-amber-200">切換 8 大伴讀犬種（IMG_4137～IMG_4144）</div>
+          <div class="font-serif-tc font-bold text-amber-200">切換犬種（IMG_4137～IMG_4144）</div>
           <div class="grid grid-cols-2 gap-1.5">
             ${DOG_BREEDS.map((d, i) => `<button data-pick-breed="${i}" class="hud-pill !min-h-[28px] !text-[10.5px] ${i === STATE.dog.breedIdx ? 'active' : ''}">${d.name}</button>`).join('')}
           </div>
         </div>
       </div>
 
-      <!-- SM-2 HIGH SCHOOL 7000-WORD FLASHCARD TRAINER -->
+      <!-- SM-2 HIGH SCHOOL 7000-WORD FLASHCARDS -->
       <div class="ink-card p-3.5 space-y-2.5">
         <div class="flex items-center justify-between">
-          <div class="font-serif-tc font-bold text-sm text-amber-100">SM-2 7000單閃卡（賺墨幣餵狗）</div>
+          <div class="font-serif-tc font-bold text-sm text-amber-100">SM-2 高中 7000 單閃卡</div>
           <button id="btn-speak-word" class="hud-pill hud-btn-jade !min-h-[24px] !text-[10.5px]">語音朗讀</button>
         </div>
-        <div id="vocab-card-box" class="hud-sub p-5 min-h-[148px] flex flex-col items-center justify-center text-center cursor-pointer space-y-2">
+        <div id="vocab-card-box" class="hud-sub p-5 min-h-[144px] flex flex-col items-center justify-center text-center cursor-pointer space-y-2">
           <div class="font-mono-hud text-2xl font-bold text-amber-100">${item.word}</div>
           <div class="text-xs text-amber-200/80">${item.pos} ｜ 下次間隔 ${item.interval} 日</div>
           ${vocabFlipped ? `<div class="text-sm text-emerald-300 font-medium pt-1">${item.meaning}</div><div class="text-xs text-slate-200 italic">${item.ex}</div>` : `<div class="text-[11px] text-slate-300 pt-2">點擊翻面檢視熟詞僻義</div>`}
         </div>
-        <div class="grid grid-cols-3 gap-2">
-          <button data-sm2="0" class="hud-pill hud-btn-primary">忘記</button>
-          <button data-sm2="3" class="hud-pill hud-btn-gold">模糊</button>
-          <button data-sm2="5" class="hud-pill hud-btn-jade">熟記 (+5幣)</button>
+        <div class="grid grid-cols-4 gap-1.5">
+          <button data-sm2="0" class="hud-pill hud-btn-primary !px-1">Again</button>
+          <button data-sm2="3" class="hud-pill hud-btn-gold !px-1">Hard</button>
+          <button data-sm2="4" class="hud-pill !px-1">Good</button>
+          <button data-sm2="5" class="hud-pill hud-btn-jade !px-1">Easy (+5)</button>
         </div>
       </div>
     `;
-    hydrateDogTarget('kennel-dog-rig', 230);
+    hydrateDogTarget('kennel-dog-rig', 196);
   }
 
   /* =========================================================
@@ -2359,7 +2308,7 @@
   function applyScene(sceneId, save = true) {
     STATE.scene = sceneId;
     document.documentElement.setAttribute('data-scene', sceneId);
-    const meta = SCENE_META.find(s => s.id === sceneId) || SCENE_META[0];
+    const meta = SCENE_META.find(s => s.id === sceneId) || SCENE_META[2];
     const btn = document.getElementById('btn-scene-cycle');
     if (btn) btn.textContent = meta.short;
     drawSceneFallbackCanvas(sceneId);
@@ -2385,6 +2334,8 @@
   }
 
   function renderGalleryModal() {
+    document.getElementById('gal-cutout-slider').value = STATE.dog.cutoutStrength;
+    document.getElementById('gal-cutout-val').textContent = STATE.dog.cutoutStrength;
     const opts = DOG_BREEDS.map(d => `<option value="${d.id}">${d.id} (${d.name})</option>`).join('');
     document.getElementById('swap-dog-a').innerHTML = opts;
     document.getElementById('swap-dog-b').innerHTML = opts;
@@ -2410,16 +2361,16 @@
     }).join('');
   }
 
-  function spawnHeart(stageId = 'kennel-stage') {
+  function spawnHeart(stageId = 'kennel-showcase') {
     const st = document.getElementById(stageId); if (!st) return;
     const h = document.createElement('div');
-    h.className = 'float-petal'; h.style.left = '52%'; h.style.top = '90px';
+    h.className = 'float-petal'; h.style.left = '52%'; h.style.top = '70px';
     h.innerHTML = `<svg width="20" height="20" viewBox="0 0 24 24" fill="#d6493e"><path d="M12 21s-7-4.35-9.5-8.5C.5 9.1 2.4 5 6.3 5c2.1 0 3.7 1.2 4.7 2.6C12 6.2 13.6 5 15.7 5c3.9 0 5.8 4.1 3.8 7.5C19 16.65 12 21 12 21z"/></svg>`;
-    st.appendChild(h); setTimeout(() => h.remove(), 1100);
+    st.appendChild(h); setTimeout(() => h.remove(), 1050);
   }
 
   function tossBallInKennel(targetPct) {
-    const stage = document.getElementById('kennel-stage');
+    const stage = document.getElementById('kennel-showcase');
     const actor = document.getElementById('kennel-dog-actor');
     const rig = document.getElementById('kennel-dog-rig');
     if (!stage || !actor || !rig) return;
@@ -2432,7 +2383,7 @@
     rig.className = 'pose-patrol';
     actor.style.left = `${clamped}%`;
     actor.style.transform = `translate3d(-50%, 0, 0) scaleX(${clamped < 50 ? 1 : -1})`;
-    setTimeout(() => { ball.remove(); rig.className = 'pose-sit'; }, 1000);
+    setTimeout(() => { ball.remove(); rig.className = 'pose-sit'; }, 960);
   }
 
   let inkPct = 0, focusMin = 25, focusSec = 1500, focusTimer = null, focusPaused = false;
@@ -2505,7 +2456,7 @@
     });
     document.getElementById('btn-sky-cycle').addEventListener('click', () => {
       const i = (SKY_LIST.findIndex(s => s.id === STATE.sky) + 1) % SKY_LIST.length;
-      applySky(SKY_LIST[i].id); showToast(`四時天色：${SKY_LIST[i].name}`);
+      applySky(SKY_LIST[i].id); showToast(`時段：${SKY_LIST[i].name}`);
     });
     document.getElementById('btn-ambient-cycle').addEventListener('click', () => {
       const i = (AMBIENT_LIST.findIndex(a => a.id === STATE.ambient) + 1) % AMBIENT_LIST.length;
@@ -2534,11 +2485,11 @@
     document.querySelectorAll('[data-close-modal]').forEach(b => b.addEventListener('click', () => closeModal(b.dataset.closeModal)));
 
     // Cloud Modal
-    document.getElementById('btn-save-firebase-cfg').addEventListener('click', async () => {
+    document.getElementById('btn-save-firebase-cfg').addEventListener('click', () => {
       const cfg = parseFirebaseConfig(document.getElementById('firebase-config-input').value);
       if (!cfg) return CloudSync.setDiag('格式錯誤：請貼上包含 apiKey 與 projectId 的設定。', false);
       safeLSSet(FB_CFG_KEY, JSON.stringify(cfg));
-      await CloudSync.init(cfg); CloudSync.updateUI();
+      CloudSync.init(cfg); CloudSync.updateUI();
       CloudSync.setDiag('Firebase 重新初始化成功！', true);
     });
     document.getElementById('btn-google-signin').addEventListener('click', () => CloudSync.signIn(false));
@@ -2567,17 +2518,18 @@
     // Gallery Modal
     document.getElementById('btn-reprobe-all').addEventListener('click', async () => {
       safeLSDel(GH_ASSET_CACHE_KEY);
+      for (const k of Object.keys(ASSET_CACHE)) delete ASSET_CACHE[k];
       await probeAllAssets(); applyScene(STATE.scene, false);
       if (STATE.activeTab === 'dashboard') renderDashboardTab();
       else if (STATE.activeTab === 'kennel') renderKennelTab();
-      renderGalleryModal(); showToast('已完成 11 組圖檔並行探測');
+      renderGalleryModal(); showToast('已完成 11 組圖檔精準探測');
     });
     document.getElementById('btn-swap-dogs').addEventListener('click', () => {
       const a = document.getElementById('swap-dog-a').value, b = document.getElementById('swap-dog-b').value;
       const tmp = STATE.breedImgMap[a]; STATE.breedImgMap[a] = STATE.breedImgMap[b]; STATE.breedImgMap[b] = tmp;
       saveState();
-      if (STATE.activeTab === 'kennel') hydrateDogTarget('kennel-dog-rig', 230);
-      else if (STATE.activeTab === 'dashboard') hydrateDogTarget('home-dog-rig', 180);
+      if (STATE.activeTab === 'kennel') hydrateDogTarget('kennel-dog-rig', 196);
+      else if (STATE.activeTab === 'dashboard') hydrateDogTarget('home-dog-rig', 132);
       showToast(`已對調 ${a} 與 ${b}`);
     });
 
@@ -2608,39 +2560,37 @@
       const jt = e.target.closest('[data-jump-tab]'); if (jt) { switchTab(jt.dataset.jumpTab); return; }
 
       // Home
-      const ch = e.target.closest('#btn-home-sky-chime') || e.target.closest('#tr-chime-btn');
-      if (ch) {
-        ch.classList.add('chime-ring-fast'); setTimeout(() => ch.classList.remove('chime-ring-fast'), 1350);
-        SoundEngine.playChime([587.33, 783.99, 987.77, 1174.66]); showToast('微風拂簷，晴墨流蘇風鈴輕響'); return;
-      }
-      if (e.target.closest('#tr-koi-btn')) { SoundEngine.playChime([659.25, 783.99]); showToast('青琉璃水缽泛起漣漪，錦鯉輕躍'); return; }
-      if (e.target.closest('#btn-next-motto')) { STATE.mottoIdx = (STATE.mottoIdx + 1) % MOTTOS.length; saveState(); renderDashboardTab(); return; }
       if (e.target.closest('#btn-edit-gsat-date')) { document.getElementById('gsat-date-input').value = STATE.gsatDate || '2027-01-17'; openModal('modal-gsat-date'); return; }
       if (e.target.closest('#btn-open-inkstone')) { inkPct = 0; document.getElementById('inkstone-pct').textContent = '0%'; document.getElementById('focus-timer-area').classList.add('hidden'); openModal('modal-inkstone'); return; }
       if (e.target.closest('#btn-toggle-home-dog')) { STATE.homeDogVisible = !STATE.homeDogVisible; saveState(); renderDashboardTab(); return; }
-      if (e.target.closest('#btn-toggle-dog-move') || e.target.closest('#btn-toggle-dog-move-kennel')) {
-        STATE.dog.moveEnabled = !STATE.dog.moveEnabled; saveState();
-        if (STATE.activeTab === 'dashboard') renderDashboardTab();
-        else if (STATE.activeTab === 'kennel') renderKennelTab();
+      if (e.target.closest('#btn-toggle-dog-move')) {
+        STATE.dog.moveEnabled = !STATE.dog.moveEnabled; saveState(); renderDashboardTab();
         showToast(STATE.dog.moveEnabled ? '伴讀犬走動：已開啟' : '伴讀犬走動：已暫停'); return;
       }
       if (e.target.closest('#home-dog-actor')) {
         STATE.dog.affection = Math.min(100, STATE.dog.affection + 2); STATE.exp += 4; saveState();
-        spawnHeart('home-scenic-stage');
+        spawnHeart('home-open-sky');
+        const rig = document.getElementById('home-dog-rig');
+        if (rig) { rig.className = 'pose-play'; setTimeout(() => { rig.className = STATE.dog.moveEnabled ? 'pose-patrol' : 'pose-sit'; }, 900); }
         const bbl = document.getElementById('home-dog-bubble');
-        if (bbl) { bbl.classList.add('show'); setTimeout(() => bbl.classList.remove('show'), 2600); }
+        if (bbl) { bbl.classList.add('show'); setTimeout(() => bbl.classList.remove('show'), 2500); }
         return;
       }
 
-      // Kennel
-      const dm = e.target.closest('[data-dog-mode]'); if (dm) { STATE.dog.displayMode = dm.dataset.dogMode; saveState(); renderKennelTab(); return; }
+      // Kennel & Cutout mode
+      const dm = e.target.closest('[data-dog-mode]');
+      if (dm) {
+        STATE.dog.displayMode = dm.dataset.dogMode; saveState();
+        if (STATE.activeTab === 'kennel') renderKennelTab();
+        else if (STATE.activeTab === 'dashboard' && STATE.homeDogVisible) hydrateDogTarget('home-dog-rig', 132);
+        return;
+      }
       const pb = e.target.closest('[data-pick-breed]'); if (pb) { STATE.dog.breedIdx = Number(pb.dataset.pickBreed); saveState(); renderKennelTab(); showToast(`已切換：${DOG_BREEDS[STATE.dog.breedIdx].name}`); return; }
-      const tt = e.target.closest('[data-toggle-tr]'); if (tt) { const k = tt.dataset.toggleTr; STATE.treasures[k] = !STATE.treasures[k]; saveState(); renderKennelTab(); return; }
       if (e.target.closest('#kennel-dog-actor') || e.target.closest('#btn-kennel-pet')) {
         STATE.dog.affection = Math.min(100, STATE.dog.affection + 2); STATE.exp += 5; saveState();
-        spawnHeart('kennel-stage');
+        spawnHeart('kennel-showcase');
         const rig = document.getElementById('kennel-dog-rig');
-        if (rig) { rig.className = 'pose-play'; setTimeout(() => { rig.className = 'pose-sit'; }, 1200); }
+        if (rig) { rig.className = 'pose-play'; setTimeout(() => { rig.className = 'pose-sit'; }, 1100); }
         showToast('伴讀犬開心搖尾跳躍！(+5經驗)'); return;
       }
       if (e.target.closest('#btn-kennel-feed')) {
@@ -2648,11 +2598,11 @@
         STATE.coins -= 15; STATE.dog.hunger = Math.min(100, STATE.dog.hunger + 18); STATE.exp += 12; saveState();
         renderKennelTab();
         const rig = document.getElementById('kennel-dog-rig');
-        if (rig) { rig.className = 'pose-chomp'; setTimeout(() => { rig.className = 'pose-sit'; }, 1200); }
-        showToast('投餵墨餅完成！(+12經驗)'); return;
+        if (rig) { rig.className = 'pose-chomp'; setTimeout(() => { rig.className = 'pose-sit'; }, 1100); }
+        showToast('投餵完成！(+12經驗)'); return;
       }
       if (e.target.closest('#btn-throw-ball')) { STATE.exp += 6; saveState(); tossBallInKennel(Math.random() < 0.5 ? 22 : 78); showToast('拋出朱砂線球！'); return; }
-      const kStage = e.target.closest('#kennel-stage');
+      const kStage = e.target.closest('#kennel-showcase');
       if (kStage && !e.target.closest('button')) {
         const rect = kStage.getBoundingClientRect();
         tossBallInKennel(((e.clientX - rect.left) / rect.width) * 100); return;
@@ -2688,20 +2638,7 @@
         STATE.coins += 30; STATE.exp += 25; saveState(); updateReadingDot(); renderReadNotesTab(); SoundEngine.playChime(); showToast('今日開卷印章已蓋下！(+30墨幣)'); return;
       }
       if (e.target.closest('#btn-export-ics')) { exportReadingICS(); return; }
-      if (e.target.closest('#btn-test-notify')) {
-        SoundEngine.playChime();
-        try { if ('Notification' in window && Notification.permission === 'granted') new Notification('晴墨書齋催書令', { body: '今日頂標長文尚未開卷！' }); } catch {}
-        openModal('modal-reminder'); return;
-      }
-      if (e.target.closest('#btn-ai-gen-rd')) {
-        showToast('AI 正在生成頂標長文題組...');
-        try {
-          const res = await callGemini({ prompt: '請用繁體中文產出一篇台灣學測頂標難度的 500 字現代科普閱讀測驗，附 2 題四選一選擇題與詳解，以純文字清楚排版。' });
-          STATE.notes.unshift({ id: 'n_' + Date.now(), subject: '國文', tag: 'AI閱測', title: 'AI 擴充頂標長文題組', content: res.text, photoId: null });
-          saveState(); showToast('已生成並存至筆記庫！');
-        } catch (err) { showToast(err.message); if (err.noKey) openModal('modal-ai-settings'); }
-        return;
-      }
+      if (e.target.closest('#btn-test-notify')) { SoundEngine.playChime(); openModal('modal-reminder'); return; }
 
       // Clear pending photo
       const cp = e.target.closest('[data-clear-photo]');
@@ -2794,7 +2731,7 @@
         pendingEssayPhoto = null; STATE.coins += 20; STATE.exp += 20; saveState(); renderEssayTab(); return;
       }
 
-      // Vocab
+      // Vocab SM-2
       if (e.target.closest('#vocab-card-box')) { vocabFlipped = !vocabFlipped; renderKennelTab(); return; }
       if (e.target.closest('#btn-speak-word')) {
         const it = STATE.vocab[vocabIdx % STATE.vocab.length];
@@ -2813,10 +2750,10 @@
       // Gallery reset
       const ra = e.target.closest('[data-reset-asset]');
       if (ra) {
-        const id = ra.dataset.resetAsset; await QingmoDB.del('assets', id); await probeAsset(id);
+        const id = ra.dataset.resetAsset; await QingmoDB.del('assets', id); delete ASSET_CACHE[id]; await probeAsset(id);
         applyScene(STATE.scene, false);
-        if (STATE.activeTab === 'kennel') hydrateDogTarget('kennel-dog-rig', 230);
-        else if (STATE.activeTab === 'dashboard') hydrateDogTarget('home-dog-rig', 180);
+        if (STATE.activeTab === 'kennel') hydrateDogTarget('kennel-dog-rig', 196);
+        else if (STATE.activeTab === 'dashboard') hydrateDogTarget('home-dog-rig', 132);
         renderGalleryModal(); showToast(`已重設 ${id}`);
       }
     });
@@ -2838,8 +2775,8 @@
         await QingmoDB.set('assets', id, b64);
         ASSET_CACHE[id] = { url: b64, status: '自訂上傳', source: 'IndexedDB' };
         applyScene(STATE.scene, false);
-        if (STATE.activeTab === 'kennel') hydrateDogTarget('kennel-dog-rig', 230);
-        else if (STATE.activeTab === 'dashboard') hydrateDogTarget('home-dog-rig', 180);
+        if (STATE.activeTab === 'kennel') hydrateDogTarget('kennel-dog-rig', 196);
+        else if (STATE.activeTab === 'dashboard') hydrateDogTarget('home-dog-rig', 132);
         renderGalleryModal(); showToast(`已覆蓋 ${id}`); return;
       }
       if (e.target.id === 'rd-rem-time') { STATE.reading.reminderTime = e.target.value; saveState(); showToast(`已更新催書時間：${e.target.value}`); }
@@ -2848,16 +2785,20 @@
     document.addEventListener('input', (e) => {
       const sl = e.target.closest('[data-subj-slider]');
       if (sl) { const s = sl.dataset.subjSlider; STATE.subjectProgress[s] = Number(sl.value); const l = document.getElementById(`subj-val-${s}`); if (l) l.textContent = `${sl.value}%`; saveState(); return; }
-      if (e.target.id === 'cutout-str-slider') {
+      if (e.target.id === 'cutout-str-slider' || e.target.id === 'gal-cutout-slider') {
         STATE.dog.cutoutStrength = Number(e.target.value);
-        const l = document.getElementById('cutout-str-val'); if (l) l.textContent = e.target.value;
-        saveState(); hydrateDogTarget('kennel-dog-rig', 230); return;
+        const l1 = document.getElementById('cutout-str-val'); if (l1) l1.textContent = e.target.value;
+        const l2 = document.getElementById('gal-cutout-val'); if (l2) l2.textContent = e.target.value;
+        saveState();
+        if (STATE.activeTab === 'kennel') hydrateDogTarget('kennel-dog-rig', 196);
+        else if (STATE.activeTab === 'dashboard' && STATE.homeDogVisible) hydrateDogTarget('home-dog-rig', 132);
+        return;
       }
       if (e.target.id === 'dog-bright-slider') {
         const val = Number(e.target.value);
         STATE.dog.brightness = val;
         document.documentElement.style.setProperty('--dog-bright', (val / 100).toFixed(2));
-        const l1 = document.getElementById('kennel-bright-lbl'); if (l1) l1.textContent = `犬臉補光（${val}%）`;
+        const l1 = document.getElementById('kennel-bright-lbl'); if (l1) l1.textContent = `犬臉提亮（${val}%）`;
         saveState(); return;
       }
       if (e.target.id === 'e-body') {
@@ -2872,12 +2813,12 @@
   /* =========================================================
      19. ZERO-BLOCK BOOTSTRAP
      ========================================================= */
-  async function boot() {
+  function boot() {
     CinemaFX.init();
     initInkstone();
     bindGlobalEvents();
     document.documentElement.setAttribute('data-fx', STATE.fxMode);
-    document.documentElement.style.setProperty('--dog-bright', ((STATE.dog.brightness || 128) / 100).toFixed(2));
+    document.documentElement.style.setProperty('--dog-bright', ((STATE.dog.brightness || 124) / 100).toFixed(2));
     document.getElementById('btn-fx-cycle').textContent = STATE.fxMode === 'ultra' ? '華麗' : '極速';
     document.getElementById('btn-ambient-cycle').textContent = (AMBIENT_LIST.find(a => a.id === STATE.ambient) || AMBIENT_LIST[0]).name;
     applySky(STATE.sky, false);
@@ -2885,12 +2826,12 @@
     updateReadingDot();
     switchTab(STATE.activeTab || 'dashboard');
 
-    // Non-blocking Firebase ESM init & 11-asset parallel probe
+    // Non-blocking Firebase init & 11-asset accurate probing
     CloudSync.init(CloudSync.getSavedConfig());
     probeAllAssets().then(() => {
       applyScene(STATE.scene, false);
-      if (STATE.activeTab === 'dashboard' && STATE.homeDogVisible) hydrateDogTarget('home-dog-rig', 180);
-      else if (STATE.activeTab === 'kennel') hydrateDogTarget('kennel-dog-rig', 230);
+      if (STATE.activeTab === 'dashboard' && STATE.homeDogVisible) hydrateDogTarget('home-dog-rig', 132);
+      else if (STATE.activeTab === 'kennel') hydrateDogTarget('kennel-dog-rig', 196);
     });
 
     // Daily Reading Reminder Watcher
