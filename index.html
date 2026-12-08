@@ -3,71 +3,69 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#f9f7f2" />
+  <meta name="theme-color" content="#f5f1e8" />
   <title>晴墨書齋 // 學測高規格水墨伴讀戰情</title>
 
-  <!-- Fonts: Noto Serif TC + JetBrains Mono + Noto Sans TC -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet" />
 
-  <!-- Tailwind CSS & Chart.js -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 
   <style>
     /* =========================================================================
-       1. HIGH-SPEC GAME HUD × JAPANESE MUSEUM EDITORIAL DESIGN TOKENS
+       1. TRANSLUCENT SUMI-E GLASSMORPHISM & GAME HUD DESIGN TOKENS
        ========================================================================= */
     :root,
     [data-theme="wave"] {
-      --bg-base: #f5f2eb;
+      --bg-base: #f5f1e8;
       --ink: #1e1b18;
-      --ink-muted: #57524a;
-      --ink-faint: rgba(30, 27, 24, 0.06);
-      --hairline: rgba(30, 27, 24, 0.12);
-      --specular: rgba(255, 255, 255, 0.58);
-      --accent: #c23b2b;
-      --accent-soft: rgba(194, 59, 43, 0.11);
-      --accent-2: #8c6a43;
-      --glass: rgba(249, 247, 242, 0.56);
-      --glass-strong: rgba(252, 250, 246, 0.86);
-      --dock-bg: rgba(249, 247, 242, 0.72);
-      --shadow-card: 0 10px 32px rgba(30, 27, 24, 0.065), inset 0 1px 0 var(--specular);
+      --ink-muted: #5a534a;
+      --ink-faint: rgba(30, 27, 24, 0.055);
+      --hairline: rgba(30, 27, 24, 0.13);
+      --specular: rgba(255, 255, 255, 0.65);
+      --accent: #b8332a;
+      --accent-soft: rgba(184, 51, 42, 0.11);
+      --gold: #9a7438;
+      --glass: rgba(248, 245, 238, 0.54);
+      --glass-strong: rgba(252, 249, 243, 0.88);
+      --dock-bg: rgba(248, 245, 238, 0.72);
+      --shadow-card: 0 10px 30px rgba(30, 27, 24, 0.065), inset 0 1px 0 var(--specular);
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     [data-theme="coast"] {
-      --bg-base: #eef4fa;
+      --bg-base: #edf3f9;
       --ink: #142236;
-      --ink-muted: #4a5e78;
-      --ink-faint: rgba(20, 34, 54, 0.06);
-      --hairline: rgba(20, 34, 54, 0.12);
-      --specular: rgba(255, 255, 255, 0.65);
-      --accent: #2563eb;
-      --accent-soft: rgba(37, 99, 235, 0.11);
-      --accent-2: #0ea5e9;
-      --glass: rgba(244, 248, 252, 0.54);
-      --glass-strong: rgba(248, 251, 255, 0.86);
-      --dock-bg: rgba(244, 248, 252, 0.74);
-      --shadow-card: 0 10px 32px rgba(15, 35, 65, 0.07), inset 0 1px 0 var(--specular);
+      --ink-muted: #4b607a;
+      --ink-faint: rgba(20, 34, 54, 0.055);
+      --hairline: rgba(20, 34, 54, 0.13);
+      --specular: rgba(255, 255, 255, 0.72);
+      --accent: #1d5fd6;
+      --accent-soft: rgba(29, 95, 214, 0.11);
+      --gold: #0e7490;
+      --glass: rgba(244, 248, 253, 0.52);
+      --glass-strong: rgba(248, 251, 255, 0.88);
+      --dock-bg: rgba(244, 248, 253, 0.74);
+      --shadow-card: 0 10px 30px rgba(15, 35, 65, 0.075), inset 0 1px 0 var(--specular);
     }
 
     [data-theme="bridge"] {
-      --bg-base: #10141e;
+      --bg-base: #0f131d;
       --ink: #f4efe6;
-      --ink-muted: #b7b2a6;
-      --ink-faint: rgba(244, 239, 230, 0.08);
-      --hairline: rgba(244, 239, 230, 0.14);
-      --specular: rgba(255, 255, 255, 0.12);
-      --accent: #eab364;
-      --accent-soft: rgba(234, 179, 100, 0.16);
-      --accent-2: #f0a6b8;
-      --glass: rgba(16, 20, 30, 0.62);
-      --glass-strong: rgba(18, 23, 35, 0.9);
-      --dock-bg: rgba(16, 20, 30, 0.78);
-      --shadow-card: 0 12px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 var(--specular);
+      --ink-muted: #b8b2a6;
+      --ink-faint: rgba(244, 239, 230, 0.075);
+      --hairline: rgba(244, 239, 230, 0.15);
+      --specular: rgba(255, 255, 255, 0.14);
+      --accent: #e5ad5c;
+      --accent-soft: rgba(229, 173, 92, 0.16);
+      --gold: #eab364;
+      --glass: rgba(15, 19, 29, 0.6);
+      --glass-strong: rgba(18, 23, 35, 0.91);
+      --dock-bg: rgba(15, 19, 29, 0.78);
+      --shadow-card: 0 12px 34px rgba(0, 0, 0, 0.45), inset 0 1px 0 var(--specular);
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -85,11 +83,10 @@
     }
 
     .font-serif-tc { font-family: "Noto Serif TC", "Songti TC", serif; }
-    .font-mono-hud { font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace; font-variant-numeric: tabular-nums; }
-    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .font-mono-hud { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
 
     /* =========================================================================
-       2. FULL-BLEED PAINTING + 60FPS ATMOSPHERIC CANVAS
+       2. MULTI-LAYERED PAINTING, SPRITES, ATMOSPHERE & INK RIPPLE CANVAS
        ========================================================================= */
     #scroll-bg {
       position: fixed;
@@ -99,25 +96,24 @@
       background-position: center bottom;
       background-repeat: no-repeat;
       pointer-events: none;
-      animation: bgBreathe 22s ease-in-out infinite alternate;
+      animation: bgBreathe 24s ease-in-out infinite alternate;
       transition: background-image 0.45s ease;
     }
-
     @keyframes bgBreathe {
       0% { transform: scale(1.0) translate3d(0, 0, 0); }
-      100% { transform: scale(1.035) translate3d(0, -6px, 0); }
+      100% { transform: scale(1.032) translate3d(0, -5px, 0); }
     }
 
-    #atmo-canvas {
+    #paper-grain {
       position: fixed;
       inset: 0;
-      width: 100vw;
-      height: 100dvh;
       z-index: 1;
       pointer-events: none;
+      opacity: 0.24;
+      mix-blend-mode: multiply;
     }
+    [data-theme="bridge"] #paper-grain { opacity: 0.08; mix-blend-mode: screen; }
 
-    /* Optional Studio-blended sprites layer (default OFF for pure harmony) */
     #sprite-layer {
       position: fixed;
       inset: 0;
@@ -126,42 +122,77 @@
       overflow: hidden;
     }
 
+    #atmo-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    #ripple-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100dvh;
+      z-index: 4;
+      pointer-events: none;
+    }
+
     /* =========================================================================
-       3. FROSTED INK-GLASS PANELS & MODERN HUD CONTROLS
+       3. TRANSLUCENT SUMI-E CARDS, ANIMATED SHEEN & VERMILION SEALS
        ========================================================================= */
     .hud-glass {
+      position: relative;
       background: var(--glass);
-      backdrop-filter: blur(22px) saturate(150%);
-      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      backdrop-filter: blur(20px) saturate(1.15);
+      -webkit-backdrop-filter: blur(20px) saturate(1.15);
       border: 1px solid var(--hairline);
       box-shadow: var(--shadow-card);
-      border-radius: 20px;
-      transition: background 0.35s ease, border-color 0.35s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: background 0.35s ease, border-color 0.35s ease;
+    }
+    .hud-glass::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 65%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--specular), transparent);
+      animation: hairlineSheen 9s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes hairlineSheen {
+      0%, 70% { left: -80%; }
+      100% { left: 140%; }
     }
 
     .hud-sub {
       background: var(--ink-faint);
       border: 1px solid var(--hairline);
-      border-radius: 14px;
+      border-radius: 13px;
     }
 
     .hud-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.3rem;
-      min-height: 36px;
-      padding: 0.38rem 0.78rem;
-      font-size: 0.78rem;
+      gap: 0.32rem;
+      min-height: 35px;
+      padding: 0.36rem 0.74rem;
+      font-size: 0.77rem;
       font-weight: 500;
       color: var(--ink);
       background: var(--ink-faint);
       border: 1px solid var(--hairline);
-      border-radius: 12px;
+      border-radius: 11px;
       cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease;
     }
-    .hud-pill:active { transform: scale(0.96); }
+    .hud-pill:active { transform: scale(0.95); }
     .hud-pill.active {
       background: var(--ink);
       color: var(--bg-base);
@@ -173,44 +204,48 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.3rem;
-      min-height: 38px;
-      padding: 0.42rem 0.9rem;
-      font-size: 0.8rem;
+      gap: 0.32rem;
+      min-height: 36px;
+      padding: 0.4rem 0.88rem;
+      font-size: 0.79rem;
       font-weight: 600;
       color: #fff;
       background: var(--accent);
       border: 1px solid transparent;
-      border-radius: 12px;
+      border-radius: 11px;
       cursor: pointer;
       box-shadow: 0 4px 14px var(--accent-soft);
-      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), filter 0.2s ease;
     }
-    [data-theme="bridge"] .hud-btn-accent { color: #10141e; }
-    .hud-btn-accent:active { transform: scale(0.96); }
+    [data-theme="bridge"] .hud-btn-accent { color: #0f131d; }
+    .hud-btn-accent:active { transform: scale(0.94); }
 
-    .hud-badge {
+    /* Vermilion Hanko Seal Stamp */
+    .seal-stamp {
       display: inline-flex;
       align-items: center;
-      padding: 2px 8px;
-      font-size: 10.5px;
-      font-weight: 600;
-      border-radius: 999px;
+      justify-content: center;
+      padding: 2px 7px;
+      font-family: "Noto Serif TC", serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       color: var(--accent);
       background: var(--accent-soft);
-      border: 1px solid rgba(194, 59, 43, 0.18);
+      border: 1.2px solid var(--accent);
+      border-radius: 4px;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    [data-theme="coast"] .hud-badge { border-color: rgba(37, 99, 235, 0.2); }
-    [data-theme="bridge"] .hud-badge { border-color: rgba(234, 179, 100, 0.26); }
+    .seal-stamp:active { transform: scale(0.92) rotate(-2deg); }
 
     .hud-input {
       width: 100%;
       background: var(--glass-strong);
       color: var(--ink);
       border: 1px solid var(--hairline);
-      border-radius: 12px;
-      padding: 0.52rem 0.78rem;
-      font-size: 0.82rem;
+      border-radius: 11px;
+      padding: 0.5rem 0.76rem;
+      font-size: 0.81rem;
       outline: none;
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
@@ -220,26 +255,25 @@
     }
     .hud-input::placeholder { color: var(--ink-muted); opacity: 0.65; }
 
-    /* Segmented Sub-Tab Switcher */
     .seg-bar {
       display: flex;
-      padding: 4px;
-      border-radius: 14px;
+      padding: 3.5px;
+      border-radius: 13px;
       background: var(--ink-faint);
       border: 1px solid var(--hairline);
-      gap: 4px;
+      gap: 3.5px;
     }
     .seg-btn {
       flex: 1;
-      min-height: 34px;
-      border-radius: 10px;
-      font-size: 0.78rem;
+      min-height: 33px;
+      border-radius: 9.5px;
+      font-size: 0.76rem;
       font-weight: 500;
       color: var(--ink-muted);
       background: transparent;
       border: none;
       cursor: pointer;
-      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.2s ease;
     }
     .seg-btn.active {
       background: var(--glass-strong);
@@ -249,18 +283,17 @@
     }
 
     /* =========================================================================
-       4. LAYOUT SHELL: MINIMALIST HEADER, 5-TAB FLOATING DOCK & PORCH DOG
+       4. HEADER, 6-TAB FLOATING DOCK & ENGAWA COMPANION STAGE
        ========================================================================= */
     #top-header {
       position: sticky;
       top: 0;
       z-index: 30;
-      padding: calc(0.55rem + var(--safe-top)) 0.85rem 0.55rem;
+      padding: calc(0.5rem + var(--safe-top)) 0.85rem 0.5rem;
       background: var(--dock-bg);
-      backdrop-filter: blur(22px) saturate(150%);
-      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      backdrop-filter: blur(22px) saturate(1.15);
+      -webkit-backdrop-filter: blur(22px) saturate(1.15);
       border-bottom: 1px solid var(--hairline);
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
     }
 
     #main-shell {
@@ -269,36 +302,34 @@
       width: 100%;
       max-width: 480px;
       margin: 0 auto;
-      padding: 0.85rem 0.85rem calc(148px + var(--safe-bottom));
+      padding: 0.8rem 0.85rem calc(154px + var(--safe-bottom));
       transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Floating 5-Tab Glass Bottom Dock */
     #bottom-dock-wrap {
       position: fixed;
       left: 0;
       right: 0;
-      bottom: calc(10px + var(--safe-bottom));
+      bottom: calc(9px + var(--safe-bottom));
       z-index: 35;
-      padding: 0 0.85rem;
+      padding: 0 0.7rem;
       pointer-events: none;
       transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
     }
 
     #bottom-dock {
       pointer-events: auto;
-      max-width: 456px;
+      max-width: 468px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      padding: 5px;
-      border-radius: 20px;
+      grid-template-columns: repeat(6, 1fr);
+      padding: 4px;
+      border-radius: 19px;
       background: var(--dock-bg);
-      backdrop-filter: blur(24px) saturate(160%);
-      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      backdrop-filter: blur(24px) saturate(1.2);
+      -webkit-backdrop-filter: blur(24px) saturate(1.2);
       border: 1px solid var(--hairline);
       box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14), inset 0 1px 0 var(--specular);
-      position: relative;
     }
 
     .dock-btn {
@@ -307,37 +338,38 @@
       align-items: center;
       justify-content: center;
       gap: 2px;
-      min-height: 48px;
-      border-radius: 15px;
+      min-height: 46px;
+      border-radius: 14px;
       border: none;
       background: transparent;
       color: var(--ink-muted);
-      font-size: 10.5px;
+      font-size: 10px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.2s ease;
     }
-    .dock-btn svg { width: 19px; height: 19px; stroke-width: 1.9; }
+    .dock-btn svg { width: 17px; height: 17px; stroke-width: 1.85; }
     .dock-btn.active {
       color: var(--accent);
       background: var(--accent-soft);
       font-weight: 700;
     }
 
-    /* Live Porch Dog (Bottom-Right above Dock) */
-    #porch-dog-wrap {
+    /* Engawa Companion Stage (Bottom Porch Patrol) */
+    #engawa-stage-wrap {
       position: fixed;
-      right: max(0.55rem, calc((100vw - 480px) / 2 + 0.55rem));
-      bottom: calc(74px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: calc(68px + var(--safe-bottom));
       z-index: 25;
-      width: 112px;
+      width: 100%;
+      max-width: 480px;
       height: 112px;
       pointer-events: none;
       transition: bottom 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     }
-
-    #porch-dog-canvas {
-      width: 112px;
+    #engawa-canvas {
+      width: 100%;
       height: 112px;
       pointer-events: auto;
       cursor: pointer;
@@ -345,41 +377,27 @@
     }
 
     /* Zen Scenic Mode (賞景) */
-    body.zen-mode #main-shell {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(20px);
-    }
-    body.zen-mode #bottom-dock-wrap {
-      opacity: 0;
-      pointer-events: none;
-      transform: translateY(120%);
-    }
-    body.zen-mode #porch-dog-wrap {
-      bottom: calc(20px + var(--safe-bottom));
-    }
+    body.zen-mode #main-shell { opacity: 0; pointer-events: none; transform: translateY(18px); }
+    body.zen-mode #bottom-dock-wrap { opacity: 0; pointer-events: none; transform: translateY(120%); }
+    body.zen-mode #engawa-stage-wrap { bottom: calc(16px + var(--safe-bottom)); }
 
     #zen-exit {
       position: fixed;
-      top: calc(4.2rem + var(--safe-top));
+      top: calc(3.9rem + var(--safe-top));
       right: max(0.85rem, calc((100vw - 480px) / 2 + 0.85rem));
       z-index: 45;
       opacity: 0;
       pointer-events: none;
       transform: translateY(-8px);
-      transition: all 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.28s ease;
     }
-    body.zen-mode #zen-exit {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(0);
-    }
+    body.zen-mode #zen-exit { opacity: 1; pointer-events: auto; transform: translateY(0); }
 
-    /* Floating Writing Quick-Ref Edge Tab (visible on Writing tab) */
+    /* Writing Quick-Ref Edge Tab */
     #quickref-tab {
       position: fixed;
       right: 0;
-      top: 44%;
+      top: 43%;
       z-index: 32;
       writing-mode: vertical-rl;
       padding: 12px 6px;
@@ -389,21 +407,20 @@
       letter-spacing: 0.16em;
       color: #fff;
       background: var(--accent);
-      border-radius: 12px 0 0 12px;
+      border-radius: 11px 0 0 11px;
       border: none;
       box-shadow: -3px 6px 18px rgba(0, 0, 0, 0.18);
       cursor: pointer;
       display: none;
     }
-    [data-theme="bridge"] #quickref-tab { color: #10141e; }
+    [data-theme="bridge"] #quickref-tab { color: #0f131d; }
     #quickref-tab.show { display: block; }
 
-    /* Modal Backdrop */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 50;
-      background: rgba(10, 12, 18, 0.45);
+      background: rgba(10, 12, 18, 0.46);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       display: none;
@@ -423,86 +440,114 @@
   <!-- 1. FULL-BLEED HAND-PAINTED SCROLL -->
   <div id="scroll-bg" aria-hidden="true"></div>
 
-  <!-- 2. OPTIONAL BLENDED DYNAMIC SPRITES (OFF BY DEFAULT IN STUDIO) -->
+  <!-- 2. SUBTLE SVG FRACTAL NOISE RICE-PAPER OVERLAY -->
+  <svg id="paper-grain" width="100%" height="100%" aria-hidden="true">
+    <filter id="xuan-noise">
+      <feTurbulence type="fractalNoise" baseFrequency="0.78" numOctaves="3" stitchTiles="stitch" />
+      <feColorMatrix type="saturate" values="0" />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#xuan-noise)" />
+  </svg>
+
+  <!-- 3. PERSPECTIVE EDGE-FEATHERED DYNAMIC SPRITES LAYER -->
   <div id="sprite-layer" aria-hidden="true"></div>
 
-  <!-- 3. 60FPS PROCEDURAL ATMOSPHERIC + TOUCH RIPPLE CANVAS -->
+  <!-- 4. 60FPS ATMOSPHERIC & PERSPECTIVE WATER/LIGHT ENGINE -->
   <canvas id="atmo-canvas" aria-hidden="true"></canvas>
 
-  <!-- 4. MINIMALIST TOP HEADER -->
+  <!-- 5. INTERACTIVE MULTI-RING INK-WASH TOUCH RIPPLE CANVAS -->
+  <canvas id="ripple-canvas" aria-hidden="true"></canvas>
+
+  <!-- 6. MINIMALIST TOP HEADER -->
   <header id="top-header">
     <div class="max-w-[480px] mx-auto flex items-center justify-between gap-2">
-      <!-- Brand + Countdown + Coins -->
       <div class="flex items-center gap-2 min-w-0">
         <div class="flex flex-col">
-          <span class="font-serif-tc text-[15px] font-bold leading-tight tracking-wide">晴墨書齋</span>
-          <div class="flex items-center gap-1.5 mt-0.5">
-            <button id="btn-edit-date" class="font-mono-hud text-[10.5px] font-bold px-1.5 py-0.5 rounded-md cursor-pointer" style="background: var(--accent-soft); color: var(--accent);">
-              學測 <span id="days-left">39</span>D
+          <div class="flex items-center gap-1.5">
+            <span class="font-serif-tc text-[15px] font-bold tracking-wide">晴墨書齋</span>
+            <span class="seal-stamp">學測</span>
+          </div>
+          <div class="flex items-center gap-2 mt-0.5">
+            <button id="btn-edit-date" class="font-mono-hud text-[10.5px] font-bold opacity-85 hover:opacity-100 cursor-pointer bg-transparent border-0 p-0 text-inherit">
+              倒數 <span id="days-left" style="color: var(--accent);">39</span> 日
             </button>
-            <span class="font-mono-hud text-[10.5px] opacity-75">墨幣 <strong id="coins-val">180</strong></span>
+            <span class="opacity-30">|</span>
+            <span class="font-mono-hud text-[10.5px] opacity-85 inline-flex items-center gap-1">
+              <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.2"/><rect x="6" y="6" width="4" height="4"/></svg>
+              墨幣 <strong id="coins-val">220</strong>
+            </span>
           </div>
         </div>
       </div>
 
-      <!-- 3 Sleek Right Pill Controls -->
       <div class="flex items-center gap-1.5 shrink-0 relative">
-        <button id="btn-scene-pop" class="hud-pill !min-h-[34px] !px-2.5 !text-[11.5px]" aria-label="切換場景">
-          <span id="scene-label">墨浪</span> ▾
+        <button id="btn-scene-pop" class="hud-pill !min-h-[33px] !px-2.5 !text-[11.5px]" aria-label="切換場景">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17c3-3 6-3 9 0s6 3 9 0M3 12c3-3 6-3 9 0s6 3 9 0" stroke-linecap="round"/></svg>
+          <span id="scene-label">墨浪</span>
         </button>
-        <button id="btn-zen" class="hud-pill !min-h-[34px] !px-2.5 !text-[11.5px]">賞景</button>
-        <button id="btn-studio" class="hud-pill !min-h-[34px] !px-2.5 !text-[11.5px]">畫室</button>
+        <button id="btn-zen" class="hud-pill !min-h-[33px] !px-2.5 !text-[11.5px]">賞景</button>
+        <button id="btn-studio" class="hud-pill !min-h-[33px] !px-2.5 !text-[11.5px]">畫室</button>
 
-        <!-- Scene Switcher Popover -->
-        <div id="scene-popover" class="hidden absolute right-0 top-11 w-36 p-1.5 rounded-2xl border shadow-xl z-50 space-y-1"
+        <div id="scene-popover" class="hidden absolute right-0 top-10 w-36 p-1.5 rounded-2xl border shadow-xl z-50 space-y-1"
              style="background: var(--glass-strong); border-color: var(--hairline); backdrop-filter: blur(22px);">
-          <button data-theme-pick="wave" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:opacity-80">🌊 墨浪宣紙</button>
-          <button data-theme-pick="coast" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:opacity-80">🚃 晴海平交道</button>
-          <button data-theme-pick="bridge" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium hover:opacity-80">🌸 雨夜櫻橋</button>
+          <button data-theme-pick="wave" class="w-full text-left px-2.5 py-2 rounded-xl text-xs font-medium flex items-center gap-2 hover:opacity-80">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 16c3-3 6-3 9 0s6 3 9 0M2 10c3-3 6-3 9 0s6 3 9 0" stroke-linecap="round"/></svg>
+            <span>墨浪宣紙</span>
+          </button>
+          <button data-theme-pick="coast" class="w-full text-left px-2.5 py-2 rounded-xl text-xs font-medium flex items-center gap-2 hover:opacity-80">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="13" rx="3"/><path d="M4 11h16M8 17l-2 3M16 17l2 3" stroke-linecap="round"/></svg>
+            <span>晴海平交道</span>
+          </button>
+          <button data-theme-pick="bridge" class="w-full text-left px-2.5 py-2 rounded-xl text-xs font-medium flex items-center gap-2 hover:opacity-80">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>雨夜櫻橋</span>
+          </button>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Exit Zen Mode Floating Button -->
-  <button id="zen-exit" class="hud-btn-accent !min-h-[34px] !px-3.5 !text-xs">返回書齋 ×</button>
-
-  <!-- Writing Quick-Ref Edge Tab -->
+  <button id="zen-exit" class="hud-btn-accent !min-h-[34px] !px-3.5 !text-xs">返回書齋</button>
   <button id="quickref-tab" aria-label="開啟寫作速查庫">寫作速查庫</button>
 
-  <!-- 5. MAIN 5-TAB STUDY WORKSPACE -->
+  <!-- 7. MAIN 6-TAB STUDY WORKSPACE -->
   <main id="main-shell">
 
     <!-- ==================== TAB 1: 戰情 (DASHBOARD) ==================== -->
-    <section id="pane-dashboard" class="tab-pane space-y-3.5">
-      <!-- Sleek Companion Mini-HUD -->
-      <div class="hud-glass p-3.5 flex items-center justify-between gap-3">
-        <div class="flex items-center gap-3 min-w-0">
-          <div id="mini-dog-avatar" class="w-12 h-12 rounded-2xl border flex items-center justify-center overflow-hidden shrink-0" style="border-color: var(--hairline); background: var(--ink-faint);"></div>
-          <div class="min-w-0 flex-1 space-y-1">
-            <div class="flex items-center gap-1.5">
-              <span id="hud-dog-name" class="font-serif-tc text-sm font-bold truncate">小墨</span>
-              <span id="hud-dog-lv" class="font-mono-hud text-[10px] font-bold px-1.5 py-0.5 rounded-md" style="background: var(--accent-soft); color: var(--accent);">Lv.3</span>
-              <span id="hud-dog-breed" class="text-[10.5px] opacity-65 truncate">邊境牧羊犬</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2 text-[10px]">
-              <div class="space-y-0.5">
-                <div class="flex justify-between opacity-75"><span>飽食</span><span id="hud-hunger-val" class="font-mono-hud">82%</span></div>
-                <div class="h-1.5 rounded-full overflow-hidden" style="background: var(--hairline);"><div id="hud-hunger-bar" class="h-full rounded-full" style="width:82%; background: var(--accent);"></div></div>
+    <section id="pane-dashboard" class="tab-pane space-y-3">
+      <!-- Companion Mini-HUD + Daily Quests Strip -->
+      <div class="hud-glass p-3.5 space-y-2.5">
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div id="mini-dog-avatar" class="w-12 h-12 rounded-2xl border flex items-center justify-center overflow-hidden shrink-0" style="border-color: var(--hairline); background: var(--ink-faint);"></div>
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span id="hud-dog-name" class="font-serif-tc text-sm font-bold truncate">小墨</span>
+                <span id="hud-dog-lv" class="seal-stamp font-mono-hud">Lv.4</span>
+                <span id="hud-dog-stage" class="text-[10.5px] opacity-75">墨韻伴讀犬</span>
               </div>
-              <div class="space-y-0.5">
-                <div class="flex justify-between opacity-75"><span>心情</span><span id="hud-mood-val" class="font-mono-hud">88%</span></div>
-                <div class="h-1.5 rounded-full overflow-hidden" style="background: var(--hairline);"><div id="hud-mood-bar" class="h-full rounded-full" style="width:88%; background: var(--ink);"></div></div>
+              <div class="grid grid-cols-2 gap-2 text-[10px]">
+                <div class="space-y-0.5">
+                  <div class="flex justify-between opacity-75"><span>飽食</span><span id="hud-hunger-val" class="font-mono-hud">84%</span></div>
+                  <div class="h-1.5 rounded-full overflow-hidden" style="background: var(--hairline);"><div id="hud-hunger-bar" class="h-full rounded-full" style="width:84%; background: var(--accent);"></div></div>
+                </div>
+                <div class="space-y-0.5">
+                  <div class="flex justify-between opacity-75"><span>心情</span><span id="hud-mood-val" class="font-mono-hud">90%</span></div>
+                  <div class="h-1.5 rounded-full overflow-hidden" style="background: var(--hairline);"><div id="hud-mood-bar" class="h-full rounded-full" style="width:90%; background: var(--ink);"></div></div>
+                </div>
               </div>
             </div>
           </div>
+          <button id="btn-open-sanctuary" class="hud-btn-accent !min-h-[36px] !px-3 !text-xs shrink-0">犬舍養成</button>
         </div>
-        <button id="btn-open-sanctuary" class="hud-btn-accent !min-h-[36px] !px-3 !text-xs shrink-0">犬舍養成</button>
+
+        <!-- Daily Quests Strip -->
+        <div id="daily-quests-bar" class="grid grid-cols-3 gap-1.5 pt-2 border-t text-[10px]" style="border-color: var(--hairline);"></div>
       </div>
 
-      <!-- Ring + 5-Subject Radar -->
+      <!-- SVG Mastery Ring + 5-Subject Radar -->
       <div class="grid grid-cols-2 gap-3">
-        <div class="hud-glass p-4 flex flex-col items-center justify-center text-center space-y-1.5">
+        <div class="hud-glass p-3.5 flex flex-col items-center justify-center text-center space-y-1.5">
           <div class="text-xs font-serif-tc font-bold">全科掌握度</div>
           <div class="relative w-28 h-28 flex items-center justify-center">
             <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
@@ -518,7 +563,7 @@
         </div>
 
         <div class="hud-glass p-3.5 flex flex-col items-center justify-center space-y-1">
-          <div class="text-xs font-serif-tc font-bold">五科雷達</div>
+          <div class="text-xs font-serif-tc font-bold">五科能力雷達</div>
           <div class="w-full h-[142px] relative"><canvas id="radar-chart"></canvas></div>
         </div>
       </div>
@@ -527,43 +572,42 @@
       <div class="hud-glass p-4 space-y-2">
         <div class="flex items-center justify-between">
           <h2 class="font-serif-tc text-sm font-bold">十四日墨跡走勢</h2>
-          <span id="trend-today-badge" class="hud-badge font-mono-hud">今日 --%</span>
+          <span id="trend-today-badge" class="seal-stamp font-mono-hud">今日 --%</span>
         </div>
-        <div class="w-full h-[132px] relative"><canvas id="trend-chart"></canvas></div>
+        <div class="w-full h-[130px] relative"><canvas id="trend-chart"></canvas></div>
       </div>
 
       <!-- 8-Subject Mastery Sliders -->
-      <div class="hud-glass p-4 space-y-3">
+      <div class="hud-glass p-4 space-y-2.5">
         <div class="flex items-center justify-between">
           <h2 class="font-serif-tc text-sm font-bold">八科戰力卷軸</h2>
           <span class="text-[11px] opacity-65">拖動滑桿即時更新</span>
         </div>
-        <div id="subjects-scroll" class="space-y-2.5"></div>
+        <div id="subjects-scroll" class="space-y-2"></div>
       </div>
     </section>
 
-    <!-- ==================== TAB 2: 詞讀 (VOCAB & READING) ==================== -->
-    <section id="pane-vocabread" class="tab-pane hidden space-y-3.5">
+    <!-- ==================== TAB 2: 詞讀 (VOCAB & GSAT READING) ==================== -->
+    <section id="pane-vocabread" class="tab-pane hidden space-y-3">
       <div class="seg-bar">
         <button data-vrsub="vocab" class="vrsub-btn seg-btn active">SM-2 單字文法</button>
         <button data-vrsub="reading" class="vrsub-btn seg-btn">學測長文選讀</button>
       </div>
 
-      <!-- 2A. SM-2 Vocab & Grammar -->
-      <div id="vrsub-vocab" class="space-y-3.5">
+      <div id="vrsub-vocab" class="space-y-3">
         <div class="hud-glass p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <h2 class="font-serif-tc text-sm font-bold">SM-2 單字與高階文法</h2>
-              <p class="text-[11px] opacity-65 mt-0.5">答對獲犬經驗與墨幣・失誤自動重考</p>
+              <h2 class="font-serif-tc text-sm font-bold">SM-2 間隔重複單字與高階文法</h2>
+              <p class="text-[11px] opacity-65 mt-0.5">含歷屆學測／英檢熟詞僻義・答錯自動短時重考</p>
             </div>
-            <button id="btn-toggle-add-vocab" class="hud-pill !min-h-[32px] !py-1 !px-2.5 !text-xs">＋ 新增</button>
+            <button id="btn-toggle-add-vocab" class="hud-pill !min-h-[32px] !py-1 !px-2.5 !text-xs">新增</button>
           </div>
 
           <div class="grid grid-cols-3 gap-1.5">
             <button data-vmode="flip" class="vmode-btn hud-pill !min-h-[34px] !py-1 !text-xs active">翻卡認讀</button>
-            <button data-vmode="dictation" class="vmode-btn hud-pill !min-h-[34px] !py-1 !text-xs">🎧 聽寫拼字</button>
-            <button data-vmode="cloze" class="vmode-btn hud-pill !min-h-[34px] !py-1 !text-xs">✍️ 例句挖空</button>
+            <button data-vmode="dictation" class="vmode-btn hud-pill !min-h-[34px] !py-1 !text-xs">語音聽寫</button>
+            <button data-vmode="cloze" class="vmode-btn hud-pill !min-h-[34px] !py-1 !text-xs">例句挖空</button>
           </div>
 
           <div id="add-vocab-form" class="hidden hud-sub p-3 space-y-2">
@@ -572,7 +616,7 @@
               <input id="nv-exam" class="hud-input !py-1.5 text-xs" placeholder="來源（例：113學測）" />
             </div>
             <input id="nv-basic" class="hud-input !py-1.5 text-xs" placeholder="常見字義" />
-            <input id="nv-rare" class="hud-input !py-1.5 text-xs" placeholder="🔥 熟詞僻義／文法解析" />
+            <input id="nv-rare" class="hud-input !py-1.5 text-xs" placeholder="熟詞僻義／文法考點解析" />
             <input id="nv-ex" class="hud-input !py-1.5 text-xs" placeholder="完整英文例句" />
             <div class="flex justify-end gap-2">
               <button id="btn-cancel-vocab" class="hud-pill !min-h-[32px] !py-1 text-xs">取消</button>
@@ -585,7 +629,7 @@
 
         <div class="hud-glass p-4 space-y-2">
           <div class="flex items-center justify-between">
-            <h3 class="font-serif-tc text-xs font-bold">🔥 今日錯字強化隊列</h3>
+            <h3 class="font-serif-tc text-xs font-bold">今日錯字強化隊列</h3>
             <span id="vocab-missed-count" class="text-[11px] opacity-65 font-mono-hud"></span>
           </div>
           <div id="vocab-missed-list" class="flex flex-wrap gap-1.5"></div>
@@ -600,12 +644,11 @@
         </div>
       </div>
 
-      <!-- 2B. GSAT-Length Reading -->
-      <div id="vrsub-reading" class="hidden space-y-3.5">
+      <div id="vrsub-reading" class="hidden space-y-3">
         <div class="hud-glass p-4 space-y-2.5">
           <div class="flex items-center justify-between">
             <h2 class="font-serif-tc text-sm font-bold">學測長文實戰選讀</h2>
-            <span class="hud-badge">真題長度</span>
+            <span class="seal-stamp">真題長度</span>
           </div>
           <div id="reading-selector" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
         </div>
@@ -613,30 +656,29 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 3: 錯題 (DIAGNOSTICS & NOTES) ==================== -->
-    <section id="pane-errors" class="tab-pane hidden space-y-3.5">
+    <!-- ==================== TAB 3: 錯題 (DIAGNOSTICS & TYPOS) ==================== -->
+    <section id="pane-errors" class="tab-pane hidden space-y-3">
       <div class="seg-bar">
         <button data-esub="diag" class="esub-btn seg-btn active">弱點診斷衝刺</button>
-        <button data-esub="notes" class="esub-btn seg-btn">錯字與筆記</button>
+        <button data-esub="typos" class="esub-btn seg-btn">高頻錯字統計</button>
       </div>
 
-      <!-- 3A. Weakness Diagnostics -->
-      <div id="esub-diag" class="space-y-3.5">
+      <div id="esub-diag" class="space-y-3">
         <div class="hud-glass p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div class="flex items-center gap-2">
               <h2 class="font-serif-tc text-sm font-bold">弱點分佈診斷</h2>
-              <span id="top-weakness-badge" class="hud-badge">分析中</span>
+              <span id="top-weakness-badge" class="seal-stamp">分析中</span>
             </div>
-            <button id="btn-toggle-add-err" class="hud-pill !min-h-[32px] !py-1 !px-2.5 !text-xs">＋ 記錯題</button>
+            <button id="btn-toggle-add-err" class="hud-pill !min-h-[32px] !py-1 !px-2.5 !text-xs">記錯題</button>
           </div>
 
           <div id="weakness-bars" class="space-y-2"></div>
 
           <div class="flex flex-wrap gap-1.5 pt-2 border-t" style="border-color: var(--hairline);">
-            <button data-err-filter="all" class="err-filter-btn hud-pill !min-h-[32px] !py-1 !px-2.5 !text-xs active">全部</button>
-            <button data-err-filter="hot7" class="err-filter-btn hud-pill !min-h-[32px] !py-1 !px-2.5 !text-xs">🔥 近 7 天錯 2 次以上</button>
-            <button data-err-filter="unreviewed" class="err-filter-btn hud-pill !min-h-[32px] !py-1 !px-2.5 !text-xs">📌 尚未複習</button>
+            <button data-err-filter="all" class="err-filter-btn hud-pill !min-h-[32px] !py-1 !px-2.5 !text-xs active">全部題目</button>
+            <button data-err-filter="hot7" class="err-filter-btn hud-pill !min-h-[32px] !py-1 !px-2.5 !text-xs">近 7 天錯 2 次以上</button>
+            <button data-err-filter="unreviewed" class="err-filter-btn hud-pill !min-h-[32px] !py-1 !px-2.5 !text-xs">尚未複習</button>
           </div>
 
           <div id="add-err-form" class="hidden hud-sub p-3 space-y-2">
@@ -644,7 +686,7 @@
               <select id="err-subj" class="hud-input !py-1.5 text-xs">
                 <option value="英文">英文</option><option value="國文">國文</option><option value="數A">數A</option>
                 <option value="數B">數B</option><option value="物理">物理</option><option value="化學">化學</option>
-                <option value="生物">生物</option><option value="地科">地科</option>
+                <option value="地科">地科</option><option value="地理">地理</option>
               </select>
               <select id="err-tag" class="hud-input !py-1.5 text-xs">
                 <option value="時態錯誤">時態錯誤</option><option value="連接詞誤用">連接詞誤用</option>
@@ -663,59 +705,105 @@
         <div id="error-list" class="space-y-2.5"></div>
       </div>
 
-      <!-- 3B. Typos & Study Notes -->
-      <div id="esub-notes" class="hidden space-y-3.5">
+      <div id="esub-typos" class="hidden space-y-3">
         <div class="hud-glass p-4 space-y-3">
           <div class="flex items-center justify-between">
-            <h2 class="font-serif-tc text-sm font-bold">高頻錯別字自測</h2>
-            <button id="btn-toggle-hide-typo" class="hud-btn-accent !min-h-[30px] !py-0.5 !px-2.5 !text-xs">🙈 遮蔽正解</button>
+            <div>
+              <h2 class="font-serif-tc text-sm font-bold">國文／英文高頻錯別字自測</h2>
+              <p class="text-[11px] opacity-65 mt-0.5">考前遮蔽正解默寫，消滅字形失分</p>
+            </div>
+            <button id="btn-toggle-hide-typo" class="hud-btn-accent !min-h-[30px] !py-0.5 !px-2.5 !text-xs">遮蔽正解</button>
           </div>
           <div class="grid grid-cols-2 gap-2">
             <input id="typo-wrong" class="hud-input !py-1.5 text-xs" placeholder="易寫錯（例：再接再勵）" />
             <input id="typo-right" class="hud-input !py-1.5 text-xs" placeholder="正確字（例：再接再厲）" />
           </div>
-          <button id="btn-add-typo" class="hud-pill w-full !min-h-[34px] text-xs">＋ 新增易錯字</button>
+          <button id="btn-add-typo" class="hud-pill w-full !min-h-[34px] text-xs">新增易錯字條目</button>
           <div id="typo-list" class="space-y-2"></div>
-        </div>
-
-        <div class="hud-glass p-4 space-y-3">
-          <h2 class="font-serif-tc text-sm font-bold">多科筆記倉庫</h2>
-          <div class="flex items-center gap-2">
-            <select id="note-filter-subj" class="hud-input !w-auto !py-1.5 text-xs">
-              <option value="全部">全部科目</option>
-              <option value="國文">國文</option><option value="英文">英文</option><option value="數A">數A</option>
-              <option value="物理">物理</option><option value="化學">化學</option><option value="生物">生物</option>
-              <option value="地科">地科</option>
-            </select>
-            <input id="note-search" class="hud-input !py-1.5 text-xs flex-1" placeholder="搜尋筆記…" />
-          </div>
-          <div class="hud-sub p-3 space-y-2">
-            <div class="grid grid-cols-3 gap-2">
-              <select id="note-subj" class="hud-input !py-1.5 text-xs">
-                <option value="國文">國文</option><option value="英文">英文</option><option value="數A">數A</option>
-                <option value="物理">物理</option><option value="化學">化學</option><option value="生物">生物</option>
-                <option value="地科">地科</option>
-              </select>
-              <input id="note-title" class="hud-input !py-1.5 text-xs col-span-2" placeholder="筆記標題…" />
-            </div>
-            <textarea id="note-body" rows="2" class="hud-input text-xs" placeholder="記錄公式、文法或答題心法…"></textarea>
-            <button id="btn-save-note" class="hud-btn-accent w-full !min-h-[34px] text-xs">儲存筆記</button>
-          </div>
-          <div id="notes-list" class="space-y-2"></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== TAB 4: 寫作 (A+ WRITING LAB) ==================== -->
-    <section id="pane-writing" class="tab-pane hidden space-y-3.5">
+    <!-- ==================== TAB 4: 筆記統整 (NOTE CONSOLIDATION) ==================== -->
+    <section id="pane-notes" class="tab-pane hidden space-y-3">
+      <div class="seg-bar">
+        <button data-nsub="vault" class="nsub-btn seg-btn active">重點筆記庫</button>
+        <button data-nsub="synth" class="nsub-btn seg-btn">智慧筆記統整器</button>
+      </div>
+
+      <!-- 4A. Subject Consolidated Vault -->
+      <div id="nsub-vault" class="space-y-3">
+        <div class="hud-glass p-4 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="font-serif-tc text-sm font-bold">多科系統化筆記統整庫</h2>
+              <p class="text-[11px] opacity-65 mt-0.5">依章節整合「核心定義、易混淆對比、考點陷阱」</p>
+            </div>
+            <button id="btn-toggle-add-note" class="hud-pill !min-h-[32px] !py-1 !px-2.5 !text-xs">新增筆記</button>
+          </div>
+
+          <!-- Subject Filter Pills -->
+          <div id="note-subj-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+          <input id="note-search" class="hud-input !py-1.5 text-xs" placeholder="搜尋概念、定理、公式或版本重點…" />
+
+          <!-- Add / Edit Note Form -->
+          <div id="add-note-form" class="hidden hud-sub p-3 space-y-2">
+            <div class="grid grid-cols-3 gap-2">
+              <select id="note-subj" class="hud-input !py-1.5 text-xs">
+                <option value="國文">國文</option><option value="英文">英文</option><option value="數學">數學</option>
+                <option value="物理">物理</option><option value="化學">化學</option><option value="地理">地理</option>
+                <option value="地科">地科</option>
+              </select>
+              <input id="note-chapter" class="hud-input !py-1.5 text-xs col-span-2" placeholder="章節／版本（例：泰宇物理・運動學）" />
+            </div>
+            <input id="note-title" class="hud-input !py-1.5 text-xs" placeholder="核心主題標題…" />
+            <textarea id="note-core" rows="2" class="hud-input text-xs" placeholder="【核心定義與公式】…"></textarea>
+            <textarea id="note-diff" rows="2" class="hud-input text-xs" placeholder="【易混淆對比／記憶口訣】…"></textarea>
+            <input id="note-trap" class="hud-input !py-1.5 text-xs" placeholder="【學測考點陷阱】…" />
+            <div class="flex justify-end gap-2">
+              <button id="btn-cancel-note" class="hud-pill !min-h-[32px] !py-1 text-xs">取消</button>
+              <button id="btn-save-note" class="hud-btn-accent !min-h-[32px] !py-1 text-xs">儲存統整筆記</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="notes-list" class="space-y-2.5"></div>
+      </div>
+
+      <!-- 4B. Smart Note Consolidator -->
+      <div id="nsub-synth" class="hidden space-y-3">
+        <div class="hud-glass p-4 space-y-3">
+          <div>
+            <h2 class="font-serif-tc text-sm font-bold">一鍵結構化筆記統整器</h2>
+            <p class="text-[11px] opacity-65 mt-0.5">貼上零散課堂筆記或錯題重點，自動拆解為四大考前精華欄位</p>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <select id="synth-subj" class="hud-input !py-1.5 text-xs">
+              <option value="物理">物理</option><option value="化學">化學</option><option value="地理">地理</option>
+              <option value="地科">地科</option><option value="國文">國文</option><option value="英文">英文</option>
+              <option value="數學">數學</option>
+            </select>
+            <input id="synth-chapter" class="hud-input !py-1.5 text-xs" placeholder="單元名稱（例：電化學）" />
+          </div>
+          <textarea id="synth-raw" rows="4" class="hud-input text-xs leading-relaxed" placeholder="貼上零散筆記段落（每行一句重點，或用分號隔開）…"></textarea>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btn-run-synth" class="hud-btn-accent !text-xs">自動結構化統整</button>
+            <button id="btn-merge-subj-notes" class="hud-pill !text-xs">彙整本科現有筆記</button>
+          </div>
+        </div>
+        <div id="synth-preview-card" class="hidden hud-glass p-4 space-y-2.5 text-xs"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: 寫作 (A+ WRITING LAB) ==================== -->
+    <section id="pane-writing" class="tab-pane hidden space-y-3">
       <div class="seg-bar">
         <button data-wsub="grader" class="wsub-btn seg-btn active">嚴格批改</button>
         <button data-wsub="training" class="wsub-btn seg-btn">A+ 升格特訓</button>
         <button data-wsub="history" class="wsub-btn seg-btn">歷史作品庫</button>
       </div>
 
-      <!-- 4A. Strict Grader -->
-      <div id="wsub-grader" class="space-y-3.5">
+      <div id="wsub-grader" class="space-y-3">
         <div class="hud-glass p-4 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <select id="grader-mode" class="hud-input !w-auto !py-1.5 text-xs font-semibold">
@@ -738,12 +826,11 @@
         <div id="grader-output" class="hidden hud-glass p-4 space-y-2.5 text-xs leading-relaxed"></div>
       </div>
 
-      <!-- 4B. A+ Training -->
-      <div id="wsub-training" class="hidden space-y-3.5">
+      <div id="wsub-training" class="hidden space-y-3">
         <div class="hud-glass p-4 space-y-3">
           <div class="flex items-center justify-between">
             <h2 class="font-serif-tc text-sm font-bold">B 級平庸 → A+ 頂標對照</h2>
-            <span class="hud-badge">升格心法</span>
+            <span class="seal-stamp">升格心法</span>
           </div>
           <div id="aplus-comparisons" class="space-y-3"></div>
         </div>
@@ -753,8 +840,7 @@
         </div>
       </div>
 
-      <!-- 4C. History Archive -->
-      <div id="wsub-history" class="hidden space-y-3.5">
+      <div id="wsub-history" class="hidden space-y-3">
         <div class="hud-glass p-4 space-y-3">
           <div class="flex items-center justify-between">
             <h2 class="font-serif-tc text-sm font-bold">歷史作品與翻譯庫</h2>
@@ -765,15 +851,15 @@
       </div>
     </section>
 
-    <!-- ==================== TAB 5: 全科 AI (ALL-SUBJECT TUTOR) ==================== -->
-    <section id="pane-ai" class="tab-pane hidden space-y-3.5">
+    <!-- ==================== TAB 6: 全科AI (ALL-SUBJECT SOLVER) ==================== -->
+    <section id="pane-ai" class="tab-pane hidden space-y-3">
       <div class="hud-glass p-4 space-y-3">
         <div class="flex items-center justify-between">
           <div>
             <h2 class="font-serif-tc text-sm font-bold">全科 AI 學測書僮</h2>
-            <p class="text-[11px] opacity-65 mt-0.5">10 科支援、拍題預覽與一鍵歸檔</p>
+            <p class="text-[11px] opacity-65 mt-0.5">10 科支援、拍題預覽與一鍵歸檔筆記／錯題</p>
           </div>
-          <span id="ai-engine-badge" class="hud-badge">離線書僮</span>
+          <span id="ai-engine-badge" class="seal-stamp">離線書僮</span>
         </div>
 
         <div id="ai-subject-pills" class="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
@@ -797,7 +883,8 @@
 
         <div class="flex gap-2">
           <label class="hud-pill !min-h-[38px] text-xs cursor-pointer shrink-0">
-            📷 拍題
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span>拍題</span>
             <input type="file" id="ai-img-input" accept="image/*" capture="environment" class="hidden" />
           </label>
           <button id="btn-ask-ai" class="hud-btn-accent flex-1 text-xs">請書僮解析</button>
@@ -807,72 +894,77 @@
       <div id="ai-response-card" class="hidden hud-glass p-4 space-y-3 text-xs leading-relaxed">
         <div class="flex items-center justify-between border-b pb-2" style="border-color: var(--hairline);">
           <div class="flex items-center gap-2">
-            <span id="ai-resp-subj" class="hud-badge">物理</span>
+            <span id="ai-resp-subj" class="seal-stamp">物理</span>
             <span id="ai-resp-mode" class="font-serif-tc font-bold">步驟拆解</span>
           </div>
           <span class="text-[10.5px] opacity-60">一鍵歸檔</span>
         </div>
         <div id="ai-response-body" class="whitespace-pre-line"></div>
         <div class="grid grid-cols-2 gap-2 pt-2 border-t" style="border-color: var(--hairline);">
-          <button id="btn-ai-to-error" class="hud-btn-accent !min-h-[34px] !text-xs">＋ 收入錯題本</button>
-          <button id="btn-ai-to-note" class="hud-pill !min-h-[34px] !text-xs">＋ 存入筆記</button>
+          <button id="btn-ai-to-error" class="hud-btn-accent !min-h-[34px] !text-xs">收入錯題本</button>
+          <button id="btn-ai-to-note" class="hud-pill !min-h-[34px] !text-xs">存入筆記統整</button>
         </div>
       </div>
     </section>
 
   </main>
 
-  <!-- 6. LIVE PORCH COMPANION DOG (CLEAN, GROUNDED, TAP-TO-PET) -->
-  <div id="porch-dog-wrap">
-    <canvas id="porch-dog-canvas" aria-label="互動伴讀犬，點擊摸頭或開啟犬舍"></canvas>
+  <!-- 8. ENGAWA PORCH COMPANION STAGE (AUTONOMOUS STATE MACHINE) -->
+  <div id="engawa-stage-wrap">
+    <canvas id="engawa-canvas" aria-label="緣側伴讀犬互動舞台"></canvas>
   </div>
 
-  <!-- 7. FLOATING 5-TAB GLASS BOTTOM DOCK -->
+  <!-- 9. FLOATING 6-TAB GLASS BOTTOM DOCK (CUSTOM SUMI-E LINE SVGs) -->
   <div id="bottom-dock-wrap">
     <nav id="bottom-dock" aria-label="主導覽">
       <button data-tab="dashboard" class="dock-btn active">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3" stroke-linecap="round"/></svg>
         <span>戰情</span>
       </button>
       <button data-tab="vocabread" class="dock-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 016.5 17H20M4 4.5A2.5 2.5 0 016.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15z" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>詞讀</span>
       </button>
       <button data-tab="errors" class="dock-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>錯題</span>
       </button>
+      <button data-tab="notes" class="dock-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 6h16M4 12h16M4 18h10" stroke-linecap="round"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg>
+        <span>筆記</span>
+      </button>
       <button data-tab="writing" class="dock-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 3a2.83 2.83 0 114 4L7.5 20.5 2 22l1.5-5.5L17 3z" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>寫作</span>
       </button>
       <button data-tab="ai" class="dock-btn">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" stroke-linecap="round"/></svg>
         <span>全科AI</span>
       </button>
     </nav>
   </div>
 
   <!-- =========================================================================
-       8. MODAL: 「犬舍養成」 (FULL VIRTUAL PET SANCTUARY + 8-BREED FIXER)
+       10. MODAL: 「犬舍養成」 (COMMERCIAL-GRADE PET RAISING + EXPEDITIONS)
        ========================================================================= -->
   <div id="sanctuary-modal" class="modal-backdrop">
-    <div class="hud-glass w-full max-w-[460px] p-4 space-y-3.5 max-h-[88dvh] overflow-y-auto" style="background: var(--glass-strong);">
+    <div class="hud-glass w-full max-w-[460px] p-4 space-y-3 max-h-[88dvh] overflow-y-auto" style="background: var(--glass-strong);">
       <div class="flex items-center justify-between border-b pb-2.5" style="border-color: var(--hairline);">
         <div>
-          <h3 class="font-serif-tc text-base font-bold">犬舍養成 // 伴讀夥伴</h3>
-          <p class="text-[11px] opacity-65">讀書賺經驗與墨幣・自由切換 8 大品種與對調圖檔</p>
+          <h3 class="font-serif-tc text-base font-bold">犬舍養成 // 緣側伴讀夥伴</h3>
+          <p class="text-[11px] opacity-65">讀書賺墨幣與經驗・餵食、遊歷手信與八大品種切換</p>
         </div>
         <button data-close="sanctuary-modal" class="hud-pill !min-h-[30px] !py-0.5 !px-2.5 text-xs">關閉</button>
       </div>
 
       <div class="seg-bar">
-        <button data-psub="care" class="psub-btn seg-btn active">互動養成</button>
-        <button data-psub="breeds" class="psub-btn seg-btn">8 大品種切換</button>
-        <button data-psub="shop" class="psub-btn seg-btn">零食與飾品鋪</button>
+        <button data-psub="care" class="psub-btn seg-btn active">照料互動</button>
+        <button data-psub="shop" class="psub-btn seg-btn">背包商店</button>
+        <button data-psub="expedition" class="psub-btn seg-btn">遊歷手信</button>
+        <button data-psub="breeds" class="psub-btn seg-btn">八大品種</button>
       </div>
 
-      <!-- 8A. Care & Pomodoro -->
+      <!-- 10A. Care, Evolution & Pomodoro -->
       <div id="psub-care" class="space-y-3">
         <div class="hud-sub p-3.5 flex items-center gap-3.5">
           <div id="sanc-dog-preview" class="w-24 h-24 rounded-2xl border flex items-center justify-center relative overflow-hidden shrink-0" style="border-color: var(--hairline); background: var(--glass);"></div>
@@ -880,49 +972,47 @@
             <div class="flex items-center gap-1.5 flex-wrap">
               <strong id="sanc-dog-name" class="font-serif-tc text-base">小墨</strong>
               <button id="btn-rename-dog" class="text-[10.5px] underline opacity-65">改名</button>
-              <span id="sanc-dog-title" class="hud-badge">書齋伴讀</span>
+              <span id="sanc-dog-stage" class="seal-stamp">墨韻伴讀犬</span>
             </div>
+            <div id="sanc-breed-trait" class="text-[10.5px] opacity-80">特性：英文單字記憶效率 +10%</div>
             <div class="text-[11px] opacity-75 font-mono-hud">
-              <span id="sanc-dog-lv">Lv.3</span> · EXP <span id="sanc-dog-exp">45/100</span>
+              <span id="sanc-dog-lv">Lv.4</span> · EXP <span id="sanc-dog-exp">60/200</span>
             </div>
             <div class="h-1.5 rounded-full overflow-hidden" style="background: var(--hairline);">
-              <div id="sanc-exp-bar" class="h-full rounded-full transition-all" style="width:45%; background: var(--accent);"></div>
+              <div id="sanc-exp-bar" class="h-full rounded-full transition-all" style="width:30%; background: var(--accent);"></div>
             </div>
           </div>
         </div>
 
-        <!-- 4 Vital Bars -->
-        <div class="grid grid-cols-2 gap-2.5 text-xs">
+        <div class="grid grid-cols-2 gap-2 text-xs">
           <div class="hud-sub p-2.5 space-y-1">
-            <div class="flex justify-between"><span>🍖 飽食度</span><strong id="v-hunger" class="font-mono-hud">82%</strong></div>
-            <div class="h-1.5 rounded-full overflow-hidden" style="background: var(--hairline);"><div id="b-hunger" class="h-full rounded-full" style="width:82%; background: var(--accent);"></div></div>
+            <div class="flex justify-between"><span>飽食度</span><strong id="v-hunger" class="font-mono-hud">84%</strong></div>
+            <div class="h-1.5 rounded-full overflow-hidden" style="background: var(--hairline);"><div id="b-hunger" class="h-full rounded-full" style="width:84%; background: var(--accent);"></div></div>
           </div>
           <div class="hud-sub p-2.5 space-y-1">
-            <div class="flex justify-between"><span>✨ 心情值</span><strong id="v-mood" class="font-mono-hud">88%</strong></div>
-            <div class="h-1.5 rounded-full overflow-hidden" style="background: var(--hairline);"><div id="b-mood" class="h-full rounded-full" style="width:88%; background: #10b981;"></div></div>
+            <div class="flex justify-between"><span>心情值</span><strong id="v-mood" class="font-mono-hud">90%</strong></div>
+            <div class="h-1.5 rounded-full overflow-hidden" style="background: var(--hairline);"><div id="b-mood" class="h-full rounded-full" style="width:90%; background: #10b981;"></div></div>
           </div>
           <div class="hud-sub p-2.5 space-y-1">
-            <div class="flex justify-between"><span>⚡ 體力值</span><strong id="v-energy" class="font-mono-hud">90%</strong></div>
-            <div class="h-1.5 rounded-full overflow-hidden" style="background: var(--hairline);"><div id="b-energy" class="h-full rounded-full" style="width:90%; background: #f59e0b;"></div></div>
+            <div class="flex justify-between"><span>體力值</span><strong id="v-energy" class="font-mono-hud">88%</strong></div>
+            <div class="h-1.5 rounded-full overflow-hidden" style="background: var(--hairline);"><div id="b-energy" class="h-full rounded-full" style="width:88%; background: #d97706;"></div></div>
           </div>
           <div class="hud-sub p-2.5 space-y-1">
-            <div class="flex justify-between"><span>♥ 親密度</span><strong id="v-bond" class="font-mono-hud">65%</strong></div>
-            <div class="h-1.5 rounded-full overflow-hidden" style="background: var(--hairline);"><div id="b-bond" class="h-full rounded-full" style="width:65%; background: #ec4899;"></div></div>
+            <div class="flex justify-between"><span>親密度</span><strong id="v-bond" class="font-mono-hud">72%</strong></div>
+            <div class="h-1.5 rounded-full overflow-hidden" style="background: var(--hairline);"><div id="b-bond" class="h-full rounded-full" style="width:72%; background: var(--gold);"></div></div>
           </div>
         </div>
 
-        <!-- Interactive Actions -->
         <div class="grid grid-cols-3 gap-2">
-          <button id="btn-act-feed" class="hud-pill !text-xs">🍖 餵食 (-5幣)</button>
-          <button id="btn-act-pet" class="hud-pill !text-xs">🤚 摸頭互動</button>
-          <button id="btn-act-fetch" class="hud-pill !text-xs">🎾 丟球玩耍</button>
+          <button id="btn-act-feed" class="hud-pill !text-xs">餵食飯糰</button>
+          <button id="btn-act-pet" class="hud-pill !text-xs">摸頭安撫</button>
+          <button id="btn-act-fetch" class="hud-pill !text-xs">拋朱砂線球</button>
         </div>
 
-        <!-- 25m Pomodoro Focus Companion -->
         <div class="hud-sub p-3.5 flex items-center justify-between gap-3">
           <div>
-            <div class="text-xs font-serif-tc font-bold">🍅 陪讀專注計時（25 分鐘）</div>
-            <div class="text-[10.5px] opacity-70 mt-0.5">完成獎勵：+40 犬經驗、+30 墨幣</div>
+            <div class="text-xs font-serif-tc font-bold">伴讀專注鐘（25 分鐘番茄鐘）</div>
+            <div class="text-[10.5px] opacity-70 mt-0.5">伴讀犬會乖乖伏案陪伴・完成獎 +45 EXP、+35 墨幣</div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
             <span id="pomo-display" class="font-mono-hud text-base font-bold">25:00</span>
@@ -931,37 +1021,45 @@
         </div>
       </div>
 
-      <!-- 8B. 8-Breed Switcher & Image Reassigner -->
-      <div id="psub-breeds" class="hidden space-y-2.5">
-        <p class="text-[11px] opacity-75">點擊卡片立即切換品種。若圖檔與品種不符，可直接用下方選單對調 `IMG_4137`～`IMG_4144` 或上傳本機照片（永久保存於 IndexedDB）。</p>
-        <div id="breed-cards-grid" class="grid grid-cols-2 gap-2.5"></div>
-      </div>
-
-      <!-- 8C. Shop (Snacks & Accessories) -->
+      <!-- 10B. Inventory & Shop (Custom SVG Food & Accessories) -->
       <div id="psub-shop" class="hidden space-y-2.5">
         <div class="flex items-center justify-between text-xs">
-          <span class="opacity-75">目前餘額</span>
-          <strong class="font-mono-hud text-sm" style="color: var(--accent);"><span id="shop-coins">180</span> 墨幣</strong>
+          <span class="opacity-75">目前持有墨幣</span>
+          <strong class="font-mono-hud text-sm" style="color: var(--accent);"><span id="shop-coins">220</span> 墨幣</strong>
         </div>
         <div id="shop-items-list" class="space-y-2"></div>
+      </div>
+
+      <!-- 10C. Expeditions & Souvenir Postcard Album -->
+      <div id="psub-expedition" class="hidden space-y-3">
+        <div id="expedition-status-box" class="hud-sub p-3 space-y-2 text-xs"></div>
+        <div class="space-y-2">
+          <div class="font-serif-tc text-xs font-bold">手信明信片收藏冊</div>
+          <div id="postcard-album" class="grid grid-cols-2 gap-2"></div>
+        </div>
+      </div>
+
+      <!-- 10D. 8-Breed Switcher & Image Reassigner -->
+      <div id="psub-breeds" class="hidden space-y-2.5">
+        <p class="text-[11px] opacity-75">點擊卡片立即切換伴讀犬品種。若圖檔編號與品種不同，可直接用下方選單對調 <span class="font-mono-hud">IMG_4137</span>～<span class="font-mono-hud">IMG_4144</span> 或上傳本機照片（IndexedDB 永久保存）。</p>
+        <div id="breed-cards-grid" class="grid grid-cols-2 gap-2.5"></div>
       </div>
     </div>
   </div>
 
   <!-- =========================================================================
-       9. MODAL: 「畫室管理」 (15 ASSETS, OPTIONAL BLENDED SPRITES, GEMINI KEY)
+       11. MODAL: 「畫室管理」 (15 ASSETS, DYNAMIC OVERLAYS, GEMINI KEY)
        ========================================================================= -->
   <div id="studio-modal" class="modal-backdrop">
     <div class="hud-glass w-full max-w-[460px] p-4 space-y-3.5 max-h-[88dvh] overflow-y-auto" style="background: var(--glass-strong);">
       <div class="flex items-center justify-between border-b pb-2.5" style="border-color: var(--hairline);">
         <div>
-          <h3 class="font-serif-tc text-base font-bold">畫室 // 15 張素材與系統設定</h3>
-          <p class="text-[11px] opacity-65">自動探測副檔名・IndexedDB 永久保存</p>
+          <h3 class="font-serif-tc text-base font-bold">畫室 // 15 張水墨素材與動態融合</h3>
+          <p class="text-[11px] opacity-65">自動探測副檔名・Edge-Feather 去背・IndexedDB 永久保存</p>
         </div>
         <button data-close="studio-modal" class="hud-pill !min-h-[30px] !py-0.5 !px-2.5 text-xs">關閉</button>
       </div>
 
-      <!-- Gemini API Key -->
       <div class="hud-sub p-3 space-y-2 text-xs">
         <div class="font-bold font-serif-tc">Gemini API Key（啟用全科 AI 與作文逐句批改）</div>
         <div class="flex gap-2">
@@ -970,34 +1068,32 @@
         </div>
       </div>
 
-      <!-- Optional Blended Dynamic Sprites Toggle & Sliders -->
       <div class="hud-sub p-3 space-y-2.5 text-xs">
         <div class="flex items-center justify-between">
           <div>
-            <div class="font-bold font-serif-tc">疊加手繪動態圖層（浪花 / 電車）</div>
-            <div class="text-[10.5px] opacity-65">預設關閉以保持純粹水墨光影；開啟後自動邊緣羽化融合</div>
+            <div class="font-bold font-serif-tc">疊加手繪動態圖層（墨浪 / 平交道電車 / 櫻橋列車）</div>
+            <div class="text-[10.5px] opacity-65">自動執行四角泛洪去背與四周羽化遮罩，並可微調對齊高度</div>
           </div>
           <label class="inline-flex items-center cursor-pointer">
-            <input type="checkbox" id="toggle-sprites" class="w-4 h-4 accent-[#c23b2b]" />
+            <input type="checkbox" id="toggle-sprites" class="w-4 h-4 accent-[#b8332a]" />
           </label>
         </div>
-        <div id="sprite-sliders-box" class="hidden grid grid-cols-2 gap-2.5 pt-2 border-t" style="border-color: var(--hairline);">
+        <div id="sprite-sliders-box" class="grid grid-cols-2 gap-2.5 pt-2 border-t" style="border-color: var(--hairline);">
           <div>
-            <div class="flex justify-between"><span>垂直高度</span><strong id="val-sp-y" class="font-mono-hud">12%</strong></div>
-            <input type="range" id="sl-sp-y" min="0" max="40" step="1" class="w-full accent-[#c23b2b]" />
+            <div class="flex justify-between"><span>垂直高度</span><strong id="val-sp-y" class="font-mono-hud">14%</strong></div>
+            <input type="range" id="sl-sp-y" min="0" max="42" step="1" class="w-full accent-[#b8332a]" />
           </div>
           <div>
-            <div class="flex justify-between"><span>融合透明度</span><strong id="val-sp-op" class="font-mono-hud">55%</strong></div>
-            <input type="range" id="sl-sp-op" min="0.15" max="0.95" step="0.05" class="w-full accent-[#c23b2b]" />
+            <div class="flex justify-between"><span>融合透明度</span><strong id="val-sp-op" class="font-mono-hud">78%</strong></div>
+            <input type="range" id="sl-sp-op" min="0.2" max="1.0" step="0.05" class="w-full accent-[#b8332a]" />
           </div>
           <div class="col-span-2">
             <div class="flex justify-between"><span>縮放比例</span><strong id="val-sp-scale" class="font-mono-hud">1.00x</strong></div>
-            <input type="range" id="sl-sp-scale" min="0.5" max="1.6" step="0.05" class="w-full accent-[#c23b2b]" />
+            <input type="range" id="sl-sp-scale" min="0.5" max="1.6" step="0.05" class="w-full accent-[#b8332a]" />
           </div>
         </div>
       </div>
 
-      <!-- 15 Repo Assets Status List -->
       <div class="space-y-2">
         <div class="flex items-center justify-between text-xs">
           <span class="font-bold font-serif-tc">15 張倉庫圖檔狀態</span>
@@ -1008,7 +1104,9 @@
     </div>
   </div>
 
-  <!-- 10. RIGHT-EDGE SLIDE-OUT DRAWER: 「寫作速查庫」 -->
+  <!-- =========================================================================
+       12. RIGHT-EDGE SLIDE-OUT DRAWER: 「寫作速查庫」
+       ========================================================================= -->
   <div id="quickref-drawer" class="fixed inset-0 z-50 hidden justify-end bg-black/40 backdrop-blur-[3px]">
     <div class="w-full max-w-sm h-full flex flex-col p-4 space-y-3 overflow-hidden" style="background: var(--glass-strong); border-left: 1px solid var(--hairline);">
       <div class="flex items-center justify-between border-b pb-2.5" style="border-color: var(--hairline);">
@@ -1029,7 +1127,7 @@
     </div>
   </div>
 
-  <!-- 11. SMALL MODALS: EDIT DATE & RENAME DOG -->
+  <!-- SMALL MODALS -->
   <div id="date-modal" class="modal-backdrop">
     <div class="hud-glass w-full max-w-xs p-4 space-y-3" style="background: var(--glass-strong);">
       <h3 class="font-serif-tc text-sm font-bold">設定學測目標日期</h3>
@@ -1052,15 +1150,14 @@
     </div>
   </div>
 
-  <!-- TOAST STACK -->
   <div id="toast-stack" class="fixed top-16 left-1/2 -translate-x-1/2 z-[70] flex flex-col items-center gap-2 pointer-events-none w-full max-w-xs px-3"></div>
 
   <script>
     // =========================================================================
-    // 1. CONSTANTS, 15-ASSET MANIFEST & CURATED GSAT DATASETS
+    // 1. CONSTANTS, CUSTOM INLINE SVG ARTWORKS & GSAT DATASETS (ZERO EMOJIS)
     // =========================================================================
-    const STORE_KEY = 'qingmo_hud_v7';
-    const IDB_NAME = 'qingmo_hud_assets_v7';
+    const STORE_KEY = 'qingmo_sumie_v8';
+    const IDB_NAME = 'qingmo_sumie_assets_v8';
     const IDB_STORE = 'sprites';
     const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -1088,62 +1185,116 @@
     ];
 
     const BREEDS = [
-      { idx: 0, name: '邊境牧羊犬', defaultFile: './IMG_4139.png' },
-      { idx: 1, name: '柴犬', defaultFile: './IMG_4140.png' },
-      { idx: 2, name: '黃金獵犬', defaultFile: './IMG_4141.png' },
-      { idx: 3, name: '柯基犬', defaultFile: './IMG_4142.png' },
-      { idx: 4, name: '貴賓犬', defaultFile: './IMG_4143.png' },
-      { idx: 5, name: '台灣犬', defaultFile: './IMG_4144.png' },
-      { idx: 6, name: '哈士奇', defaultFile: './IMG_4137.jpeg' },
-      { idx: 7, name: '比熊犬', defaultFile: './IMG_4138.jpeg' }
+      { idx: 0, name: '邊境牧羊犬', defaultFile: './IMG_4139.png', trait: '專注計時額外 +15% 經驗值' },
+      { idx: 1, name: '柴犬', defaultFile: './IMG_4140.png', trait: '錯題複習獎勵 +3 墨幣' },
+      { idx: 2, name: '黃金獵犬', defaultFile: './IMG_4141.png', trait: '全科心情恢復速度 +20%' },
+      { idx: 3, name: '柯基犬', defaultFile: './IMG_4142.png', trait: '遊歷手信時間縮短 20%' },
+      { idx: 4, name: '貴賓犬', defaultFile: './IMG_4143.png', trait: '英文單字 SM-2 獎勵 +12%' },
+      { idx: 5, name: '台灣犬', defaultFile: './IMG_4144.png', trait: '遊歷帶回稀有手信機率提升' },
+      { idx: 6, name: '哈士奇', defaultFile: './IMG_4137.jpeg', trait: '體力上限與玩耍心情加倍' },
+      { idx: 7, name: '比熊犬', defaultFile: './IMG_4138.jpeg', trait: '作文批改親密度 +15%' }
     ];
 
+    // Hand-crafted inline SVGs for Food, Accessories & Souvenir Postcards
+    const ITEM_SVGS = {
+      onigiri: `<svg viewBox="0 0 36 36" class="w-8 h-8"><path d="M18 5L31 28H5L18 5z" fill="#f8f6f0" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><rect x="13" y="21" width="10" height="7" rx="1.5" fill="#1e1b18"/><circle cx="18" cy="14" r="2.2" fill="#b8332a"/></svg>`,
+      taiyaki: `<svg viewBox="0 0 36 36" class="w-8 h-8"><path d="M6 18c4-6 12-7 18-2l6-4-2 6 2 6-6-4c-6 5-14 4-18-2z" fill="#c98a4b" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="11" cy="17" r="1.3" fill="currentColor"/></svg>`,
+      wagyu: `<svg viewBox="0 0 36 36" class="w-8 h-8"><rect x="5" y="10" width="26" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M18 10v17M5 18h26" stroke="currentColor" stroke-width="1.2"/><rect x="8" y="12" width="8" height="4.5" rx="1" fill="#b8332a"/></svg>`,
+      scarf: `<svg viewBox="0 0 36 36" class="w-8 h-8"><path d="M8 14c6 3 14 3 20 0l-2 6c-5 2-11 2-16 0l-2-6z" fill="#b8332a" stroke="currentColor" stroke-width="1.4"/><path d="M21 19l4 9-5-2-1-6" fill="#b8332a" stroke="currentColor" stroke-width="1.3"/></svg>`,
+      sakura: `<svg viewBox="0 0 36 36" class="w-8 h-8"><g transform="translate(18,18)" fill="#f0a6b8" stroke="currentColor" stroke-width="1.1"><ellipse rx="3.2" ry="7" transform="rotate(0) translate(0,-5)"/><ellipse rx="3.2" ry="7" transform="rotate(72) translate(0,-5)"/><ellipse rx="3.2" ry="7" transform="rotate(144) translate(0,-5)"/><ellipse rx="3.2" ry="7" transform="rotate(216) translate(0,-5)"/><ellipse rx="3.2" ry="7" transform="rotate(288) translate(0,-5)"/><circle r="2.2" fill="#e5ad5c"/></g></svg>`,
+      hat: `<svg viewBox="0 0 36 36" class="w-8 h-8"><polygon points="18,9 32,15 18,21 4,15" fill="#1e1b18" stroke="currentColor" stroke-width="1.4"/><path d="M10 18v5c0 2 16 2 16 0v-5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M28 16v9" stroke="#e5ad5c" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+      bell: `<svg viewBox="0 0 36 36" class="w-8 h-8"><circle cx="18" cy="19" r="8" fill="#e5ad5c" stroke="currentColor" stroke-width="1.5"/><path d="M12 19h12M18 19v5" stroke="currentColor" stroke-width="1.4"/><circle cx="18" cy="24" r="1.6" fill="currentColor"/></svg>`
+    };
+
     const SHOP_ITEMS = [
-      { id: 'wagyu', type: 'snack', name: '和牛乾糧', cost: 15, desc: '飽食 +28%、心情 +12%、經驗 +15' },
-      { id: 'matcha', type: 'snack', name: '抹茶小餅', cost: 10, desc: '飽食 +15%、體力 +20%、親密 +10' },
-      { id: 'scarf', type: 'acc', name: '朱砂領巾', cost: 40, desc: '經典朱砂領巾（SVG 疊加於伴讀犬）' },
-      { id: 'sakura', type: 'acc', name: '櫻花簪', cost: 50, desc: '耳畔淡粉落櫻（SVG 疊加於伴讀犬）' },
-      { id: 'hat', type: 'acc', name: '書生帽', cost: 70, desc: '金榜題名書生帽（SVG 疊加於伴讀犬）' },
-      { id: 'bell', type: 'acc', name: '月夜鈴鐺', cost: 60, desc: '暖金銅鈴（SVG 疊加於伴讀犬）' }
+      { id: 'onigiri', type: 'food', name: '和風梅子飯糰', cost: 10, icon: 'onigiri', desc: '飽食 +18%、體力 +12%、經驗 +10' },
+      { id: 'taiyaki', type: 'food', name: '宇治抹茶鯛魚燒', cost: 14, icon: 'taiyaki', desc: '飽食 +20%、心情 +16%、親密 +8' },
+      { id: 'wagyu', type: 'food', name: '特選和牛御膳', cost: 22, icon: 'wagyu', desc: '飽食 +35%、心情 +20%、經驗 +22' },
+      { id: 'scarf', type: 'acc', name: '朱砂御守領巾', cost: 40, icon: 'scarf', desc: '緣側與頭像即時配戴朱砂領巾' },
+      { id: 'sakura', type: 'acc', name: '八重櫻花簪', cost: 50, icon: 'sakura', desc: '耳畔點綴手繪八重櫻花簪' },
+      { id: 'hat', type: 'acc', name: '文曲星書生帽', cost: 75, icon: 'hat', desc: '金榜題名古典紗帽飾品' },
+      { id: 'bell', type: 'acc', name: '金箔墨韻鈴鐺', cost: 60, icon: 'bell', desc: '行走緣側時散發暖金微光' }
+    ];
+
+    const EXPEDITIONS = [
+      { id: 'exp_hsnu', name: '師大附中鳳凰木下', mins: 1, rewardCoins: 24, desc: '紅磚校舍與六月鳳凰花影，拾得一枚寫滿筆記的書籤。', svg: `<svg viewBox="0 0 120 72" class="w-full h-16"><rect width="120" height="72" rx="6" fill="rgba(184,51,42,0.08)"/><path d="M10 60h100M25 60V34h32v26" stroke="currentColor" stroke-width="1.4" fill="none"/><circle cx="78" cy="28" r="14" fill="rgba(184,51,42,0.22)" stroke="currentColor" stroke-width="1.2"/><path d="M78 60V34" stroke="currentColor" stroke-width="1.6"/></svg>` },
+      { id: 'exp_tamsui', name: '淡水暮色渡船頭', mins: 2, rewardCoins: 36, desc: '觀音山剪影映照金紅河面，帶回一縷海風與渡輪票根。', svg: `<svg viewBox="0 0 120 72" class="w-full h-16"><rect width="120" height="72" rx="6" fill="rgba(229,173,92,0.1)"/><path d="M5 46Q35 30 65 44T115 42" stroke="currentColor" stroke-width="1.4" fill="none"/><circle cx="88" cy="22" r="8" fill="#e5ad5c"/><path d="M8 56c20-3 40 3 60 0s35 3 44 0" stroke="currentColor" stroke-width="1.2" fill="none"/></svg>` },
+      { id: 'exp_kamakura', name: '鎌倉海濱平交道', mins: 3, rewardCoins: 48, desc: '碧海藍天與叮噹作響的遮斷機，帶回一張復古電車紀念券。', svg: `<svg viewBox="0 0 120 72" class="w-full h-16"><rect width="120" height="72" rx="6" fill="rgba(29,95,214,0.08)"/><path d="M6 52h108M24 22v36M24 28l48 16" stroke="currentColor" stroke-width="1.5" fill="none"/><circle cx="24" cy="20" r="3" fill="#b8332a"/></svg>` },
+      { id: 'exp_arashiyama', name: '嵐山竹林小徑', mins: 4, rewardCoins: 60, desc: '修竹篩落碎金日光，帶回一片題著古詩的竹簡。', svg: `<svg viewBox="0 0 120 72" class="w-full h-16"><rect width="120" height="72" rx="6" fill="rgba(16,185,129,0.08)"/><path d="M26 64V10M48 64V8M74 64V12M96 64V9" stroke="currentColor" stroke-width="1.6"/><path d="M26 28l10-6M48 36l12-7M74 24l11-6" stroke="currentColor" stroke-width="1.2"/></svg>` }
     ];
 
     const DEFAULT_SUBJECTS = [
       { id: 'zh', name: '國文', group: '國文', pct: 82 },
       { id: 'en', name: '英文', group: '英文', pct: 80 },
-      { id: 'ma', name: '數A', group: '數學', pct: 74 },
-      { id: 'mb', name: '數B', group: '數學', pct: 78 },
+      { id: 'ma', name: '數學A', group: '數學', pct: 74 },
+      { id: 'mb', name: '數學B', group: '數學', pct: 79 },
       { id: 'ph', name: '物理', group: '自然', pct: 76 },
       { id: 'ch', name: '化學', group: '自然', pct: 75 },
-      { id: 'bi', name: '生物', group: '自然', pct: 81 },
-      { id: 'es', name: '地科', group: '自然', pct: 84 }
+      { id: 'es', name: '地科', group: '自然', pct: 83 },
+      { id: 'ge', name: '地理', group: '社會', pct: 85 }
     ];
 
     const ERROR_TAGS = ['時態錯誤', '連接詞誤用', '熟詞僻義', '文言虛詞', '論證跳躍', '計算粗心'];
 
     const SAMPLE_ERRORS = [
       { id: 'e1', subject: '英文', tag: '熟詞僻義', title: '112 學測克漏字：compromise 表「危及、損害」', analysis: 'compromise safety/health 意為「危及」，並非妥協。', count: 3, lastMistakeDate: Date.now() - 86400000, reviewed: false },
-      { id: 'e2', subject: '物理', tag: '計算粗心', title: '度電 (kWh) 換算焦耳漏乘 3600', analysis: '1 kWh = 1000 W × 3600 s = 3.6×10⁶ J，計算前先統一 SI 單位。', count: 2, lastMistakeDate: Date.now() - 86400000 * 2, reviewed: false },
+      { id: 'e2', subject: '物理', tag: '計算粗心', title: '泰宇物理：度電 (kWh) 換算焦耳漏乘 3600', analysis: '1 kWh = 1000 W × 3600 s = 3.6×10⁶ J，計算前先統一 SI 單位。', count: 2, lastMistakeDate: Date.now() - 86400000 * 2, reviewed: false },
       { id: 'e3', subject: '國文', tag: '文言虛詞', title: '〈師說〉「師道之不傳也久矣」之字用法', analysis: '置於主謂之間取消獨立性，不譯作「的」。', count: 2, lastMistakeDate: Date.now() - 86400000 * 3, reviewed: false },
       { id: 'e4', subject: '英文', tag: '時態錯誤', title: 'It is high time that + 過去式動詞', analysis: '表「早該做某事」，that 子句內須用過去式虛擬語氣。', count: 1, lastMistakeDate: Date.now() - 86400000 * 6, reviewed: true }
     ];
 
+    const INITIAL_NOTES = [
+      {
+        id: 'n1', subject: '物理', chapter: '泰宇物理・運動學與力學',
+        title: '等加速度運動四大公式與牛頓第二定律',
+        core: 'v = v₀ + at；x = v₀t + ½at²；v² = v₀² + 2ax；x = ½(v₀ + v)t。合外力 F_net = ma，動量變化 Δp = FΔt。',
+        diff: '缺時間 t 用 v² = v₀² + 2ax；缺末速 v 用 x = v₀t + ½at²；缺加速度 a 用平均速度公式。',
+        trap: '斜面光滑無摩擦時 a = g sinθ 與質量無關；若有動摩擦則 a = g(sinθ - μ_k cosθ)。',
+        date: '2026-12-08'
+      },
+      {
+        id: 'n2', subject: '化學', chapter: '泰宇化學・化學計量與反應熱',
+        title: '莫耳濃度換算與赫斯定律 (Hess’s Law)',
+        core: 'M = n / V(L) = (1000 × d × P%) / M_w。反應熱 ΔH 為狀態函數，只與始末態有關，與途徑無關。',
+        diff: '稀釋前後溶質莫耳數不變：M₁V₁ = M₂V₂；中和滴定當量數相等：n_a M_a V_a = n_b M_b V_b。',
+        trap: '計算 ΔH 時注意物質狀態 (s)、(l)、(g) 不同，莫耳生成熱定義必須由「最穩定元素」生成 1 莫耳化合物。',
+        date: '2026-12-08'
+      },
+      {
+        id: 'n3', subject: '地理', chapter: '龍騰地理・地形與氣候系統',
+        title: '季風亞洲水文特徵與海岸地形演育',
+        core: '台灣河川受中央山脈影響，坡陡流急、洪枯流量懸殊；北部沉水海岸多岬灣，西部沙岸多潟湖沙洲。',
+        diff: '洲潟海岸（如七股潟湖）利於養殖與曬鹽；岬灣海岸（如基隆港）水深港闊利於航運。',
+        trap: '判讀等高線時，V 字形尖端指向高處為河谷（集水線），指向低處為山脊（分水嶺）。',
+        date: '2026-12-08'
+      },
+      {
+        id: 'n4', subject: '國文', chapter: '古文十五・高頻虛詞統整',
+        title: '「之、其、以、乃」一詞多義辨析',
+        core: '「之」可作代詞、助詞（的／取消獨立性／賓語提前標誌）、動詞（往）。「其」作語氣副詞可表推測（大概）或反詰（難道）。',
+        diff: '「師道之不傳也久矣」（取消獨立性）vs.「何陋之有」（賓語提前助詞，無實義）。',
+        trap: '「乃」在〈桃花源記〉「乃不知有漢」譯為「竟然」；「家祭無忘告乃翁」譯為「你的」。',
+        date: '2026-12-08'
+      }
+    ];
+
     const INITIAL_VOCAB = [
-      { id: 'v1', word: 'address', exam: '歷屆學測 / 中高級英檢', basic: '地址；演說', rare: '🔥 及物動詞「設法處理、解決（問題）」，不可加 to', example: 'Policymakers must urgently address the widening wealth gap.', zhHint: '政策制定者必須迫切「處理」貧富差距。', ef: 2.5, interval: 0, reps: 0, lapses: 1, nextReview: 0 },
-      { id: 'v2', word: 'yield', exam: '111學測', basic: '產出；產量', rare: '🔥 不及物動詞「屈服、讓步 (yield to)」；禮讓', example: 'The committee refused to yield to corporate pressure.', zhHint: '委員會拒絕向企業壓力「屈服」。', ef: 2.5, interval: 0, reps: 0, lapses: 1, nextReview: 0 },
-      { id: 'v3', word: 'compromise', exam: '112學測', basic: '妥協、折衷', rare: '🔥 及物動詞「危及、損害（安全、名譽）」', example: 'Skipping inspections could seriously compromise bridge safety.', zhHint: '跳過檢查可能嚴重「危及」橋梁安全。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 },
-      { id: 'v4', word: 'weather', exam: '歷屆學測 / TOEIC', basic: '天氣', rare: '🔥 及物動詞「安然度過（風暴、危機）」', example: 'Small firms struggled to weather the prolonged downturn.', zhHint: '小企業艱難地「度過」長期低迷。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 },
-      { id: 'v5', word: 'account for', exam: '113學測 / 英檢', basic: '解釋、說明', rare: '🔥 閱讀測驗極高頻「佔（百分比、比例）」', example: 'Renewable energy now accounts for nearly a third of output.', zhHint: '再生能源目前「佔」總發電量近三分之一。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 },
-      { id: 'v6', word: 'Not until', exam: '學測翻譯 / A+作文', basic: '直到……才……', rare: '🔥 置於句首時，後方主要子句必須倒裝（did/does + S + V）', example: 'Not until he lost his health did he realize its true value.', zhHint: '「直到」失去健康，他才體會其價值。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 },
-      { id: 'v7', word: 'Had it not been for', exam: '學測假設倒裝', basic: '若非當時有……', rare: '🔥 與過去事實相反假設語氣，省略 if 並將 Had 提前', example: 'Had it not been for her warning, the experiment would have failed.', zhHint: '「若非當時有」她的提醒，實驗就會失敗。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 },
-      { id: 'v8', word: 'barring', exam: '英檢中高級 / 學測', basic: '介系詞：除非、若無', rare: '🔥 barring + 名詞 = unless there is...（句首高分片語）', example: 'Barring unforeseen delays, the train will arrive at dusk.', zhHint: '「除非」有意外延誤，列車將於黃昏抵達。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 },
-      { id: 'v9', word: 'entertain', exam: '歷屆學測', basic: '娛樂、款待', rare: '🔥 及物動詞「心懷、考慮（想法、懷疑、提案）」', example: 'The board refused to entertain any compromise on quality.', zhHint: '董事會拒絕「考慮」任何品質上的妥協。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 },
-      { id: 'v10', word: 'deliver', exam: '學測高頻', basic: '運送、遞送', rare: '🔥 「發表演說 (deliver a speech)」；「兌現承諾」；接生', example: 'The new policy failed to deliver the promised relief.', zhHint: '新政策未能「兌現」承諾的紓困效果。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 },
-      { id: 'v11', word: 'discipline', exam: '學測閱讀', basic: '紀律、管教', rare: '🔥 名詞「學科、知識領域（academic discipline）」', example: 'Climate science draws insights from almost every discipline.', zhHint: '氣候科學汲取幾乎每個「學科」的洞見。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 },
-      { id: 'v12', word: 'subject to', exam: '學測極高頻', basic: '受制於……', rare: '🔥 be subject to + N（易遭受／須服從）；subject A to B（使遭受）', example: 'Coastal ferry schedules are strictly subject to wind conditions.', zhHint: '沿海渡輪時刻表嚴格「受限於」風況。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 },
-      { id: 'v13', word: 'engage', exam: '歷屆學測 / 英檢', basic: '訂婚；從事', rare: '🔥 「吸引（注意力）」；「僱用」；「使齒輪嚙合」', example: 'A compelling opening hook immediately engages the reader.', zhHint: '引人入勝的開頭能立刻「吸引」讀者。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 },
-      { id: 'v14', word: 'minute', exam: '歷屆學測', basic: '分鐘 /ˈmɪnɪt/', rare: '🔥 形容詞 /maɪˈnjuːt/「極微小的、極詳盡的」', example: 'Sensors detect minute vibrations seconds before a landslide.', zhHint: '感測器在山崩前數秒偵測到「極微小的」震動。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 },
-      { id: 'v15', word: 'credit', exam: '學測閱讀', basic: '信用；學分', rare: '🔥 動詞「把……歸功於 (credit A with B)」；相信', example: 'Historians credit the scholar with preserving ancient maps.', zhHint: '史學家將保存古地圖的功勞「歸功於」這位學者。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 },
-      { id: 'v16', word: 'lest', exam: '學測文法 / 英檢', basic: '唯恐、以免', rare: '🔥 lest + S + (should) + 原形動詞（本身含否定，不加 not）', example: 'She double-checked every formula lest she should make a slip.', zhHint: '她反覆核對每個公式，「以免」出差錯。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 }
+      { id: 'v1', word: 'address', exam: '歷屆學測 / 中高級英檢', basic: '地址；演說', rare: '及物動詞「設法處理、解決（問題）」，不可加 to', example: 'Policymakers must urgently address the widening wealth gap.', zhHint: '政策制定者必須迫切「處理」貧富差距。', ef: 2.5, interval: 0, reps: 0, lapses: 1, nextReview: 0 },
+      { id: 'v2', word: 'yield', exam: '111學測', basic: '產出；產量', rare: '不及物動詞「屈服、讓步 (yield to)」；禮讓', example: 'The committee refused to yield to corporate pressure.', zhHint: '委員會拒絕向企業壓力「屈服」。', ef: 2.5, interval: 0, reps: 0, lapses: 1, nextReview: 0 },
+      { id: 'v3', word: 'compromise', exam: '112學測', basic: '妥協、折衷', rare: '及物動詞「危及、損害（安全、名譽）」', example: 'Skipping inspections could seriously compromise bridge safety.', zhHint: '跳過檢查可能嚴重「危及」橋梁安全。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 },
+      { id: 'v4', word: 'weather', exam: '歷屆學測 / TOEIC', basic: '天氣', rare: '及物動詞「安然度過（風暴、危機）」', example: 'Small firms struggled to weather the prolonged downturn.', zhHint: '小企業艱難地「度過」長期低迷。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 },
+      { id: 'v5', word: 'account for', exam: '113學測 / 英檢', basic: '解釋、說明', rare: '閱讀測驗極高頻「佔（百分比、比例）」', example: 'Renewable energy now accounts for nearly a third of output.', zhHint: '再生能源目前「佔」總發電量近三分之一。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 },
+      { id: 'v6', word: 'Not until', exam: '學測翻譯 / A+作文', basic: '直到……才……', rare: '置於句首時，後方主要子句必須倒裝（did/does + S + V）', example: 'Not until he lost his health did he realize its true value.', zhHint: '「直到」失去健康，他才體會其價值。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 },
+      { id: 'v7', word: 'Had it not been for', exam: '學測假設倒裝', basic: '若非當時有……', rare: '與過去事實相反假設語氣，省略 if 並將 Had 提前', example: 'Had it not been for her warning, the experiment would have failed.', zhHint: '「若非當時有」她的提醒，實驗就會失敗。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 },
+      { id: 'v8', word: 'barring', exam: '英檢中高級 / 學測', basic: '介系詞：除非、若無', rare: 'barring + 名詞 = unless there is...（句首高分片語）', example: 'Barring unforeseen delays, the train will arrive at dusk.', zhHint: '「除非」有意外延誤，列車將於黃昏抵達。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 },
+      { id: 'v9', word: 'entertain', exam: '歷屆學測', basic: '娛樂、款待', rare: '及物動詞「心懷、考慮（想法、懷疑、提案）」', example: 'The board refused to entertain any compromise on quality.', zhHint: '董事會拒絕「考慮」任何品質上的妥協。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 },
+      { id: 'v10', word: 'deliver', exam: '學測高頻', basic: '運送、遞送', rare: '「發表演說 (deliver a speech)」；「兌現承諾」；接生', example: 'The new policy failed to deliver the promised relief.', zhHint: '新政策未能「兌現」承諾的紓困效果。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 },
+      { id: 'v11', word: 'discipline', exam: '學測閱讀', basic: '紀律、管教', rare: '名詞「學科、知識領域（academic discipline）」', example: 'Climate science draws insights from almost every discipline.', zhHint: '氣候科學汲取幾乎每個「學科」的洞見。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 },
+      { id: 'v12', word: 'subject to', exam: '學測極高頻', basic: '受制於……', rare: 'be subject to + N（易遭受／須服從）；subject A to B（使遭受）', example: 'Coastal ferry schedules are strictly subject to wind conditions.', zhHint: '沿海渡輪時刻表嚴格「受限於」風況。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 },
+      { id: 'v13', word: 'engage', exam: '歷屆學測 / 英檢', basic: '訂婚；從事', rare: '「吸引（注意力）」；「僱用」；「使齒輪嚙合」', example: 'A compelling opening hook immediately engages the reader.', zhHint: '引人入勝的開頭能立刻「吸引」讀者。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 },
+      { id: 'v14', word: 'minute', exam: '歷屆學測', basic: '分鐘 /ˈmɪnɪt/', rare: '形容詞 /maɪˈnjuːt/「極微小的、極詳盡的」', example: 'Sensors detect minute vibrations seconds before a landslide.', zhHint: '感測器在山崩前數秒偵測到「極微小的」震動。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 },
+      { id: 'v15', word: 'credit', exam: '學測閱讀', basic: '信用；學分', rare: '動詞「把……歸功於 (credit A with B)」；相信', example: 'Historians credit the scholar with preserving ancient maps.', zhHint: '史學家將保存古地圖的功勞「歸功於」這位學者。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 },
+      { id: 'v16', word: 'lest', exam: '學測文法 / 英檢', basic: '唯恐、以免', rare: 'lest + S + (should) + 原形動詞（本身含否定，不加 not）', example: 'She double-checked every formula lest she should make a slip.', zhHint: '她反覆核對每個公式，「以免」出差錯。', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 }
     ];
 
     const READING_PASSAGES = [
@@ -1213,7 +1364,7 @@
       { cat: 'zh-rhetoric', title: '文言・借景悟理', text: '逝者如斯，而未嘗往也；盈虛者如彼，而卒莫消長也。（蘇軾〈赤壁賦〉）', note: '論述面對得失的豁達心境' }
     ];
 
-    const AI_SUBJECTS = ['國文', '英文', '數學', '物理', '化學', '生物', '地科', '歷史', '地理', '公民'];
+    const AI_SUBJECTS = ['國文', '英文', '數學A', '數學B', '物理', '化學', '生物', '地科', '歷史', '地理/公民'];
 
     // =========================================================================
     // 2. STATE, LOCALSTORAGE & INDEXEDDB PERSISTENCE
@@ -1221,26 +1372,30 @@
     const DEFAULT_STATE = {
       theme: 'wave',
       gsatDate: '',
-      coins: 180,
+      coins: 220,
       geminiKey: '',
-      spritesEnabled: false,
-      spriteCfg: { y: 12, opacity: 0.55, scale: 1.0 },
+      spritesEnabled: true,
+      spriteCfg: { y: 14, opacity: 0.78, scale: 1.0 },
       slotOverride: {},
+      questsDone: { vocab: false, error: false, note: false },
       dog: {
         name: '小墨',
         breedIdx: 0,
-        lv: 3,
-        exp: 45,
-        hunger: 82,
-        mood: 88,
-        energy: 90,
-        bond: 65,
-        ownedAcc: [],
-        equippedAcc: null
+        lv: 4,
+        exp: 60,
+        hunger: 84,
+        mood: 90,
+        energy: 88,
+        bond: 72,
+        ownedAcc: ['scarf'],
+        equippedAcc: 'scarf',
+        expedition: null,
+        unlockedPostcards: ['exp_hsnu']
       },
       subjects: DEFAULT_SUBJECTS,
-      trend14: [72.0, 72.6, 73.1, 73.8, 74.2, 74.9, 75.3, 75.8, 76.4, 77.0, 77.5, 78.1, 78.4, 78.8],
+      trend14: [72.0, 72.6, 73.1, 73.8, 74.2, 74.9, 75.3, 75.8, 76.4, 77.0, 77.5, 78.1, 78.5, 79.0],
       errors: SAMPLE_ERRORS,
+      notes: INITIAL_NOTES,
       vocab: INITIAL_VOCAB,
       essays: [
         { id: 'es1', mode: '國寫情意', date: '2026-12-08', title: '日常的留白', score: '21.5/25 (A)', content: '傍晚微雨打在廊檐，我合上寫滿紅字的講義，看見積水裡晃動的街燈。原來趕路時最難的不是奔跑，而是容許自己停頓一息。', feedback: '意象具體自然，首尾呼應得宜。' }
@@ -1249,9 +1404,6 @@
         { id: 't1', wrong: '再接再勵', right: '再接再厲', count: 2 },
         { id: 't2', wrong: '迫不急待', right: '迫不及待', count: 3 },
         { id: 't3', wrong: '按步就班', right: '按部就班', count: 1 }
-      ],
-      notes: [
-        { id: 'n1', subject: '物理', title: '等加速度運動四大公式', body: '無時間 t 用 v² = v₀² + 2ax；無末速 v 用 x = v₀t + ½at²。', date: '2026-12-08' }
       ]
     };
 
@@ -1291,10 +1443,12 @@
             ...p,
             dog: { ...DEFAULT_STATE.dog, ...(p.dog || {}) },
             spriteCfg: { ...DEFAULT_STATE.spriteCfg, ...(p.spriteCfg || {}) },
-            slotOverride: { ...(p.slotOverride || {}) }
+            slotOverride: { ...(p.slotOverride || {}) },
+            questsDone: { ...DEFAULT_STATE.questsDone, ...(p.questsDone || {}) }
           };
           if (!Array.isArray(STATE.subjects) || !STATE.subjects.length) STATE.subjects = DEFAULT_SUBJECTS;
           if (!Array.isArray(STATE.vocab) || !STATE.vocab.length) STATE.vocab = INITIAL_VOCAB;
+          if (!Array.isArray(STATE.notes) || !STATE.notes.length) STATE.notes = INITIAL_NOTES;
         }
       } catch {}
       if (!STATE.gsatDate) STATE.gsatDate = new Date(Date.now() + 39 * 86400000).toISOString().slice(0, 10);
@@ -1315,7 +1469,7 @@
     }
 
     // =========================================================================
-    // 3. MULTI-EXTENSION ASSET LOADER + CORNER-BFS WHITE-BG REMOVAL
+    // 3. MULTI-EXTENSION ASSET LOADER + CORNER-BFS WHITE REMOVAL + FEATHERING
     // =========================================================================
     const rawImages = {};
     const cutoutImages = {};
@@ -1330,7 +1484,7 @@
       return list;
     }
 
-    function cornerBfsCutout(img, maxDim = 480, threshold = 224) {
+    function cornerBfsCutout(img, maxDim = 560, threshold = 222) {
       return new Promise((resolve) => {
         try {
           const sc = Math.min(1, maxDim / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
@@ -1348,7 +1502,7 @@
             if (d[i4 + 3] < 20) return true;
             const r = d[i4], g = d[i4 + 1], b = d[i4 + 2];
             const mx = Math.max(r, g, b), mn = Math.min(r, g, b);
-            return r > threshold && g > threshold && b > threshold && (mx - mn) < 26;
+            return r > threshold && g > threshold && b > threshold && (mx - mn) < 28;
           };
           const push = (x, y) => { const p = y * w + x; if (!vis[p] && isBg(p * 4)) { vis[p] = 1; q[tl++] = p; } };
           for (let x = 0; x < w; x++) { push(x, 0); push(x, h - 1); }
@@ -1361,7 +1515,7 @@
             if (y > 0) push(x, y - 1); if (y < h - 1) push(x, y + 1);
           }
 
-          // 1px soft anti-alias edge feathering
+          // Anti-aliased soft edge feathering
           for (let y = 1; y < h - 1; y++) {
             for (let x = 1; x < w - 1; x++) {
               const p = y * w + x;
@@ -1369,7 +1523,7 @@
               const adj = rem[p - 1] + rem[p + 1] + rem[p - w] + rem[p + w];
               if (adj > 0) {
                 const i4 = p * 4, lum = (d[i4] + d[i4 + 1] + d[i4 + 2]) / 3;
-                if (lum > 195) d[i4 + 3] = Math.round(d[i4 + 3] * Math.max(0, 1 - (lum - 195) / 60) * 0.55);
+                if (lum > 190) d[i4 + 3] = Math.round(d[i4 + 3] * Math.max(0, 1 - (lum - 190) / 65) * 0.52);
               }
             }
           }
@@ -1402,7 +1556,7 @@
           rawImages[slotKey] = im;
           resolvedSrc[slotKey] = u;
           if (slotKey.startsWith('dog_') || slotKey.startsWith('dyn_')) {
-            cutoutImages[slotKey] = await cornerBfsCutout(im, slotKey.startsWith('dyn_') ? 680 : 420);
+            cutoutImages[slotKey] = await cornerBfsCutout(im, slotKey.startsWith('dyn_') ? 720 : 420);
           }
           return im;
         }
@@ -1418,55 +1572,173 @@
       renderBlendedSprites();
     }
 
-    // Optional Studio Blended Sprites (default OFF)
+    // Perspective Edge-Feathered Sprite Overlays (IMG_4152 / 4153 / 4154 / 4155)
     function renderBlendedSprites() {
       const layer = document.getElementById('sprite-layer');
       layer.innerHTML = '';
       if (!STATE.spritesEnabled) return;
       const cfg = STATE.spriteCfg;
-      const map = { wave: 'dyn_wave_front', coast: 'dyn_train_day', bridge: 'dyn_train_night' };
-      const spr = cutoutImages[map[STATE.theme]];
-      if (!spr) return;
-      const img = document.createElement('img');
-      img.src = spr.src;
-      img.style.cssText = `
-        position:absolute; left:50%; bottom:${cfg.y}%; transform:translateX(-50%) scale(${cfg.scale});
-        max-width:92vw; max-height:28vh; opacity:${cfg.opacity}; pointer-events:none;
-        -webkit-mask-image: linear-gradient(to top, transparent 0%, black 18%, black 82%, transparent 100%);
-        mask-image: linear-gradient(to top, transparent 0%, black 18%, black 82%, transparent 100%);
-        mix-blend-mode: ${STATE.theme === 'bridge' ? 'screen' : 'multiply'};
-      `;
-      layer.appendChild(img);
+      const th = STATE.theme;
+
+      if (th === 'wave') {
+        const back = cutoutImages.dyn_wave_back;
+        const front = cutoutImages.dyn_wave_front;
+        if (back) {
+          const imgB = document.createElement('img');
+          imgB.src = back.src;
+          imgB.id = 'spr-wave-back';
+          imgB.style.cssText = `
+            position:absolute; left:50%; bottom:${cfg.y + 3}%; transform:translateX(-50%) scale(${cfg.scale * 1.06});
+            width:112vw; max-width:560px; opacity:${cfg.opacity * 0.65}; pointer-events:none;
+            -webkit-mask-image: radial-gradient(ellipse 88% 76% at 50% 62%, black 42%, transparent 96%);
+            mask-image: radial-gradient(ellipse 88% 76% at 50% 62%, black 42%, transparent 96%);
+            mix-blend-mode: multiply;
+          `;
+          layer.appendChild(imgB);
+        }
+        if (front) {
+          const imgF = document.createElement('img');
+          imgF.src = front.src;
+          imgF.id = 'spr-wave-front';
+          imgF.style.cssText = `
+            position:absolute; left:50%; bottom:${Math.max(0, cfg.y - 2)}%; transform:translateX(-50%) scale(${cfg.scale});
+            width:108vw; max-width:540px; opacity:${cfg.opacity}; pointer-events:none;
+            -webkit-mask-image: radial-gradient(ellipse 86% 74% at 50% 65%, black 45%, transparent 95%);
+            mask-image: radial-gradient(ellipse 86% 74% at 50% 65%, black 45%, transparent 95%);
+            mix-blend-mode: multiply;
+          `;
+          layer.appendChild(imgF);
+        }
+      } else if (th === 'coast') {
+        const tr = cutoutImages.dyn_train_day;
+        if (tr) {
+          const imgT = document.createElement('img');
+          imgT.src = tr.src;
+          imgT.id = 'spr-train-day';
+          imgT.style.cssText = `
+            position:absolute; left:0; bottom:${cfg.y + 4}%; height:${Math.round(52 * cfg.scale)}px;
+            opacity:${cfg.opacity}; pointer-events:none;
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0%, black 12%, black 88%, transparent 100%);
+            mix-blend-mode: multiply;
+          `;
+          layer.appendChild(imgT);
+        }
+      } else if (th === 'bridge') {
+        const trN = cutoutImages.dyn_train_night;
+        if (trN) {
+          const imgN = document.createElement('img');
+          imgN.src = trN.src;
+          imgN.id = 'spr-train-night';
+          imgN.style.cssText = `
+            position:absolute; left:0; bottom:${cfg.y + 8}%; height:${Math.round(46 * cfg.scale)}px;
+            opacity:${Math.min(1, cfg.opacity + 0.12)}; pointer-events:none;
+            -webkit-mask-image: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%);
+            filter: drop-shadow(0 0 8px rgba(234, 179, 100, 0.55));
+          `;
+          layer.appendChild(imgN);
+        }
+      }
+    }
+
+    function animateBlendedSprites() {
+      if (!STATE.spritesEnabled) return;
+      const cfg = STATE.spriteCfg;
+      const th = STATE.theme;
+      if (th === 'wave') {
+        const b = document.getElementById('spr-wave-back');
+        const f = document.getElementById('spr-wave-front');
+        if (b) {
+          const dx = Math.sin(tSec * 0.75) * 14;
+          const dy = Math.cos(tSec * 0.9) * 5;
+          b.style.transform = `translate3d(calc(-50% + ${dx}px), ${dy}px, 0) scale(${cfg.scale * 1.06})`;
+        }
+        if (f) {
+          const dx = Math.cos(tSec * 1.1) * 18;
+          const dy = Math.sin(tSec * 1.35) * 6;
+          f.style.transform = `translate3d(calc(-50% + ${dx}px), ${dy}px, 0) scale(${cfg.scale})`;
+        }
+      } else if (th === 'coast') {
+        const t = document.getElementById('spr-train-day');
+        if (t) {
+          const prog = (tSec * 0.065) % 1;
+          const x = -220 + prog * (vw + 440);
+          t.style.transform = `translate3d(${x}px, ${Math.sin(tSec * 14) * 0.7}px, 0)`;
+        }
+      } else if (th === 'bridge') {
+        const n = document.getElementById('spr-train-night');
+        if (n) {
+          const prog = (tSec * 0.052) % 1;
+          const x = vw + 220 - prog * (vw + 440);
+          n.style.transform = `translate3d(${x}px, ${Math.sin(tSec * 12) * 0.5}px, 0)`;
+        }
+      }
     }
 
     // =========================================================================
-    // 4. SEAMLESS 60FPS PROCEDURAL ATMOSPHERIC ENGINE + TOUCH INK RIPPLES
+    // 4. 60FPS PERSPECTIVE ATMOSPHERIC ENGINE + MULTI-RING INK TOUCH RIPPLES
     // =========================================================================
     const atmoCanvas = document.getElementById('atmo-canvas');
     const aCtx = atmoCanvas.getContext('2d');
+    const rippleCanvas = document.getElementById('ripple-canvas');
+    const rCtx = rippleCanvas.getContext('2d');
     let vw = window.innerWidth, vh = window.innerHeight, tSec = 0;
 
-    let motes = [], petals = [], rain = [], ripples = [];
+    let motes = [], petals = [], rain = [], foam = [], inkRipples = [];
 
     function initAtmo() {
-      motes = Array.from({ length: 26 }, () => ({
+      motes = Array.from({ length: 24 }, () => ({
         x: Math.random() * vw, y: Math.random() * vh,
-        vx: (Math.random() - 0.5) * 0.28, vy: -0.15 - Math.random() * 0.25,
-        r: 1.2 + Math.random() * 2.4, a: 0.15 + Math.random() * 0.35
+        vx: (Math.random() - 0.5) * 0.25, vy: -0.14 - Math.random() * 0.22,
+        r: 1.2 + Math.random() * 2.2, a: 0.16 + Math.random() * 0.3
       }));
-      petals = Array.from({ length: 20 }, () => ({
+      petals = Array.from({ length: 22 }, () => ({
         x: Math.random() * vw, y: Math.random() * vh,
-        vx: -0.45 - Math.random() * 0.4, vy: 0.65 + Math.random() * 0.6,
-        rx: 3.5 + Math.random() * 3, rot: Math.random() * Math.PI * 2, spin: 0.02 + Math.random() * 0.03
+        vx: -0.45 - Math.random() * 0.4, vy: 0.65 + Math.random() * 0.55,
+        rx: 3.5 + Math.random() * 2.8, rot: Math.random() * Math.PI * 2, spin: 0.02 + Math.random() * 0.028
       }));
-      rain = Array.from({ length: 38 }, () => ({
+      rain = Array.from({ length: 40 }, () => ({
         x: Math.random() * (vw + 80), y: Math.random() * vh,
         len: 10 + Math.random() * 14, sp: 5.5 + Math.random() * 3.5
       }));
+      foam = Array.from({ length: 28 }, () => ({
+        x: Math.random() * vw, y: vh * (0.76 + Math.random() * 0.18),
+        vx: (Math.random() - 0.5) * 0.6, vy: -0.35 - Math.random() * 0.45,
+        r: 1 + Math.random() * 2, life: Math.random() * 100
+      }));
     }
 
-    function spawnTouchRipple(x, y) {
-      ripples.push({ x, y, r: 4, maxR: 58 + Math.random() * 24, a: 0.55 });
+    function spawnInkTouchRipple(x, y) {
+      inkRipples.push({
+        x, y,
+        rings: [
+          { r: 3, maxR: 54, a: 0.48, w: 1.5 },
+          { r: 1, maxR: 36, a: 0.34, w: 1.0 }
+        ]
+      });
+    }
+
+    function drawRipples() {
+      rCtx.clearRect(0, 0, vw, vh);
+      const isNight = STATE.theme === 'bridge';
+      for (let i = inkRipples.length - 1; i >= 0; i--) {
+        const grp = inkRipples[i];
+        let alive = false;
+        grp.rings.forEach((rg) => {
+          rg.r += 1.45;
+          rg.a -= 0.011;
+          if (rg.a > 0 && rg.r < rg.maxR) {
+            alive = true;
+            rCtx.strokeStyle = isNight ? `rgba(234,179,100,${rg.a})` : `rgba(30,27,24,${rg.a * 0.68})`;
+            rCtx.lineWidth = rg.w;
+            rCtx.beginPath();
+            rCtx.arc(grp.x, grp.y, rg.r, 0, Math.PI * 2);
+            rCtx.stroke();
+          }
+        });
+        if (!alive) inkRipples.splice(i, 1);
+      }
     }
 
     function drawAtmo() {
@@ -1474,117 +1746,152 @@
       const th = STATE.theme;
 
       if (th === 'wave') {
-        // Drifting ink-wash mist bands & subtle bottom water shimmer
-        const mistY = vh * 0.72 + Math.sin(tSec * 0.35) * 14;
-        const g = aCtx.createLinearGradient(0, mistY - 90, 0, vh);
-        g.addColorStop(0, 'rgba(249,247,242,0)');
-        g.addColorStop(0.5, 'rgba(249,247,242,0.16)');
-        g.addColorStop(1, 'rgba(30,27,24,0.06)');
-        aCtx.fillStyle = g;
-        aCtx.fillRect(0, mistY - 90, vw, vh - mistY + 90);
+        // Multi-layered undulating sumi-e ocean swells along bottom shoreline
+        for (let layer = 0; layer < 3; layer++) {
+          const baseY = vh * (0.81 + layer * 0.045);
+          const amp = 7 + layer * 3;
+          const freq = 0.012 - layer * 0.002;
+          const speed = (1.1 + layer * 0.35) * (layer % 2 === 0 ? 1 : -1);
+          aCtx.beginPath();
+          aCtx.moveTo(0, vh);
+          for (let x = 0; x <= vw; x += 12) {
+            const y = baseY + Math.sin(x * freq + tSec * speed) * amp + Math.cos(x * freq * 1.7 - tSec * 0.8) * 3;
+            aCtx.lineTo(x, y);
+          }
+          aCtx.lineTo(vw, vh);
+          aCtx.closePath();
+          aCtx.fillStyle = `rgba(30, 27, 24, ${0.045 + layer * 0.025})`;
+          aCtx.fill();
+          aCtx.strokeStyle = `rgba(30, 27, 24, ${0.14 + layer * 0.04})`;
+          aCtx.lineWidth = 1.1;
+          aCtx.stroke();
+        }
 
-        // Floating ink-dust motes
-        motes.forEach((m) => {
-          m.x += m.vx + Math.sin(tSec * 0.6 + m.y * 0.01) * 0.18;
-          m.y += m.vy;
-          if (m.y < -10) { m.y = vh + 10; m.x = Math.random() * vw; }
-          aCtx.fillStyle = `rgba(30,27,24,${m.a * 0.45})`;
-          aCtx.beginPath(); aCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2); aCtx.fill();
+        // Ink-foam spray & mist motes
+        foam.forEach((f) => {
+          f.x += f.vx; f.y += f.vy; f.life--;
+          if (f.life <= 0) { f.x = Math.random() * vw; f.y = vh * (0.8 + Math.random() * 0.14); f.life = 60 + Math.random() * 60; }
+          aCtx.fillStyle = `rgba(30,27,24,${(f.life / 120) * 0.28})`;
+          aCtx.beginPath(); aCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2); aCtx.fill();
         });
       } else if (th === 'coast') {
-        // Makoto Shinkai diagonal volumetric sunbeams (god-rays)
+        // Makoto Shinkai diagonal sunbeams
         aCtx.save();
         for (let i = 0; i < 3; i++) {
-          const pulse = 0.055 + 0.03 * Math.sin(tSec * 0.7 + i * 2.1);
-          const x0 = vw * (0.12 + i * 0.28);
-          const gr = aCtx.createLinearGradient(x0, 0, x0 + 180, vh * 0.75);
-          gr.addColorStop(0, `rgba(255,250,235,${pulse})`);
-          gr.addColorStop(1, 'rgba(255,250,235,0)');
+          const pulse = 0.055 + 0.03 * Math.sin(tSec * 0.75 + i * 2.1);
+          const x0 = vw * (0.1 + i * 0.28);
+          const gr = aCtx.createLinearGradient(x0, 0, x0 + 180, vh * 0.78);
+          gr.addColorStop(0, `rgba(255,252,238,${pulse})`);
+          gr.addColorStop(1, 'rgba(255,252,238,0)');
           aCtx.fillStyle = gr;
           aCtx.beginPath();
-          aCtx.moveTo(x0, 0); aCtx.lineTo(x0 + 85, 0);
-          aCtx.lineTo(x0 + 260, vh * 0.78); aCtx.lineTo(x0 + 140, vh * 0.78);
+          aCtx.moveTo(x0, 0); aCtx.lineTo(x0 + 82, 0);
+          aCtx.lineTo(x0 + 250, vh * 0.78); aCtx.lineTo(x0 + 135, vh * 0.78);
           aCtx.closePath(); aCtx.fill();
         }
         aCtx.restore();
 
-        // Warm lens-flare dust & sea sparkle
+        // Alternating glowing vermilion railroad crossing signal lights
+        const sigX = vw * 0.18, sigY = vh * 0.76;
+        const leftOn = Math.sin(tSec * 4.2) > 0;
+        [-7, 7].forEach((dx, idx) => {
+          const active = idx === 0 ? leftOn : !leftOn;
+          if (active) {
+            const g = aCtx.createRadialGradient(sigX + dx, sigY, 1, sigX + dx, sigY, 14);
+            g.addColorStop(0, 'rgba(220, 38, 38, 0.85)');
+            g.addColorStop(1, 'rgba(220, 38, 38, 0)');
+            aCtx.fillStyle = g;
+            aCtx.beginPath(); aCtx.arc(sigX + dx, sigY, 14, 0, Math.PI * 2); aCtx.fill();
+          }
+          aCtx.fillStyle = active ? '#ef4444' : 'rgba(120, 30, 30, 0.35)';
+          aCtx.beginPath(); aCtx.arc(sigX + dx, sigY, 2.6, 0, Math.PI * 2); aCtx.fill();
+        });
+
+        // Horizon ocean sparkles
         motes.forEach((m, idx) => {
           m.x += m.vx * 0.6; m.y += m.vy * 0.5;
           if (m.y < -10) { m.y = vh + 10; m.x = Math.random() * vw; }
-          const tw = 0.35 + 0.65 * Math.abs(Math.sin(tSec * 1.8 + idx));
+          const tw = 0.35 + 0.65 * Math.abs(Math.sin(tSec * 1.9 + idx));
           aCtx.fillStyle = `rgba(255,252,240,${m.a * tw})`;
           aCtx.beginPath(); aCtx.arc(m.x, m.y, m.r * 1.1, 0, Math.PI * 2); aCtx.fill();
         });
       } else {
-        // Moonlit rain streaks + river surface ripple rings
+        // Moonlit rain streaks + river surface water rings
         aCtx.strokeStyle = 'rgba(244,239,230,0.16)';
         aCtx.lineWidth = 1;
         rain.forEach((r) => {
           r.x -= 1.25; r.y += r.sp;
           if (r.y > vh * 0.88) {
-            if (Math.random() < 0.14) ripples.push({ x: r.x, y: vh * (0.82 + Math.random() * 0.12), r: 2, maxR: 18, a: 0.32 });
+            if (Math.random() < 0.14) inkRipples.push({ x: r.x, y: vh * (0.82 + Math.random() * 0.12), rings: [{ r: 2, maxR: 18, a: 0.3, w: 1 }] });
             r.y = -15; r.x = Math.random() * (vw + 80);
           }
           aCtx.beginPath(); aCtx.moveTo(r.x, r.y); aCtx.lineTo(r.x - 3.2, r.y + r.len); aCtx.stroke();
         });
 
-        // Tumbling 3D-like sakura petals
+        // Real-time golden window light reflection on river beneath bridge
+        const prog = (tSec * 0.052) % 1;
+        const trainX = vw + 220 - prog * (vw + 440);
+        const refY = vh * 0.86;
+        for (let k = 0; k < 5; k++) {
+          const rx = trainX + 35 + k * 24 + Math.sin(tSec * 3 + k) * 6;
+          const g = aCtx.createRadialGradient(rx, refY, 1, rx, refY, 18);
+          g.addColorStop(0, 'rgba(234, 179, 100, 0.24)');
+          g.addColorStop(1, 'rgba(234, 179, 100, 0)');
+          aCtx.fillStyle = g;
+          aCtx.beginPath(); aCtx.ellipse(rx, refY + k * 2, 18, 4, 0, 0, Math.PI * 2); aCtx.fill();
+        }
+
+        // Tumbling cherry blossom petals
         petals.forEach((p) => {
           p.x += p.vx + Math.sin(tSec + p.y * 0.02) * 0.35; p.y += p.vy; p.rot += p.spin;
           if (p.y > vh + 12 || p.x < -12) { p.y = -10; p.x = Math.random() * (vw + 40); }
           aCtx.save();
           aCtx.translate(p.x, p.y); aCtx.rotate(p.rot);
-          aCtx.fillStyle = 'rgba(240,166,184,0.72)';
+          aCtx.fillStyle = 'rgba(240,166,184,0.74)';
           aCtx.beginPath(); aCtx.ellipse(0, 0, p.rx, p.rx * (0.4 + 0.3 * Math.abs(Math.cos(p.rot))), 0, 0, Math.PI * 2); aCtx.fill();
           aCtx.restore();
         });
-
-        // Warm lantern bokeh
-        motes.slice(0, 10).forEach((m, idx) => {
-          const glow = 0.08 + 0.06 * Math.sin(tSec * 1.3 + idx);
-          const g = aCtx.createRadialGradient(m.x, m.y, 1, m.x, m.y, m.r * 5);
-          g.addColorStop(0, `rgba(234,179,100,${glow})`);
-          g.addColorStop(1, 'rgba(234,179,100,0)');
-          aCtx.fillStyle = g;
-          aCtx.beginPath(); aCtx.arc(m.x, m.y, m.r * 5, 0, Math.PI * 2); aCtx.fill();
-        });
-      }
-
-      // Interactive Touch Ink/Light Ripples
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const rp = ripples[i];
-        rp.r += 1.65; rp.a -= 0.014;
-        if (rp.a <= 0 || rp.r > rp.maxR) { ripples.splice(i, 1); continue; }
-        aCtx.strokeStyle = th === 'bridge' ? `rgba(234,179,100,${rp.a})` : `rgba(30,27,24,${rp.a * 0.65})`;
-        aCtx.lineWidth = 1.2;
-        aCtx.beginPath(); aCtx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); aCtx.stroke();
       }
     }
 
     // =========================================================================
-    // 5. LIVE PORCH COMPANION DOG + FULL RAISING SYSTEM
+    // 5. COMMERCIAL-GRADE PET RAISING + AUTONOMOUS ENGAWA STAGE
     // =========================================================================
-    const dogCanvas = document.getElementById('porch-dog-canvas');
-    const dCtx = dogCanvas.getContext('2d');
-    const dogAnim = { hopY: 0, hopV: 0, speech: '', speechTimer: 0, sparks: [], ball: null };
-    const DOG_QUOTES = ['汪！今天也穩步衝頂標！', '錯題多看一眼，考場多拿兩分！', '點我可摸頭，進犬舍能餵食喔～', '累了就按「賞景」透口氣！'];
+    const engawaCanvas = document.getElementById('engawa-canvas');
+    const eCtx = engawaCanvas.getContext('2d');
+    const dogState = {
+      xRatio: 0.78, dir: -1, mode: 'patrol', modeTimer: 260,
+      hopY: 0, hopV: 0, speech: '', speechTimer: 0,
+      pawprints: [], hearts: [], yarnBall: null
+    };
+    const DOG_QUOTES = [
+      '汪！今天也穩步衝頂標！',
+      '錯題多看一眼，考場多拿兩分！',
+      '點我可摸頭，進犬舍能派我去遊歷喔！',
+      '累了就按右上角「賞景」透口氣！'
+    ];
 
-    function getDogTitle(lv) {
-      if (lv >= 15) return '學測戰神犬';
-      if (lv >= 8) return '墨韻護法';
-      if (lv >= 3) return '書齋伴讀';
-      return '幼犬學徒';
+    function getDogStage(lv) {
+      if (lv >= 13) return '雲海靈犬';
+      if (lv >= 8) return '御前狀元犬';
+      if (lv >= 4) return '墨韻伴讀犬';
+      return '書齋幼犬';
     }
 
-    function gainDogExp(amount, coins = 0) {
+    function gainDogExp(baseExp, baseCoins = 0) {
       const d = STATE.dog;
-      d.exp += amount;
-      STATE.coins += coins;
+      let mult = 1;
+      if (d.breedIdx === 0) mult += 0.15;
+      if (d.breedIdx === 4) mult += 0.12;
+      const expGain = Math.round(baseExp * mult);
+      const coinGain = baseCoins + (d.breedIdx === 1 && baseCoins > 0 ? 3 : 0);
+
+      d.exp += expGain;
+      STATE.coins += coinGain;
       while (d.exp >= d.lv * 50 && d.lv < 30) {
         d.exp -= d.lv * 50;
         d.lv++;
-        showToast(`🎉 ${d.name} 升上 Lv.${d.lv}（${getDogTitle(d.lv)}）！`);
+        showToast(`${d.name} 進化為 Lv.${d.lv}（${getDogStage(d.lv)}）！`);
       }
       saveState();
       renderDogMiniHud();
@@ -1592,121 +1899,219 @@
       renderDashboard();
     }
 
-    function dogReact(msg, sparks = 5) {
-      dogAnim.hopV = -5.6;
-      dogAnim.speech = msg;
-      dogAnim.speechTimer = 140;
-      for (let i = 0; i < sparks; i++) {
-        dogAnim.sparks.push({ x: 34 + Math.random() * 44, y: 36 + Math.random() * 14, vy: -0.9 - Math.random() * 0.6, a: 1 });
+    function dogReact(msg, hearts = 5) {
+      dogState.hopV = -5.6;
+      dogState.speech = msg;
+      dogState.speechTimer = 150;
+      for (let i = 0; i < hearts; i++) {
+        dogState.hearts.push({ dx: (Math.random() - 0.5) * 36, y: 36 + Math.random() * 14, vy: -0.9 - Math.random() * 0.5, a: 1 });
       }
     }
 
     function drawDogAccessorySvg(ctx, accId, cx, topY) {
       ctx.save();
       if (accId === 'scarf') {
-        ctx.fillStyle = '#c23b2b';
-        ctx.beginPath(); ctx.roundRect(cx - 18, topY + 44, 36, 9, 4); ctx.fill();
-        ctx.beginPath(); ctx.moveTo(cx + 6, topY + 51); ctx.lineTo(cx + 16, topY + 62); ctx.lineTo(cx + 2, topY + 60); ctx.closePath(); ctx.fill();
+        ctx.fillStyle = '#b8332a';
+        ctx.beginPath(); ctx.roundRect(cx - 17, topY + 42, 34, 8, 4); ctx.fill();
+        ctx.beginPath(); ctx.moveTo(cx + 5, topY + 49); ctx.lineTo(cx + 15, topY + 60); ctx.lineTo(cx + 2, topY + 58); ctx.closePath(); ctx.fill();
       } else if (accId === 'sakura') {
         ctx.fillStyle = '#f0a6b8';
         for (let i = 0; i < 5; i++) {
           const a = (i * Math.PI * 2) / 5;
-          ctx.beginPath(); ctx.ellipse(cx + 15 + Math.cos(a) * 5, topY + 14 + Math.sin(a) * 5, 4, 2.5, a, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.ellipse(cx + 14 + Math.cos(a) * 4.5, topY + 13 + Math.sin(a) * 4.5, 3.8, 2.2, a, 0, Math.PI * 2); ctx.fill();
         }
-        ctx.fillStyle = '#fef08a'; ctx.beginPath(); ctx.arc(cx + 15, topY + 14, 2, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#e5ad5c'; ctx.beginPath(); ctx.arc(cx + 14, topY + 13, 1.8, 0, Math.PI * 2); ctx.fill();
       } else if (accId === 'hat') {
         ctx.fillStyle = '#1e1b18';
-        ctx.beginPath(); ctx.moveTo(cx, topY - 4); ctx.lineTo(cx + 22, topY + 4); ctx.lineTo(cx, topY + 11); ctx.lineTo(cx - 22, topY + 4); ctx.closePath(); ctx.fill();
-        ctx.strokeStyle = '#eab364'; ctx.lineWidth = 1.6;
-        ctx.beginPath(); ctx.moveTo(cx + 16, topY + 5); ctx.lineTo(cx + 18, topY + 18); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(cx, topY - 4); ctx.lineTo(cx + 20, topY + 4); ctx.lineTo(cx, topY + 10); ctx.lineTo(cx - 20, topY + 4); ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = '#e5ad5c'; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(cx + 15, topY + 5); ctx.lineTo(cx + 17, topY + 17); ctx.stroke();
       } else if (accId === 'bell') {
-        ctx.fillStyle = '#eab364';
-        ctx.beginPath(); ctx.arc(cx, topY + 50, 5.5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#e5ad5c';
+        ctx.beginPath(); ctx.arc(cx, topY + 48, 5, 0, Math.PI * 2); ctx.fill();
         ctx.strokeStyle = '#1e1b18'; ctx.lineWidth = 1; ctx.stroke();
       }
       ctx.restore();
     }
 
-    function renderPorchDog() {
+    function renderEngawaStage() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const cw = 112, ch = 112;
-      if (dogCanvas.width !== cw * dpr) { dogCanvas.width = cw * dpr; dogCanvas.height = ch * dpr; }
-      dCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      dCtx.clearRect(0, 0, cw, ch);
+      const rect = engawaCanvas.getBoundingClientRect();
+      const cw = Math.max(300, Math.floor(rect.width));
+      const ch = 112;
+      if (engawaCanvas.width !== cw * dpr) { engawaCanvas.width = cw * dpr; engawaCanvas.height = ch * dpr; }
+      eCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      eCtx.clearRect(0, 0, cw, ch);
 
-      if (dogAnim.hopY < 0 || dogAnim.hopV < 0) {
-        dogAnim.hopY += dogAnim.hopV; dogAnim.hopV += 0.42;
-        if (dogAnim.hopY > 0) { dogAnim.hopY = 0; dogAnim.hopV = 0; }
+      const d = STATE.dog;
+      const gy = ch - 12;
+
+      // Autonomous State Machine
+      if (pomoTimer) {
+        dogState.mode = 'study';
+      } else if (d.energy < 25) {
+        dogState.mode = 'sleep';
+      } else {
+        dogState.modeTimer--;
+        if (dogState.modeTimer <= 0) {
+          dogState.mode = dogState.mode === 'patrol' ? 'sit' : 'patrol';
+          dogState.modeTimer = 220 + Math.floor(Math.random() * 180);
+        }
       }
 
-      const cx = cw * 0.52, gy = ch - 12;
-      const breath = 1 + Math.sin(tSec * 2.4) * 0.022;
+      if (dogState.mode === 'patrol' && !dogState.yarnBall) {
+        dogState.xRatio += dogState.dir * 0.0012;
+        if (dogState.xRatio < 0.24) { dogState.xRatio = 0.24; dogState.dir = 1; }
+        if (dogState.xRatio > 0.86) { dogState.xRatio = 0.86; dogState.dir = -1; }
+        if (Math.random() < 0.045) {
+          dogState.pawprints.push({ x: dogState.xRatio * cw, y: gy - 1, a: 0.35 });
+        }
+      }
 
-      // Grounded soft shadow
-      dCtx.fillStyle = STATE.theme === 'bridge' ? 'rgba(0,0,0,0.45)' : 'rgba(30,27,24,0.16)';
-      dCtx.beginPath(); dCtx.ellipse(cx, gy, 28, 5, 0, 0, Math.PI * 2); dCtx.fill();
+      if (dogState.hopY < 0 || dogState.hopV < 0) {
+        dogState.hopY += dogState.hopV; dogState.hopV += 0.42;
+        if (dogState.hopY > 0) { dogState.hopY = 0; dogState.hopV = 0; }
+      }
 
-      const spr = cutoutImages[`dog_${STATE.dog.breedIdx}`] || rawImages[`dog_${STATE.dog.breedIdx}`];
-      dCtx.save();
-      dCtx.translate(cx, gy + dogAnim.hopY);
-      dCtx.scale(breath, 2 - breath);
+      const cx = dogState.xRatio * cw;
+
+      // Fading ink pawprints
+      for (let i = dogState.pawprints.length - 1; i >= 0; i--) {
+        const pw = dogState.pawprints[i];
+        pw.a -= 0.004;
+        if (pw.a <= 0) { dogState.pawprints.splice(i, 1); continue; }
+        eCtx.fillStyle = STATE.theme === 'bridge' ? `rgba(244,239,230,${pw.a})` : `rgba(30,27,24,${pw.a})`;
+        eCtx.beginPath(); eCtx.arc(pw.x, pw.y, 2, 0, Math.PI * 2); eCtx.fill();
+      }
+
+      // Lv.13+ Golden-Ink Aura
+      if (d.lv >= 13) {
+        const g = eCtx.createRadialGradient(cx, gy - 36, 4, cx, gy - 36, 44);
+        g.addColorStop(0, 'rgba(229,173,92,0.28)');
+        g.addColorStop(1, 'rgba(229,173,92,0)');
+        eCtx.fillStyle = g;
+        eCtx.beginPath(); eCtx.arc(cx, gy - 36, 44, 0, Math.PI * 2); eCtx.fill();
+      }
+
+      // Grounded shadow
+      eCtx.fillStyle = STATE.theme === 'bridge' ? 'rgba(0,0,0,0.45)' : 'rgba(30,27,24,0.16)';
+      eCtx.beginPath(); eCtx.ellipse(cx, gy, 28, 5, 0, 0, Math.PI * 2); eCtx.fill();
+
+      // Miniature Study Desk & Inkstone when in Pomodoro Study Mode
+      if (dogState.mode === 'study') {
+        eCtx.save();
+        eCtx.strokeStyle = STATE.theme === 'bridge' ? '#e5ad5c' : '#1e1b18';
+        eCtx.lineWidth = 1.5;
+        eCtx.strokeRect(cx - 46, gy - 20, 26, 20);
+        eCtx.fillStyle = '#b8332a';
+        eCtx.fillRect(cx - 38, gy - 24, 10, 4);
+        eCtx.restore();
+      }
+
+      // Dog Sprite
+      const spr = cutoutImages[`dog_${d.breedIdx}`] || rawImages[`dog_${d.breedIdx}`];
+      const stepBob = dogState.mode === 'patrol' ? Math.abs(Math.sin(tSec * 7)) * -3 : 0;
+      const breath = 1 + Math.sin(tSec * 2.5) * 0.02;
+
+      eCtx.save();
+      eCtx.translate(cx, gy + dogState.hopY + stepBob);
+      eCtx.scale(breath, 2 - breath);
       if (spr) {
-        const sh = 80;
+        const sh = 76;
         const sw = sh * (spr.naturalWidth / Math.max(1, spr.naturalHeight));
-        dCtx.drawImage(spr, -sw / 2, -sh + 4, sw, sh);
-        if (STATE.dog.equippedAcc) drawDogAccessorySvg(dCtx, STATE.dog.equippedAcc, 0, -sh + 6);
+        eCtx.drawImage(spr, -sw / 2, -sh + 4, sw, sh);
+        if (d.equippedAcc) drawDogAccessorySvg(eCtx, d.equippedAcc, 0, -sh + 6);
       }
-      dCtx.restore();
+      eCtx.restore();
 
-      if (dogAnim.ball) {
-        const b = dogAnim.ball;
+      // Sleep Calligraphy Zzz when low energy
+      if (dogState.mode === 'sleep') {
+        eCtx.fillStyle = STATE.theme === 'bridge' ? 'rgba(244,239,230,0.75)' : 'rgba(30,27,24,0.65)';
+        eCtx.font = '700 11px "Noto Serif TC", serif';
+        eCtx.fillText('Zzz...', cx + 22, gy - 54 + Math.sin(tSec * 2) * 3);
+      }
+
+      // Interactive Vermilion Yarn Ball
+      if (dogState.yarnBall) {
+        const b = dogState.yarnBall;
         b.x += b.vx; b.y += b.vy; b.vy += 0.38; b.life--;
-        if (b.y > gy - 5) { b.y = gy - 5; b.vy *= -0.65; }
-        if (b.x < 8 || b.x > cw - 8) b.vx *= -0.8;
-        dCtx.fillStyle = '#c23b2b';
-        dCtx.beginPath(); dCtx.arc(b.x, b.y, 5, 0, Math.PI * 2); dCtx.fill();
-        if (b.life <= 0) dogAnim.ball = null;
+        if (b.y > gy - 5) { b.y = gy - 5; b.vy *= -0.66; }
+        if (b.x < 16 || b.x > cw - 16) b.vx *= -0.82;
+        dogState.xRatio += (b.x / cw - dogState.xRatio) * 0.06;
+        eCtx.fillStyle = '#b8332a';
+        eCtx.beginPath(); eCtx.arc(b.x, b.y, 5.5, 0, Math.PI * 2); eCtx.fill();
+        if (b.life <= 0) dogState.yarnBall = null;
       }
 
-      for (let i = dogAnim.sparks.length - 1; i >= 0; i--) {
-        const s = dogAnim.sparks[i]; s.y += s.vy; s.a -= 0.02;
-        if (s.a <= 0) { dogAnim.sparks.splice(i, 1); continue; }
-        dCtx.fillStyle = `rgba(194,59,43,${s.a})`;
-        dCtx.font = '700 13px serif'; dCtx.fillText('♥', s.x, s.y);
+      // Floating Calligraphy Ink-Hearts
+      for (let i = dogState.hearts.length - 1; i >= 0; i--) {
+        const h = dogState.hearts[i]; h.y += h.vy; h.a -= 0.018;
+        if (h.a <= 0) { dogState.hearts.splice(i, 1); continue; }
+        eCtx.strokeStyle = `rgba(184,51,42,${h.a})`;
+        eCtx.lineWidth = 1.4;
+        const hx = cx + h.dx, hy = gy - h.y;
+        eCtx.beginPath();
+        eCtx.moveTo(hx, hy + 3);
+        eCtx.bezierCurveTo(hx - 5, hy - 2, hx - 2, hy - 6, hx, hy - 2);
+        eCtx.bezierCurveTo(hx + 2, hy - 6, hx + 5, hy - 2, hx, hy + 3);
+        eCtx.stroke();
       }
 
-      if (dogAnim.speechTimer > 0) {
-        dogAnim.speechTimer--;
-        dCtx.font = '500 10px "Noto Sans TC", sans-serif';
-        const tw = Math.min(cw - 4, dCtx.measureText(dogAnim.speech).width + 10);
-        const bx = Math.max(2, cw - tw - 2);
-        dCtx.fillStyle = STATE.theme === 'bridge' ? 'rgba(18,23,35,0.92)' : 'rgba(252,250,246,0.94)';
-        dCtx.strokeStyle = 'rgba(194,59,43,0.45)'; dCtx.lineWidth = 1;
-        dCtx.beginPath(); dCtx.roundRect(bx, 2, tw, 20, 7); dCtx.fill(); dCtx.stroke();
-        dCtx.fillStyle = STATE.theme === 'bridge' ? '#f4efe6' : '#1e1b18';
-        dCtx.fillText(dogAnim.speech, bx + 5, 15, tw - 10);
+      // Speech Bubble
+      if (dogState.speechTimer > 0) {
+        dogState.speechTimer--;
+        eCtx.font = '500 10.5px "Noto Sans TC", sans-serif';
+        const tw = Math.min(cw - 16, eCtx.measureText(dogState.speech).width + 14);
+        const bx = Math.max(8, Math.min(cw - tw - 8, cx - tw / 2));
+        eCtx.fillStyle = STATE.theme === 'bridge' ? 'rgba(18,23,35,0.92)' : 'rgba(252,249,243,0.95)';
+        eCtx.strokeStyle = 'rgba(184,51,42,0.5)'; eCtx.lineWidth = 1;
+        eCtx.beginPath(); eCtx.roundRect(bx, 2, tw, 22, 8); eCtx.fill(); eCtx.stroke();
+        eCtx.fillStyle = STATE.theme === 'bridge' ? '#f4efe6' : '#1e1b18';
+        eCtx.fillText(dogState.speech, bx + 7, 16, tw - 14);
       }
     }
 
     function renderDogMiniHud() {
       const d = STATE.dog;
       const spr = cutoutImages[`dog_${d.breedIdx}`] || rawImages[`dog_${d.breedIdx}`];
-      document.getElementById('mini-dog-avatar').innerHTML = spr ? `<img src="${spr.src}" class="w-full h-full object-contain p-0.5" alt="" />` : '🐕';
+      document.getElementById('mini-dog-avatar').innerHTML = spr ? `<img src="${spr.src}" class="w-full h-full object-contain p-0.5" alt="" />` : '';
       document.getElementById('hud-dog-name').textContent = d.name;
       document.getElementById('hud-dog-lv').textContent = `Lv.${d.lv}`;
-      document.getElementById('hud-dog-breed').textContent = BREEDS[d.breedIdx]?.name || '伴讀犬';
+      document.getElementById('hud-dog-stage').textContent = `${getDogStage(d.lv)} · ${BREEDS[d.breedIdx]?.name}`;
       document.getElementById('hud-hunger-val').textContent = `${d.hunger}%`;
       document.getElementById('hud-hunger-bar').style.width = `${d.hunger}%`;
       document.getElementById('hud-mood-val').textContent = `${d.mood}%`;
       document.getElementById('hud-mood-bar').style.width = `${d.mood}%`;
+
+      const q = STATE.questsDone;
+      const quests = [
+        { k: 'vocab', label: '單字訓練', done: q.vocab },
+        { k: 'error', label: '複習錯題', done: q.error },
+        { k: 'note', label: '筆記統整', done: q.note }
+      ];
+      document.getElementById('daily-quests-bar').innerHTML = quests.map((item) => `
+        <div class="px-2 py-1 rounded-lg border flex items-center justify-between" style="border-color:${item.done ? 'var(--accent)' : 'var(--hairline)'}; background:${item.done ? 'var(--accent-soft)' : 'transparent'};">
+          <span class="truncate">${item.label}</span>
+          <span class="font-mono-hud font-bold" style="color:${item.done ? 'var(--accent)' : 'inherit'};">${item.done ? '完成' : '+10幣'}</span>
+        </div>`).join('');
+    }
+
+    function completeQuest(key) {
+      if (!STATE.questsDone[key]) {
+        STATE.questsDone[key] = true;
+        gainDogExp(12, 10);
+        showToast('每日研習任務達成！+12 犬經驗、+10 墨幣');
+      }
     }
 
     function renderSanctuary() {
       const d = STATE.dog;
+      const br = BREEDS[d.breedIdx] || BREEDS[0];
       const spr = cutoutImages[`dog_${d.breedIdx}`] || rawImages[`dog_${d.breedIdx}`];
-      document.getElementById('sanc-dog-preview').innerHTML = spr ? `<img src="${spr.src}" class="w-full h-full object-contain p-1" alt="" />` : '🐕';
+      document.getElementById('sanc-dog-preview').innerHTML = spr ? `<img src="${spr.src}" class="w-full h-full object-contain p-1" alt="" />` : '';
       document.getElementById('sanc-dog-name').textContent = d.name;
-      document.getElementById('sanc-dog-title').textContent = getDogTitle(d.lv);
+      document.getElementById('sanc-dog-stage').textContent = getDogStage(d.lv);
+      document.getElementById('sanc-breed-trait').textContent = `品種特性（${br.name}）：${br.trait}`;
       const need = d.lv * 50;
       document.getElementById('sanc-dog-lv').textContent = `Lv.${d.lv}`;
       document.getElementById('sanc-dog-exp').textContent = `${d.exp}/${need}`;
@@ -1717,51 +2122,80 @@
         document.getElementById(`b-${k}`).style.width = `${d[k]}%`;
       });
 
-      // 8 Breed Cards with Instant Switch + Image Reassigner
-      document.getElementById('breed-cards-grid').innerHTML = BREEDS.map((b) => {
-        const key = `dog_${b.idx}`;
-        const thumb = cutoutImages[key] || rawImages[key];
-        const active = d.breedIdx === b.idx;
-        const curPath = STATE.slotOverride[key] || b.defaultFile;
-        return `
-          <div class="hud-sub p-2.5 space-y-2 transition-all" style="border-color:${active ? 'var(--accent)' : 'var(--hairline)'}; background:${active ? 'var(--accent-soft)' : 'var(--ink-faint)'};">
-            <button data-pick-breed="${b.idx}" class="w-full flex flex-col items-center gap-1 cursor-pointer bg-transparent border-0 text-inherit">
-              <div class="w-16 h-16 flex items-center justify-center overflow-hidden">
-                ${thumb ? `<img src="${thumb.src}" class="w-full h-full object-contain" alt="${b.name}" />` : `<span class="text-xl">🐕</span>`}
-              </div>
-              <span class="text-xs ${active ? 'font-bold' : 'font-medium'}">${b.name}${active ? ' ✓' : ''}</span>
-            </button>
-            <div class="pt-1.5 border-t space-y-1" style="border-color: var(--hairline);">
-              <select data-breed-remap="${key}" class="hud-input !py-1 !px-1.5 !text-[10.5px]" title="圖片不對？點此對調圖檔">
-                ${DOG_IMG_POOL.map((f) => `<option value="${f}" ${curPath === f ? 'selected' : ''}>${f.replace('./', '')}</option>`).join('')}
-              </select>
-              <label class="block text-center text-[10px] underline opacity-75 cursor-pointer">
-                或上傳照片覆蓋
-                <input type="file" data-breed-upload="${key}" accept="image/*" class="hidden" />
-              </label>
-            </div>
-          </div>`;
-      }).join('');
-
       // Shop
       document.getElementById('shop-coins').textContent = STATE.coins;
       document.getElementById('shop-items-list').innerHTML = SHOP_ITEMS.map((item) => {
         const owned = item.type === 'acc' && d.ownedAcc.includes(item.id);
         const eq = item.type === 'acc' && d.equippedAcc === item.id;
         return `
-          <div class="hud-sub p-3 flex items-center justify-between gap-2 text-xs">
-            <div>
-              <div class="font-bold">${item.name}</div>
-              <div class="text-[10.5px] opacity-70 mt-0.5">${item.desc}</div>
+          <div class="hud-sub p-2.5 flex items-center justify-between gap-2.5 text-xs">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-10 h-10 rounded-xl border flex items-center justify-center shrink-0" style="border-color: var(--hairline); background: var(--glass);">${ITEM_SVGS[item.icon] || ''}</div>
+              <div class="min-w-0">
+                <div class="font-bold truncate">${item.name}</div>
+                <div class="text-[10.5px] opacity-70 truncate">${item.desc}</div>
+              </div>
             </div>
             <button data-shop-buy="${item.id}" class="${eq ? 'hud-btn-accent' : 'hud-pill'} !min-h-[32px] !py-1 !px-3 !text-xs shrink-0">
               ${eq ? '配戴中' : (owned ? '配戴' : `${item.cost} 幣`)}
             </button>
           </div>`;
       }).join('');
+
+      // Expeditions & Souvenir Postcard Album
+      const expBox = document.getElementById('expedition-status-box');
+      if (d.expedition) {
+        const rem = Math.max(0, Math.ceil((d.expedition.endTime - Date.now()) / 1000));
+        const dest = EXPEDITIONS.find((x) => x.id === d.expedition.id) || EXPEDITIONS[0];
+        expBox.innerHTML = rem > 0
+          ? `<div class="flex items-center justify-between"><div><strong>${d.name} 正在遊歷「${dest.name}」</strong><div class="opacity-75 mt-0.5 font-mono-hud">預計 ${rem} 秒後攜帶手信歸來</div></div><span class="seal-stamp">遊歷中</span></div>`
+          : `<div class="flex items-center justify-between"><div><strong>${d.name} 已從「${dest.name}」滿載而歸！</strong><div class="opacity-75 mt-0.5">獎勵：+${dest.rewardCoins} 墨幣、+25 犬經驗</div></div><button id="btn-claim-expedition" class="hud-btn-accent !min-h-[32px] !text-xs">領取手信</button></div>`;
+      } else {
+        expBox.innerHTML = `
+          <div class="font-serif-tc font-bold mb-1.5">派遣 ${d.name} 外出遊歷採風</div>
+          <div class="grid grid-cols-2 gap-1.5">
+            ${EXPEDITIONS.map((ex) => `<button data-start-exp="${ex.id}" class="hud-pill !justify-between !text-[11px]"><span>${ex.name}</span><span class="font-mono-hud opacity-70">${ex.mins}m</span></button>`).join('')}
+          </div>`;
+      }
+
+      document.getElementById('postcard-album').innerHTML = EXPEDITIONS.map((ex) => {
+        const unlocked = d.unlockedPostcards.includes(ex.id);
+        return `
+          <div class="hud-sub p-2.5 space-y-1.5 text-xs ${unlocked ? '' : 'opacity-45'}">
+            ${ex.svg}
+            <div class="font-serif-tc font-bold">${unlocked ? ex.name : '尚未解鎖手信'}</div>
+            <div class="text-[10.5px] opacity-75 leading-snug">${unlocked ? ex.desc : '派遣伴讀犬前往此地遊歷即可解鎖'}</div>
+          </div>`;
+      }).join('');
+
+      // 8 Breeds Grid with Quick File Reassigner & Local Upload
+      document.getElementById('breed-cards-grid').innerHTML = BREEDS.map((b) => {
+        const key = `dog_${b.idx}`;
+        const thumb = cutoutImages[key] || rawImages[key];
+        const active = d.breedIdx === b.idx;
+        const curPath = STATE.slotOverride[key] || b.defaultFile;
+        return `
+          <div class="hud-sub p-2.5 space-y-2" style="border-color:${active ? 'var(--accent)' : 'var(--hairline)'}; background:${active ? 'var(--accent-soft)' : 'var(--ink-faint)'};">
+            <button data-pick-breed="${b.idx}" class="w-full flex flex-col items-center gap-1 cursor-pointer bg-transparent border-0 text-inherit">
+              <div class="w-16 h-16 flex items-center justify-center overflow-hidden">
+                ${thumb ? `<img src="${thumb.src}" class="w-full h-full object-contain" alt="${b.name}" />` : `<span class="text-xs opacity-60">載入中</span>`}
+              </div>
+              <span class="text-xs ${active ? 'font-bold' : 'font-medium'}">${b.name}${active ? '（伴讀中）' : ''}</span>
+              <span class="text-[10px] opacity-70 text-center line-clamp-1">${b.trait}</span>
+            </button>
+            <div class="pt-1.5 border-t space-y-1" style="border-color: var(--hairline);">
+              <select data-breed-remap="${key}" class="hud-input !py-1 !px-1.5 !text-[10.5px]" title="若圖檔與品種不同可點此對調">
+                ${DOG_IMG_POOL.map((f) => `<option value="${f}" ${curPath === f ? 'selected' : ''}>${f.replace('./', '')}</option>`).join('')}
+              </select>
+              <label class="block text-center text-[10px] underline opacity-75 cursor-pointer">
+                上傳本機照片覆蓋
+                <input type="file" data-breed-upload="${key}" accept="image/*" class="hidden" />
+              </label>
+            </div>
+          </div>`;
+      }).join('');
     }
 
-    // Pomodoro Timer
     let pomoSec = 1500, pomoTimer = null;
     function updatePomoUI() {
       const m = String(Math.floor(pomoSec / 60)).padStart(2, '0');
@@ -1787,20 +2221,20 @@
       document.getElementById('trend-today-badge').textContent = `今日 ${avg.toFixed(1)}%`;
       document.getElementById('ring-progress').style.strokeDashoffset = 301.59 * (1 - Math.min(100, avg) / 100);
       const gap = Math.max(0, 85 - avg);
-      document.getElementById('overall-gap-msg').textContent = gap > 0 ? `距頂標尚差 ${gap.toFixed(1)}%` : '🎉 已達頂標線！';
+      document.getElementById('overall-gap-msg').textContent = gap > 0 ? `距頂標尚差 ${gap.toFixed(1)}%` : '已達頂標線';
 
       const isNight = STATE.theme === 'bridge';
       const inkC = isNight ? '#f4efe6' : (STATE.theme === 'coast' ? '#142236' : '#1e1b18');
-      const accC = isNight ? '#eab364' : (STATE.theme === 'coast' ? '#2563eb' : '#c23b2b');
+      const accC = isNight ? '#e5ad5c' : (STATE.theme === 'coast' ? '#1d5fd6' : '#b8332a');
       const gridC = isNight ? 'rgba(244,239,230,0.14)' : 'rgba(30,27,24,0.1)';
 
-      const groups = ['國文', '英文', '數學', '自然', '綜合'];
+      const groups = ['國文', '英文', '數學', '自然', '社會'];
       const gVals = [
         STATE.subjects.find((s) => s.id === 'zh')?.pct || 80,
         STATE.subjects.find((s) => s.id === 'en')?.pct || 80,
-        Math.round(((STATE.subjects.find((s) => s.id === 'ma')?.pct || 74) + (STATE.subjects.find((s) => s.id === 'mb')?.pct || 78)) / 2),
-        Math.round(STATE.subjects.filter((s) => s.group === '自然').reduce((a, b) => a + b.pct, 0) / 4),
-        Math.round(avg)
+        Math.round(((STATE.subjects.find((s) => s.id === 'ma')?.pct || 74) + (STATE.subjects.find((s) => s.id === 'mb')?.pct || 79)) / 2),
+        Math.round(STATE.subjects.filter((s) => s.group === '自然').reduce((a, b) => a + b.pct, 0) / 3),
+        STATE.subjects.find((s) => s.id === 'ge')?.pct || 85
       ];
 
       if (window.Chart) {
@@ -1809,7 +2243,7 @@
           type: 'radar',
           data: {
             labels: groups,
-            datasets: [{ data: gVals, backgroundColor: isNight ? 'rgba(234,179,100,0.2)' : 'rgba(194,59,43,0.14)', borderColor: accC, borderWidth: 1.8, pointRadius: 2.2, pointBackgroundColor: accC }]
+            datasets: [{ data: gVals, backgroundColor: isNight ? 'rgba(229,173,92,0.2)' : 'rgba(184,51,42,0.14)', borderColor: accC, borderWidth: 1.8, pointRadius: 2.2, pointBackgroundColor: accC }]
           },
           options: {
             responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false } },
@@ -1832,14 +2266,13 @@
       }
 
       document.getElementById('subjects-scroll').innerHTML = STATE.subjects.map((s) => `
-        <div class="hud-sub px-3 py-2.5 space-y-1.5 text-xs">
+        <div class="hud-sub px-3 py-2 space-y-1 text-xs">
           <div class="flex items-center justify-between">
             <span class="font-bold">${esc(s.name)}</span>
             <span class="font-mono-hud font-bold" style="color:${s.pct >= 85 ? 'var(--accent)' : 'var(--ink)'};">${s.pct}%</span>
           </div>
-          <input type="range" data-subj-slider="${s.id}" min="40" max="100" value="${s.pct}" class="w-full h-1.5 rounded-lg cursor-pointer accent-[#c23b2b]" />
-        </div>
-      `).join('');
+          <input type="range" data-subj-slider="${s.id}" min="40" max="100" value="${s.pct}" class="w-full h-1.5 rounded-lg cursor-pointer accent-[#b8332a]" />
+        </div>`).join('');
     }
 
     // =========================================================================
@@ -1872,6 +2305,7 @@
         c.nextReview = Date.now() + c.interval * 86400000;
         sessionQueue.shift();
         gainDogExp(8, 4);
+        completeQuest('vocab');
         showToast(`記憶強化成功！+8 犬經驗、+4 墨幣`);
       }
       saveState(); currentCardId = sessionQueue[0] || null; cardFlipped = false; renderVocabTab();
@@ -1884,15 +2318,15 @@
       const stage = document.getElementById('vocab-stage');
 
       if (!c) {
-        stage.innerHTML = `<div class="text-center py-5 space-y-2.5 text-xs"><div class="font-serif-tc text-sm font-bold">今日 SM-2 隊列已完成！</div><button id="btn-rebuild-queue" class="hud-btn-accent text-xs">再來一輪</button></div>`;
+        stage.innerHTML = `<div class="text-center py-5 space-y-2.5 text-xs"><div class="font-serif-tc text-sm font-bold">今日 SM-2 隊列已完成</div><button id="btn-rebuild-queue" class="hud-btn-accent text-xs">再來一輪</button></div>`;
       } else {
         const backHtml = `
           <div class="pt-3 border-t space-y-2 text-xs leading-relaxed" style="border-color: var(--hairline);">
             <div class="flex items-center justify-between gap-2">
               <span><strong>常見字義：</strong>${esc(c.basic)}</span>
-              <span class="hud-badge shrink-0">${esc(c.exam || '學測')}</span>
+              <span class="seal-stamp shrink-0">${esc(c.exam || '學測')}</span>
             </div>
-            <div class="p-2.5 rounded-xl font-medium" style="background: var(--accent-soft); color: var(--accent);">${esc(c.rare)}</div>
+            <div class="p-2.5 rounded-xl font-medium" style="background: var(--accent-soft); color: var(--accent);">熟詞僻義／考點：${esc(c.rare)}</div>
             <div class="hud-sub p-2.5">
               <div class="font-medium">${esc(c.example)}</div>
               <div class="opacity-75 mt-1">${esc(c.zhHint)}</div>
@@ -1908,21 +2342,21 @@
         if (vocabMode === 'flip') {
           stage.innerHTML = `
             <div class="flex justify-between text-[11px] opacity-65 font-mono-hud">
-              <span>${c.lapses > 0 ? `🔥 錯字強化 (${c.lapses})` : 'SM-2 排程'}</span>
+              <span>${c.lapses > 0 ? `錯字強化 (${c.lapses})` : 'SM-2 排程'}</span>
               <span>間隔 ${c.interval}d · EF ${c.ef.toFixed(2)}</span>
             </div>
             <div class="py-4 text-center space-y-2">
               <div class="font-serif-tc text-2xl font-bold">${esc(c.word)}</div>
-              <button id="btn-speak-normal" class="hud-pill !min-h-[32px] !py-1 !px-3 !text-xs">🔊 朗讀發音</button>
+              <button id="btn-speak-normal" class="hud-pill !min-h-[32px] !py-1 !px-3 !text-xs">語音發音</button>
             </div>
             ${cardFlipped ? backHtml : `<button id="btn-flip-card" class="hud-btn-accent w-full text-xs">翻開學測／英檢解析</button>`}`;
         } else if (vocabMode === 'dictation') {
           stage.innerHTML = `
             <div class="text-center space-y-2.5">
-              <div class="text-xs opacity-75">聽寫拼字（提示：${esc(c.basic)} · ${esc(c.word.slice(0, 2))}...）</div>
+              <div class="text-xs opacity-75">語音聽寫拼字（提示：${esc(c.basic)} · ${esc(c.word.slice(0, 2))}...）</div>
               <div class="flex justify-center gap-2">
-                <button id="btn-speak-normal" class="hud-btn-accent !min-h-[34px] !text-xs">🔊 正常語速</button>
-                <button id="btn-speak-slow" class="hud-pill !min-h-[34px] !text-xs">🐢 慢速</button>
+                <button id="btn-speak-normal" class="hud-btn-accent !min-h-[34px] !text-xs">正常語速</button>
+                <button id="btn-speak-slow" class="hud-pill !min-h-[34px] !text-xs">慢速朗讀</button>
               </div>
               <div class="flex gap-2">
                 <input id="dictation-input" class="hud-input text-xs flex-1" placeholder="輸入聽到的英文…" autocomplete="off" />
@@ -1936,7 +2370,7 @@
           const sent = rx.test(c.example) ? c.example.replace(rx, ' ________ ') : `________ : ${c.example}`;
           stage.innerHTML = `
             <div class="space-y-2.5">
-              <div class="text-[11px] opacity-75">例句挖空（首字母：<strong>${esc(c.word.slice(0, 2))}...</strong>）</div>
+              <div class="text-[11px] opacity-75">例句挖空填詞（首字母：<strong>${esc(c.word.slice(0, 2))}...</strong>）</div>
               <div class="hud-sub p-3 text-xs leading-relaxed">${esc(sent)}</div>
               <div class="text-xs opacity-80">線索：${esc(c.zhHint)}</div>
               <div class="flex gap-2">
@@ -1953,7 +2387,7 @@
       document.getElementById('vocab-missed-count').textContent = `${missed.length} 張`;
       document.getElementById('vocab-missed-list').innerHTML = missed.length
         ? missed.map((v) => `<button data-jump-vocab="${v.id}" class="px-2.5 py-1 text-[11px] rounded-xl border font-medium" style="border-color: var(--accent); background: var(--accent-soft);">${esc(v.word)} (${v.lapses})</button>`).join('')
-        : `<span class="text-[11px] opacity-65">目前沒有失誤單字！</span>`;
+        : `<span class="text-[11px] opacity-65">目前沒有失誤單字。</span>`;
 
       document.getElementById('vocab-bank-list').innerHTML = STATE.vocab.map((v) => `
         <button data-jump-vocab="${v.id}" class="px-2.5 py-1 text-[11px] rounded-xl border ${v.id === currentCardId ? 'font-bold' : ''}"
@@ -1968,7 +2402,7 @@
       const p = READING_PASSAGES.find((x) => x.id === activeReadingId) || READING_PASSAGES[0];
       const ua = rAnsMap[p.id] || {}, graded = !!rGraded[p.id];
       document.getElementById('reading-stage').innerHTML = `
-        <div><span class="hud-badge">${esc(p.tag)}</span><h3 class="font-serif-tc text-base font-bold mt-1.5">${esc(p.title)}</h3></div>
+        <div><span class="seal-stamp">${esc(p.tag)}</span><h3 class="font-serif-tc text-base font-bold mt-1.5">${esc(p.title)}</h3></div>
         <div class="hud-sub text-xs leading-[1.85] whitespace-pre-line p-3.5">${esc(p.text)}</div>
         <div class="space-y-3">
           ${p.questions.map((q, qi) => {
@@ -1988,9 +2422,9 @@
                 </div>
                 ${graded ? `
                   <div class="pt-2 border-t space-y-1.5" style="border-color: var(--hairline);">
-                    <div class="font-semibold" style="color:${ok ? '#10b981' : 'var(--accent)'};">${ok ? '✓ 答對' : `✕ 正解：${String.fromCharCode(65 + q.ans)}`}</div>
+                    <div class="font-semibold" style="color:${ok ? '#10b981' : 'var(--accent)'};">${ok ? '答對' : `正解：${String.fromCharCode(65 + q.ans)}`}</div>
                     <div class="opacity-85">${esc(q.exp)}</div>
-                    <button data-r-to-err="${p.id}:${qi}" class="hud-pill !min-h-[28px] !py-0.5 !px-2.5 !text-[11px]">＋ 一鍵收入錯題本</button>
+                    <button data-r-to-err="${p.id}:${qi}" class="hud-pill !min-h-[28px] !py-0.5 !px-2.5 !text-[11px]">一鍵收入錯題本</button>
                   </div>` : ''}
               </div>`;
           }).join('')}
@@ -1999,7 +2433,7 @@
     }
 
     // =========================================================================
-    // 8. TAB 3: DIAGNOSTICS, TYPOS & NOTES
+    // 8. TAB 3: ERROR DIAGNOSTICS & TYPOS
     // =========================================================================
     let errFilter = 'all', hideTypoAnswers = false;
 
@@ -2031,23 +2465,21 @@
               <div class="flex flex-wrap items-center justify-between gap-1.5">
                 <div class="flex items-center gap-1.5">
                   <span class="px-2 py-0.5 rounded-lg border text-[10px] font-semibold" style="border-color: var(--hairline);">${esc(e.subject)}</span>
-                  <span class="hud-badge">${esc(e.tag)}</span>
+                  <span class="seal-stamp">${esc(e.tag)}</span>
                   <span class="font-mono-hud text-[11px] font-semibold" style="color: var(--accent);">×${e.count}</span>
                 </div>
                 <div class="flex items-center gap-1">
                   <button data-err-inc="${e.id}" class="px-2 py-0.5 rounded-lg border text-[11px]" style="border-color: var(--hairline);">+1</button>
-                  <button data-err-rev="${e.id}" class="px-2 py-0.5 rounded-lg border text-[11px]" style="border-color: var(--hairline);">${e.reviewed ? '已複習 ✓' : '標記複習'}</button>
+                  <button data-err-rev="${e.id}" class="px-2 py-0.5 rounded-lg border text-[11px]" style="border-color: var(--hairline);">${e.reviewed ? '已複習' : '標記複習'}</button>
                   <button data-err-del="${e.id}" class="px-1.5 py-0.5 text-[11px] opacity-55">刪</button>
                 </div>
               </div>
               <div class="font-semibold ${e.reviewed ? 'line-through opacity-60' : ''}">${esc(e.title)}</div>
               <div class="opacity-80 leading-relaxed">${esc(e.analysis)}</div>
             </div>`).join('')
-        : `<div class="hud-glass p-5 text-xs opacity-65 text-center">此篩選條件下沒有待處理錯題！</div>`;
-    }
+        : `<div class="hud-glass p-5 text-xs opacity-65 text-center">此篩選條件下沒有待處理錯題。</div>`;
 
-    function renderTyposAndNotes() {
-      document.getElementById('btn-toggle-hide-typo').textContent = hideTypoAnswers ? '👁️ 顯示正解' : '🙈 遮蔽正解';
+      document.getElementById('btn-toggle-hide-typo').textContent = hideTypoAnswers ? '顯示正解' : '遮蔽正解';
       document.getElementById('typo-list').innerHTML = STATE.typos.map((t) => `
         <div class="hud-sub p-2.5 flex items-center justify-between gap-2 text-xs">
           <div><span class="opacity-70">${esc(t.wrong)}</span> → <strong style="color: var(--accent);">${hideTypoAnswers ? '（點擊上方顯示）' : esc(t.right)}</strong> <span class="font-mono-hud text-[10px] opacity-60">×${t.count}</span></div>
@@ -2056,24 +2488,71 @@
             <button data-typo-del="${t.id}" class="px-1.5 py-0.5 text-[11px] opacity-55">刪</button>
           </div>
         </div>`).join('');
-
-      const fSubj = document.getElementById('note-filter-subj').value;
-      const kw = (document.getElementById('note-search').value || '').trim().toLowerCase();
-      const list = STATE.notes.filter((n) => (fSubj === '全部' || n.subject === fSubj) && (!kw || n.title.toLowerCase().includes(kw) || n.body.toLowerCase().includes(kw)));
-      document.getElementById('notes-list').innerHTML = list.length
-        ? list.map((n) => `
-            <div class="hud-sub p-3 space-y-1 text-xs">
-              <div class="flex items-center justify-between">
-                <div class="flex items-center gap-1.5"><span class="hud-badge">${esc(n.subject)}</span><strong>${esc(n.title)}</strong></div>
-                <button data-note-del="${n.id}" class="text-[11px] opacity-55">刪</button>
-              </div>
-              <div class="whitespace-pre-line opacity-85 leading-relaxed">${esc(n.body)}</div>
-            </div>`).join('')
-        : `<div class="text-xs opacity-65 text-center py-4">找不到筆記。</div>`;
     }
 
     // =========================================================================
-    // 9. TAB 4: WRITING LAB, STRICT GRADER & CURSOR-INSERT QUICKREF
+    // 9. TAB 4: DEDICATED NOTE CONSOLIDATION (筆記統整)
+    // =========================================================================
+    const NOTE_SUBJECTS = ['全科', '國文', '英文', '數學', '物理', '化學', '地理', '地科'];
+    let activeNoteSubj = '全科', lastSynthObj = null;
+
+    function renderNotesTab() {
+      document.getElementById('note-subj-pills').innerHTML = NOTE_SUBJECTS.map((s) => `
+        <button data-note-subj-pick="${s}" class="hud-pill !min-h-[32px] !py-1 !px-2.5 !text-xs shrink-0 ${s === activeNoteSubj ? 'active' : ''}">${s}</button>`).join('');
+
+      const kw = (document.getElementById('note-search').value || '').trim().toLowerCase();
+      const list = STATE.notes.filter((n) => (activeNoteSubj === '全科' || n.subject === activeNoteSubj) && (!kw || `${n.title} ${n.chapter} ${n.core} ${n.diff} ${n.trap}`.toLowerCase().includes(kw)));
+
+      document.getElementById('notes-list').innerHTML = list.length
+        ? list.map((n) => `
+            <div class="hud-glass p-4 space-y-2 text-xs leading-relaxed">
+              <div class="flex items-start justify-between gap-2">
+                <div class="space-y-1">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="seal-stamp">${esc(n.subject)}</span>
+                    <span class="text-[11px] opacity-70">${esc(n.chapter || '重點統整')}</span>
+                  </div>
+                  <h3 class="font-serif-tc text-sm font-bold">${esc(n.title)}</h3>
+                </div>
+                <button data-note-del="${n.id}" class="text-[11px] opacity-55 shrink-0">刪除</button>
+              </div>
+              <div class="hud-sub p-2.5 space-y-1.5">
+                <div><strong>【核心定義與公式】</strong>${esc(n.core)}</div>
+                ${n.diff ? `<div><strong>【易混淆對比／口訣】</strong>${esc(n.diff)}</div>` : ''}
+                ${n.trap ? `<div style="color: var(--accent);"><strong>【學測考點陷阱】</strong>${esc(n.trap)}</div>` : ''}
+              </div>
+            </div>`).join('')
+        : `<div class="hud-glass p-5 text-xs opacity-65 text-center">找不到符合條件的統整筆記。</div>`;
+    }
+
+    function runSmartNoteSynth() {
+      const subj = document.getElementById('synth-subj').value;
+      const chapter = document.getElementById('synth-chapter').value.trim() || `${subj}・考前統整`;
+      const raw = document.getElementById('synth-raw').value.trim();
+      if (!raw) { showToast('請先貼上要統整的零散筆記'); return; }
+      const lines = raw.split(/[\n；;。]+/).map((x) => x.trim()).filter(Boolean);
+      const core = lines.slice(0, Math.max(1, Math.ceil(lines.length * 0.5))).join('；') + '。';
+      const diff = lines.length > 1 ? lines.slice(Math.ceil(lines.length * 0.5)).join('；') + '。' : '將關鍵條件與反向特例並列對照，避免題幹條件互換誤判。';
+      const trap = `檢核「${chapter}」的單位換算、前提假設與題幹否定詞彙。`;
+
+      lastSynthObj = { id: 'n_' + Date.now(), subject: subj, chapter, title: `${chapter} 結構化統整`, core, diff, trap, date: new Date().toISOString().slice(0, 10) };
+      const card = document.getElementById('synth-preview-card');
+      card.classList.remove('hidden');
+      card.innerHTML = `
+        <div class="flex items-center justify-between border-b pb-2" style="border-color: var(--hairline);">
+          <span class="font-serif-tc text-sm font-bold">統整預覽：${esc(lastSynthObj.title)}</span>
+          <span class="seal-stamp">${esc(subj)}</span>
+        </div>
+        <div class="space-y-1.5 leading-relaxed">
+          <div><strong>【核心定義與公式】</strong>${esc(core)}</div>
+          <div><strong>【易混淆對比／口訣】</strong>${esc(diff)}</div>
+          <div style="color: var(--accent);"><strong>【學測考點陷阱】</strong>${esc(trap)}</div>
+        </div>
+        <button id="btn-commit-synth" class="hud-btn-accent w-full text-xs">存入重點筆記庫（+12 犬經驗）</button>`;
+    }
+
+    // =========================================================================
+    // 10. TAB 5: WRITING LAB, STRICT GRADER & CURSOR-INSERT QUICKREF
     // =========================================================================
     function updateEssayStats() {
       const t = document.getElementById('essay-editor').value.trim();
@@ -2111,7 +2590,7 @@
         html: `
           <div class="flex items-center justify-between border-b pb-2" style="border-color: var(--hairline);">
             <span class="font-serif-tc text-sm font-bold">五維度嚴格批改報告</span>
-            <span class="hud-badge font-mono-hud">${pt}/${maxPt} (${grade})</span>
+            <span class="seal-stamp font-mono-hud">${pt}/${maxPt} (${grade})</span>
           </div>
           <div class="grid grid-cols-5 gap-1.5 text-center">
             ${dims.map((d) => `<div class="hud-sub p-1.5"><div class="text-[9.5px] opacity-70">${d.name}</div><div class="font-mono-hud font-bold text-xs mt-0.5" style="color:${d.s >= 85 ? 'var(--accent)' : 'var(--ink)'};">${d.s}</div></div>`).join('')}
@@ -2144,13 +2623,14 @@
           if (!reply) throw new Error(data?.error?.message || 'API 無回應');
           scoreStr = `${mode} · AI`; fbStr = reply;
           out.innerHTML = `<div class="font-serif-tc text-sm font-bold border-b pb-2" style="border-color: var(--hairline);">AI 嚴格批改報告</div><div class="whitespace-pre-line">${esc(reply)}</div>`;
-        } catch (err) {
+        } catch {
           const res = offlineStrictGrade(mode, text);
           scoreStr = res.score; fbStr = res.feedback;
           out.innerHTML = `<div class="mb-2" style="color:var(--accent);">API 失敗，已切換離線批改：</div>` + res.html;
         }
       }
       STATE.essays.unshift({ id: 'es_' + Date.now(), mode, title, date: new Date().toISOString().slice(0, 10), score: scoreStr, content: text, feedback: fbStr });
+      if (STATE.dog.breedIdx === 7) STATE.dog.bond = Math.min(100, STATE.dog.bond + 15);
       gainDogExp(20, 12); renderEssayHistory();
       showToast('批改完成！+20 犬經驗、+12 墨幣');
     }
@@ -2158,10 +2638,10 @@
     function renderWritingExtras() {
       document.getElementById('aplus-comparisons').innerHTML = APLUS_COMPARISONS.map((c) => `
         <div class="hud-sub p-3 space-y-2 text-xs leading-relaxed">
-          <span class="hud-badge">${esc(c.tag)}</span>
+          <span class="seal-stamp">${esc(c.tag)}</span>
           <div class="opacity-70"><strong class="line-through">B 級：</strong>${esc(c.bText)}</div>
           <div class="p-2.5 rounded-xl border" style="border-color: var(--accent); background: var(--accent-soft);"><strong>A+ 改寫：</strong>${esc(c.aText)}</div>
-          <div class="text-[11px] opacity-80">💡 ${esc(c.why)}</div>
+          <div class="text-[11px] opacity-80">要訣：${esc(c.why)}</div>
         </div>`).join('');
 
       document.getElementById('aplus-drills').innerHTML = APLUS_DRILLS.map((d) => `
@@ -2180,7 +2660,7 @@
       document.getElementById('essay-history-list').innerHTML = STATE.essays.map((e) => `
         <div class="hud-sub p-3 space-y-1.5 text-xs">
           <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5 min-w-0"><span class="hud-badge shrink-0">${esc(e.mode)}</span><strong class="truncate">${esc(e.title)}</strong></div>
+            <div class="flex items-center gap-1.5 min-w-0"><span class="seal-stamp shrink-0">${esc(e.mode)}</span><strong class="truncate">${esc(e.title)}</strong></div>
             <div class="flex gap-2 shrink-0">
               <button data-es-load="${e.id}" class="underline text-[11px]">載入</button>
               <button data-es-del="${e.id}" class="text-[11px] opacity-55">刪</button>
@@ -2192,7 +2672,7 @@
     }
 
     // =========================================================================
-    // 10. TAB 5: ALL-SUBJECT AI TUTOR
+    // 11. TAB 6: ALL-SUBJECT AI SOLVER
     // =========================================================================
     let aiSubject = '物理', aiMode = '步驟拆解', aiImgB64 = null, aiImgMime = 'image/jpeg', lastAiAnswer = '';
 
@@ -2231,20 +2711,20 @@
         lastAiAnswer = reply; body.textContent = reply;
         gainDogExp(10, 6); showToast('全科 AI 解析完成（+10 犬經驗）');
       } catch (err) {
-        lastAiAnswer = `⚠️ API 失敗（${err.message}），請檢查畫室中的 API Key。`;
+        lastAiAnswer = `API 失敗（${err.message}），請檢查畫室中的 API Key。`;
         body.textContent = lastAiAnswer;
       }
     }
 
     // =========================================================================
-    // 11. THEME, STUDIO & QUICKREF
+    // 12. THEME, STUDIO & QUICKREF
     // =========================================================================
     const SCENE_NAMES = { wave: '墨浪', coast: '平交道', bridge: '櫻橋' };
 
     function applyTheme(key, persist = true) {
       STATE.theme = key;
       document.documentElement.setAttribute('data-theme', key);
-      document.querySelector('meta[name="theme-color"]').setAttribute('content', key === 'bridge' ? '#10141e' : (key === 'coast' ? '#eef4fa' : '#f9f7f2'));
+      document.querySelector('meta[name="theme-color"]').setAttribute('content', key === 'bridge' ? '#0f131d' : (key === 'coast' ? '#edf3f9' : '#f5f1e8'));
       document.getElementById('scene-label').textContent = SCENE_NAMES[key] || '墨浪';
       const bg = resolvedSrc[`bg_${key}`];
       document.getElementById('scroll-bg').style.backgroundImage = bg ? `url("${bg}")` : 'none';
@@ -2269,11 +2749,11 @@
           <div class="hud-sub p-2 flex items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2 min-w-0">
               <div class="w-9 h-9 rounded-lg border overflow-hidden shrink-0 flex items-center justify-center bg-black/5" style="border-color: var(--hairline);">
-                ${ok ? `<img src="${src}" class="w-full h-full object-cover" alt="" />` : `<span>⚠️</span>`}
+                ${ok ? `<img src="${src}" class="w-full h-full object-cover" alt="" />` : `<span class="text-[10px]">缺失</span>`}
               </div>
               <div class="min-w-0">
                 <div class="font-semibold truncate">${k} (${REPO_ASSETS[k].replace('./', '')})</div>
-                <div class="text-[10px] opacity-65">${ok ? '✅ 已載入' : '⚠️ 未找到'}</div>
+                <div class="text-[10px] opacity-65">${ok ? '已載入並去背羽化' : '未找到（請點右側上傳覆蓋）'}</div>
               </div>
             </div>
             <label class="hud-pill !min-h-[28px] !py-0.5 !px-2 !text-[10.5px] cursor-pointer shrink-0">
@@ -2308,19 +2788,18 @@
     }
 
     // =========================================================================
-    // 12. EVENT BINDINGS & MAIN LOOP
+    // 13. EVENT BINDINGS & MAIN LOOP
     // =========================================================================
     function bindEvents() {
       window.addEventListener('resize', handleResize);
 
-      // Background tap spawns subtle ink/light ripple
+      // Background tap spawns multi-ring ink-wash ripple
       document.addEventListener('pointerdown', (e) => {
-        if (!e.target.closest('button, input, textarea, select, label, .hud-glass, #bottom-dock, #top-header, #porch-dog-canvas')) {
-          spawnTouchRipple(e.clientX, e.clientY);
+        if (!e.target.closest('button, input, textarea, select, label, .hud-glass, #bottom-dock, #top-header, #engawa-canvas')) {
+          spawnInkTouchRipple(e.clientX, e.clientY);
         }
       });
 
-      // Header Scene Popover & Zen & Studio
       const pop = document.getElementById('scene-popover');
       document.getElementById('btn-scene-pop').addEventListener('click', (e) => { e.stopPropagation(); pop.classList.toggle('hidden'); });
       document.addEventListener('click', () => pop.classList.add('hidden'));
@@ -2329,7 +2808,7 @@
       document.getElementById('zen-exit').addEventListener('click', () => document.body.classList.remove('zen-mode'));
       document.getElementById('btn-studio').addEventListener('click', () => { renderStudioModal(); document.getElementById('studio-modal').classList.add('open'); });
 
-      // 5-Tab Bottom Dock
+      // 6-Tab Bottom Dock
       document.querySelectorAll('.dock-btn').forEach((b) => b.addEventListener('click', () => {
         const tab = b.dataset.tab;
         document.querySelectorAll('.dock-btn').forEach((x) => x.classList.toggle('active', x === b));
@@ -2348,7 +2827,13 @@
         const s = b.dataset.esub;
         document.querySelectorAll('.esub-btn').forEach((x) => x.classList.toggle('active', x === b));
         document.getElementById('esub-diag').classList.toggle('hidden', s !== 'diag');
-        document.getElementById('esub-notes').classList.toggle('hidden', s !== 'notes');
+        document.getElementById('esub-typos').classList.toggle('hidden', s !== 'typos');
+      }));
+      document.querySelectorAll('.nsub-btn').forEach((b) => b.addEventListener('click', () => {
+        const s = b.dataset.nsub;
+        document.querySelectorAll('.nsub-btn').forEach((x) => x.classList.toggle('active', x === b));
+        document.getElementById('nsub-vault').classList.toggle('hidden', s !== 'vault');
+        document.getElementById('nsub-synth').classList.toggle('hidden', s !== 'synth');
       }));
       document.querySelectorAll('.wsub-btn').forEach((b) => b.addEventListener('click', () => {
         const s = b.dataset.wsub;
@@ -2358,7 +2843,7 @@
       document.querySelectorAll('.psub-btn').forEach((b) => b.addEventListener('click', () => {
         const s = b.dataset.psub;
         document.querySelectorAll('.psub-btn').forEach((x) => x.classList.toggle('active', x === b));
-        ['care', 'breeds', 'shop'].forEach((k) => document.getElementById(`psub-${k}`).classList.toggle('hidden', k !== s));
+        ['care', 'shop', 'expedition', 'breeds'].forEach((k) => document.getElementById(`psub-${k}`).classList.toggle('hidden', k !== s));
       }));
 
       // Date & Rename Modals
@@ -2381,9 +2866,9 @@
         document.getElementById('rename-modal').classList.remove('open');
       });
 
-      // Sanctuary & Porch Dog
+      // Sanctuary & Engawa Dog
       document.getElementById('btn-open-sanctuary').addEventListener('click', () => { renderSanctuary(); document.getElementById('sanctuary-modal').classList.add('open'); });
-      dogCanvas.addEventListener('click', () => {
+      engawaCanvas.addEventListener('click', () => {
         STATE.dog.mood = Math.min(100, STATE.dog.mood + 3);
         STATE.dog.bond = Math.min(100, STATE.dog.bond + 2);
         saveState(); renderDogMiniHud();
@@ -2399,19 +2884,22 @@
         gainDogExp(5, 0); dogReact('好舒服～汪！', 6); showToast('摸頭成功！心情 +8%、親密 +5%');
       });
       document.getElementById('btn-act-fetch').addEventListener('click', () => {
-        if (STATE.dog.energy < 10) { showToast('體力不足，先休息或吃抹茶小餅吧！'); return; }
-        STATE.dog.energy = Math.max(0, STATE.dog.energy - 10); STATE.dog.mood = Math.min(100, STATE.dog.mood + 12); STATE.dog.bond = Math.min(100, STATE.dog.bond + 6);
-        dogAnim.ball = { x: 16, y: 34, vx: 2.8, vy: -4.0, life: 95 };
-        gainDogExp(12, 0); dogReact('接球去！汪！', 5); showToast('丟球玩耍！心情 +12%、犬經驗 +12');
+        if (STATE.dog.energy < 10) { showToast('體力不足，先休息或餵食飯糰吧！'); return; }
+        STATE.dog.energy = Math.max(0, STATE.dog.energy - 10);
+        const moodGain = STATE.dog.breedIdx === 6 ? 24 : 12;
+        STATE.dog.mood = Math.min(100, STATE.dog.mood + moodGain); STATE.dog.bond = Math.min(100, STATE.dog.bond + 6);
+        dogState.yarnBall = { x: 40, y: 32, vx: 3.4, vy: -4.2, life: 110 };
+        gainDogExp(12, 0); dogReact('追朱砂線球去！汪！', 5); showToast(`拋線球玩耍！心情 +${moodGain}%、犬經驗 +12`);
       });
       document.getElementById('btn-pomo-toggle').addEventListener('click', () => {
-        if (pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; updatePomoUI(); return; }
+        if (pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; dogState.mode = 'patrol'; updatePomoUI(); return; }
+        dogState.mode = 'study';
         pomoTimer = setInterval(() => {
           pomoSec--;
           if (pomoSec <= 0) {
-            clearInterval(pomoTimer); pomoTimer = null; pomoSec = 1500;
-            gainDogExp(40, 30); dogReact('專注完成！太棒了！', 8);
-            showToast('🎉 25 分鐘專注完成！+40 犬經驗、+30 墨幣');
+            clearInterval(pomoTimer); pomoTimer = null; pomoSec = 1500; dogState.mode = 'patrol';
+            gainDogExp(45, 35); dogReact('專注完成！太棒了！', 8);
+            showToast('25 分鐘專注完成！+45 犬經驗、+35 墨幣');
           }
           updatePomoUI();
         }, 1000);
@@ -2442,7 +2930,6 @@
         showToast('已還原預設 15 張圖檔');
       });
 
-      // Subject Sliders (Live Update)
       document.addEventListener('input', (e) => {
         const sl = e.target.closest('[data-subj-slider]');
         if (sl) {
@@ -2451,7 +2938,6 @@
         }
       });
 
-      // Breed Image Remap & Local Upload + Studio Upload
       document.addEventListener('change', async (e) => {
         const remap = e.target.closest('[data-breed-remap]');
         if (remap) {
@@ -2485,7 +2971,7 @@
       document.getElementById('btn-save-vocab').addEventListener('click', () => {
         const word = document.getElementById('nv-word').value.trim(); if (!word) return;
         const id = 'v_' + Date.now();
-        STATE.vocab.unshift({ id, word, exam: document.getElementById('nv-exam').value.trim() || '自訂', basic: document.getElementById('nv-basic').value.trim() || '自訂', rare: document.getElementById('nv-rare').value.trim() || '🔥 自訂考點', example: document.getElementById('nv-ex').value.trim() || `Example using ${word}.`, zhHint: document.getElementById('nv-basic').value.trim() || '', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 });
+        STATE.vocab.unshift({ id, word, exam: document.getElementById('nv-exam').value.trim() || '自訂', basic: document.getElementById('nv-basic').value.trim() || '自訂', rare: document.getElementById('nv-rare').value.trim() || '自訂考點', example: document.getElementById('nv-ex').value.trim() || `Example using ${word}.`, zhHint: document.getElementById('nv-basic').value.trim() || '', ef: 2.5, interval: 0, reps: 0, lapses: 0, nextReview: 0 });
         ['nv-word', 'nv-exam', 'nv-basic', 'nv-rare', 'nv-ex'].forEach((k) => (document.getElementById(k).value = ''));
         document.getElementById('add-vocab-form').classList.add('hidden');
         sessionQueue.unshift(id); currentCardId = id; saveState(); renderVocabTab(); showToast('已加入字庫');
@@ -2505,24 +2991,47 @@
         renderErrorsTab();
       }));
 
-      document.getElementById('btn-toggle-hide-typo').addEventListener('click', () => { hideTypoAnswers = !hideTypoAnswers; renderTyposAndNotes(); });
+      document.getElementById('btn-toggle-hide-typo').addEventListener('click', () => { hideTypoAnswers = !hideTypoAnswers; renderErrorsTab(); });
       document.getElementById('btn-add-typo').addEventListener('click', () => {
         const w = document.getElementById('typo-wrong').value.trim(), r = document.getElementById('typo-right').value.trim();
         if (!w || !r) return;
         STATE.typos.unshift({ id: 't_' + Date.now(), wrong: w, right: r, count: 1 });
         document.getElementById('typo-wrong').value = ''; document.getElementById('typo-right').value = '';
-        saveState(); renderTyposAndNotes(); showToast('已新增易錯字');
-      });
-      document.getElementById('note-filter-subj').addEventListener('change', renderTyposAndNotes);
-      document.getElementById('note-search').addEventListener('input', renderTyposAndNotes);
-      document.getElementById('btn-save-note').addEventListener('click', () => {
-        const title = document.getElementById('note-title').value.trim(), body = document.getElementById('note-body').value.trim();
-        if (!title || !body) return;
-        STATE.notes.unshift({ id: 'n_' + Date.now(), subject: document.getElementById('note-subj').value, title, body, date: new Date().toISOString().slice(0, 10) });
-        document.getElementById('note-title').value = ''; document.getElementById('note-body').value = '';
-        saveState(); renderTyposAndNotes(); showToast('筆記已儲存');
+        saveState(); renderErrorsTab(); showToast('已新增易錯字');
       });
 
+      // Notes Tab
+      document.getElementById('btn-toggle-add-note').addEventListener('click', () => document.getElementById('add-note-form').classList.toggle('hidden'));
+      document.getElementById('btn-cancel-note').addEventListener('click', () => document.getElementById('add-note-form').classList.add('hidden'));
+      document.getElementById('note-search').addEventListener('input', renderNotesTab);
+      document.getElementById('btn-save-note').addEventListener('click', () => {
+        const title = document.getElementById('note-title').value.trim(), core = document.getElementById('note-core').value.trim();
+        if (!title || !core) { showToast('請填寫主題標題與核心定義'); return; }
+        STATE.notes.unshift({
+          id: 'n_' + Date.now(),
+          subject: document.getElementById('note-subj').value,
+          chapter: document.getElementById('note-chapter').value.trim() || '重點統整',
+          title,
+          core,
+          diff: document.getElementById('note-diff').value.trim(),
+          trap: document.getElementById('note-trap').value.trim(),
+          date: new Date().toISOString().slice(0, 10)
+        });
+        ['note-chapter', 'note-title', 'note-core', 'note-diff', 'note-trap'].forEach((k) => (document.getElementById(k).value = ''));
+        document.getElementById('add-note-form').classList.add('hidden');
+        completeQuest('note'); saveState(); renderNotesTab(); showToast('已存入重點筆記庫');
+      });
+      document.getElementById('btn-run-synth').addEventListener('click', runSmartNoteSynth);
+      document.getElementById('btn-merge-subj-notes').addEventListener('click', () => {
+        const subj = document.getElementById('synth-subj').value;
+        const pool = STATE.notes.filter((n) => n.subject === subj);
+        if (!pool.length) { showToast(`目前尚無「${subj}」現有筆記`); return; }
+        document.getElementById('synth-chapter').value = `${subj}・全章節總複習`;
+        document.getElementById('synth-raw').value = pool.map((n) => `${n.title}：${n.core} ${n.trap}`).join('\n');
+        runSmartNoteSynth();
+      });
+
+      // Writing & AI
       document.getElementById('essay-editor').addEventListener('input', updateEssayStats);
       document.getElementById('btn-run-grader').addEventListener('click', runGrader);
       document.getElementById('btn-save-essay-only').addEventListener('click', () => {
@@ -2552,13 +3061,13 @@
       document.getElementById('btn-ask-ai').addEventListener('click', runFullSubjectAi);
       document.getElementById('btn-ai-to-error').addEventListener('click', () => {
         if (!lastAiAnswer) return;
-        STATE.errors.unshift({ id: 'e_' + Date.now(), subject: aiSubject, tag: '計算粗心', title: (document.getElementById('ai-question-input').value.trim() || `${aiSubject} 拍題`).slice(0, 40), analysis: lastAiAnswer.slice(0, 220), count: 1, lastMistakeDate: Date.now(), reviewed: false });
+        STATE.errors.unshift({ id: 'e_' + Date.now(), subject: aiSubject.replace(/[AB]$/, ''), tag: '計算粗心', title: (document.getElementById('ai-question-input').value.trim() || `${aiSubject} 拍題`).slice(0, 40), analysis: lastAiAnswer.slice(0, 220), count: 1, lastMistakeDate: Date.now(), reviewed: false });
         saveState(); renderErrorsTab(); showToast('已收入錯題本');
       });
       document.getElementById('btn-ai-to-note').addEventListener('click', () => {
         if (!lastAiAnswer) return;
-        STATE.notes.unshift({ id: 'n_' + Date.now(), subject: aiSubject, title: `${aiSubject}・${aiMode}`, body: lastAiAnswer, date: new Date().toISOString().slice(0, 10) });
-        saveState(); renderTyposAndNotes(); showToast('已存入筆記');
+        STATE.notes.unshift({ id: 'n_' + Date.now(), subject: aiSubject.replace(/[AB]$/, ''), chapter: `${aiSubject}・AI 詳解歸檔`, title: `${aiSubject}・${aiMode}`, core: lastAiAnswer, diff: '', trap: '', date: new Date().toISOString().slice(0, 10) });
+        completeQuest('note'); saveState(); renderNotesTab(); showToast('已存入筆記統整');
       });
 
       document.getElementById('quickref-tab').addEventListener('click', () => { renderQuickRef(); const d = document.getElementById('quickref-drawer'); d.classList.remove('hidden'); d.classList.add('flex'); });
@@ -2584,11 +3093,12 @@
         const sb = e.target.closest('[data-shop-buy]');
         if (sb) {
           const item = SHOP_ITEMS.find((i) => i.id === sb.dataset.shopBuy); if (!item) return;
-          if (item.type === 'snack') {
+          if (item.type === 'food') {
             if (STATE.coins < item.cost) { showToast('墨幣不足！'); return; }
             STATE.coins -= item.cost;
-            if (item.id === 'wagyu') { STATE.dog.hunger = Math.min(100, STATE.dog.hunger + 28); STATE.dog.mood = Math.min(100, STATE.dog.mood + 12); gainDogExp(15, 0); }
-            else { STATE.dog.hunger = Math.min(100, STATE.dog.hunger + 15); STATE.dog.energy = Math.min(100, STATE.dog.energy + 20); STATE.dog.bond = Math.min(100, STATE.dog.bond + 10); saveState(); renderSanctuary(); renderDashboard(); }
+            if (item.id === 'onigiri') { STATE.dog.hunger = Math.min(100, STATE.dog.hunger + 18); STATE.dog.energy = Math.min(100, STATE.dog.energy + 12); gainDogExp(10, 0); }
+            else if (item.id === 'taiyaki') { STATE.dog.hunger = Math.min(100, STATE.dog.hunger + 20); STATE.dog.mood = Math.min(100, STATE.dog.mood + 16); STATE.dog.bond = Math.min(100, STATE.dog.bond + 8); saveState(); renderSanctuary(); renderDashboard(); }
+            else { STATE.dog.hunger = Math.min(100, STATE.dog.hunger + 35); STATE.dog.mood = Math.min(100, STATE.dog.mood + 20); gainDogExp(22, 0); }
             dogReact(`好喜歡${item.name}！`, 7); showToast(`已餵食 ${item.name}！`);
           } else {
             if (!STATE.dog.ownedAcc.includes(item.id)) {
@@ -2602,9 +3112,41 @@
           return;
         }
 
+        const se = e.target.closest('[data-start-exp]');
+        if (se) {
+          const ex = EXPEDITIONS.find((x) => x.id === se.dataset.startExp); if (!ex) return;
+          const mult = STATE.dog.breedIdx === 3 ? 0.8 : 1;
+          STATE.dog.expedition = { id: ex.id, endTime: Date.now() + Math.round(ex.mins * 60000 * mult) };
+          saveState(); renderSanctuary(); dogReact(`出發前往${ex.name}！`, 5);
+          showToast(`${STATE.dog.name} 已啟程前往 ${ex.name}！`); return;
+        }
+
+        if (e.target.id === 'btn-claim-expedition' && STATE.dog.expedition) {
+          const ex = EXPEDITIONS.find((x) => x.id === STATE.dog.expedition.id);
+          if (ex) {
+            if (!STATE.dog.unlockedPostcards.includes(ex.id)) STATE.dog.unlockedPostcards.push(ex.id);
+            gainDogExp(25, ex.rewardCoins);
+            showToast(`獲得「${ex.name}」手信明信片與 +${ex.rewardCoins} 墨幣！`);
+          }
+          STATE.dog.expedition = null; saveState(); renderSanctuary(); return;
+        }
+
+        const nsp = e.target.closest('[data-note-subj-pick]');
+        if (nsp) { activeNoteSubj = nsp.dataset.noteSubjPick; renderNotesTab(); return; }
+        const ndel = e.target.closest('[data-note-del]');
+        if (ndel) { STATE.notes = STATE.notes.filter((i) => i.id !== ndel.dataset.noteDel); saveState(); renderNotesTab(); return; }
+        if (e.target.id === 'btn-commit-synth' && lastSynthObj) {
+          STATE.notes.unshift(lastSynthObj);
+          document.getElementById('synth-preview-card').classList.add('hidden');
+          document.getElementById('synth-raw').value = '';
+          completeQuest('note'); saveState(); renderNotesTab();
+          document.querySelector('[data-nsub="vault"]').click();
+          showToast('已存入重點筆記庫！'); return;
+        }
+
         const aiS = e.target.closest('[data-ai-subj]'); if (aiS) { aiSubject = aiS.dataset.aiSubj; renderAiTab(); return; }
         const eInc = e.target.closest('[data-err-inc]'); if (eInc) { const x = STATE.errors.find((i) => i.id === eInc.dataset.errInc); if (x) { x.count++; x.lastMistakeDate = Date.now(); x.reviewed = false; saveState(); renderErrorsTab(); } return; }
-        const eRev = e.target.closest('[data-err-rev]'); if (eRev) { const x = STATE.errors.find((i) => i.id === eRev.dataset.errRev); if (x) { x.reviewed = !x.reviewed; if (x.reviewed) gainDogExp(8, 5); saveState(); renderErrorsTab(); } return; }
+        const eRev = e.target.closest('[data-err-rev]'); if (eRev) { const x = STATE.errors.find((i) => i.id === eRev.dataset.errRev); if (x) { x.reviewed = !x.reviewed; if (x.reviewed) { gainDogExp(8, 5); completeQuest('error'); } saveState(); renderErrorsTab(); } return; }
         const eDel = e.target.closest('[data-err-del]'); if (eDel) { STATE.errors = STATE.errors.filter((i) => i.id !== eDel.dataset.errDel); saveState(); renderErrorsTab(); return; }
 
         if (e.target.id === 'btn-flip-card') { cardFlipped = true; renderVocabTab(); return; }
@@ -2620,7 +3162,7 @@
           const ok = ans === c.word.toLowerCase();
           cardFlipped = true; renderVocabTab();
           const fb = document.getElementById(isD ? 'dictation-fb' : 'cloze-fb');
-          if (fb) fb.innerHTML = ok ? `<strong style="color:#10b981;">✓ 正確！</strong>` : `<strong style="color:var(--accent);">✕ 正解：${esc(c.word)}</strong>`;
+          if (fb) fb.innerHTML = ok ? `<strong style="color:#10b981;">拼寫正確</strong>` : `<strong style="color:var(--accent);">正解：${esc(c.word)}</strong>`;
           return;
         }
         const sm2 = e.target.closest('[data-sm2]'); if (sm2 && currentCardId) { applySm2(currentCardId, Number(sm2.dataset.sm2)); return; }
@@ -2633,7 +3175,7 @@
           if (rGraded[p.id]) { rGraded[p.id] = false; rAnsMap[p.id] = {}; renderReadingTab(); return; }
           rGraded[p.id] = true;
           const right = p.questions.filter((q, i) => (rAnsMap[p.id] || {})[i] === q.ans).length;
-          gainDogExp(right * 10, right * 5); renderReadingTab(); showToast(`答對 ${right}/${p.questions.length} 題！`); return;
+          gainDogExp(right * 10, right * 5); renderReadingTab(); showToast(`答對 ${right}/${p.questions.length} 題`); return;
         }
         const rte = e.target.closest('[data-r-to-err]');
         if (rte) {
@@ -2651,9 +3193,8 @@
           return;
         }
         const edel = e.target.closest('[data-es-del]'); if (edel) { STATE.essays = STATE.essays.filter((x) => x.id !== edel.dataset.esDel); saveState(); renderEssayHistory(); return; }
-        const tinc = e.target.closest('[data-typo-inc]'); if (tinc) { const x = STATE.typos.find((i) => i.id === tinc.dataset.typoInc); if (x) { x.count++; saveState(); renderTyposAndNotes(); } return; }
-        const tdel = e.target.closest('[data-typo-del]'); if (tdel) { STATE.typos = STATE.typos.filter((i) => i.id !== tdel.dataset.typoDel); saveState(); renderTyposAndNotes(); return; }
-        const ndel = e.target.closest('[data-note-del]'); if (ndel) { STATE.notes = STATE.notes.filter((i) => i.id !== ndel.dataset.noteDel); saveState(); renderTyposAndNotes(); return; }
+        const tinc = e.target.closest('[data-typo-inc]'); if (tinc) { const x = STATE.typos.find((i) => i.id === tinc.dataset.typoInc); if (x) { x.count++; saveState(); renderErrorsTab(); } return; }
+        const tdel = e.target.closest('[data-typo-del]'); if (tdel) { STATE.typos = STATE.typos.filter((i) => i.id !== tdel.dataset.typoDel); saveState(); renderErrorsTab(); return; }
 
         const qr = e.target.closest('[data-qr-text]');
         if (qr) {
@@ -2661,7 +3202,7 @@
           const ed = document.getElementById('essay-editor');
           if (ed) { insertAtCursor(ed, txt); updateEssayStats(); }
           document.getElementById('quickref-drawer').classList.add('hidden');
-          showToast('已插入作文游標處並複製！');
+          showToast('已插入作文游標處並複製');
         }
       });
     }
@@ -2671,13 +3212,17 @@
       vw = window.innerWidth; vh = window.innerHeight;
       atmoCanvas.width = Math.floor(vw * dpr); atmoCanvas.height = Math.floor(vh * dpr);
       aCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      rippleCanvas.width = Math.floor(vw * dpr); rippleCanvas.height = Math.floor(vh * dpr);
+      rCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       initAtmo();
     }
 
     function mainLoop() {
       tSec += 0.016;
+      animateBlendedSprites();
       drawAtmo();
-      renderPorchDog();
+      drawRipples();
+      renderEngawaStage();
       requestAnimationFrame(mainLoop);
     }
 
@@ -2691,7 +3236,7 @@
       renderVocabTab();
       renderReadingTab();
       renderErrorsTab();
-      renderTyposAndNotes();
+      renderNotesTab();
       renderWritingExtras();
       renderAiTab();
       applyTheme(STATE.theme || 'wave', false);
