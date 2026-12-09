@@ -594,10 +594,10 @@
       </div>
 
       <div id="remap-meta-section" class="hud-sub p-3 space-y-2 text-xs hidden">
-        <div class="font-serif-tc font-bold text-amber-200">自訂品種、暱稱與鼓勵語錄</div>
+        <div class="font-serif-tc font-bold text-amber-200">自訂品種、動作與鼓勵語錄</div>
         <div class="grid grid-cols-2 gap-1.5">
-          <input id="remap-breed-input" class="hud-input !text-xs" placeholder="品種（如：赤柴）" />
-          <input id="remap-nick-input" class="hud-input !text-xs" placeholder="暱稱（如：晴墨）" />
+          <input id="remap-breed-input" class="hud-input !text-xs" placeholder="品種（如：邊境牧羊犬）" />
+          <input id="remap-nick-input" class="hud-input !text-xs" placeholder="動作（如：躍動飛撲）" />
         </div>
         <input id="remap-quote-input" class="hud-input !text-xs" placeholder="伴讀犬鼓勵語錄..." />
         <button id="btn-save-remap-meta" class="hud-pill hud-btn-gold w-full">儲存名稱與語錄</button>
@@ -728,14 +728,14 @@
   const SUBJECTS = ['國文', '英文', '數學', '物理', '化學', '生物', '地科', '社會'];
 
   const DOG_BREEDS = [
-    { id: 'IMG_4137', breed: '赤柴', nick: '晴墨', coat: '#d48b48', belly: '#f7ebd8', ear: '#a65e24', quote: '今日閱測開卷了嗎？我陪你讀完！' },
-    { id: 'IMG_4138', breed: '邊境牧羊', nick: '硯青', coat: '#2b3038', belly: '#f3f5f8', ear: '#181c22', quote: '錯題多看一眼，考場少失十分。' },
-    { id: 'IMG_4139', breed: '薩摩耶', nick: '雪宣', coat: '#f4f6fa', belly: '#ffffff', ear: '#dce2ec', quote: '深呼吸，把 7000 單字穩穩收進腦海。' },
-    { id: 'IMG_4140', breed: '黃金獵犬', nick: '流金', coat: '#dfb062', belly: '#fbf0d8', ear: '#b88636', quote: '專注 25 分鐘，我們一起拿滿級分！' },
-    { id: 'IMG_4141', breed: '柯基', nick: '朱砂', coat: '#cf7d3e', belly: '#fbf2e4', ear: '#a35822', quote: '步步為營，文言虛詞別被陷阱騙囉。' },
-    { id: 'IMG_4142', breed: '哈士奇', nick: '松煙', coat: '#545f6e', belly: '#eef2f7', ear: '#2e3642', quote: '作文論點要犀利，結構要層層推進。' },
-    { id: 'IMG_4143', breed: '法鬥', nick: '墨玉', coat: '#3c4048', belly: '#d8dde6', ear: '#22262c', quote: '別急，先把題幹關鍵字圈起來。' },
-    { id: 'IMG_4144', breed: '米格魯', nick: '竹韻', coat: '#c68a52', belly: '#f6efe4', ear: '#4a3424', quote: '每天進步一點點，頂標就在眼前！' }
+    { id: 'IMG_4137', breed: '邊境牧羊犬', nick: '躍動飛撲', coat: '#2b3038', belly: '#f3f5f8', ear: '#181c22', quote: '思路如飛，這一題我們一起俐落破關！' },
+    { id: 'IMG_4138', breed: '柴犬', nick: '坐姿打招呼', coat: '#d48b48', belly: '#f7ebd8', ear: '#a65e24', quote: '早安，今日也先從穩紮穩打的基礎題開卷吧。' },
+    { id: 'IMG_4139', breed: '黃金獵犬', nick: '溫暖趴伴讀', coat: '#dfb062', belly: '#fbf0d8', ear: '#b88636', quote: '別急，我就在桌邊陪著你，慢慢把觀念釐清。' },
+    { id: 'IMG_4140', breed: '柯基犬', nick: '短腿玩耍姿', coat: '#cf7d3e', belly: '#fbf2e4', ear: '#a35822', quote: '唸完這回合就稍微伸展一下，保持好心情！' },
+    { id: 'IMG_4141', breed: '貴賓狗', nick: '蓬鬆蹦跳', coat: '#c68a52', belly: '#f6efe4', ear: '#8c5a2b', quote: '抓到考點重點了嗎？記進錯題本就再也不會忘！' },
+    { id: 'IMG_4142', breed: '台灣犬', nick: '忠誠守候', coat: '#262930', belly: '#434854', ear: '#16181c', quote: '風雨無阻守在書齋，陪你一路衝向理想校系。' },
+    { id: 'IMG_4143', breed: '哈士奇', nick: '開朗坐姿', coat: '#545f6e', belly: '#eef2f7', ear: '#2e3642', quote: '大膽解題別怕錯，錯題都是考場上的護身符！' },
+    { id: 'IMG_4144', breed: '比熊犬', nick: '蓬鬆小棉花糖', coat: '#f4f6fa', belly: '#ffffff', ear: '#dce2ec', quote: '累的時候看看天空雲影，歇一口氣再繼續前進。' }
   ];
 
   const TREASURES = [
