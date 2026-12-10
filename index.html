@@ -10,20 +10,20 @@
   <style>
     :root {
       --bg-deep: #131a1e;
-      --glass-card-light: rgba(94, 98, 100, 0.42);
-      --glass-card-dark: rgba(22, 28, 33, 0.74);
-      --glass-modal: rgba(18, 24, 28, 0.94);
-      --glass-pill: rgba(32, 38, 42, 0.62);
-      --corner-line: rgba(244, 238, 226, 0.80);
-      --gold-accent: #e9cf98;
+      --glass-card: rgba(58, 63, 66, 0.44);
+      --glass-card-dark: rgba(24, 30, 35, 0.72);
+      --glass-modal: rgba(20, 26, 30, 0.92);
+      --glass-pill: rgba(34, 40, 44, 0.58);
+      --corner-line: rgba(242, 236, 224, 0.76);
+      --gold-accent: #e8cd96;
       --cinnabar: #b64a3b;
       --cinnabar-hover: #c95747;
-      --paper-cream: rgba(236, 227, 210, 0.78);
+      --paper-cream: rgba(235, 226, 208, 0.78);
       --text-main: #f6f2ea;
-      --text-sub: rgba(242, 237, 226, 0.82);
-      --jade: #83cbb5;
-      --border-soft: rgba(245, 240, 230, 0.22);
-      --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.28);
+      --text-sub: rgba(242, 237, 226, 0.80);
+      --jade: #7ec2ad;
+      --border-soft: rgba(245, 240, 230, 0.20);
+      --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.28);
     }
 
     * {
@@ -42,23 +42,23 @@
       overflow-x: hidden;
     }
 
-    /* ==================== 1. 智慧雙層景深水墨背景 ==================== */
+    /* ==================== 智慧雙層景深水墨背景 ==================== */
     #bg-stage {
       position: fixed;
       inset: 0;
       z-index: 0;
       overflow: hidden;
-      background: linear-gradient(180deg, #a7a398 0%, #cfc8b8 32%, #4a595c 70%, #152025 100%);
+      background: linear-gradient(180deg, #98978f 0%, #7d827e 38%, #3f4b4d 72%, #172126 100%);
     }
 
     #bg-ambient {
       position: absolute;
-      inset: -48px;
+      inset: -44px;
       background-size: cover;
       background-position: center;
-      filter: blur(30px) brightness(0.82) saturate(1.08);
-      transform: scale(1.14);
-      opacity: 0.96;
+      filter: blur(28px) brightness(0.80) saturate(1.06);
+      transform: scale(1.12);
+      opacity: 0.94;
       transition: background-image 0.7s ease;
     }
 
@@ -71,12 +71,13 @@
       transition: background-image 0.7s ease, filter 0.5s ease;
     }
 
+    /* 電腦寬螢幕直圖自動柔和羽化，不再裁切或出現死黑邊 */
     @media (min-width: 768px) {
       #bg-sharp.portrait-fit {
         background-size: auto 100%;
         background-position: center center;
-        -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 14%, black 26%, black 74%, rgba(0,0,0,0.35) 86%, transparent 100%);
-        mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.35) 14%, black 26%, black 74%, rgba(0,0,0,0.35) 86%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.4) 14%, black 26%, black 74%, rgba(0,0,0,0.4) 86%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.4) 14%, black 26%, black 74%, rgba(0,0,0,0.4) 86%, transparent 100%);
       }
       #bg-sharp.landscape-fit {
         background-size: cover;
@@ -90,14 +91,14 @@
       position: absolute;
       inset: 0;
       background: linear-gradient(180deg,
-        rgba(18, 24, 28, 0.34) 0%,
-        rgba(18, 24, 28, 0.03) 24%,
+        rgba(18, 24, 28, 0.36) 0%,
+        rgba(18, 24, 28, 0.04) 24%,
         rgba(18, 24, 28, 0.14) 56%,
-        rgba(12, 18, 22, 0.74) 100%);
+        rgba(12, 18, 22, 0.76) 100%);
       pointer-events: none;
     }
 
-    /* 雙層 60fps 電影感 × 武俠水墨特效畫布（強制點擊穿透不擋任何按鍵） */
+    /* 雙層 60fps 特效畫布：強制點擊穿透 */
     #fx-bg-canvas, #fx-fg-canvas {
       position: fixed;
       inset: 0;
@@ -105,36 +106,29 @@
       height: 100vh;
       pointer-events: none !important;
     }
-    #fx-bg-canvas { z-index: 2; }
+    #fx-bg-canvas { z-index: 1; }
     #fx-fg-canvas { z-index: 45; }
 
-    /* ==================== 2. 頂部固定膠囊狀態列 ==================== */
+    /* ==================== 頂部固定膠囊狀態列（還原截圖） ==================== */
     .top-strip {
       position: sticky;
       top: 0;
       z-index: 30;
       width: 100%;
-      background: rgba(24, 30, 34, 0.64);
+      background: rgba(24, 30, 34, 0.62);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.10);
     }
 
     .top-bar {
-      max-width: 660px;
+      max-width: 680px;
       margin: 0 auto;
       padding: 8px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      transition: max-width 0.25s ease;
-    }
-
-    @media (min-width: 920px) {
-      .top-bar.wide-mode {
-        max-width: 1080px;
-      }
     }
 
     .pill-btn {
@@ -154,13 +148,12 @@
       transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
     }
     .pill-btn:hover {
-      background: rgba(54, 62, 68, 0.84);
-      border-color: rgba(233, 207, 152, 0.62);
+      background: rgba(52, 60, 66, 0.82);
+      border-color: rgba(232, 205, 150, 0.6);
     }
     .pill-btn:active { transform: scale(0.96); }
     .pill-btn.highlight-ring {
-      border-color: rgba(248, 244, 236, 0.78);
-      box-shadow: 0 0 10px rgba(248, 244, 236, 0.16);
+      border-color: rgba(245, 240, 230, 0.72);
     }
 
     .pill-group {
@@ -178,45 +171,49 @@
       height: 7px;
       border-radius: 50%;
       background: #42d68d;
-      box-shadow: 0 0 7px #42d68d;
+      box-shadow: 0 0 6px #42d68d;
       flex-shrink: 0;
+    }
+    .status-dot.offline {
+      background: #e6a84c;
+      box-shadow: 0 0 6px #e6a84c;
     }
     .user-avatar-mini {
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #e5dccb, #5e666a);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: radial-gradient(circle at 35% 35%, #d9d0c1, #6b7275);
       flex-shrink: 0;
     }
 
-    /* ==================== 3. 主容器（戰情鎖定 660px，其餘寬螢幕雙欄 1080px） ==================== */
+    /* ==================== 主版面容器（鎖定截圖視覺比例） ==================== */
     #app-shell {
       position: relative;
       z-index: 10;
       width: 100%;
-      max-width: 660px;
+      max-width: 680px;
       margin: 0 auto;
-      padding: 12px 14px 104px;
+      padding: 14px 14px 104px;
       transition: max-width 0.25s ease;
     }
 
+    /* 閱讀、作文、錯題、犬舍在電腦寬螢幕自動加寬雙欄操作更順手 */
     @media (min-width: 920px) {
       #app-shell.wide-mode {
-        max-width: 1080px;
+        max-width: 1040px;
       }
       .wide-grid-2 {
         display: grid;
-        grid-template-columns: 1.04fr 0.96fr;
+        grid-template-columns: 1.05fr 0.95fr;
         gap: 16px;
         align-items: start;
       }
     }
 
-    /* ==================== 4. 煙墨毛玻璃卡片 + L 型四角細框 ==================== */
+    /* ==================== 煙墨毛玻璃卡片 + L 型角落細框 ==================== */
     .ink-card {
       position: relative;
-      background: var(--glass-card-light);
+      background: var(--glass-card);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border-soft);
@@ -253,10 +250,10 @@
       border-bottom-right-radius: 5px;
     }
 
-    /* ==================== 5. 首頁透明水墨天空英雄區 ==================== */
+    /* ==================== 首頁透明水墨天空區（100% 還原截圖） ==================== */
     .hero-sky {
       position: relative;
-      min-height: 278px;
+      min-height: 256px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -268,14 +265,6 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
-      position: relative;
-      z-index: 15;
-    }
-
-    .hero-right-tools {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
     }
 
     .brand-title {
@@ -285,107 +274,55 @@
       font-weight: 700;
       letter-spacing: 0.1em;
       color: #ffffff;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.36);
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
     }
 
     .brand-sub {
       margin: 5px 0 0;
       font-size: 13px;
-      color: rgba(250, 246, 238, 0.94);
+      color: rgba(250, 246, 238, 0.92);
       letter-spacing: 0.05em;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.44);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.42);
     }
 
-    /* 晴墨流蘇風鈴 */
-    .wind-chime-btn {
-      background: transparent;
-      border: none;
-      padding: 0;
-      cursor: pointer;
-      transform-origin: top center;
-      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
-      flex-shrink: 0;
-    }
-    .wind-chime-btn.ringing {
-      animation: chimeSway 1.5s cubic-bezier(0.36, 0.07, 0.19, 0.97);
-    }
-    @keyframes chimeSway {
-      0% { transform: rotate(0deg); }
-      15% { transform: rotate(13deg); }
-      35% { transform: rotate(-11deg); }
-      55% { transform: rotate(7deg); }
-      75% { transform: rotate(-4deg); }
-      100% { transform: rotate(0deg); }
-    }
-
-    /* 首頁高存在感無舞台/無底座駐守伴讀犬 */
+    /* 駐守伴讀犬 */
     #roaming-dog-wrap {
       position: absolute;
-      right: 12px;
-      bottom: 66px;
+      right: 10px;
+      top: 50px;
       display: flex;
       flex-direction: column;
       align-items: center;
       cursor: pointer;
-      transition: opacity 0.28s ease, transform 0.28s ease;
-      z-index: 14;
-      user-select: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 12;
     }
     #roaming-dog-wrap.hidden {
       opacity: 0;
       pointer-events: none;
-      transform: translateY(10px) scale(0.9);
-    }
-    .dog-figure-box {
-      position: relative;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
+      transform: scale(0.88);
     }
     #roaming-dog-img {
-      height: 152px;
-      width: auto;
-      max-width: 168px;
+      width: 82px;
+      height: 82px;
       object-fit: contain;
-      position: relative;
-      z-index: 2;
-      transform-origin: bottom center;
-      animation: dogBreathe 3.6s ease-in-out infinite;
-      transition: transform 0.16s ease;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.42));
+      animation: floatDog 3.5s ease-in-out infinite;
     }
-    #roaming-dog-wrap:active #roaming-dog-img {
-      transform: scale(0.94, 1.05);
-    }
-    @keyframes dogBreathe {
-      0%, 100% { transform: translateY(0) scaleY(1); }
-      50% { transform: translateY(-3px) scaleY(1.018); }
+    @keyframes floatDog {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
     }
     .dog-bubble {
-      margin-bottom: 4px;
-      background: rgba(20, 26, 30, 0.80);
-      border: 1px solid rgba(233, 207, 152, 0.50);
-      color: #f9f3e8;
+      margin-top: 2px;
+      background: rgba(22, 28, 32, 0.78);
+      border: 1px solid rgba(232, 205, 150, 0.45);
+      color: #f8f2e6;
       font-size: 11px;
-      padding: 4px 10px;
+      padding: 3px 9px;
       border-radius: 999px;
-      max-width: 220px;
       white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
       backdrop-filter: blur(8px);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-    }
-
-    .pet-float-particle {
-      position: fixed;
-      pointer-events: none;
-      z-index: 80;
-      font-size: 16px;
-      animation: floatUpFade 0.95s ease-out forwards;
-    }
-    @keyframes floatUpFade {
-      0% { opacity: 1; transform: translate(0, 0) scale(0.8); }
-      100% { opacity: 0; transform: translate(var(--dx, 0px), -48px) scale(1.25); }
     }
 
     .hero-bottom-row {
@@ -393,12 +330,10 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 12px;
-      margin-top: 88px;
-      position: relative;
-      z-index: 15;
+      margin-top: 66px;
     }
 
-    /* 學測倒數 L 型細框方卡 */
+    /* 學測倒數 L 型金框方卡 */
     .countdown-box {
       position: relative;
       width: 108px;
@@ -433,7 +368,7 @@
     }
     .countdown-label {
       font-size: 11.5px;
-      color: rgba(248, 244, 236, 0.9);
+      color: rgba(248, 244, 236, 0.88);
     }
     .countdown-num {
       margin-top: 4px;
@@ -447,10 +382,10 @@
       font-size: 13px;
       font-weight: 400;
       margin-left: 4px;
-      color: rgba(248, 244, 236, 0.9);
+      color: rgba(248, 244, 236, 0.88);
     }
 
-    /* 雙主按鈕：硯台磨墨 & 每日閱測 */
+    /* 僅保留截圖裡的雙按鈕：硯台磨墨 & 每日閱測 */
     .hero-actions {
       display: flex;
       align-items: center;
@@ -459,7 +394,7 @@
     .btn-cinnabar {
       padding: 10px 18px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 222, 214, 0.30);
+      border: 1px solid rgba(255, 222, 214, 0.28);
       background: var(--cinnabar);
       color: #fffaf5;
       font-size: 13.5px;
@@ -467,7 +402,7 @@
       font-family: inherit;
       letter-spacing: 0.04em;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(182, 74, 59, 0.44);
+      box-shadow: 0 6px 18px rgba(182, 74, 59, 0.42);
       transition: background 0.18s ease, transform 0.12s ease;
     }
     .btn-cinnabar:hover { background: var(--cinnabar-hover); }
@@ -479,20 +414,20 @@
       border: 1px solid rgba(255, 255, 255, 0.56);
       background: var(--paper-cream);
       color: #ffffff;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.24);
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
       font-size: 13.5px;
       font-weight: 600;
       font-family: inherit;
       letter-spacing: 0.04em;
       cursor: pointer;
       backdrop-filter: blur(8px);
-      transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
+      transition: background 0.18s ease, transform 0.12s ease;
     }
-    .btn-cream:hover { background: rgba(246, 239, 224, 0.94); color: #26221e; text-shadow: none; }
+    .btn-cream:hover { background: rgba(244, 237, 222, 0.92); color: #26221e; text-shadow: none; }
     .btn-cream:active { transform: scale(0.96); }
 
     .btn-ghost {
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 10px;
       border: 1px solid rgba(245, 240, 230, 0.24);
       background: rgba(255, 255, 255, 0.08);
@@ -507,7 +442,7 @@
       border-color: var(--gold-accent);
     }
 
-    /* ==================== 6. 戰情總覽圓環卡片 ==================== */
+    /* ==================== 戰情總覽圓環卡片 ==================== */
     .overview-flex {
       display: flex;
       align-items: center;
@@ -523,7 +458,7 @@
     }
     .overview-meta {
       font-size: 12.5px;
-      color: rgba(246, 242, 234, 0.90);
+      color: rgba(246, 242, 234, 0.88);
       line-height: 1.75;
     }
     .ring-box {
@@ -547,7 +482,7 @@
       color: #ffffff;
     }
 
-    /* ==================== 7. 五科雷達 & 十四日專注曲線 ==================== */
+    /* ==================== 五科雷達 & 十四日專注曲線 ==================== */
     .chart-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -565,7 +500,7 @@
       color: #fbf7ef;
     }
 
-    /* 八科實力滑桿 */
+    /* 八科滑桿 */
     .slider-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -575,7 +510,7 @@
       .slider-grid { grid-template-columns: repeat(4, 1fr); }
     }
     .subj-slider-item {
-      background: rgba(16, 22, 26, 0.46);
+      background: rgba(16, 22, 26, 0.44);
       border: 1px solid rgba(255, 255, 255, 0.10);
       border-radius: 12px;
       padding: 8px 10px;
@@ -594,7 +529,7 @@
       cursor: pointer;
     }
 
-    /* ==================== 8. 分頁切換 & 底部六格浮動導航列 ==================== */
+    /* ==================== 分頁切換 ==================== */
     .tab-view {
       display: none;
       animation: fadeUp 0.2s ease;
@@ -605,6 +540,7 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* ==================== 底部六格浮動導航列（100% 還原截圖） ==================== */
     .bottom-nav {
       position: fixed;
       left: 50%;
@@ -633,7 +569,7 @@
       padding: 7px 2px;
       border: none;
       background: transparent;
-      color: rgba(242, 237, 226, 0.74);
+      color: rgba(242, 237, 226, 0.72);
       font-size: 11px;
       font-family: inherit;
       cursor: pointer;
@@ -642,7 +578,7 @@
     }
     .nav-item.active {
       color: #ffffff;
-      background: rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.14);
       font-weight: 600;
     }
     .nav-item svg {
@@ -665,10 +601,10 @@
       box-shadow: 0 0 6px #e45243;
     }
 
-    /* ==================== 9. 表單、標籤、相簿留存、閱讀與單字卡 ==================== */
+    /* ==================== 表單、標籤、閱讀與單字卡 ==================== */
     .field-input, .field-textarea, .field-select {
       width: 100%;
-      background: rgba(14, 20, 24, 0.74);
+      background: rgba(14, 20, 24, 0.72);
       border: 1px solid rgba(245, 240, 230, 0.22);
       border-radius: 10px;
       padding: 9px 12px;
@@ -699,7 +635,7 @@
       cursor: pointer;
     }
     .chip.active {
-      background: rgba(182, 74, 59, 0.84);
+      background: rgba(182, 74, 59, 0.82);
       border-color: #f2b7a5;
       color: #ffffff;
       font-weight: 600;
@@ -709,68 +645,25 @@
       padding: 2px 8px;
       border-radius: 6px;
       font-size: 11px;
-      background: rgba(233, 207, 152, 0.16);
+      background: rgba(232, 205, 150, 0.16);
       color: var(--gold-accent);
-      border: 1px solid rgba(233, 207, 152, 0.36);
-    }
-
-    /* 相簿上傳留存網格（六大學科通用） */
-    .album-strip {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding: 4px 0;
-      margin-top: 6px;
-    }
-    .album-thumb-card {
-      position: relative;
-      width: 78px;
-      height: 78px;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid rgba(233, 207, 152, 0.36);
-      flex-shrink: 0;
-      cursor: pointer;
-    }
-    .album-thumb-card img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .album-del-btn {
-      position: absolute;
-      top: 2px;
-      right: 2px;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(18, 22, 26, 0.85);
-      color: #fff;
-      font-size: 11px;
-      line-height: 18px;
-      text-align: center;
-      padding: 0;
-      cursor: pointer;
+      border: 1px solid rgba(232, 205, 150, 0.34);
     }
 
     .passage-body {
       font-family: 'Noto Serif TC', serif;
       font-size: 15px;
-      line-height: 1.94;
+      line-height: 1.92;
       color: #f6f0e4;
-      background: rgba(14, 19, 23, 0.64);
+      background: rgba(14, 19, 23, 0.62);
       padding: 15px 16px;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.12);
       white-space: pre-line;
       user-select: text;
-      max-height: 460px;
-      overflow-y: auto;
     }
     .passage-body mark {
-      background: rgba(233, 207, 152, 0.36);
+      background: rgba(232, 205, 150, 0.34);
       color: #fff9ec;
       padding: 1px 4px;
       border-radius: 4px;
@@ -797,7 +690,7 @@
     /* 3D 翻轉單字卡 */
     .flashcard-stage {
       perspective: 1100px;
-      height: 215px;
+      height: 205px;
       margin: 12px 0;
       cursor: pointer;
     }
@@ -816,7 +709,7 @@
       -webkit-backface-visibility: hidden;
       border-radius: 16px;
       background: rgba(20, 26, 30, 0.86);
-      border: 1px solid rgba(233, 207, 152, 0.42);
+      border: 1px solid rgba(232, 205, 150, 0.40);
       padding: 18px;
       display: flex;
       flex-direction: column;
@@ -826,76 +719,37 @@
     }
     .flashcard-back { transform: rotateY(180deg); }
 
-    /* ==================== 10. 明亮宣紙柔光伴讀犬互動養成（無底座、純品種膠囊切換） ==================== */
-    .kennel-warm-panel {
-      background: linear-gradient(160deg, rgba(245, 238, 224, 0.90) 0%, rgba(226, 217, 198, 0.84) 100%);
-      color: #26221d;
-      border: 1px solid rgba(255, 250, 240, 0.76);
+    /* 八大伴讀犬舍 */
+    .dog-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
     }
-    .kennel-warm-panel .overview-title { color: #241f1a; }
-    .kennel-warm-panel .badge-tag {
-      background: rgba(182, 74, 59, 0.14);
-      color: #8f3528;
-      border-color: rgba(182, 74, 59, 0.36);
+    @media (min-width: 680px) {
+      .dog-grid { grid-template-columns: repeat(4, 1fr); }
     }
-    .kennel-warm-panel .btn-ghost {
-      background: rgba(38, 34, 29, 0.08);
-      border-color: rgba(38, 34, 29, 0.22);
-      color: #2b2620;
+    .dog-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(245, 240, 230, 0.16);
+      border-radius: 14px;
+      padding: 11px 9px;
+      text-align: center;
     }
-    .kennel-warm-panel .btn-ghost:hover {
-      background: rgba(38, 34, 29, 0.16);
-      border-color: #b64a3b;
+    .dog-card.selected {
+      border-color: var(--gold-accent);
+      background: rgba(232, 205, 150, 0.16);
     }
-    .breed-pill {
-      padding: 5px 11px;
-      border-radius: 999px;
-      border: 1px solid rgba(110, 96, 78, 0.34);
-      background: rgba(255, 252, 245, 0.62);
-      color: #3a332b;
-      font-size: 12px;
-      font-weight: 500;
-      font-family: inherit;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-    .breed-pill.active {
-      background: #b64a3b;
-      border-color: #8f3528;
-      color: #fffaf5;
-      font-weight: 600;
-      box-shadow: 0 3px 10px rgba(182, 74, 59, 0.28);
-    }
-
-    .kennel-hero-stage {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 10px 8px 6px;
-      margin: 4px 0 10px;
-    }
-    .kennel-hero-dog {
-      height: 178px;
-      width: auto;
-      max-width: 215px;
+    .dog-thumb {
+      width: 78px;
+      height: 78px;
       object-fit: contain;
-      cursor: pointer;
-      transform-origin: bottom center;
-      animation: dogBreathe 3.4s ease-in-out infinite;
-      transition: transform 0.18s ease;
-    }
-    .kennel-hero-dog.happy-jump {
-      animation: dogJump 0.55s ease;
-    }
-    @keyframes dogJump {
-      0% { transform: translateY(0) scale(1); }
-      35% { transform: translateY(-18px) scale(1.04, 0.96); }
-      70% { transform: translateY(2px) scale(0.97, 1.03); }
-      100% { transform: translateY(0) scale(1); }
+      border-radius: 12px;
+      background: radial-gradient(circle, rgba(255, 248, 232, 0.28) 0%, transparent 74%);
+      margin: 0 auto 6px;
+      display: block;
     }
 
-    /* ==================== 11. 彈窗與提示 ==================== */
+    /* ==================== 彈窗與提示 ==================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -914,7 +768,7 @@
       max-height: 86vh;
       overflow-y: auto;
       background: var(--glass-modal);
-      border: 1px solid rgba(232, 224, 208, 0.36);
+      border: 1px solid rgba(232, 224, 208, 0.34);
       border-radius: 18px;
       padding: 18px;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
@@ -937,7 +791,7 @@
       top: 56px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 95;
+      z-index: 90;
       background: rgba(20, 26, 30, 0.94);
       border: 1px solid var(--gold-accent);
       color: #fff8eb;
@@ -968,11 +822,11 @@
 
   <div id="toast-box"></div>
 
-  <!-- 頂部固定狀態膠囊列 -->
+  <!-- 頂部膠囊狀態列 -->
   <div class="top-strip">
-    <header class="top-bar" id="top-bar-inner">
+    <header class="top-bar">
       <button type="button" class="pill-btn" data-action="open-modal" data-modal="modal-firebase">
-        <span class="status-dot"></span>
+        <span class="status-dot" id="sync-dot"></span>
         <span class="user-avatar-mini"></span>
         <span id="user-display-name">Achille</span>
       </button>
@@ -988,7 +842,7 @@
   </div>
 
   <div id="app-shell">
-    <!-- ==================== 1. 戰情首頁 ==================== -->
+    <!-- ==================== 1. 戰情首頁（嚴格還原截圖結構） ==================== -->
     <main id="view-dashboard" class="tab-view active">
       <section class="hero-sky">
         <div class="hero-header">
@@ -996,32 +850,17 @@
             <h1 class="brand-title">晴墨書齋</h1>
             <p class="brand-sub" id="hero-subtitle">海濱緣側 · 墨幣 360 · 秀才</p>
           </div>
-
-          <div class="hero-right-tools">
-            <button type="button" class="pill-btn" data-action="toggle-roaming-dog" id="btn-roaming-toggle">伴讀犬駐守：顯</button>
-            <button type="button" class="wind-chime-btn" id="btn-wind-chime" data-action="ring-chime" title="輕觸晴墨流蘇風鈴">
-              <svg width="28" height="64" viewBox="0 0 28 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <line x1="14" y1="0" x2="14" y2="10" stroke="#e9cf98" stroke-width="1.4"/>
-                <path d="M5 24 C5 15 23 15 23 24 L25 30 L3 30 Z" fill="rgba(246,242,234,0.34)" stroke="#f6f2ea" stroke-width="1.2"/>
-                <circle cx="14" cy="28" r="2.2" fill="#e9cf98"/>
-                <line x1="14" y1="30" x2="14" y2="42" stroke="#e9cf98" stroke-width="1.2"/>
-                <rect x="9" y="42" width="10" height="19" rx="2" fill="rgba(182,74,59,0.88)" stroke="#e9cf98" stroke-width="0.9"/>
-                <text x="14" y="54" fill="#fff8eb" font-size="7" font-family="Noto Serif TC, serif" text-anchor="middle">晴</text>
-              </svg>
-            </button>
-          </div>
+          <button type="button" class="pill-btn" data-action="toggle-roaming-dog" id="btn-roaming-toggle">伴讀犬駐守：隱</button>
         </div>
 
-        <!-- 首頁高存在感無舞台/無底座伴讀犬 -->
-        <div id="roaming-dog-wrap" data-action="pet-dog" title="點擊撫摸伴讀犬">
+        <!-- 駐守伴讀犬 -->
+        <div id="roaming-dog-wrap" class="hidden" data-action="pet-dog" title="點擊撫摸伴讀犬">
+          <img id="roaming-dog-img" alt="伴讀犬" />
           <div class="dog-bubble" id="roaming-dog-quote">邊牧・墨影：今日也要穩步推進！</div>
-          <div class="dog-figure-box">
-            <img id="roaming-dog-img" alt="伴讀犬" />
-          </div>
         </div>
 
         <div class="hero-bottom-row">
-          <div class="countdown-box" data-action="open-date-modal" title="點擊修改學測日期">
+          <div class="countdown-box" data-action="edit-exam-date" title="點擊修改學測日期">
             <div class="countdown-label">學測倒數</div>
             <div class="countdown-num"><span id="days-left">40</span><small>日</small></div>
           </div>
@@ -1045,8 +884,8 @@
           </div>
           <div class="ring-box">
             <svg viewBox="0 0 84 84">
-              <circle cx="42" cy="42" r="34" stroke="rgba(255,255,255,0.18)" stroke-width="6.8" fill="none" />
-              <circle id="mastery-ring-circle" cx="42" cy="42" r="34" stroke="#ebf6f2" stroke-width="6.8" stroke-linecap="round" fill="none" stroke-dasharray="213.6" stroke-dashoffset="61.9" />
+              <circle cx="42" cy="42" r="34" stroke="rgba(255,255,255,0.18)" stroke-width="6.5" fill="none" />
+              <circle id="mastery-ring-circle" cx="42" cy="42" r="34" stroke="#ebf6f2" stroke-width="6.5" stroke-linecap="round" fill="none" stroke-dasharray="213.6" stroke-dashoffset="61.9" />
             </svg>
             <div class="ring-text" id="mastery-ring-label">71%</div>
           </div>
@@ -1072,34 +911,24 @@
       <section class="ink-card dark-glass l-frame">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
           <h3 class="sub-heading" style="margin:0;">八科實力滑桿</h3>
-          <span style="font-size:11.5px;color:var(--text-sub);">拖動即時連動圓環、雷達與級分</span>
+          <span style="font-size:11.5px;color:var(--text-sub);">即時連動雷達與 15 級分</span>
         </div>
         <div class="slider-grid" id="subject-sliders"></div>
       </section>
 
-      <!-- 卡片 4：學測 15/60 級分試算、今日微衝刺與戰情相簿筆記 -->
+      <!-- 卡片 4：15 級分落點與每日微衝刺清單 -->
       <section class="ink-card dark-glass l-frame">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-          <h3 class="sub-heading" style="margin:0;">學測 15/60 級分試算與每日微衝刺</h3>
+          <h3 class="sub-heading" style="margin:0;">學測 15 級分試算與今日微衝刺</h3>
           <span class="badge-tag" id="total-grade-badge">國英數自 46 級</span>
         </div>
         <div id="grade-convert-row" style="font-size:12.5px;color:var(--text-sub);line-height:1.75;margin-bottom:10px;"></div>
         <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:10px;">
           <div id="todo-list"></div>
           <div style="display:flex;gap:6px;margin-top:8px;">
-            <input id="new-todo-input" class="field-input" placeholder="新增今日微衝刺待辦（勾選領墨幣 +10）" />
+            <input id="new-todo-input" class="field-input" placeholder="新增今日衝刺任務（勾選領墨幣 +10）" />
             <button type="button" class="btn-ghost" data-action="add-todo" style="white-space:nowrap;">新增</button>
           </div>
-        </div>
-        <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:10px;margin-top:10px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;">
-            <span style="font-size:12px;color:var(--gold-accent);">戰情模考成績單 / 複習進度相簿留存</span>
-            <label class="btn-ghost" style="cursor:pointer;padding:4px 10px;font-size:11.5px;">
-              上傳相簿圖片
-              <input type="file" accept="image/*" class="subj-album-input" data-album="dashboard" style="display:none;" />
-            </label>
-          </div>
-          <div class="album-strip" id="album-strip-dashboard"></div>
         </div>
       </section>
     </main>
@@ -1108,7 +937,7 @@
     <main id="view-mistakes" class="tab-view">
       <div class="wide-grid-2">
         <section class="ink-card dark-glass l-frame">
-          <h2 class="overview-title">錯題登錄與相簿 OCR 轉錄</h2>
+          <h2 class="overview-title">錯題登錄與拍照 OCR 轉錄</h2>
           <div class="chip-row" id="mistake-subj-chips">
             <button type="button" class="chip active" data-action="set-mistake-subj" data-val="數學">數學</button>
             <button type="button" class="chip" data-action="set-mistake-subj" data-val="物理">物理</button>
@@ -1120,7 +949,7 @@
           </div>
           <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
             <label class="btn-ghost" style="cursor:pointer;">
-              從相簿傳題目圖（保留圖＋OCR）
+              拍照 / 上傳題目圖 OCR
               <input type="file" accept="image/*" id="mistake-ocr-file" style="display:none;" />
             </label>
             <select id="mistake-cause-select" class="field-select" style="width:auto;flex:1;">
@@ -1131,8 +960,7 @@
               <option value="時間不足">錯因：時間不足</option>
             </select>
           </div>
-          <div class="album-strip" id="album-strip-mistakes"></div>
-          <textarea id="mistake-q-input" class="field-textarea" rows="3" style="margin-top:6px;" placeholder="輸入題幹或由上方相簿圖片自動辨識填入..."></textarea>
+          <textarea id="mistake-q-input" class="field-textarea" rows="3" placeholder="輸入題幹或由上方拍照 OCR 自動填入..."></textarea>
           <textarea id="mistake-a-input" class="field-textarea" rows="2" style="margin-top:8px;" placeholder="解題關鍵 / 易錯陷阱備註..."></textarea>
           <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
             <button type="button" class="btn-cinnabar" data-action="save-mistake">收入錯題庫（艾賓浩斯排程）</button>
@@ -1158,18 +986,14 @@
         <section class="ink-card dark-glass l-frame">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:6px;flex-wrap:wrap;">
             <h2 class="overview-title" style="margin:0;">全科 AI 伴讀書童</h2>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <label class="pill-btn" style="cursor:pointer;">
-                傳相簿題目圖解題
-                <input type="file" accept="image/*" id="ai-vision-file" style="display:none;" />
-              </label>
+            <div style="display:flex;gap:6px;">
               <button type="button" class="pill-btn" data-action="toggle-socratic" id="btn-socratic">模式：完整詳解</button>
               <button type="button" class="pill-btn" data-action="clear-ai-chat">清空</button>
             </div>
           </div>
-          <div class="album-strip" id="album-strip-ai"></div>
-          <div id="ai-chat-history" style="max-height:330px;overflow-y:auto;background:rgba(12,17,21,0.62);border-radius:12px;padding:12px;margin:8px 0 10px;font-size:13.5px;line-height:1.7;">
-            <div style="color:var(--gold-accent);">書童：可直接輸入問題，或點上方「傳相簿題目圖解題」拍照發問，也可點右側必考公式讓我出題考你。</div>
+          <p style="font-size:12px;color:var(--text-sub);margin:0 0 10px;">支援數理推導驗證、地科圖表判讀與蘇格拉底逐步引導（右上「AI模型」填入 Gemini Key）。</p>
+          <div id="ai-chat-history" style="max-height:330px;overflow-y:auto;background:rgba(12,17,21,0.62);border-radius:12px;padding:12px;margin-bottom:10px;font-size:13.5px;line-height:1.7;">
+            <div style="color:var(--gold-accent);">書童：今日欲攻克哪一科？可直接輸入題目，或點右側「必考公式」讓我出題考你。</div>
           </div>
           <div style="display:flex;gap:8px;">
             <textarea id="ai-prompt-input" class="field-textarea" rows="2" placeholder="輸入問題（如：請推導柯氏力與地轉風平衡關係）"></textarea>
@@ -1190,7 +1014,7 @@
       </div>
     </main>
 
-    <!-- ==================== 4. 閱讀筆記（6 篇完整頂標／CEFR C1 長文） ==================== -->
+    <!-- ==================== 4. 閱讀筆記 ==================== -->
     <main id="view-reading" class="tab-view">
       <section class="ink-card dark-glass l-frame">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
@@ -1210,7 +1034,7 @@
         <div class="wide-grid-2" style="margin-top:10px;">
           <div>
             <h3 id="passage-title" style="font-family:'Noto Serif TC',serif;font-size:16.5px;color:#fff8eb;margin:0 0 8px;"></h3>
-            <div id="passage-vocab-box" style="display:none;background:rgba(233,207,152,0.14);border:1px solid rgba(233,207,152,0.34);border-radius:10px;padding:10px;margin-bottom:10px;font-size:12.5px;line-height:1.65;white-space:pre-line;"></div>
+            <div id="passage-vocab-box" style="display:none;background:rgba(232,205,150,0.14);border:1px solid rgba(232,205,150,0.34);border-radius:10px;padding:10px;margin-bottom:10px;font-size:12.5px;line-height:1.65;white-space:pre-line;"></div>
             <div class="passage-body" id="passage-content"></div>
           </div>
 
@@ -1222,15 +1046,8 @@
             <div id="passage-questions"></div>
 
             <div style="margin-top:14px;border-top:1px solid rgba(255,255,255,0.14);padding-top:12px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                <h4 class="sub-heading" style="margin:0;">康乃爾閱讀筆記與相簿手寫筆記</h4>
-                <label class="btn-ghost" style="cursor:pointer;padding:4px 9px;font-size:11.5px;">
-                  上傳筆記相簿圖
-                  <input type="file" accept="image/*" class="subj-album-input" data-album="reading" style="display:none;" />
-                </label>
-              </div>
-              <div class="album-strip" id="album-strip-reading"></div>
-              <input id="cornell-cue" class="field-input" style="margin:6px 0;" placeholder="線索欄：核心命題 / 關鍵詞" />
+              <h4 class="sub-heading">康乃爾閱讀筆記</h4>
+              <input id="cornell-cue" class="field-input" style="margin-bottom:6px;" placeholder="線索欄：核心命題 / 關鍵詞" />
               <textarea id="cornell-notes" class="field-textarea" rows="3" placeholder="筆記欄：段落結構與推論邏輯..."></textarea>
               <input id="cornell-summary" class="field-input" style="margin-top:6px;" placeholder="一句話總結：這篇文章真正想證明什麼？" />
               <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
@@ -1266,13 +1083,12 @@
             <button type="button" class="btn-ghost" data-action="insert-scaffold">匯入四段鷹架</button>
             <button type="button" class="btn-ghost" data-action="start-essay-timer" id="btn-essay-timer">實戰計時 45:00</button>
             <label class="btn-ghost" style="cursor:pointer;">
-              從相簿傳手寫作文稿
+              手寫稿 OCR
               <input type="file" accept="image/*" id="essay-ocr-file" style="display:none;" />
             </label>
           </div>
 
-          <div class="album-strip" id="album-strip-essay"></div>
-          <textarea id="essay-editor" class="field-textarea" rows="10" style="margin-top:6px;" placeholder="在此撰寫國寫或英文作文，或從上方相簿上傳手寫稿自動辨識..."></textarea>
+          <textarea id="essay-editor" class="field-textarea" rows="10" placeholder="在此撰寫國寫或英文作文..."></textarea>
 
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px;">
             <span style="font-size:12.5px;color:var(--gold-accent);" id="essay-word-count">目前字數：0 字 ｜ 狀態：待開始</span>
@@ -1314,86 +1130,12 @@
       </section>
     </main>
 
-    <!-- ==================== 6. 伴讀犬舍（與 SM-2 完全分開的子分頁） ==================== -->
+    <!-- ==================== 6. 伴讀犬舍 & SM-2 單字 ==================== -->
     <main id="view-kennel" class="tab-view">
-      <!-- 獨立頂部切換膠囊：犬舍互動養成 vs SM-2 記憶閃卡 -->
-      <div class="chip-row" style="justify-content:center;margin-bottom:12px;">
-        <button type="button" class="chip active" data-action="switch-kennel-sub" data-sub="dogs" style="padding:7px 18px;font-size:13px;">伴讀犬互動養成</button>
-        <button type="button" class="chip" data-action="switch-kennel-sub" data-sub="vocab" style="padding:7px 18px;font-size:13px;">SM-2 記憶閃卡</button>
-      </div>
-
-      <!-- 子分頁 A：伴讀犬互動養成（純品種名稱膠囊切換、無底座互動區、相簿換圖精準去背） -->
-      <div id="kennel-sub-dogs">
-        <section class="ink-card kennel-warm-panel l-frame">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
-            <div>
-              <h2 class="overview-title" style="margin:0;">晴墨伴讀犬舍</h2>
-              <div style="font-size:12px;color:#5c5347;margin-top:2px;">直接點擊下方品種名稱膠囊切換犬隻，互動可提升親密度與書齋專注加成</div>
-            </div>
-            <span class="badge-tag" id="kennel-bond-badge">親密度 Lv.3 (84/100)</span>
-          </div>
-
-          <!-- 直接點品種名稱膠囊切換 -->
-          <div class="chip-row" id="dog-breed-pills" style="margin-bottom:8px;"></div>
-
-          <!-- 中央高存在感互動區（無底座、無舞台） -->
-          <div class="kennel-hero-stage">
-            <div class="dog-bubble" id="kennel-active-quote" style="margin-bottom:6px;max-width:92%;">邊牧・墨影：邏輯先拆題幹，再破選項陷阱！</div>
-            <div class="dog-figure-box">
-              <img id="kennel-hero-img" class="kennel-hero-dog" data-action="kennel-pet-dog" alt="伴讀犬" />
-            </div>
-            <div style="margin-top:8px;text-align:center;">
-              <strong id="kennel-hero-title" style="font-size:16px;color:#241f1a;">墨影（邊境牧羊犬）</strong>
-              <div id="kennel-hero-status" style="font-size:12px;color:#665c4e;margin-top:2px;">心情：雀躍 ｜ 飽食度：86% ｜ 伴讀加成：閱測經驗 +10%</div>
-            </div>
-
-            <!-- 互動動作列 -->
-            <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px;">
-              <button type="button" class="btn-ghost" data-action="kennel-pet-dog">撫摸互動 (+親密)</button>
-              <button type="button" class="btn-ghost" data-action="feed-active-dog">餵食墨糧 (-5墨幣)</button>
-              <button type="button" class="btn-ghost" data-action="play-ball-dog">拋球陪玩 (+心情)</button>
-              <button type="button" class="btn-cinnabar" data-action="deploy-active-dog" style="padding:7px 15px;font-size:12.5px;">派遣駐守首頁</button>
-            </div>
-          </div>
-
-          <!-- 當前犬隻自訂工具列（相簿換圖、改名、去背容差與提亮） -->
-          <div style="background:rgba(255,252,245,0.62);border:1px solid rgba(168,152,126,0.34);border-radius:12px;padding:11px 12px;font-size:12px;">
-            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px;">
-              <label class="btn-cinnabar" style="padding:6px 13px;font-size:12px;cursor:pointer;">
-                相簿換圖
-                <input type="file" accept="image/*" id="active-dog-album-input" style="display:none;" />
-              </label>
-              <button type="button" class="btn-ghost" data-action="open-dog-rename-box">改名與語錄</button>
-              <label style="display:flex;align-items:center;gap:5px;cursor:pointer;font-weight:600;">
-                <input type="checkbox" id="chk-cutout" checked /> 邊緣 BFS 精準去背
-              </label>
-              <button type="button" class="btn-ghost" data-action="recut-active-dog" style="padding:4px 9px;font-size:11.5px;">重算去背</button>
-            </div>
-
-            <!-- 內嵌改名區塊 -->
-            <div id="dog-rename-inline" style="display:none;gap:6px;margin-bottom:8px;flex-wrap:wrap;">
-              <input id="inline-dog-name" class="field-input" style="flex:1;min-width:120px;background:rgba(30,36,40,0.88);" placeholder="輸入新名字" />
-              <input id="inline-dog-quote" class="field-input" style="flex:2;min-width:160px;background:rgba(30,36,40,0.88);" placeholder="輸入專屬鼓勵語錄" />
-              <button type="button" class="btn-cinnabar" data-action="save-inline-dog-rename" style="padding:6px 12px;font-size:12px;">儲存</button>
-            </div>
-
-            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
-              <label>去背容差：<strong id="tol-val-label">46</strong>
-                <input type="range" id="dog-tol-range" min="20" max="95" value="46" />
-              </label>
-              <label>犬臉提亮：<strong id="bright-val-label">112%</strong>
-                <input type="range" id="dog-bright-range" min="90" max="145" value="112" />
-              </label>
-            </div>
-          </div>
-        </section>
-      </div>
-
-      <!-- 子分頁 B：SM-2 記憶閃卡（獨立清爽介面，不受犬舍干擾） -->
-      <div id="kennel-sub-vocab" style="display:none;">
+      <div class="wide-grid-2">
         <section class="ink-card dark-glass l-frame">
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-            <h2 class="overview-title" style="margin:0;">SM-2 記憶閃卡</h2>
+            <h2 class="overview-title" style="margin:0;">SM-2 記憶閃卡與熟詞僻義</h2>
             <div class="chip-row" style="margin:0;">
               <button type="button" class="chip active" data-action="set-vocab-mode" data-mode="all">核心高頻</button>
               <button type="button" class="chip" data-action="set-vocab-mode" data-mode="polysemy">熟詞僻義</button>
@@ -1418,10 +1160,10 @@
             </div>
 
             <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
-              <button type="button" class="btn-ghost" data-action="rate-card" data-q="1">忘記 1m</button>
-              <button type="button" class="btn-ghost" data-action="rate-card" data-q="3">困難 1d</button>
-              <button type="button" class="btn-ghost" data-action="rate-card" data-q="4">良好 3d</button>
-              <button type="button" class="btn-cinnabar" data-action="rate-card" data-q="5" style="padding:8px 4px;">秒答 7d</button>
+              <button type="button" class="btn-ghost" data-action="rate-card" data-q="1">忘記(1m)</button>
+              <button type="button" class="btn-ghost" data-action="rate-card" data-q="3">困難(1d)</button>
+              <button type="button" class="btn-ghost" data-action="rate-card" data-q="4">良好(3d)</button>
+              <button type="button" class="btn-cinnabar" data-action="rate-card" data-q="5" style="padding:8px 4px;">秒答(7d)</button>
             </div>
 
             <div style="display:flex;gap:6px;margin-top:10px;">
@@ -1442,17 +1184,22 @@
               <div id="spell-result" style="font-size:13px;margin-top:8px;"></div>
             </div>
           </div>
+        </section>
 
-          <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:10px;margin-top:12px;">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
-              <span style="font-size:12px;color:var(--gold-accent);">英文單字手寫筆記相簿留存</span>
-              <label class="btn-ghost" style="cursor:pointer;padding:4px 10px;font-size:11.5px;">
-                上傳單字筆記圖
-                <input type="file" accept="image/*" class="subj-album-input" data-album="vocab" style="display:none;" />
-              </label>
-            </div>
-            <div class="album-strip" id="album-strip-vocab"></div>
+        <section class="ink-card dark-glass l-frame">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
+            <h2 class="overview-title" style="margin:0;">緣側伴讀犬舍（八大名犬）</h2>
+            <span class="badge-tag" id="kennel-bond-badge">親密度 Lv.3</span>
           </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:12px;color:var(--text-sub);flex-wrap:wrap;">
+            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+              <input type="checkbox" id="chk-cutout" checked /> 極速去背
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;flex:1;min-width:150px;">
+              犬臉提亮 <input type="range" id="dog-bright-range" min="90" max="140" value="108" style="width:100px;" />
+            </label>
+          </div>
+          <div class="dog-grid" id="dog-grid"></div>
         </section>
       </div>
     </main>
@@ -1499,7 +1246,7 @@
         <button type="button" class="btn-cinnabar" data-action="run-image-detection">立即掃描偵測</button>
       </div>
       <div id="detect-log" style="font-size:12px;color:var(--gold-accent);background:rgba(0,0,0,0.38);padding:8px 10px;border-radius:8px;margin-bottom:10px;line-height:1.65;">
-        啟動時已背景自動掃描倉庫圖片，也可點上方重新掃描或點縮圖手動指派。
+        啟動時已自動掃描本機與倉庫圖片，也可點上方重新掃描或直接點縮圖指派。
       </div>
       <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;font-size:12px;color:var(--text-sub);flex-wrap:wrap;">
         <span>點縮圖指派目標：</span>
@@ -1507,20 +1254,20 @@
           <option value="scene:緣側">場景：海濱緣側</option>
           <option value="scene:平交道">場景：墨韻平交道</option>
           <option value="scene:櫻橋">場景：雨落櫻橋</option>
-          <option value="dog:border">伴讀犬：邊牧</option>
+          <option value="dog:border">伴讀犬：邊境牧羊犬</option>
           <option value="dog:shiba">伴讀犬：柴犬</option>
           <option value="dog:golden">伴讀犬：黃金獵犬</option>
-          <option value="dog:corgi">伴讀犬：柯基</option>
-          <option value="dog:poodle">伴讀犬：貴賓</option>
+          <option value="dog:corgi">伴讀犬：柯基犬</option>
+          <option value="dog:poodle">伴讀犬：貴賓狗</option>
           <option value="dog:taiwan">伴讀犬：台灣犬</option>
           <option value="dog:husky">伴讀犬：哈士奇</option>
-          <option value="dog:bichon">伴讀犬：比熊</option>
+          <option value="dog:bichon">伴讀犬：比熊犬</option>
         </select>
       </div>
       <div id="detected-thumbs-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;"></div>
       <div style="border-top:1px solid rgba(255,255,255,0.14);padding-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
         <label class="btn-ghost" style="cursor:pointer;">
-          上傳相簿圖至「目前場景」
+          從相簿上傳至「目前場景」
           <input type="file" accept="image/*" id="upload-custom-bg" style="display:none;" />
         </label>
         <button type="button" class="btn-ghost" data-action="reset-default-images">還原水墨繪卷預設</button>
@@ -1535,18 +1282,15 @@
         <h3>帳號稱號、備份與 Firebase 設定</h3>
         <button type="button" class="pill-btn" data-action="close-modal">關閉</button>
       </div>
-      <div style="display:flex;gap:8px;margin-bottom:10px;">
-        <input id="nickname-input" class="field-input" placeholder="輸入書齋顯示稱號（例如 Achille）" />
-        <button type="button" class="btn-cinnabar" data-action="save-nickname" style="white-space:nowrap;">更新稱號</button>
-      </div>
+      <p style="font-size:12.5px;color:var(--text-sub);margin-top:0;">為保護專案安全，<code>apiKey</code> 僅保存於你的裝置本機。可先修改書齋稱號或匯出備份檔。</p>
       <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+        <button type="button" class="btn-cinnabar" data-action="firebase-google-login">設定稱號 / 登入</button>
         <button type="button" class="btn-ghost" data-action="export-backup">匯出進度 JSON</button>
         <label class="btn-ghost" style="cursor:pointer;">
-          匯入進度 JSON
+          匯入進度
           <input type="file" accept="application/json" id="import-backup-file" style="display:none;" />
         </label>
       </div>
-      <p style="font-size:12px;color:var(--text-sub);margin:4px 0 6px;">Firebase 專案結構已預填 <code>gsat-study-hub-b2d10</code>（<code>apiKey</code> 僅保存於本機）：</p>
       <textarea id="firebase-config-textarea" class="field-textarea" rows="7"></textarea>
       <div style="display:flex;gap:8px;margin-top:10px;">
         <button type="button" class="btn-cinnabar" data-action="save-firebase-config" style="flex:1;">儲存 Firebase 設定</button>
@@ -1561,11 +1305,11 @@
         <h3>Gemini AI 模型與金鑰設定</h3>
         <button type="button" class="pill-btn" data-action="close-modal">關閉</button>
       </div>
-      <p style="font-size:12.5px;color:var(--text-sub);margin-top:0;">金鑰僅安全保存於瀏覽器 <code>localStorage</code>，絕不外洩。</p>
+      <p style="font-size:12.5px;color:var(--text-sub);margin-top:0;">金鑰僅安全保存於瀏覽器 <code>localStorage</code>，絕不會寫死在公開網頁程式碼中。</p>
       <input id="gemini-key-input" type="password" class="field-input" placeholder="貼上 AIzaSy 開頭的 Gemini API Key" style="margin-bottom:8px;" />
       <select id="gemini-model-select" class="field-select" style="margin-bottom:10px;">
-        <option value="gemini-2.5-flash">gemini-2.5-flash（極速推薦）</option>
-        <option value="gemini-2.5-pro">gemini-2.5-pro（深度推論）</option>
+        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite（高速輕量推薦）</option>
+        <option value="gemini-3.8-flash">gemini-3.8-flash（高智慧深度推論）</option>
       </select>
       <div style="display:flex;gap:8px;">
         <button type="button" class="btn-cinnabar" data-action="save-gemini-key" style="flex:1;">儲存金鑰</button>
@@ -1581,7 +1325,7 @@
         <h3>硯台磨墨・沉浸專注計時</h3>
         <button type="button" class="pill-btn" data-action="close-modal">關閉</button>
       </div>
-      <div style="font-size:13px;color:var(--text-sub);margin-bottom:8px;">靜心磨墨，完成一輪播放清脆鈴聲並獲得 +25 墨幣</div>
+      <div style="font-size:13px;color:var(--text-sub);margin-bottom:8px;">靜心磨墨，完成一輪獲得 +25 墨幣與專注紀錄</div>
       <div id="inkstone-clock" style="font-family:'Noto Serif TC',serif;font-size:48px;font-weight:700;color:#fff8eb;margin:14px 0;">25:00</div>
       <div class="chip-row" style="justify-content:center;margin-bottom:14px;">
         <button type="button" class="chip active" data-action="set-ink-mins" data-m="25">25 分鐘</button>
@@ -1595,50 +1339,12 @@
     </div>
   </div>
 
-  <!-- ==================== 彈窗 5：學測日期 & 相簿大圖預覽 ==================== -->
-  <div class="modal-backdrop" id="modal-edit">
-    <div class="modal-panel" style="max-width:460px;">
-      <div class="modal-head">
-        <h3 id="edit-modal-title">設定</h3>
-        <button type="button" class="pill-btn" data-action="close-modal">關閉</button>
-      </div>
-      <div id="edit-modal-body" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px;"></div>
-      <button type="button" class="btn-cinnabar" id="edit-modal-confirm-btn" data-action="confirm-edit-modal" style="width:100%;">確認儲存</button>
-    </div>
-  </div>
-
   <script>
     (function () {
       'use strict';
 
-      /* ==================== 1. Web Audio 五聲音階風鈴 ==================== */
-      let audioCtx = null;
-      function playPentatonicChime(notes) {
-        try {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (!AC) return;
-          if (!audioCtx) audioCtx = new AC();
-          if (audioCtx.state === 'suspended') audioCtx.resume();
-          const freqs = notes || [523.25, 659.25, 783.99, 1046.5];
-          const now = audioCtx.currentTime;
-          freqs.forEach((f, i) => {
-            const osc = audioCtx.createOscillator();
-            const gain = audioCtx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(f, now + i * 0.11);
-            gain.gain.setValueAtTime(0.001, now + i * 0.11);
-            gain.gain.exponentialRampToValueAtTime(0.12, now + i * 0.11 + 0.02);
-            gain.gain.exponentialRampToValueAtTime(0.0008, now + i * 0.11 + 0.9);
-            osc.connect(gain);
-            gain.connect(audioCtx.destination);
-            osc.start(now + i * 0.11);
-            osc.stop(now + i * 0.11 + 0.95);
-          });
-        } catch (e) {}
-      }
-
-      /* ==================== 2. IndexedDB 圖片儲存 ==================== */
-      const DB_NAME = 'qingmo_media_db_v4';
+      /* ==================== 1. IndexedDB 圖片儲存（不爆 localStorage） ==================== */
+      const DB_NAME = 'qingmo_media_db_v1';
       const STORE_NAME = 'assets';
       let idbPromise = null;
 
@@ -1671,19 +1377,6 @@
         });
       }
 
-      async function deleteMediaAsset(key) {
-        const db = await openMediaDB();
-        if (!db) return;
-        return new Promise((resolve) => {
-          try {
-            const tx = db.transaction(STORE_NAME, 'readwrite');
-            tx.objectStore(STORE_NAME).delete(key);
-            tx.oncomplete = () => resolve(true);
-            tx.onerror = () => resolve(false);
-          } catch (e) { resolve(false); }
-        });
-      }
-
       async function loadAllMediaAssets() {
         const db = await openMediaDB();
         if (!db) return {};
@@ -1691,7 +1384,8 @@
           try {
             const out = {};
             const tx = db.transaction(STORE_NAME, 'readonly');
-            const cur = tx.objectStore(STORE_NAME).openCursor();
+            const store = tx.objectStore(STORE_NAME);
+            const cur = store.openCursor();
             cur.onsuccess = () => {
               const c = cur.result;
               if (c) { out[c.key] = c.value; c.continue(); }
@@ -1715,235 +1409,123 @@
         });
       }
 
-      /* ==================== 3. 水墨繪卷 SVG & 八大名犬插畫 ==================== */
+      /* ==================== 2. 離線水墨繪卷 & 八大名犬保底 SVG ==================== */
       function makeInkSceneSVG(mode) {
-        if (mode === '平交道') {
-          const svg =
-            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600">' +
-            '<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0%" stop-color="#c9b496"/><stop offset="38%" stop-color="#e7d4b5"/><stop offset="72%" stop-color="#5c5754"/><stop offset="100%" stop-color="#1e2228"/>' +
-            '</linearGradient><radialGradient id="sun" cx="68%" cy="18%" r="34%">' +
-            '<stop offset="0%" stop-color="#fff4d2" stop-opacity="0.95"/><stop offset="50%" stop-color="#f2c98a" stop-opacity="0.28"/><stop offset="100%" stop-color="#f2c98a" stop-opacity="0"/>' +
-            '</radialGradient></defs>' +
-            '<rect width="1200" height="1600" fill="url(#g1)"/><rect width="1200" height="1600" fill="url(#sun)"/>' +
-            '<circle cx="810" cy="270" r="68" fill="#fff4d6" opacity="0.88"/>' +
-            '<path d="M0 980 Q320 880 650 960 T1200 910 L1200 1600 L0 1600 Z" fill="#3a3d42" opacity="0.65"/>' +
-            '<line x1="0" y1="1180" x2="1200" y2="1120" stroke="#181b20" stroke-width="10"/>' +
-            '<line x1="0" y1="1215" x2="1200" y2="1155" stroke="#181b20" stroke-width="12"/>' +
-            '<line x1="210" y1="780" x2="210" y2="1360" stroke="#22252a" stroke-width="16"/>' +
-            '<line x1="150" y1="860" x2="270" y2="930" stroke="#e9cf98" stroke-width="10"/>' +
-            '<line x1="270" y1="860" x2="150" y2="930" stroke="#e9cf98" stroke-width="10"/>' +
-            '</svg>';
-          return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-        }
-        if (mode === '櫻橋') {
-          const svg =
-            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600">' +
-            '<defs><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1">' +
-            '<stop offset="0%" stop-color="#9c939e"/><stop offset="35%" stop-color="#d7cbd4"/><stop offset="68%" stop-color="#554c5e"/><stop offset="100%" stop-color="#1d1a26"/>' +
-            '</linearGradient></defs>' +
-            '<rect width="1200" height="1600" fill="url(#g2)"/>' +
-            '<circle cx="840" cy="175" r="72" fill="#fff0f5" opacity="0.78"/>' +
-            '<path d="M0 1040 Q600 890 1200 1040 L1200 1120 Q600 970 0 1120 Z" fill="#2a2433" opacity="0.88"/>' +
-            '<path d="M0 1160 Q360 1120 740 1180 T1200 1140 L1200 1600 L0 1600 Z" fill="#181521" opacity="0.9"/>' +
-            '</svg>';
-          return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-        }
+        const palettes = {
+          '緣側': ['#b9b3a4', '#d9d1c2', '#4f5d60', '#1c262b', '#f8f2e4'],
+          '平交道': ['#c4ae92', '#e0cdb0', '#5e5652', '#26282f', '#ffe8be'],
+          '櫻橋': ['#a79ba6', '#d8ccd4', '#564b5c', '#211c29', '#ffe0ea']
+        };
+        const p = palettes[mode] || palettes['緣側'];
         const svg =
           '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600">' +
-          '<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">' +
-          '<stop offset="0%" stop-color="#b5b0a2"/><stop offset="34%" stop-color="#dbd3c4"/><stop offset="68%" stop-color="#4e5c5f"/><stop offset="100%" stop-color="#172227"/>' +
-          '</linearGradient><radialGradient id="moonGlow" cx="69%" cy="10%" r="26%">' +
-          '<stop offset="0%" stop-color="#fbf5e6" stop-opacity="0.96"/><stop offset="45%" stop-color="#f2e6cf" stop-opacity="0.30"/><stop offset="100%" stop-color="#f2e6cf" stop-opacity="0"/>' +
-          '</radialGradient></defs>' +
-          '<rect width="1200" height="1600" fill="url(#sky)"/><rect width="1200" height="1600" fill="url(#moonGlow)"/>' +
-          '<circle cx="828" cy="145" r="82" fill="#f6efe0" opacity="0.86"/>' +
-          '<ellipse cx="520" cy="215" rx="440" ry="74" fill="#777973" opacity="0.26"/>' +
-          '<ellipse cx="920" cy="290" rx="350" ry="64" fill="#6d706c" opacity="0.24"/>' +
-          '<path d="M0 970 Q320 840 640 935 T1200 885 L1200 1600 L0 1600 Z" fill="#3f4d52" opacity="0.58"/>' +
-          '<path d="M0 1120 Q400 1000 780 1120 T1200 1060 L1200 1600 L0 1600 Z" fill="#162126" opacity="0.9"/>' +
+          '<defs>' +
+          '<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="' + p[0] + '"/>' +
+          '<stop offset="36%" stop-color="' + p[1] + '"/>' +
+          '<stop offset="70%" stop-color="' + p[2] + '"/>' +
+          '<stop offset="100%" stop-color="' + p[3] + '"/>' +
+          '</linearGradient>' +
+          '<radialGradient id="moonGlow" cx="69%" cy="10%" r="24%">' +
+          '<stop offset="0%" stop-color="' + p[4] + '" stop-opacity="0.95"/>' +
+          '<stop offset="45%" stop-color="' + p[4] + '" stop-opacity="0.28"/>' +
+          '<stop offset="100%" stop-color="' + p[4] + '" stop-opacity="0"/>' +
+          '</radialGradient>' +
+          '</defs>' +
+          '<rect width="1200" height="1600" fill="url(#sky)"/>' +
+          '<rect width="1200" height="1600" fill="url(#moonGlow)"/>' +
+          '<circle cx="825" cy="145" r="78" fill="' + p[4] + '" opacity="0.82"/>' +
+          '<ellipse cx="520" cy="210" rx="420" ry="70" fill="#777973" opacity="0.28"/>' +
+          '<ellipse cx="920" cy="285" rx="340" ry="62" fill="#6d706c" opacity="0.24"/>' +
+          '<path d="M680 265 Q694 256 708 265 Q722 256 736 265" stroke="#2d2f2e" stroke-width="4" fill="none" opacity="0.58"/>' +
+          '<path d="M880 310 Q896 300 912 310 Q928 300 944 310" stroke="#2d2f2e" stroke-width="4" fill="none" opacity="0.52"/>' +
+          '<path d="M1070 365 Q1086 355 1102 365 Q1118 355 1134 365" stroke="#2d2f2e" stroke-width="4" fill="none" opacity="0.52"/>' +
+          '<path d="M0 980 Q320 840 640 940 T1200 880 L1200 1600 L0 1600 Z" fill="' + p[2] + '" opacity="0.56"/>' +
+          '<path d="M0 1120 Q400 1000 780 1120 T1200 1060 L1200 1600 L0 1600 Z" fill="' + p[3] + '" opacity="0.88"/>' +
           '</svg>';
         return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
       }
 
-      function makeDogAvatarSVG(furMain, furSub, earStyle, chestColor) {
-        const earL = earStyle === 'flop'
-          ? '<ellipse cx="32" cy="54" rx="10" ry="20" transform="rotate(18 32 54)" fill="' + furSub + '"/>'
-          : '<polygon points="28,46 36,16 52,38" fill="' + furSub + '"/>';
-        const earR = earStyle === 'flop'
-          ? '<ellipse cx="88" cy="54" rx="10" ry="20" transform="rotate(-18 88 54)" fill="' + furSub + '"/>'
-          : '<polygon points="92,46 84,16 68,38" fill="' + furSub + '"/>';
+      function makeDogAvatarSVG(furMain, furSub, earStyle) {
+        const earLeft = earStyle === 'flop'
+          ? '<ellipse cx="32" cy="48" rx="9" ry="18" transform="rotate(18 32 48)" fill="' + furSub + '"/>'
+          : '<polygon points="28,42 36,16 50,36" fill="' + furSub + '"/>';
+        const earRight = earStyle === 'flop'
+          ? '<ellipse cx="88" cy="48" rx="9" ry="18" transform="rotate(-18 88 48)" fill="' + furSub + '"/>'
+          : '<polygon points="92,42 84,16 70,36" fill="' + furSub + '"/>';
         const svg =
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 135">' +
-          '<ellipse cx="60" cy="108" rx="30" ry="22" fill="' + furMain + '"/>' +
-          '<ellipse cx="60" cy="112" rx="18" ry="16" fill="' + (chestColor || '#f7f1e6') + '"/>' +
-          earL + earR +
-          '<circle cx="60" cy="60" r="30" fill="' + furMain + '"/>' +
-          '<ellipse cx="60" cy="69" rx="18" ry="14" fill="#f7f1e6"/>' +
-          '<circle cx="48" cy="54" r="3.9" fill="#1c1917"/>' +
-          '<circle cx="72" cy="54" r="3.9" fill="#1c1917"/>' +
-          '<circle cx="49.2" cy="52.8" r="1.3" fill="#ffffff"/>' +
-          '<circle cx="73.2" cy="52.8" r="1.3" fill="#ffffff"/>' +
-          '<ellipse cx="60" cy="65" rx="5.2" ry="3.6" fill="#231f1d"/>' +
-          '<path d="M53 72 Q60 79 67 72" stroke="#231f1d" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
-          '<path d="M44 92 Q60 98 76 92" stroke="#b64a3b" stroke-width="4.5" fill="none" stroke-linecap="round"/>' +
-          '<circle cx="60" cy="96" r="3.6" fill="#e9cf98"/>' +
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
+          '<circle cx="60" cy="64" r="42" fill="rgba(255,248,232,0.18)"/>' +
+          earLeft + earRight +
+          '<circle cx="60" cy="62" r="30" fill="' + furMain + '"/>' +
+          '<ellipse cx="60" cy="70" rx="18" ry="14" fill="#f7f1e6"/>' +
+          '<circle cx="48" cy="56" r="3.8" fill="#1e1b18"/>' +
+          '<circle cx="72" cy="56" r="3.8" fill="#1e1b18"/>' +
+          '<circle cx="49" cy="55" r="1.2" fill="#fff"/>' +
+          '<circle cx="73" cy="55" r="1.2" fill="#fff"/>' +
+          '<ellipse cx="60" cy="66" rx="5" ry="3.5" fill="#231f1d"/>' +
+          '<path d="M54 73 Q60 79 66 73" stroke="#231f1d" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
           '</svg>';
         return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
       }
 
-      /* ==================== 4. 四邊取樣＋邊緣向內 BFS 精準去背引擎 ==================== */
-      async function loadImageCorsSafe(srcUrl) {
-        if (!srcUrl) return null;
-        if (srcUrl.startsWith('data:')) {
-          return new Promise((resolve) => {
-            const img = new Image();
-            img.onload = () => resolve(img);
-            img.onerror = () => resolve(null);
-            img.src = srcUrl;
-          });
-        }
-        try {
-          const res = await fetch(srcUrl, { mode: 'cors' });
-          if (res.ok) {
-            const blob = await res.blob();
-            const objUrl = URL.createObjectURL(blob);
-            const img = await new Promise((resolve) => {
-              const i = new Image();
-              i.onload = () => resolve(i);
-              i.onerror = () => resolve(null);
-              i.src = objUrl;
-            });
-            URL.revokeObjectURL(objUrl);
-            if (img) return img;
-          }
-        } catch (e) {}
+      /* ==================== 3. 客戶端極速去背引擎（CORS 安全） ==================== */
+      function smartCutoutImage(srcUrl) {
         return new Promise((resolve) => {
+          if (!srcUrl || srcUrl.startsWith('data:image/svg')) return resolve(srcUrl);
           const img = new Image();
           img.crossOrigin = 'anonymous';
-          img.onload = () => resolve(img);
-          img.onerror = () => resolve(null);
+          img.onload = () => {
+            try {
+              const size = 256;
+              const canvas = document.createElement('canvas');
+              const ratio = Math.min(size / img.naturalWidth, size / img.naturalHeight, 1);
+              canvas.width = Math.max(1, Math.round(img.naturalWidth * ratio));
+              canvas.height = Math.max(1, Math.round(img.naturalHeight * ratio));
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+              const d = imgData.data;
+              const w = canvas.width, h = canvas.height;
+              const bgR = d[0], bgG = d[1], bgB = d[2], bgA = d[3];
+              if (bgA < 30) return resolve(srcUrl);
+              const visited = new Uint8Array(w * h);
+              const queue = [];
+              const pushIfMatch = (x, y) => {
+                if (x < 0 || x >= w || y < 0 || y >= h) return;
+                const idx = y * w + x;
+                if (visited[idx]) return;
+                const p = idx * 4;
+                const dist = Math.abs(d[p] - bgR) + Math.abs(d[p + 1] - bgG) + Math.abs(d[p + 2] - bgB);
+                if (dist < 68) {
+                  visited[idx] = 1;
+                  queue.push(idx);
+                }
+              };
+              for (let x = 0; x < w; x++) { pushIfMatch(x, 0); pushIfMatch(x, h - 1); }
+              for (let y = 0; y < h; y++) { pushIfMatch(0, y); pushIfMatch(w - 1, y); }
+              let head = 0;
+              while (head < queue.length) {
+                const idx = queue[head++];
+                d[idx * 4 + 3] = 0;
+                const x = idx % w, y = (idx - x) / w;
+                pushIfMatch(x + 1, y);
+                pushIfMatch(x - 1, y);
+                pushIfMatch(x, y + 1);
+                pushIfMatch(x, y - 1);
+              }
+              ctx.putImageData(imgData, 0, 0);
+              resolve(canvas.toDataURL('image/png'));
+            } catch (err) {
+              resolve(srcUrl);
+            }
+          };
+          img.onerror = () => resolve(srcUrl);
           img.src = srcUrl;
         });
       }
 
-      async function smartCutoutImage(srcUrl, tolerance) {
-        if (!srcUrl || srcUrl.startsWith('data:image/svg')) return srcUrl;
-        const img = await loadImageCorsSafe(srcUrl);
-        if (!img) return srcUrl;
-        try {
-          const maxDim = 320;
-          const ratio = Math.min(maxDim / img.naturalWidth, maxDim / img.naturalHeight, 1);
-          const w = Math.max(2, Math.round(img.naturalWidth * ratio));
-          const h = Math.max(2, Math.round(img.naturalHeight * ratio));
-          const canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          const imgData = ctx.getImageData(0, 0, w, h);
-          const d = imgData.data;
-
-          // 四邊取樣背景代表色，保護犬隻內部白毛不被誤刪
-          const samples = [];
-          const stepX = Math.max(1, Math.floor(w / 10));
-          const stepY = Math.max(1, Math.floor(h / 10));
-          const addSample = (x, y) => {
-            const p = (y * w + x) * 4;
-            if (d[p + 3] > 200) samples.push([d[p], d[p + 1], d[p + 2]]);
-          };
-          for (let x = 0; x < w; x += stepX) { addSample(x, 0); addSample(x, h - 1); }
-          for (let y = 0; y < h; y += stepY) { addSample(0, y); addSample(w - 1, y); }
-          if (!samples.length) return srcUrl;
-
-          const tol = Number(tolerance || 46);
-          const tolSq = tol * tol * 3;
-          const isBgColor = (r, g, b) => {
-            for (let i = 0; i < samples.length; i++) {
-              const dr = r - samples[i][0];
-              const dg = g - samples[i][1];
-              const db = b - samples[i][2];
-              if (dr * dr + dg * dg + db * db <= tolSq) return true;
-            }
-            return false;
-          };
-
-          const visited = new Uint8Array(w * h);
-          const bgMask = new Uint8Array(w * h);
-          const queue = new Int32Array(w * h);
-          let head = 0, tail = 0;
-
-          const tryPush = (x, y) => {
-            if (x < 0 || x >= w || y < 0 || y >= h) return;
-            const idx = y * w + x;
-            if (visited[idx]) return;
-            const p = idx * 4;
-            if (d[p + 3] < 24 || isBgColor(d[p], d[p + 1], d[p + 2])) {
-              visited[idx] = 1;
-              bgMask[idx] = 1;
-              queue[tail++] = idx;
-            }
-          };
-
-          for (let x = 0; x < w; x++) { tryPush(x, 0); tryPush(x, h - 1); }
-          for (let y = 0; y < h; y++) { tryPush(0, y); tryPush(w - 1, y); }
-
-          while (head < tail) {
-            const idx = queue[head++];
-            d[idx * 4 + 3] = 0;
-            const x = idx % w;
-            const y = (idx - x) / w;
-            tryPush(x + 1, y);
-            tryPush(x - 1, y);
-            tryPush(x, y + 1);
-            tryPush(x, y - 1);
-          }
-
-          // 柔邊抗鋸齒處理
-          for (let y = 1; y < h - 1; y++) {
-            for (let x = 1; x < w - 1; x++) {
-              const idx = y * w + x;
-              if (bgMask[idx]) continue;
-              const adjBg = bgMask[idx - 1] + bgMask[idx + 1] + bgMask[idx - w] + bgMask[idx + w];
-              if (adjBg > 0) {
-                const p = idx * 4;
-                d[p + 3] = Math.round(d[p + 3] * (1 - adjBg * 0.16));
-                if (d[p] > 215 && d[p + 1] > 215 && d[p + 2] > 215) {
-                  d[p + 3] = Math.round(d[p + 3] * 0.55);
-                }
-              }
-            }
-          }
-          ctx.putImageData(imgData, 0, 0);
-
-          // 自動裁切透明留白並置中
-          let minX = w, minY = h, maxX = 0, maxY = 0;
-          for (let y = 0; y < h; y++) {
-            for (let x = 0; x < w; x++) {
-              if (d[(y * w + x) * 4 + 3] > 25) {
-                if (x < minX) minX = x;
-                if (x > maxX) maxX = x;
-                if (y < minY) minY = y;
-                if (y > maxY) maxY = y;
-              }
-            }
-          }
-          if (maxX > minX + 8 && maxY > minY + 8) {
-            const cw = maxX - minX + 4;
-            const ch = maxY - minY + 4;
-            const outCv = document.createElement('canvas');
-            outCv.width = cw;
-            outCv.height = ch;
-            outCv.getContext('2d').drawImage(canvas, Math.max(0, minX - 2), Math.max(0, minY - 2), cw, ch, 0, 0, cw, ch);
-            return outCv.toDataURL('image/png');
-          }
-          return canvas.toDataURL('image/png');
-        } catch (e) {
-          return srcUrl;
-        }
-      }
-
-      /* ==================== 5. 完整資料庫（6 篇完整長文 + 34 個高頻/熟詞僻義單字） ==================== */
+      /* ==================== 4. 資料庫與應用狀態 ==================== */
       const DEFAULT_FIREBASE_CONFIG = {
         apiKey: '',
         authDomain: 'gsat-study-hub-b2d10.firebaseapp.com',
@@ -1956,25 +1538,25 @@
       const SCENE_NAMES = { '緣側': '海濱緣側', '平交道': '墨韻平交道', '櫻橋': '雨落櫻橋' };
 
       const DOG_ROSTER = [
-        { id: 'border', pill: '邊牧', breed: '邊境牧羊犬', name: '墨影', quote: '邏輯先拆題幹，再破選項陷阱！', img: makeDogAvatarSVG('#2b2f33', '#16181a', 'point', '#f6f2ea') },
-        { id: 'shiba', pill: '柴犬', breed: '柴犬', name: '赤丸', quote: '節奏穩住，一題一題啃下來！', img: makeDogAvatarSVG('#d68b45', '#b56c2a', 'point', '#f8efe0') },
-        { id: 'golden', pill: '黃金獵犬', breed: '黃金獵犬', name: '暖陽', quote: '深呼吸，你累積的實力比想像更厚！', img: makeDogAvatarSVG('#e2b66b', '#c79646', 'flop', '#f7ecd6') },
-        { id: 'corgi', pill: '柯基', breed: '柯基犬', name: '短腿墨', quote: '短衝刺最有效，先拿下這 25 分鐘！', img: makeDogAvatarSVG('#d98a4e', '#b96f36', 'point', '#ffffff') },
-        { id: 'poodle', pill: '貴賓', breed: '貴賓狗', name: '捲雲', quote: '修辭與句法講究精準，再潤色一次！', img: makeDogAvatarSVG('#9e6b4b', '#7d5034', 'flop', '#c49370') },
-        { id: 'taiwan', pill: '台灣犬', breed: '台灣犬', name: '黑虎', quote: '山林之風在側，專注力全開！', img: makeDogAvatarSVG('#333638', '#1c1e20', 'point', '#52565a') },
-        { id: 'husky', pill: '哈士奇', breed: '哈士奇', name: '霜狼', quote: '別被複雜圖表嚇到，先看座標軸單位！', img: makeDogAvatarSVG('#697886', '#3d4954', 'point', '#ffffff') },
-        { id: 'bichon', pill: '比熊', breed: '比熊犬', name: '雪糰', quote: '寫完這篇長文就一起休息五分鐘吧！', img: makeDogAvatarSVG('#f3efe6', '#dfd7c8', 'flop', '#ffffff') }
+        { id: 'border', breed: '邊境牧羊犬', name: '墨影', quote: '邏輯先拆題幹，再破選項陷阱！', img: makeDogAvatarSVG('#2b2f33', '#16181a', 'point') },
+        { id: 'shiba', breed: '柴犬', name: '赤丸', quote: '節奏穩住，一題一題啃下來！', img: makeDogAvatarSVG('#d68b45', '#b56c2a', 'point') },
+        { id: 'golden', breed: '黃金獵犬', name: '暖陽', quote: '深呼吸，你累積的實力比想像更厚！', img: makeDogAvatarSVG('#e2b66b', '#c79646', 'flop') },
+        { id: 'corgi', breed: '柯基犬', name: '短腿墨', quote: '短衝刺最有效，先拿下這 25 分鐘！', img: makeDogAvatarSVG('#d98a4e', '#f5ede0', 'point') },
+        { id: 'poodle', breed: '貴賓狗', name: '捲雲', quote: '修辭與句法講究精準，再潤色一次！', img: makeDogAvatarSVG('#9e6b4b', '#7d5034', 'flop') },
+        { id: 'taiwan', breed: '台灣犬', name: '黑虎', quote: '山林之風在側，專注力全開！', img: makeDogAvatarSVG('#333638', '#1c1e20', 'point') },
+        { id: 'husky', breed: '哈士奇', name: '霜狼', quote: '別被複雜圖表嚇到，先看座標軸單位！', img: makeDogAvatarSVG('#697886', '#3d4954', 'point') },
+        { id: 'bichon', breed: '比熊犬', name: '雪糰', quote: '寫完這篇長文就一起休息五分鐘吧！', img: makeDogAvatarSVG('#f3efe6', '#dcd4c4', 'flop') }
       ];
 
-      // 6 篇完整、有深度的長篇閱讀文章（每篇 650～1,000+ 字元）
       const LONG_PASSAGES = [
         {
-          id: 'zh-1', tag: '國文頂標・古今思辨對讀',
+          id: 'zh-1',
+          tag: '國文頂標・古今對讀',
           title: '【甲】墨子《非攻》與【乙】韓非《五蠹》的功利與法度之辯',
-          vocab: '• 虧人自利：損人利己。\n• 茅茨不翦：屋頂茅草不加修剪，形容居所簡陋。\n• 股無胈，脛不生毛：形容大禹治水辛勞奔走，腿毛磨盡。\n• 薄厚之實異：實質利益的輕重不同。',
+          vocab: '• 虧人自利：損人利己。\n• 茅茨不翦：屋頂茅草不加修剪，形容居所簡陋。\n• 股無胈，脛不生毛：形容大禹治水辛勞奔走，腿毛磨盡。',
           text:
-            '【甲】今有一人，入人園圃，竊其桃李，眾聞則非之，上為政者得則罰之。此何也？以虧人自利也。至攘人犬豕雞豚者，其不義又甚入人園圃竊桃李。是何故也？以虧人愈多，其不仁茲甚，罪益厚。至入人欄廄，取人馬牛者，其不仁義又甚攘人犬豕雞豚。此何故也？以其虧人愈多。苟虧人愈多，其不仁茲甚，罪益厚。至殺不辜人也，扡其衣裘、取戈劍者，其不義又甚入人欄廄取人馬牛。此何故也？以其虧人愈多。苟虧人愈多，其不仁茲甚矣，罪益厚。當此，天下之君子皆知而非之，謂之不義。今至大為攻國，則弗知非，從而譽之，謂之義。此可謂知義與不義之別乎？殺一人謂之不義，必有一死罪矣。若以此說往，殺十人十重不義，必有十死罪矣；殺百人百重不義，必有百死罪矣。當此，天下之君子皆知而非之，謂之不義。今至大為不義攻國，則弗知非，從而譽之，謂之義。情不知其不義也，故書其言以遺後世；若知其不義也，夫奚說書其不義以遺後世哉？\n\n' +
-            '【乙】古者丈夫不耕，草木之實足食也；婦人不織，禽獸之皮足衣也。不事力而養足，人民少而財有餘，故民不爭。是以厚賞不行，重罰不用，而民自治。今人有五子不為多，子又有五子，大父未死而有二十五孫。是以人民眾而貨財寡，事力勞而供養薄，故民爭，雖倍賞累罰而不免於亂。堯之王天下也，茅茨不翦，采椽不斷；糲粢之食，藜藿之羹；冬日麑裘，夏日葛衣；雖監門之服養，不虧於此矣。禹之王天下也，身執耒臿以為民先，股無胈，脛不生毛，雖臣虜之勞，不苦於此矣。以是言之，夫古之讓天子者，是去監門之養而離臣虜之勞也，古傳天下而不足多也。今之縣令，一日身死，子孫累世絜駕，故人重之。是以人之於讓也，輕辭古之天子，難去今之縣令者，薄厚之實異也。',
+            '【甲】今有一人，入人園圃，竊其桃李，眾聞則非之，上為政者得則罰之。此何也？以虧人自利也。至攘人犬豕雞豚者，其不義又甚入人園圃竊桃李。是何故也？以虧人愈多，其不仁茲甚，罪益厚。至入人欄廄，取人馬牛者，其不仁義又甚攘人犬豕雞豚。此何故也？以其虧人愈多。至殺不辜人也，扡其衣裘、取戈劍者，其不義又甚入人欄廄取人馬牛。當此，天下之君子皆知而非之，謂之不義。今至大為攻國，則弗知非，從而譽之，謂之義。此可謂知義與不義之別乎？\n\n' +
+            '【乙】古者丈夫不耕，草木之實足食也；婦人不織，禽獸之皮足衣也。不事力而養足，人民少而財有餘，故民不爭。是以厚賞不行，重罰不用，而民自治。今人有五子不為多，子又有五子，大父未死而有二十五孫。是以人民眾而貨財寡，事力勞而供養薄，故民爭，雖倍賞累罰而不免於亂。堯之王天下也，茅茨不翦，采椽不斷；糲粢之食，藜藿之羹；雖監門之服養，不虧於此矣。禹之王天下也，身執耒臿以為民先，股無胈，脛不生毛，雖臣虜之勞，不苦於此矣。以是言之，夫古之讓天子者，是去監門之養而離臣虜之勞也，古傳天下而不足多也。今之縣令，一日身死，子孫累世絜駕，故人重之。是以人之於讓也，輕辭古之天子，難去今之縣令者，薄厚之實異也。',
           questions: [
             {
               q: '1. 關於【甲】【乙】兩文論證策略的比較，下列敘述何者最精確？',
@@ -1985,7 +1567,7 @@
                 'D. 【乙】文讚美堯禹苦行精神，勸諫當世縣令應主動禪讓。'
               ],
               ans: 0,
-              explain: '【陷阱解析】A 正確。【甲】由竊桃李遞進至殺不辜再類比攻國；【乙】以人口暴增、貨財寡說明古今利益結構差異（薄厚之實異）。B 錯在【甲】未提禪讓，【乙】明言「雖倍賞累罰而不免於亂」；C 錯在【甲】肯定「義」；D 錯在【乙】旨在解釋為何古人輕辭天子，並非勸諫縣令禪讓。'
+              explain: '【解析】A 正確。【甲】由竊桃李遞進至殺不辜再類比攻國；【乙】以人口暴增、貨財寡說明古今利益結構差異（薄厚之實異）。'
             },
             {
               q: '2. 依據【乙】文，韓非提出「大父未死而有二十五孫」的核心意圖為何？',
@@ -1996,84 +1578,19 @@
                 'D. 說明古代因醫療落後導致人口稀少'
               ],
               ans: 1,
-              explain: '【陷阱解析】韓非從人口與物質供需的經濟結構切入，證明動亂源於「人民眾而貨財寡」，而非人心道德退化，故選 B。'
+              explain: '【解析】韓非從人口與物質供需切入，證明動亂源於「人民眾而貨財寡」的經濟結構，而非道德退化，選 B。'
             }
           ]
         },
         {
-          id: 'zh-2', tag: '國文頂標・台灣輿圖空間史',
-          title: '等高線之間的空白：清代番界圖與現代測繪視角的轉向',
-          vocab: '• 畫界封山：清廷為防漢番衝突而設的土牛紅線政策。\n• 政治修辭：以視覺留白象徵治理意圖的邊界。\n• 數值地形模型（DEM）：以網格高程數據重建地表起伏的現代空間技術。',
-          text:
-            '攤開十八世紀末繪製的《臺灣番界圖》，視線往往會被一條蜿蜒於山麓與平原交界處的紅線所牽引。紅線以西，村落、埤圳與官道密布如織，畫師以工筆細膩標註每一處漢人聚落的名稱、水田灌溉網絡與駐軍汛塘；紅線以東，則大面積暈染著青綠重巒，其間僅以極簡的墨線勾勒山勢，甚至留下大片的空白。在現代衛星遙測與數值地形模型（DEM）的眼光看來，這種「西密東疏」的表現似乎顯得粗略而失真；然而，若我們將地圖視為權力與空間認知的載體，便會發現清代畫師筆下的「空白」，實則是一種高度自覺的政治修辭。\n\n' +
-            '清廷治臺初期，面對中央山脈險峻的地形與原住民族群的領域，採取「畫界封山」策略，藉由挖掘土牛深溝與立碑，試圖在流動的生態交界帶釘下一道靜止的行政邊界。對官僚體系而言，紅線之外既非稅賦所及，亦非教化之域，因此無需也不宜細究其內部紋理。地圖上的留白，恰恰忠實映照出帝國治理意圖的邊界——凡未被納入戶籍與賦役體系的山林，在視覺上便被簡化為均質而靜默的背景。\n\n' +
-            '直至十九世紀末「開山撫番」與日治時期的林野調查、三角測量全面展開，經緯網格與等高線才徹底覆蓋了整座島嶼。當每一座山頭都被賦予精確的海拔數字、三角點編號與林班界線，山林也隨之從「不可知的化外之境」，轉化為可被計算、徵稅、開發與規劃的現代資源。從水墨山水式的番界圖到等高線地形圖，改變的不只是測繪精度，更是人類凝視自然的方式：過去的留白承認了治理能力的限度，而現代無死角的等高線，則宣告了國家機器與科學理性對每一寸土地的全面接管。',
-          questions: [
-            {
-              q: '1. 依據本文，作者如何詮釋《臺灣番界圖》中紅線以東的「大面積空白」？',
-              opts: [
-                'A. 反映顏料匱乏與測繪技術落後的無奈',
-                'B. 體現清廷「畫界封山」政策下，行政治理邊界的刻意標示',
-                'C. 證明當時台灣東部完全沒有人類活動',
-                'D. 單純模仿文人水墨畫留白以供鑑賞'
-              ],
-              ans: 1,
-              explain: '【陷阱解析】文中明言該空白是「高度自覺的政治修辭」，映照帝國治理邊界，選 B。'
-            },
-            {
-              q: '2. 關於「水墨式番界圖」轉向「現代等高線地形圖」的意義，下列何者最貼近作者觀點？',
-              opts: [
-                'A. 象徵人類從承認治理限度，轉向以科學理性全面計算與接管自然空間',
-                'B. 證明現代地理資訊系統已完全摒棄政治權力的影響',
-                'C. 說明日治時期林野調查旨在恢復清代土牛紅線的生態隔離',
-                'D. 顯示傳統山水畫技法比現代衛星遙測更能精確測量海拔'
-              ],
-              ans: 0,
-              explain: '【陷阱解析】末段指出過去留白承認治理限度，而現代等高線宣告科學理性與國家對土地的全面接管，選 A。'
-            }
-          ]
-        },
-        {
-          id: 'zh-3', tag: '國文頂標・器物美學與時間哲學',
-          title: '古琴斷紋與金繕修復：殘缺美學中的時間刻度',
-          vocab: '• 蛇腹斷／冰裂斷：古琴漆面因歷經數百年木胎收縮與氣候乾濕變化自然龜裂出的紋理。\n• 金繕（Kintsugi）：以天然大漆黏合破碎陶瓷並敷以金粉的傳統修復工藝。\n• 擬真復舊：刻意抹除歲月痕跡、追求回到出廠完好狀態的修復取向。',
-          text:
-            '在當代文物修復的倫理光譜中，始終存在著兩種截然不同的時間觀。一種是西方古典雕塑常見的「擬真復舊」，力求以相近材質填補缺損、打磨接縫，讓器物在視覺上重返誕生之初的完整無瑕；另一種則見於東亞的古琴鑑賞與金繕工藝——工匠非但不掩飾裂痕，反而將歲月刻下的斷裂視為器物生命史中最具重量的章節。\n\n' +
-            '以傳世唐宋古琴為例，新製之琴大漆光潔如鏡，音色往往略顯緊澀；唯有歷經數百年寒暑交替，桐木琴胎與鹿角灰漆層在無數次張力拉鋸與溫濕度呼吸中，才會逐漸浮現細密的「蛇腹斷」、「流水斷」乃至如碎玉般的「冰裂斷」。這些裂紋無法靠人工偽造，它們既是木質纖維徹底鬆透、共鳴臻於醇厚的物理見證，也是辨別古琴年代與品格的重要依據。對琴人而言，斷紋不是器物的衰老敗壞，而是時間在材質內部沉澱出的聲音建築。\n\n' +
-            '同樣的哲學也體現在茶碗的金繕之中。當一隻心愛的粗陶茶碗失手墜地，碎裂的瞬間宣告了它作為標準化日用品的終結；然而，匠人以生漆細心拼接碎片，待漆乾後再於凹凸不平的接縫處灑上純金粉末。金線蜿蜒於粗獷的陶土之間，既標記了曾經發生的創傷，又賦予器物獨一無二的幾何秩序。殘缺在此不再是需要被羞恥遮掩的瑕疵，而成為承載記憶與韌性的證據——正如人的一生，真正塑造我們靈魂質地的，往往不是順遂無波的完滿，而是那些在裂縫處重新長出金色脈絡的時刻。',
-          questions: [
-            {
-              q: '1. 依據本文，古琴漆面的「斷紋」在鑑賞與聲學上具有何種雙重意義？',
-              opts: [
-                'A. 證明工匠調漆比例失當，但也因此形成獨特的視覺裝飾',
-                'B. 既是歷經百年氣候與張力考驗的真偽年代依據，也是木胎鬆透、共鳴醇厚的見證',
-                'C. 象徵古琴已失去演奏功能，只能作為靜態陳列的骨董',
-                'D. 顯示唐宋製琴師刻意在漆面刻畫紋路以模仿冰裂瓷器'
-              ],
-              ans: 1,
-              explain: '【陷阱解析】第二段明確指出斷紋「無法靠人工偽造，它們既是木質纖維徹底鬆透、共鳴臻於醇厚的物理見證，也是辨別古琴年代與品格的重要依據」，故選 B。'
-            },
-            {
-              q: '2. 作者將「古琴斷紋」與「金繕茶碗」並置討論，其核心主旨為何？',
-              opts: [
-                'A. 比較漆器與陶瓷在東亞貿易史上的經濟價值高低',
-                'B. 論證東亞傳統工藝技術遠勝於西方古典雕塑修復',
-                'C. 闡明真正的美感與生命韌性，往往源於坦然接納創傷並將歲月轉化為獨特印記',
-                'D. 呼籲現代博物館應全面採用金粉修補所有破損文物'
-              ],
-              ans: 2,
-              explain: '【陷阱解析】末段點明主旨：殘缺不再是需要遮掩的瑕疵，而是承載記憶與韌性的證據，真正塑造靈魂質地的是在裂縫處長出金色脈絡的時刻，選 C。'
-            }
-          ]
-        },
-        {
-          id: 'en-1', tag: 'CEFR C1・認知科學與 AI',
+          id: 'en-1',
+          tag: 'CEFR C1・認知科學',
           title: 'Cognitive Offloading and the Illusion of Competence in the Age of Generative AI',
-          vocab: '• cognitive offloading：認知卸載（將記憶或運算外包給外部工具）。\n• processing fluency：處理流暢度。\n• desirable difficulties：合意困難（適度挑戰以促進長期記憶提取）。\n• metacognitive calibration：後設認知校準。',
+          vocab: '• cognitive offloading：認知卸載（將記憶或運算外包給外部工具）。\n• processing fluency：處理流暢度。\n• metacognitive calibration：後設認知校準。',
           text:
-            'For centuries, technological artifacts—from clay tablets and printed encyclopedias to pocket calculators—have enabled human beings to externalize memory and routine computation, a phenomenon cognitive psychologists term "cognitive offloading." When deployed judiciously, offloading liberates finite working memory for higher-order synthesis, pattern recognition, and creative problem-solving. Yet the rapid proliferation of large language models introduces a qualitatively distinct form of delegation: rather than merely storing facts or executing deterministic algorithms, generative systems now simulate the very architecture of reasoning itself.\n\n' +
-            'Empirical studies on student learning reveal a subtle hazard accompanying this frictionless assistance. When learners consult an AI tutor that immediately furnishes coherent, well-structured explanations, their subjective sense of fluency surges. Psychologists warn, however, that processing fluency is a notoriously unreliable proxy for durable retention. Without the "desirable difficulties" of active retrieval practice, error detection, and self-explanation, neural encoding remains superficial. Students thus fall prey to an illusion of competence: they readily recognize the plausibility of a solution path when presented on screen, yet falter when confronted with an isomorphic problem devoid of scaffolding.\n\n' +
-            'Crucially, the remedy lies not in Neo-Luddite prohibition, which ignores the realities of modern intellectual work, but in deliberate metacognitive calibration. Effective learners treat generative models as dialectical sparring partners rather than infallible oracles—attempting an independent derivation first, interrogating hidden premises in the model\'s output, and consciously re-introducing productive friction into their daily study workflows.',
+            'For centuries, technological artifacts—from clay tablets to pocket calculators—have enabled human beings to externalize memory and routine computation, a phenomenon cognitive psychologists term "cognitive offloading." When deployed judiciously, offloading liberates finite working memory for higher-order synthesis and creative problem-solving. Yet the advent of large language models introduces a qualitatively distinct form of delegation: rather than merely storing facts or executing deterministic algorithms, generative systems now simulate the very architecture of reasoning itself.\n\n' +
+            'Empirical studies on student learning reveal a subtle hazard accompanying this frictionless assistance. When learners consult an AI tutor that immediately furnishes coherent, well-structured explanations, their subjective sense of fluency surges. Psychologists warn, however, that processing fluency is a notoriously unreliable proxy for durable retention. Without the "desirable difficulties" of retrieval practice, error detection, and self-explanation, neural encoding remains superficial. Students thus fall prey to an illusion of competence: they recognize the plausibility of a solution path when presented, yet falter when confronted with an isomorphic problem devoid of scaffolding.\n\n' +
+            'Crucially, the remedy lies not in Neo-Luddite prohibition, which ignores the realities of modern intellectual work, but in metacognitive calibration. Effective learners treat generative models as dialectical sparring partners rather than oracles—attempting an independent derivation first, interrogating hidden premises, and deliberately re-introducing productive friction into their study workflows.',
           questions: [
             {
               q: '1. How do generative AI systems differ fundamentally from earlier tools like calculators?',
@@ -2084,127 +1601,79 @@
                 'D. They only work when used without any prior effort.'
               ],
               ans: 1,
-              explain: '【陷阱解析】第一段指出 "simulate the very architecture of reasoning itself"，對應選項 B。'
+              explain: '【解析】第一段尾句直接點出 "simulate the very architecture of reasoning itself"，對應 B。'
             },
             {
-              q: '2. Why does the author mention "desirable difficulties" in the second paragraph?',
+              q: '2. What does the author advocate through "metacognitive calibration" in the final paragraph?',
               opts: [
-                'A. To argue that textbooks should be written in obscure language.',
-                'B. To explain that active retrieval and error detection are essential for deep memory encoding.',
-                'C. To prove that processing fluency always leads to higher exam scores.',
-                'D. To suggest students avoid solving isomorphic problems.'
+                'A. Banning generative AI in schools completely.',
+                'B. Accepting fluent AI prose at face value.',
+                'C. Attempting independent derivations first and critically testing AI assumptions.',
+                'D. Removing all friction from study routines.'
               ],
-              ans: 1,
-              explain: '【陷阱解析】第二段指出缺乏主動提取與自我解釋等合意困難，神經編碼便會流於表面，選 B。'
+              ans: 2,
+              explain: '【解析】末段強調將 AI 視為思辨對手（dialectical sparring partners），先獨立推導並檢驗前提，選 C。'
             }
           ]
         },
         {
-          id: 'en-2', tag: 'CEFR C1・地球物理與板塊',
-          title: 'Subduction Zones and the Hidden Architecture of Deep-Focus Earthquakes',
-          vocab: '• Wadati-Benioff zone：班尼奧夫帶（隱沒帶中沿傾斜板塊分布的震源帶）。\n• ductile：具延展性的、可塑性變形的。\n• transformational faulting：相變斷層作用。',
+          id: 'zh-2',
+          tag: '國文頂標・地圖與地理',
+          title: '等高線之間的空白：清代番界圖與現代測繪視角的轉向',
+          vocab: '• 畫界封山：清廷為防漢番衝突而設的土牛紅線政策。\n• 政治修辭：以視覺留白象徵治理意圖的邊界。',
           text:
-            'Along oceanic trenches such as the Sumatra and Tonga trenches, dense oceanic lithosphere plunges beneath buoyant continental or island-arc plates in a process known as subduction. Mapping thousands of earthquake hypocenters across these convergent boundaries reveals an inclined plane of seismic activity—the Wadati-Benioff zone—extending from shallow crustal levels down to nearly 670 kilometers beneath the Earth\'s surface.\n\n' +
-            'For decades, deep-focus earthquakes occurring below 300 kilometers posed a formidable geophysical paradox. At such extreme depths, intense geothermal heat and confining lithostatic pressure should render mantle rock ductile, causing it to flow and deform smoothly rather than fracture abruptly along brittle fault planes. Modern high-pressure mineral physics resolves much of this puzzle through transformational faulting: because the subducting oceanic slab descends faster than surrounding mantle heat can conduct inward, its cold core remains metastable. As pressure mounts, olivine crystals within this cold wedge undergo sudden phase transformations into denser spinel structures, triggering abrupt volume collapse and localized shear instability even within the deep mantle.\n\n' +
-            'Understanding these deep-mantle mechanisms does more than satisfy academic curiosity; it illuminates how tectonic slabs descend into the lower mantle and drive global mantle convection. By analyzing seismic waveforms generated hundreds of kilometers underground, geophysicists effectively perform computed tomography of Earth\'s interior, revealing thermal anomalies and compositional boundaries invisible from the surface.',
+            '攤開十八世紀末繪製的《臺灣番界圖》，視線往往會被一條蜿蜒於山麓與平原交界處的紅線所牽引。紅線以西，村落、埤圳與官道密布如織；紅線以東，則大面積暈染著青綠重巒，其間僅以極簡的墨線勾勒山勢，甚至留下大片的空白。在現代衛星遙測與數值地形模型（DEM）的眼光看來，這種「西密東疏」的表現似乎顯得粗略而失真；然而，若我們將地圖視為權力與空間認知的載體，便會發現清代畫師筆下的「空白」，實則是一種高度自覺的政治修辭。\n\n' +
+            '清廷治臺初期，面對中央山脈險峻的地形與原住民族群的領域，採取「畫界封山」策略，藉由挖掘土牛深溝與立碑，試圖在流動的生態交界帶釘下一道靜止的行政邊界。對官僚體系而言，紅線之外既非稅賦所及，亦非教化之域，因此無需也不宜細究其內部紋理。地圖上的留白，恰恰忠實映照出帝國治理意圖的邊界。\n\n' +
+            '直至十九世紀末「開山撫番」與日治時期的林野調查與三角測量展開，經緯網格與等高線才徹底覆蓋了整座島嶼。當每一座山頭都被賦予精確的海拔數字與林班編號，山林也隨之從「不可知的化外之境」，轉化為可被計算、開發與規劃的現代資源。',
+          questions: [
+            {
+              q: '1. 依據本文，作者如何詮釋《臺灣番界圖》中紅線以東的「大面積空白」？',
+              opts: [
+                'A. 反映顏料匱乏與測繪技術落後的無奈',
+                'B. 體現清廷「畫界封山」政策下，行政治理邊界的刻意標示',
+                'C. 證明當時台灣東部無人居住',
+                'D. 單純模仿文人水墨畫留白以供鑑賞'
+              ],
+              ans: 1,
+              explain: '【解析】文中明言該空白是「高度自覺的政治修辭」，映照帝國治理邊界，選 B。'
+            }
+          ]
+        },
+        {
+          id: 'en-2',
+          tag: 'CEFR C1・板塊與海洋',
+          title: 'Subduction Zones and the Hidden Architecture of Deep-Focus Earthquakes',
+          vocab: '• Benioff zone：班尼奧夫帶（隱沒帶中沿傾斜板塊分布的震源帶）。\n• ductile：具延展性的、可塑性變形的。\n• phase transformation：相變（礦物在高壓下晶格結構重組）。',
+          text:
+            'Along oceanic trenches such as the Sumatra Trench, dense oceanic lithosphere plunges beneath buoyant continental plates in a process known as subduction. Mapping earthquake hypocenters across these convergent boundaries reveals an inclined plane of seismic activity—the Wadati-Benioff zone—extending as deep as 670 kilometers beneath the Earth\'s surface.\n\n' +
+            'For decades, deep-focus earthquakes posed a geophysical paradox. At depths exceeding 300 kilometers, intense heat and confining pressure should render mantle rock ductile, causing it to deform smoothly rather than fracture abruptly. Modern mineral physics resolves much of this puzzle through transformational faulting: as the relatively cold subducting slab descends, olivine crystals undergo abrupt phase transformations into denser spinel structures, triggering sudden volume collapse and brittle shear instability even within the deep mantle.',
           questions: [
             {
               q: '1. Why did deep-focus earthquakes originally puzzle geophysicists?',
               opts: [
-                'A. Subducting slabs were assumed to melt completely at 50 kilometers.',
+                'A. Subducting slabs were believed to melt completely at 50 kilometers.',
                 'B. High temperature and pressure at great depths were expected to cause smooth ductile flow rather than brittle fracturing.',
-                'C. Oceanic trenches only experience shallow tremors.',
-                'D. Olivine crystals expand rapidly under high pressure.'
+                'C. The Sumatra Trench experiences only shallow earthquakes.',
+                'D. Olivine crystals expand rather than contract under pressure.'
               ],
               ans: 1,
-              explain: '【陷阱解析】第二段明言深處高溫高壓應使岩石呈延展性（ductile）平滑變形，而非脆性破裂，選 B。'
-            },
-            {
-              q: '2. According to the passage, what triggers shear instability inside the descending slab?',
-              opts: [
-                'A. Rapid heating of the slab core before it reaches 100 kilometers.',
-                'B. The abrupt phase transition of olivine into denser spinel minerals accompanied by volume collapse.',
-                'C. Seafloor spreading along mid-ocean ridges.',
-                'D. Friction between continental plates and atmospheric winds.'
-              ],
-              ans: 1,
-              explain: '【陷阱解析】第二段指出橄欖石（olivine）在高壓下驟然相變為更緻密的尖晶石（spinel）結構並伴隨體積塌陷，引發局部剪力不穩定，選 B。'
-            }
-          ]
-        },
-        {
-          id: 'en-3', tag: 'CEFR C1・海洋環流與氣候臨界點',
-          title: 'Thermohaline Circulation and the Fragile Equilibrium of Atlantic Heat Transport',
-          vocab: '• thermohaline circulation：溫鹽環流（由溫度與鹽度差異驅動的全球深海環流）。\n• freshwater influx：淡水注入。\n• tipping point：臨界點。',
-          text:
-            'Often likened to a planetary conveyor belt, the Atlantic Meridional Overturning Circulation (AMOC) transports warm, saline surface water from the tropics toward the subpolar North Atlantic. As this water releases heat into the frigid northern atmosphere—moderating winters across Western Europe—it cools, grows denser, and sinks into the abyssal ocean, driving a return flow southward at depth.\n\n' +
-            'Paleoclimate records preserved in Greenland ice cores demonstrate that this overturning engine is sensitive to freshwater perturbations. Accelerated melting of the Greenland Ice Sheet injects vast volumes of low-density freshwater into the North Atlantic, diluting surface salinity and inhibiting deep-water formation. Climate modelers caution that crossing a critical freshwater threshold could abruptly weaken the AMOC, shifting tropical rainfall belts and altering global ocean heat distribution for centuries.\n\n' +
-            'Detecting early warning signals of such a nonlinear transition remains one of the foremost challenges in oceanography. Because direct mooring arrays across the Atlantic have operated for only two decades, researchers combine satellite altimetry, sea-surface temperature fingerprints, and statistical variance indicators to assess whether this vital circulation system is losing resilience under anthropogenic warming.',
-          questions: [
-            {
-              q: '1. How does rapid melting of the Greenland Ice Sheet threaten the AMOC?',
-              opts: [
-                'A. By increasing the salinity of tropical surface waters.',
-                'B. By diluting surface water density in the North Atlantic, preventing it from sinking.',
-                'C. By heating the abyssal ocean directly through geothermal vents.',
-                'D. By accelerating winter winds across Western Europe.'
-              ],
-              ans: 1,
-              explain: '【陷阱解析】第二段指出大量低密度淡水稀釋表層鹽度，抑制深層水下沉形成，選 B。'
-            },
-            {
-              q: '2. Why do oceanographers rely on satellite altimetry and temperature fingerprints?',
-              opts: [
-                'A. Direct ocean mooring observations span only about twenty years, requiring broader proxies to detect long-term resilience loss.',
-                'B. Greenland ice cores contain no information about past ocean currents.',
-                'C. Satellites can directly measure deep abyssal currents at 4,000 meters.',
-                'D. The AMOC has already come to a complete halt in recent decades.'
-              ],
-              ans: 0,
-              explain: '【陷阱解析】第三段指出直接觀測陣列僅運作約二十年，因此需結合衛星測高與海溫指紋評估長期韌性變化，選 A。'
+              explain: '【解析】第二段指出深處高溫高壓應使地函岩石具延展性（ductile）而平滑變形，而非突然脆性破裂，選 B。'
             }
           ]
         }
       ];
 
-      // 36 個學測 7000 核心高頻＋熟詞僻義詞庫
       const DEFAULT_VOCAB = [
-        { word: 'ephemeral', phonetic: '/ɪˈfem.ər.əl/', meaning: 'adj. 短暫的；朝生暮死的', example: 'Fame in the digital age is often ephemeral.', polysemy: false },
-        { word: 'address', phonetic: '/əˈdres/', meaning: 'v. 處理、著手解決；演說（熟詞僻義：非地址）', example: 'We must address climate risks urgently.', polysemy: true },
-        { word: 'weather', phonetic: '/ˈweð.ər/', meaning: 'v. 安全度過（危機、風暴）（熟詞僻義：非天氣）', example: 'The firm weathered the economic downturn.', polysemy: true },
-        { word: 'harbor', phonetic: '/ˈhɑːr.bər/', meaning: 'v. 心懷（怨恨、懷疑）；庇護（熟詞僻義：非港口）', example: 'He still harbors doubts about the plan.', polysemy: true },
-        { word: 'yield', phonetic: '/jiːld/', meaning: 'v. 產生（結果、利潤）；屈服（熟詞僻義）', example: 'The experiment yielded clear evidence.', polysemy: true },
-        { word: 'book', phonetic: '/bʊk/', meaning: 'v. 預訂（機票、座位）（熟詞僻義：非書本）', example: 'She booked a direct train to Hualien.', polysemy: true },
-        { word: 'novel', phonetic: '/ˈnɒv.əl/', meaning: 'adj. 新穎的、前所未見的（熟詞僻義：非小說）', example: 'They devised a novel cooling method.', polysemy: true },
-        { word: 'coin', phonetic: '/kɔɪn/', meaning: 'v. 創造（新詞、術語）（熟詞僻義：非硬幣）', example: 'She coined the term in 1995.', polysemy: true },
-        { word: 'table', phonetic: '/ˈteɪ.bəl/', meaning: 'v. 擱置（提案）；提出討論（熟詞僻義：非桌子）', example: 'The committee tabled the bill until May.', polysemy: true },
-        { word: 'scale', phonetic: '/skeɪl/', meaning: 'v. 攀登；按比例縮放；n. 規模、鱗片（熟詞僻義）', example: 'Mountaineers scaled the icy ridge at dawn.', polysemy: true },
-        { word: 'sound', phonetic: '/saʊnd/', meaning: 'adj. 健全的、合理的（熟詞僻義：非聲音）', example: 'That is a financially sound strategy.', polysemy: true },
-        { word: 'bridge', phonetic: '/brɪdʒ/', meaning: 'v. 彌合、縮小（鴻溝）（熟詞僻義）', example: 'Dialogue helps bridge cultural divides.', polysemy: true },
-        { word: 'fuel', phonetic: '/ˈfjuː.əl/', meaning: 'v. 助長、刺激（情緒或成長）（熟詞僻義）', example: 'Rumors fueled panic in the market.', polysemy: true },
-        { word: 'mirror', phonetic: '/ˈmɪr.ər/', meaning: 'v. 反映、映照（熟詞僻義）', example: 'Art often mirrors social anxieties.', polysemy: true },
-        { word: 'stem', phonetic: '/stem/', meaning: 'v. 遏止；源自（stem from）（熟詞僻義）', example: 'The crisis stems from poor oversight.', polysemy: true },
-        { word: 'grave', phonetic: '/ɡreɪv/', meaning: 'adj. 嚴重的、嚴肅的（熟詞僻義）', example: 'Pollution poses a grave threat.', polysemy: true },
-        { word: 'minute', phonetic: '/maɪˈnjuːt/', meaning: 'adj. 極微小的、詳盡的（熟詞僻義）', example: 'Only minute traces were detected.', polysemy: true },
-        { word: 'desert', phonetic: '/dɪˈzɜːrt/', meaning: 'v. 拋棄、離棄（熟詞僻義：非沙漠）', example: 'Villagers deserted the flooded town.', polysemy: true },
-        { word: 'ubiquitous', phonetic: '/juːˈbɪk.wə.təs/', meaning: 'adj. 無所不在的', example: 'Smart sensors are ubiquitous today.', polysemy: false },
-        { word: 'mitigate', phonetic: '/ˈmɪt.ɪ.ɡeɪt/', meaning: 'v. 減輕、緩和（風險或傷害）', example: 'Wetlands help mitigate coastal flooding.', polysemy: false },
-        { word: 'resilient', phonetic: '/rɪˈzɪl.jənt/', meaning: 'adj. 有韌性的；能迅速復原的', example: 'Resilient ecosystems recover faster.', polysemy: false },
-        { word: 'ambiguous', phonetic: '/æmˈbɪɡ.ju.əs/', meaning: 'adj. 模稜兩可的、含糊的', example: 'The clause remained deliberately ambiguous.', polysemy: false },
-        { word: 'coherent', phonetic: '/koʊˈhɪr.ənt/', meaning: 'adj. 連貫的、條理分明的', example: 'Present a coherent argument in Part 2.', polysemy: false },
-        { word: 'pragmatic', phonetic: '/præɡˈmæt.ɪk/', meaning: 'adj. 務實的、講求實效的', example: 'They took a pragmatic approach to reform.', polysemy: false },
-        { word: 'scrutinize', phonetic: '/ˈskruː.tə.naɪz/', meaning: 'v. 仔細審查、檢視', example: 'Auditors scrutinized every transaction.', polysemy: false },
-        { word: 'plausible', phonetic: '/ˈplɔː.zə.bəl/', meaning: 'adj. 似乎合理的、有道理的', example: 'Her hypothesis sounds highly plausible.', polysemy: false },
-        { word: 'exacerbate', phonetic: '/ɪɡˈzæs.ɚ.beɪt/', meaning: 'v. 使惡化、加劇', example: 'Drought exacerbated the food shortage.', polysemy: false },
-        { word: 'alleviate', phonetic: '/əˈliː.vi.eɪt/', meaning: 'v. 減輕、緩解（痛苦）', example: 'New transit lines alleviated congestion.', polysemy: false },
-        { word: 'empirical', phonetic: '/ɪmˈpɪr.ɪ.kəl/', meaning: 'adj. 實證的、經驗上的', example: 'The claim lacks empirical support.', polysemy: false },
-        { word: 'corroborate', phonetic: '/kəˈrɑː.bə.reɪt/', meaning: 'v. 證實、確證', example: 'Ice cores corroborate climate models.', polysemy: false },
-        { word: 'detrimental', phonetic: '/ˌdet.rəˈmen.təl/', meaning: 'adj. 有害的、不利的', example: 'Sleep loss is detrimental to memory.', polysemy: false },
-        { word: 'catalyst', phonetic: '/ˈkæt.əl.ɪst/', meaning: 'n. 催化劑；促成變革的因素', example: 'The invention acted as a catalyst.', polysemy: false },
-        { word: 'paradigm', phonetic: '/ˈper.ə.daɪm/', meaning: 'n. 典範、思維模式', example: 'Quantum mechanics caused a paradigm shift.', polysemy: false },
-        { word: 'unprecedented', phonetic: '/ʌnˈpres.ə.den.tɪd/', meaning: 'adj. 前所未有的', example: 'Global temperatures hit unprecedented highs.', polysemy: false },
-        { word: 'vulnerable', phonetic: '/ˈvʌl.nɚ.ə.bəl/', meaning: 'adj. 脆弱的、易受傷害的', example: 'Coastal cities are vulnerable to surges.', polysemy: false },
-        { word: 'threshold', phonetic: '/ˈθreʃ.hoʊld/', meaning: 'n. 門檻、臨界值', example: 'Exceeding the carbon threshold triggers warming.', polysemy: false }
+        { word: 'ephemeral', phonetic: '/ɪˈfem.ər.əl/', meaning: 'adj. 短暫的；朝生暮死的', example: 'Fame in the digital era is often ephemeral.', polysemy: false },
+        { word: 'address', phonetic: '/əˈdres/', meaning: 'v. 處理、著手解決；演說（熟詞僻義：非地址）', example: 'Authorities must address coastal erosion immediately.', polysemy: true },
+        { word: 'weather', phonetic: '/ˈweð.ər/', meaning: 'v. 安全度過（危機、風暴）（熟詞僻義：非天氣）', example: 'The startup weathered the global supply chain crisis.', polysemy: true },
+        { word: 'harbor', phonetic: '/ˈhɑːr.bər/', meaning: 'v. 心懷（懷疑、怨恨）；庇護（熟詞僻義：非港口）', example: 'Many researchers still harbor doubts about the premise.', polysemy: true },
+        { word: 'yield', phonetic: '/jiːld/', meaning: 'v. 產生（結果、利潤）；屈服（熟詞僻義）', example: 'The titration experiment yielded consistent data.', polysemy: true },
+        { word: 'ubiquitous', phonetic: '/juːˈbɪk.wə.təs/', meaning: 'adj. 無所不在的', example: 'Algorithmic feeds have become ubiquitous in daily life.', polysemy: false },
+        { word: 'mitigate', phonetic: '/ˈmɪt.ɪ.ɡeɪt/', meaning: 'v. 減輕、緩和（傷害或風險）', example: 'Urban wetlands help mitigate flash flooding.', polysemy: false },
+        { word: 'book', phonetic: '/bʊk/', meaning: 'v. 預訂（機票、座位）（熟詞僻義：非書本）', example: 'She booked a direct flight from Taipei to Tokyo.', polysemy: true },
+        { word: 'novel', phonetic: '/ˈnɒv.əl/', meaning: 'adj. 新穎的、前所未見的（熟詞僻義：非小說）', example: 'They proposed a novel method for desalinating seawater.', polysemy: true },
+        { word: 'resilient', phonetic: '/rɪˈzɪl.jənt/', meaning: 'adj. 有韌性的；能迅速恢復的', example: 'Coral reefs are more resilient when local pollution is curbed.', polysemy: false }
       ];
 
       const FORMULAS = [
@@ -2220,26 +1689,17 @@
         userName: 'Achille',
         scene: '緣側',
         timeOfDay: '午後',
-        fxMode: '華麗',
+        fxMode: '靜音',
         coins: 360,
         streak: 0,
         examDate: '2027-01-18',
-        roamingDogVisible: true,
+        roamingDogVisible: false,
         selectedDogId: 'border',
-        kennelViewDogId: 'border',
         dogCutout: true,
-        dogTolerance: 46,
-        dogBrightness: 112,
-        dogAffection: 84,
-        dogLevel: 3,
-        dogHunger: 86,
-        dogMood: '雀躍',
+        dogBrightness: 108,
         sceneBgs: { '緣側': '', '平交道': '', '櫻橋': '' },
-        dogRawUrls: {},
         dogImgs: {},
         customDogNames: {},
-        customDogQuotes: {},
-        albums: { dashboard: [], mistakes: [], ai: [], reading: [], essay: [], vocab: [] },
         subjects: { '國文': 74, '英文': 72, '數學': 70, '物理': 69, '化學': 68, '地科': 73, '地理': 71, '社會': 71 },
         todos: [
           { id: 1, text: '完成今日 1 篇滿級分／CEFR C1 長文閱測', done: false },
@@ -2267,24 +1727,22 @@
       };
 
       try {
-        const saved = JSON.parse(localStorage.getItem('qingmo_state_v7') || 'null');
+        const saved = JSON.parse(localStorage.getItem('qingmo_state_v4') || 'null');
         if (saved && typeof saved === 'object') {
           state = Object.assign(state, saved);
           if (!state.sceneBgs) state.sceneBgs = { '緣側': '', '平交道': '', '櫻橋': '' };
           if (!state.dogImgs) state.dogImgs = {};
-          if (!state.dogRawUrls) state.dogRawUrls = {};
-          if (!state.albums) state.albums = { dashboard: [], mistakes: [], ai: [], reading: [], essay: [], vocab: [] };
-          if (!Array.isArray(state.vocabList) || state.vocabList.length < 10) state.vocabList = DEFAULT_VOCAB.slice();
+          if (!Array.isArray(state.vocabList) || !state.vocabList.length) state.vocabList = DEFAULT_VOCAB.slice();
         }
       } catch (e) {}
 
       let runtimeAssets = {};
       let detectedGalleryList = [];
-      let pendingEditAction = null;
 
       function persistState() {
         try {
-          localStorage.setItem('qingmo_state_v7', JSON.stringify(state));
+          const lightState = Object.assign({}, state);
+          localStorage.setItem('qingmo_state_v4', JSON.stringify(lightState));
         } catch (e) {}
       }
 
@@ -2296,11 +1754,7 @@
         window._toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
       }
 
-      function escapeHtml(s) {
-        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-      }
-
-      /* ==================== 6. 智慧雙層背景與相簿渲染 ==================== */
+      /* ==================== 5. 智慧背景（自動判別直圖/橫圖適配電腦版） ==================== */
       function getSceneUrl(sceneKey) {
         return runtimeAssets['scene:' + sceneKey] || state.sceneBgs[sceneKey] || makeInkSceneSVG(sceneKey);
       }
@@ -2334,25 +1788,7 @@
         sharp.style.filter = timeFilters[state.timeOfDay] || 'none';
       }
 
-      function renderAllAlbums() {
-        ['dashboard', 'mistakes', 'ai', 'reading', 'essay', 'vocab'].forEach(cat => {
-          const strip = document.getElementById('album-strip-' + cat);
-          if (!strip) return;
-          const keys = state.albums[cat] || [];
-          strip.innerHTML = keys.map(k => {
-            const url = runtimeAssets[k];
-            if (!url) return '';
-            return (
-              '<div class="album-thumb-card" data-action="preview-album-img" data-key="' + k + '">' +
-              '<img src="' + url + '" alt="筆記相簿" />' +
-              '<button type="button" class="album-del-btn" data-action="del-album-img" data-cat="' + cat + '" data-key="' + k + '">×</button>' +
-              '</div>'
-            );
-          }).join('');
-        });
-      }
-
-      /* ==================== 7. 核心介面渲染 ==================== */
+      /* ==================== 6. 核心渲染函數 ==================== */
       function updateCountdown() {
         const target = new Date(state.examDate + 'T00:00:00');
         const now = new Date();
@@ -2370,20 +1806,9 @@
         return Math.max(5, Math.round(pct / 7));
       }
 
-      function addAffection(pts) {
-        state.dogAffection += pts;
-        while (state.dogAffection >= 100 && state.dogLevel < 10) {
-          state.dogAffection -= 100;
-          state.dogLevel++;
-          showToast('伴讀犬親密度升級至 Lv.' + state.dogLevel + '！');
-        }
-        if (state.dogLevel >= 10 && state.dogAffection > 100) state.dogAffection = 100;
-      }
-
       function renderDashboard() {
         const activeDog = DOG_ROSTER.find(d => d.id === state.selectedDogId) || DOG_ROSTER[0];
         const dogName = state.customDogNames[activeDog.id] || activeDog.name;
-        const dogQuote = state.customDogQuotes[activeDog.id] || activeDog.quote;
         const dogImg = getDogUrl(activeDog.id);
 
         const rank = state.coins >= 600 ? '翰林' : state.coins >= 450 ? '舉人' : '秀才';
@@ -2399,8 +1824,8 @@
         wrap.classList.toggle('hidden', !state.roamingDogVisible);
         const rImg = document.getElementById('roaming-dog-img');
         rImg.src = dogImg;
-        rImg.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.34)) brightness(' + (state.dogBrightness / 100) + ')';
-        document.getElementById('roaming-dog-quote').textContent = activeDog.pill + '・' + dogName + '：' + dogQuote;
+        rImg.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.45)) brightness(' + (state.dogBrightness / 100) + ')';
+        document.getElementById('roaming-dog-quote').textContent = activeDog.breed.slice(0, 2) + '・' + dogName + '：' + activeDog.quote;
 
         const vals = Object.values(state.subjects);
         const avg = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
@@ -2422,7 +1847,7 @@
         document.getElementById('total-grade-badge').textContent = '國英數自 ' + (gZh + gEn + gMa + gSci) + ' 級';
         document.getElementById('grade-convert-row').innerHTML =
           '國文 <strong>' + gZh + '級</strong> ｜ 英文 <strong>' + gEn + '級</strong> ｜ 數學 <strong>' + gMa + '級</strong> ｜ 自然 <strong>' + gSci + '級</strong> ｜ 社會 <strong>' + gSoc + '級</strong><br/>' +
-          '優先提分處方：今日建議優先突破「<strong style="color:var(--gold-accent);">' + weakest + '</strong>」核心弱點題型。';
+          '優先提分建議：今日可優先補強「<strong style="color:var(--gold-accent);">' + weakest + '</strong>」弱點題型。';
 
         document.getElementById('todo-list').innerHTML = state.todos.map(t =>
           '<div style="display:flex;align-items:center;justify-content:space-between;padding:5px 0;font-size:13px;">' +
@@ -2460,9 +1885,9 @@
           return '<text x="' + x + '" y="' + y + '" fill="#ece6da" font-size="11" text-anchor="middle" dominant-baseline="middle">' + k + '</text>';
         }).join('');
         document.getElementById('radar-svg').innerHTML =
-          '<circle cx="' + cx + '" cy="' + cy + '" r="' + maxR + '" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1"/>' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="' + maxR + '" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>' +
           '<polygon points="' + ringPath(0.6) + '" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>' +
-          '<polygon points="' + pts + '" fill="rgba(131,203,181,0.34)" stroke="#8ad7bf" stroke-width="2"/>' +
+          '<polygon points="' + pts + '" fill="rgba(126,194,173,0.34)" stroke="#8ad7bf" stroke-width="2"/>' +
           labels;
 
         const data = [26, 34, 38, 30, 50, 62, 48, 72, 76, 60, 84, 78, 90];
@@ -2471,10 +1896,14 @@
         const dots = data.map((v, i) => {
           const x = (10 + (i * (w - 20)) / (data.length - 1)).toFixed(1);
           const y = (h - 14 - (v / 100) * (h - 32)).toFixed(1);
-          return '<circle cx="' + x + '" cy="' + y + '" r="2.8" fill="#8ad7bf"/>';
+          return '<circle cx="' + x + '" cy="' + y + '" r="2.7" fill="#8ad7bf"/>';
         }).join('');
         document.getElementById('trend-svg').innerHTML =
           '<polyline points="' + poly + '" fill="none" stroke="#f5ead4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' + dots;
+      }
+
+      function escapeHtml(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       }
 
       const REVIEW_STAGES = ['明日重刷 (1天)', '3 天後重刷', '7 天後重刷', '14 天後重刷', '已徹底掌握'];
@@ -2543,7 +1972,7 @@
           ).join('') +
           '<div id="reading-exp-' + qIdx + '" style="display:none;margin-top:8px;font-size:12.5px;color:var(--gold-accent);line-height:1.65;background:rgba(255,255,255,0.06);padding:8px;border-radius:8px;">' +
           escapeHtml(item.explain) + '</div></div>'
-        ).join('') || '<div style="font-size:12.5px;color:var(--text-sub);">本篇為自由閱讀模式，請直接填寫下方康乃爾筆記。</div>';
+        ).join('') || '<div style="font-size:12.5px;color:var(--text-sub);">本篇為自由閱讀模式，請直接於下方填寫康乃爾筆記。</div>';
 
         const note = state.cornellNotes[p.id] || { cue: '', notes: '', summary: '' };
         document.getElementById('cornell-cue').value = note.cue || '';
@@ -2551,40 +1980,13 @@
         document.getElementById('cornell-summary').value = note.summary || '';
       }
 
-      function renderKennel() {
-        const viewDog = DOG_ROSTER.find(d => d.id === state.kennelViewDogId) || DOG_ROSTER[0];
-        const dName = state.customDogNames[viewDog.id] || viewDog.name;
-        const dQuote = state.customDogQuotes[viewDog.id] || viewDog.quote;
-        const dImg = getDogUrl(viewDog.id);
-
-        document.getElementById('kennel-bond-badge').textContent = '親密度 Lv.' + state.dogLevel + ' (' + state.dogAffection + '/100)';
-
-        // 直接點品種名稱膠囊切換
-        document.getElementById('dog-breed-pills').innerHTML = DOG_ROSTER.map(d =>
-          '<button type="button" class="breed-pill ' + (d.id === state.kennelViewDogId ? 'active' : '') + '" data-action="view-breed-dog" data-id="' + d.id + '">' +
-          d.pill + '</button>'
-        ).join('');
-
-        const hImg = document.getElementById('kennel-hero-img');
-        hImg.src = dImg;
-        hImg.style.filter = 'drop-shadow(0 8px 14px rgba(40,32,22,0.22)) brightness(' + (state.dogBrightness / 100) + ')';
-        document.getElementById('kennel-active-quote').textContent = viewDog.pill + '・' + dName + '：' + dQuote;
-        document.getElementById('kennel-hero-title').textContent = dName + '（' + viewDog.breed + '）' + (viewDog.id === state.selectedDogId ? ' · 駐守中' : '');
-        document.getElementById('kennel-hero-status').textContent =
-          '心情：' + state.dogMood + ' ｜ 飽食度：' + state.dogHunger + '% ｜ 伴讀加成：閱測與背詞墨幣 +10%';
-
-        document.getElementById('chk-cutout').checked = !!state.dogCutout;
-        document.getElementById('dog-tol-range').value = state.dogTolerance;
-        document.getElementById('tol-val-label').textContent = state.dogTolerance;
-        document.getElementById('dog-bright-range').value = state.dogBrightness;
-        document.getElementById('bright-val-label').textContent = state.dogBrightness + '%';
-      }
-
-      function renderVocab() {
-        const pool = state.vocabMode === 'polysemy' ? state.vocabList.filter(v => v.polysemy) : state.vocabList;
+      function renderVocabAndKennel() {
+        const pool = state.vocabMode === 'polysemy'
+          ? state.vocabList.filter(v => v.polysemy)
+          : state.vocabList;
         const activePool = pool.length ? pool : state.vocabList;
         const item = activePool[state.vocabIdx % activePool.length];
-        document.getElementById('card-tag').textContent = (item.polysemy ? '熟詞僻義高頻陷阱' : '學測核心高頻詞') + ' (' + ((state.vocabIdx % activePool.length) + 1) + '/' + activePool.length + ')';
+        document.getElementById('card-tag').textContent = item.polysemy ? '熟詞僻義高頻陷阱 · 點擊翻面' : '核心高頻詞彙 · 點擊翻面';
         document.getElementById('card-word').textContent = item.word;
         document.getElementById('card-phonetic').textContent = item.phonetic || '';
         document.getElementById('card-meaning').textContent = item.meaning;
@@ -2592,6 +1994,26 @@
 
         const spellItem = state.vocabList[state.spellTargetIdx % state.vocabList.length];
         document.getElementById('spell-clue').textContent = '中文釋義：' + spellItem.meaning + '（首字母 ' + spellItem.word.charAt(0).toUpperCase() + '...）';
+
+        document.getElementById('chk-cutout').checked = !!state.dogCutout;
+        document.getElementById('dog-bright-range').value = state.dogBrightness;
+
+        document.getElementById('dog-grid').innerHTML = DOG_ROSTER.map(d => {
+          const isSel = d.id === state.selectedDogId;
+          const displayName = state.customDogNames[d.id] || d.name;
+          const displayImg = getDogUrl(d.id);
+          return (
+            '<div class="dog-card ' + (isSel ? 'selected' : '') + '">' +
+            '<img class="dog-thumb" src="' + displayImg + '" style="filter:brightness(' + (state.dogBrightness / 100) + ');" alt="' + d.breed + '" />' +
+            '<div style="font-size:13px;font-weight:700;color:#fff8eb;">' + escapeHtml(displayName) + '</div>' +
+            '<div style="font-size:11px;color:var(--text-sub);margin-bottom:6px;">' + d.breed + '</div>' +
+            '<div style="display:flex;gap:4px;justify-content:center;flex-wrap:wrap;">' +
+            '<button type="button" class="btn-ghost" data-action="select-dog" data-id="' + d.id + '" style="padding:3px 7px;font-size:11px;">' + (isSel ? '駐守中' : '出戰') + '</button>' +
+            '<button type="button" class="btn-ghost" data-action="rename-dog" data-id="' + d.id + '" style="padding:3px 7px;font-size:11px;">改名</button>' +
+            '<label class="btn-ghost" style="padding:3px 7px;font-size:11px;cursor:pointer;">換圖<input type="file" accept="image/*" class="dog-upload-input" data-dogid="' + d.id + '" style="display:none;" /></label>' +
+            '</div></div>'
+          );
+        }).join('');
       }
 
       function renderEssayHistory() {
@@ -2609,7 +2031,7 @@
         ).join('');
       }
 
-      /* ==================== 8. 三層倉庫圖片偵測引擎 ==================== */
+      /* ==================== 7. 三層圖片偵測（修好 GitHub API + 平行原圖探測 + 自動配對三景與八犬） ==================== */
       function detectCurrentRepo() {
         try {
           if (location.hostname && location.hostname.endsWith('.github.io')) {
@@ -2626,9 +2048,11 @@
         const inputEl = document.getElementById('repo-owner-input');
         const userRepo = (inputEl.value || '').trim() || detectCurrentRepo();
         const logEl = document.getElementById('detect-log');
-        if (!silent) logEl.textContent = '第一層：正在掃描 GitHub 倉庫目錄與相對路徑...';
+        const gridEl = document.getElementById('detected-thumbs-grid');
 
+        if (!silent) logEl.textContent = '第一層：正在掃描 GitHub 倉庫目錄與相對路徑...';
         const foundMap = new Map();
+
         const candidateRepos = Array.from(new Set([
           userRepo,
           detectCurrentRepo(),
@@ -2636,10 +2060,12 @@
           'superachilleschen-max/superachilleschen-max.github.io'
         ]));
 
+        // 第一層：GitHub Contents API（支援根目錄、images/、assets/）
         for (const repo of candidateRepos) {
           for (const sub of ['', 'images', 'assets']) {
             try {
-              const res = await fetch('https://api.github.com/repos/' + repo + '/contents/' + sub);
+              const apiUrl = 'https://api.github.com/repos/' + repo + '/contents/' + sub;
+              const res = await fetch(apiUrl);
               if (!res.ok) continue;
               const list = await res.json();
               if (!Array.isArray(list)) continue;
@@ -2660,23 +2086,29 @@
           if (foundMap.size >= 3) break;
         }
 
+        // 第二層：無 API 限流的平行 Image 探測（IMG_4134 ~ IMG_4144 大小寫副檔名）
         const probeList = [];
-        const exts = ['PNG', 'png', 'JPG', 'jpg', 'jpeg', 'webp'];
+        const exts = ['PNG', 'png', 'JPG', 'jpg', 'jpeg', 'JPEG', 'webp'];
         for (let n = 4134; n <= 4144; n++) {
           const base = 'IMG_' + n;
-          if (Array.from(foundMap.keys()).some(k => k.includes(String(n)))) continue;
+          const already = Array.from(foundMap.keys()).some(k => k.includes(String(n)));
+          if (already) continue;
           exts.forEach(ext => {
             probeList.push({ tag: base + '.' + ext, url: './' + base + '.' + ext });
             probeList.push({ tag: base + '.' + ext, url: './img_' + n + '.' + ext });
             probeList.push({ tag: base + '.' + ext, url: 'https://raw.githubusercontent.com/' + userRepo + '/main/' + base + '.' + ext });
+            probeList.push({ tag: base + '.' + ext, url: 'https://raw.githubusercontent.com/' + userRepo + '/main/img_' + n + '.' + ext });
           });
         }
 
         await Promise.all(probeList.map(item => new Promise((resolve) => {
-          const m = item.tag.match(/41\d\d/);
-          if (m && Array.from(foundMap.keys()).some(k => k.includes(m[0]))) return resolve();
+          const numMatch = item.tag.match(/41\d\d/);
+          if (numMatch && Array.from(foundMap.keys()).some(k => k.includes(numMatch[0]))) return resolve();
           const img = new Image();
-          img.onload = () => { foundMap.set(item.tag.toUpperCase(), { name: item.tag, url: item.url }); resolve(); };
+          img.onload = () => {
+            foundMap.set(item.tag.toUpperCase(), { name: item.tag, url: item.url });
+            resolve();
+          };
           img.onerror = () => resolve();
           img.src = item.url;
         })));
@@ -2684,23 +2116,24 @@
         detectedGalleryList = Array.from(foundMap.values());
         renderGalleryThumbs();
 
-        if (!detectedGalleryList.length) {
-          logEl.textContent = '未在倉庫偵測到 IMG_4134~IMG_4144，目前啟用內建高質感三景水墨繪卷與八大名犬。可確認倉庫名稱或直接從相簿上傳。';
+        if (detectedGalleryList.length === 0) {
+          logEl.textContent = '未在倉庫偵測到 IMG_4134~IMG_4144 圖檔，目前使用內建高畫質水墨繪卷。請確認倉庫名稱或直接從相簿上傳圖片。';
           return;
         }
 
+        // 自動依編號配對三景（4134/4135/4136）與八大伴讀犬（4137~4144）
         let paired = 0;
         for (const item of detectedGalleryList) {
           const upper = item.name.toUpperCase();
           if (upper.includes('4134') && !state.sceneBgs['緣側']) { state.sceneBgs['緣側'] = item.url; paired++; }
           if (upper.includes('4135') && !state.sceneBgs['平交道']) { state.sceneBgs['平交道'] = item.url; paired++; }
           if (upper.includes('4136') && !state.sceneBgs['櫻橋']) { state.sceneBgs['櫻橋'] = item.url; paired++; }
-          const dm = upper.match(/41(37|38|39|40|41|42|43|44)/);
-          if (dm) {
-            const d = DOG_ROSTER[parseInt(dm[1], 10) - 37];
+          const m = upper.match(/41(37|38|39|40|41|42|43|44)/);
+          if (m) {
+            const idx = parseInt(m[1], 10) - 37;
+            const d = DOG_ROSTER[idx];
             if (d && !state.dogImgs[d.id]) {
-              state.dogRawUrls[d.id] = item.url;
-              state.dogImgs[d.id] = state.dogCutout ? await smartCutoutImage(item.url, state.dogTolerance) : item.url;
+              state.dogImgs[d.id] = state.dogCutout ? await smartCutoutImage(item.url) : item.url;
               paired++;
             }
           }
@@ -2709,12 +2142,16 @@
         persistState();
         applyBackground();
         renderDashboard();
-        renderKennel();
-        logEl.textContent = '偵測完成！共捕獲 ' + detectedGalleryList.length + ' 張圖檔（自動配對 ' + paired + ' 組）。點擊下方縮圖可手動指派。';
+        renderVocabAndKennel();
+        logEl.textContent = '偵測成功！共找到 ' + detectedGalleryList.length + ' 張圖檔（自動配對 ' + paired + ' 組）。點擊下方任一縮圖可手動指派給場景或伴讀犬。';
       }
 
       function renderGalleryThumbs() {
         const gridEl = document.getElementById('detected-thumbs-grid');
+        if (!detectedGalleryList.length) {
+          gridEl.innerHTML = '';
+          return;
+        }
         gridEl.innerHTML = detectedGalleryList.map((item, idx) =>
           '<button type="button" data-action="assign-detected-img" data-idx="' + idx + '" style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.16);border-radius:8px;padding:5px;color:#fff;cursor:pointer;text-align:center;">' +
           '<img src="' + item.url + '" style="width:100%;height:56px;object-fit:cover;border-radius:5px;display:block;"/>' +
@@ -2722,22 +2159,28 @@
         ).join('');
       }
 
-      /* ==================== 9. Gemini API ==================== */
-      async function callGemini(promptText, imageDataUrl) {
+      /* ==================== 8. Gemini API 呼叫 ==================== */
+      function getActiveGeminiModel() {
+        let model = (localStorage.getItem('qingmo_gemini_model') || '').trim();
+        if (!model || model === 'gemini-2.5-flash') {
+          model = 'gemini-3.5-flash-lite';
+          localStorage.setItem('qingmo_gemini_model', model);
+        } else if (model === 'gemini-2.5-pro') {
+          model = 'gemini-3.8-flash';
+          localStorage.setItem('qingmo_gemini_model', model);
+        }
+        return model;
+      }
+
+      async function callGemini(promptText) {
         const apiKey = (localStorage.getItem('qingmo_gemini_key') || '').trim();
-        const model = localStorage.getItem('qingmo_gemini_model') || 'gemini-2.5-flash';
+        const model = getActiveGeminiModel();
         if (!apiKey) throw new Error('尚未設定 Gemini API Key，請點右上「AI模型」貼上金鑰。');
         const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
-        const parts = [{ text: promptText }];
-        if (imageDataUrl && imageDataUrl.includes(',')) {
-          const mime = imageDataUrl.split(';')[0].split(':')[1] || 'image/jpeg';
-          const b64 = imageDataUrl.split(',')[1];
-          parts.push({ inline_data: { mime_type: mime, data: b64 } });
-        }
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: parts }] })
+          body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
         });
         if (!res.ok) {
           const errObj = await res.json().catch(() => ({}));
@@ -2747,7 +2190,7 @@
         return (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts[0].text) || '（無回傳內容）';
       }
 
-      /* ==================== 10. 統一事件委派 ==================== */
+      /* ==================== 9. 統一事件委派（全站所有按鈕 100% 暢通） ==================== */
       document.addEventListener('click', async (e) => {
         const target = e.target.closest('[data-action]');
         if (!target) return;
@@ -2759,51 +2202,33 @@
           const viewEl = document.getElementById('view-' + tab);
           if (viewEl) viewEl.classList.add('active');
           document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.tab === tab));
-          const isWide = tab !== 'dashboard';
-          document.getElementById('app-shell').classList.toggle('wide-mode', isWide);
-          document.getElementById('top-bar-inner').classList.toggle('wide-mode', isWide);
-          if (tab === 'reading') { document.getElementById('reading-nav-dot').style.display = 'none'; renderReading(); }
+          document.getElementById('app-shell').classList.toggle('wide-mode', tab !== 'dashboard');
+          if (tab === 'reading') {
+            document.getElementById('reading-nav-dot').style.display = 'none';
+            renderReading();
+          }
           if (tab === 'mistakes') renderMistakes();
           if (tab === 'ai') renderFormulas();
-          if (tab === 'kennel') { renderKennel(); renderVocab(); }
+          if (tab === 'kennel') renderVocabAndKennel();
           window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        else if (action === 'switch-kennel-sub') {
-          const sub = target.dataset.sub;
-          document.querySelectorAll('#view-kennel > .chip-row .chip').forEach(c => c.classList.toggle('active', c === target));
-          document.getElementById('kennel-sub-dogs').style.display = sub === 'dogs' ? 'block' : 'none';
-          document.getElementById('kennel-sub-vocab').style.display = sub === 'vocab' ? 'block' : 'none';
-          if (sub === 'dogs') renderKennel();
-          if (sub === 'vocab') renderVocab();
         }
 
         else if (action === 'open-modal') {
           const mId = target.dataset.modal;
-          const mEl = document.getElementById(mId);
-          if (mEl) mEl.classList.add('open');
+          const modalEl = document.getElementById(mId);
+          if (modalEl) modalEl.classList.add('open');
           if (mId === 'modal-firebase') {
-            document.getElementById('nickname-input').value = state.userName || 'Achille';
             document.getElementById('firebase-config-textarea').value =
               localStorage.getItem('qingmo_firebase_cfg') || JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
           }
           if (mId === 'modal-ai') {
             document.getElementById('gemini-key-input').value = localStorage.getItem('qingmo_gemini_key') || '';
-            document.getElementById('gemini-model-select').value = localStorage.getItem('qingmo_gemini_model') || 'gemini-2.5-flash';
+            document.getElementById('gemini-model-select').value = getActiveGeminiModel();
           }
         }
 
         else if (action === 'close-modal') {
           document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
-        }
-
-        else if (action === 'ring-chime') {
-          const btn = document.getElementById('btn-wind-chime');
-          btn.classList.remove('ringing');
-          void btn.offsetWidth;
-          btn.classList.add('ringing');
-          playPentatonicChime([587.33, 783.99, 880.0, 1174.66]);
-          showToast('清風拂鈴，心境澄明');
         }
 
         else if (action === 'cycle-scene') {
@@ -2823,11 +2248,11 @@
         }
 
         else if (action === 'toggle-fx') {
-          const list = ['華麗', '雅緻', '靜音'];
+          const list = ['靜音', '雅緻', '華麗'];
           state.fxMode = list[(list.indexOf(state.fxMode) + 1) % list.length];
           persistState();
           renderDashboard();
-          showToast('特效強度已切換為：' + state.fxMode);
+          showToast('粒子特效模式：' + state.fxMode);
         }
 
         else if (action === 'toggle-roaming-dog') {
@@ -2836,147 +2261,21 @@
           renderDashboard();
         }
 
-        else if (action === 'pet-dog' || action === 'kennel-pet-dog') {
+        else if (action === 'pet-dog') {
           state.coins += 2;
-          state.dogMood = '超開心';
-          addAffection(5);
           persistState();
           renderDashboard();
-          renderKennel();
-          const hDog = document.getElementById('kennel-hero-img');
-          if (hDog) { hDog.classList.remove('happy-jump'); void hDog.offsetWidth; hDog.classList.add('happy-jump'); }
-          const rect = target.getBoundingClientRect();
-          ['✦', '♥', '★'].forEach((sym, i) => {
-            const sp = document.createElement('span');
-            sp.className = 'pet-float-particle';
-            sp.textContent = sym;
-            sp.style.left = (rect.left + rect.width * 0.45 + (i - 1) * 18) + 'px';
-            sp.style.top = (rect.top + 30) + 'px';
-            sp.style.color = i === 1 ? '#f08a7e' : '#f3d99b';
-            sp.style.setProperty('--dx', ((i - 1) * 16) + 'px');
-            document.body.appendChild(sp);
-            setTimeout(() => sp.remove(), 950);
-          });
-          showToast('撫摸伴讀犬！墨幣 +2，親密度 +5');
+          showToast('撫摸伴讀犬！墨幣 +2');
         }
 
-        // 犬舍互動：直接點品種名稱膠囊切換
-        else if (action === 'view-breed-dog') {
-          state.kennelViewDogId = target.dataset.id;
-          persistState();
-          renderKennel();
-        }
-
-        else if (action === 'deploy-active-dog') {
-          state.selectedDogId = state.kennelViewDogId;
-          state.roamingDogVisible = true;
-          persistState();
-          renderKennel();
-          renderDashboard();
-          showToast('已派遣此伴讀犬駐守書齋首頁！');
-        }
-
-        else if (action === 'feed-active-dog') {
-          if (state.coins < 5) return showToast('墨幣不足（需要 5 墨幣）');
-          state.coins -= 5;
-          state.dogHunger = Math.min(100, state.dogHunger + 14);
-          state.dogMood = '滿足搖尾';
-          addAffection(15);
-          persistState();
-          renderKennel();
-          renderDashboard();
-          playPentatonicChime([659.25, 880.0]);
-          showToast('餵食墨糧成功！飽食度提升、親密度 +15');
-        }
-
-        else if (action === 'play-ball-dog') {
-          state.dogMood = '興奮滿點';
-          state.dogHunger = Math.max(20, state.dogHunger - 4);
-          addAffection(10);
-          const hDog = document.getElementById('kennel-hero-img');
-          if (hDog) { hDog.classList.remove('happy-jump'); void hDog.offsetWidth; hDog.classList.add('happy-jump'); }
-          persistState();
-          renderKennel();
-          showToast('拋球陪玩成功！心情升為興奮滿點，親密度 +10');
-        }
-
-        else if (action === 'open-dog-rename-box') {
-          const box = document.getElementById('dog-rename-inline');
-          const d = DOG_ROSTER.find(x => x.id === state.kennelViewDogId) || DOG_ROSTER[0];
-          box.style.display = box.style.display === 'none' ? 'flex' : 'none';
-          document.getElementById('inline-dog-name').value = state.customDogNames[d.id] || d.name;
-          document.getElementById('inline-dog-quote').value = state.customDogQuotes[d.id] || d.quote;
-        }
-
-        else if (action === 'save-inline-dog-rename') {
-          const id = state.kennelViewDogId;
-          const nm = document.getElementById('inline-dog-name').value.trim();
-          const qt = document.getElementById('inline-dog-quote').value.trim();
-          if (nm) state.customDogNames[id] = nm;
-          if (qt) state.customDogQuotes[id] = qt;
-          document.getElementById('dog-rename-inline').style.display = 'none';
-          persistState();
-          renderKennel();
-          renderDashboard();
-          showToast('伴讀犬名字與語錄已更新！');
-        }
-
-        else if (action === 'recut-active-dog') {
-          const id = state.kennelViewDogId;
-          const raw = runtimeAssets['dog_raw:' + id] || state.dogRawUrls[id];
-          if (!raw) return showToast('目前為內建去背向量圖，無需重新去背');
-          showToast('正在以容差 ' + state.dogTolerance + ' 重算邊緣去背...');
-          const out = state.dogCutout ? await smartCutoutImage(raw, state.dogTolerance) : raw;
-          if (runtimeAssets['dog_raw:' + id]) {
-            runtimeAssets['dog:' + id] = out;
-            await saveMediaAsset('dog:' + id, out);
-          } else {
-            state.dogImgs[id] = out;
+        else if (action === 'edit-exam-date') {
+          const val = prompt('設定學測目標日期（格式 YYYY-MM-DD）：', state.examDate);
+          if (val && /^\d{4}-\d{2}-\d{2}$/.test(val.trim())) {
+            state.examDate = val.trim();
+            persistState();
+            updateCountdown();
+            showToast('倒數日期已更新');
           }
-          persistState();
-          renderKennel();
-          renderDashboard();
-          showToast('去背已更新！');
-        }
-
-        // 相簿大圖預覽與刪除
-        else if (action === 'preview-album-img') {
-          const url = runtimeAssets[target.dataset.key];
-          if (!url) return;
-          document.getElementById('edit-modal-title').textContent = '筆記相簿圖片檢視';
-          document.getElementById('edit-modal-body').innerHTML = '<img src="' + url + '" style="width:100%;max-height:60vh;object-fit:contain;border-radius:10px;" />';
-          document.getElementById('edit-modal-confirm-btn').style.display = 'none';
-          document.getElementById('modal-edit').classList.add('open');
-        }
-
-        else if (action === 'del-album-img') {
-          e.stopPropagation();
-          const cat = target.dataset.cat;
-          const key = target.dataset.key;
-          state.albums[cat] = (state.albums[cat] || []).filter(x => x !== key);
-          delete runtimeAssets[key];
-          await deleteMediaAsset(key);
-          persistState();
-          renderAllAlbums();
-          showToast('已移除該張相簿圖片');
-        }
-
-        else if (action === 'open-date-modal') {
-          document.getElementById('edit-modal-title').textContent = '設定學測目標日期';
-          document.getElementById('edit-modal-body').innerHTML =
-            '<input id="edit-date-input" type="date" class="field-input" value="' + escapeHtml(state.examDate) + '" />';
-          document.getElementById('edit-modal-confirm-btn').style.display = 'block';
-          pendingEditAction = () => {
-            const v = document.getElementById('edit-date-input').value;
-            if (v) { state.examDate = v; persistState(); updateCountdown(); showToast('學測倒數日期已更新'); }
-          };
-          document.getElementById('modal-edit').classList.add('open');
-        }
-
-        else if (action === 'confirm-edit-modal') {
-          if (typeof pendingEditAction === 'function') pendingEditAction();
-          pendingEditAction = null;
-          document.getElementById('modal-edit').classList.remove('open');
         }
 
         else if (action === 'add-todo') {
@@ -2990,23 +2289,25 @@
         }
 
         else if (action === 'toggle-todo') {
-          const t = state.todos.find(x => x.id === Number(target.dataset.id));
+          const id = Number(target.dataset.id);
+          const t = state.todos.find(x => x.id === id);
           if (t) {
             t.done = !t.done;
-            if (t.done) { state.coins += 10; state.streak = Math.max(1, state.streak); addAffection(5); }
+            if (t.done) { state.coins += 10; state.streak = Math.max(1, state.streak); }
             persistState();
             renderDashboard();
-            if (t.done) showToast('完成微衝刺任務！墨幣 +10');
+            if (t.done) showToast('任務完成！墨幣 +10');
           }
         }
 
         else if (action === 'del-todo') {
-          state.todos = state.todos.filter(x => x.id !== Number(target.dataset.id));
+          const id = Number(target.dataset.id);
+          state.todos = state.todos.filter(x => x.id !== id);
           persistState();
           renderDashboard();
         }
 
-        // 錯題
+        // 錯題分頁
         else if (action === 'set-mistake-subj') {
           state.mistakeSubj = target.dataset.val;
           document.querySelectorAll('#mistake-subj-chips .chip').forEach(c => c.classList.toggle('active', c === target));
@@ -3028,19 +2329,21 @@
         }
 
         else if (action === 'advance-mistake') {
-          const m = state.mistakes.find(x => x.id === Number(target.dataset.id));
+          const id = Number(target.dataset.id);
+          const m = state.mistakes.find(x => x.id === id);
           if (m) {
             m.stage = Math.min((m.stage || 0) + 1, REVIEW_STAGES.length - 1);
             state.coins += 8;
             persistState();
             renderMistakes();
             renderDashboard();
-            showToast('重刷過關！墨幣 +8');
+            showToast('重刷過關！進入下一記憶週期，墨幣 +8');
           }
         }
 
         else if (action === 'delete-mistake') {
-          state.mistakes = state.mistakes.filter(x => x.id !== Number(target.dataset.id));
+          const id = Number(target.dataset.id);
+          state.mistakes = state.mistakes.filter(x => x.id !== id);
           persistState();
           renderMistakes();
         }
@@ -3057,8 +2360,11 @@
           const out = document.getElementById('mistake-ai-output');
           out.textContent = '書童推演中...';
           try {
-            out.textContent = await callGemini('你是台灣學測頂標名師，請針對這題「' + state.mistakeSubj + '」題目提供：\n1. 核心觀念與分步詳解\n2. 考場常見陷阱\n3. 一題同觀念變式題（附簡答）\n\n題目：' + q);
-          } catch (err) { out.textContent = err.message; }
+            const reply = await callGemini('你是台灣學測頂標名師，請針對這題「' + state.mistakeSubj + '」題目提供：\n1. 核心觀念與分步詳解\n2. 考場常見陷阱\n3. 一題同觀念變式題（附簡答）\n\n題目：' + q);
+            out.textContent = reply;
+          } catch (err) {
+            out.textContent = err.message;
+          }
         }
 
         // 全科 AI
@@ -3078,7 +2384,9 @@
           const box = document.getElementById('ai-chat-history');
           box.innerHTML += '<div style="margin-top:8px;color:#fff;"><strong>你：</strong>' + escapeHtml(msg) + '</div>';
           inp.value = '';
-          const sys = state.socraticMode ? '請採用蘇格拉底引導法，不要直接給最終答案，先點出第一步關鍵並反問學生：' : '你是台灣學測全科名師，請條理清楚且簡潔精準地解答：';
+          const sys = state.socraticMode
+            ? '請採用蘇格拉底引導法，不要直接給最終答案，先點出第一步關鍵並反問學生下一步：'
+            : '你是台灣學測全科名師，請條理清楚且簡潔精準地解答：';
           try {
             const ans = await callGemini(sys + '\n' + msg);
             box.innerHTML += '<div style="margin-top:8px;color:var(--gold-accent);white-space:pre-line;"><strong>書童：</strong>' + escapeHtml(ans) + '</div>';
@@ -3095,7 +2403,8 @@
         }
 
         else if (action === 'quiz-formula') {
-          const item = FORMULAS.filter(f => f.subj === state.formulaSubj)[Number(target.dataset.idx)];
+          const filtered = FORMULAS.filter(f => f.subj === state.formulaSubj);
+          const item = filtered[Number(target.dataset.idx)];
           if (!item) return;
           const box = document.getElementById('ai-chat-history');
           box.innerHTML += '<div style="margin-top:8px;color:#fff;"><strong>出題演練：</strong>' + escapeHtml(item.title) + '</div>';
@@ -3103,7 +2412,9 @@
             const ans = await callGemini('請根據高中' + item.subj + '「' + item.title + '」（' + item.body + '）出一題學測難度四選一單選題，並附詳解。');
             box.innerHTML += '<div style="margin-top:8px;color:var(--gold-accent);white-space:pre-line;"><strong>書童出題：</strong>' + escapeHtml(ans) + '</div>';
             box.scrollTop = box.scrollHeight;
-          } catch (err) { showToast(err.message); }
+          } catch (err) {
+            showToast(err.message);
+          }
         }
 
         // 閱讀筆記
@@ -3127,7 +2438,7 @@
             state.passageHighlights[p.id].push(sel);
             persistState();
             renderReading();
-            showToast('已加上金箔螢光畫線');
+            showToast('已加上螢光畫線');
           }
         }
 
@@ -3150,7 +2461,6 @@
             state.readingCompleted[p.id] = true;
             state.coins += 15;
             state.streak = Math.max(1, state.streak);
-            addAffection(8);
             persistState();
             renderDashboard();
           }
@@ -3163,27 +2473,39 @@
             notes: document.getElementById('cornell-notes').value,
             summary: document.getElementById('cornell-summary').value
           };
-          const speed = Math.round(p.text.length / Math.max(0.2, state.readingSeconds / 60));
+          const mins = Math.max(0.2, state.readingSeconds / 60);
+          const speed = Math.round(p.text.length / mins);
           persistState();
-          showToast('筆記已儲存！閱讀語速約 ' + speed + ' 字/分鐘');
+          showToast('筆記已儲存！本次語速約 ' + speed + ' 字/分鐘');
         }
 
         else if (action === 'generate-ai-passage') {
-          showToast('正在呼叫 Gemini 生成全新頂標長文...');
+          showToast('正在生成全新頂標長文...');
           try {
-            const raw = await callGemini('請生成一篇約 650 字的台灣學測頂標程度知識性閱讀長文，並附 1 題四選一高難度推論題與解析。');
-            LONG_PASSAGES.push({ id: 'ai-' + Date.now(), tag: 'AI 即時長文', title: 'AI 特訓專題長文閱讀', vocab: '• Gemini 即時生成。', text: raw, questions: [] });
+            const raw = await callGemini('請生成一篇約 450 字的台灣學測頂標程度知識性閱讀長文（主題可選科學史、哲學或環境倫理），並附 1 題四選一高難度推論題與解析。');
+            LONG_PASSAGES.push({
+              id: 'ai-' + Date.now(),
+              tag: 'AI 即時長文',
+              title: 'AI 特訓專題長文閱讀',
+              vocab: '• Gemini 即時生成之專題高難度閱測。',
+              text: raw,
+              questions: []
+            });
             state.currentPassageIdx = LONG_PASSAGES.length - 1;
             renderReading();
-            showToast('全新長文已加入！');
-          } catch (err) { showToast(err.message); }
+            showToast('全新長文已加入並切換！');
+          } catch (err) {
+            showToast(err.message);
+          }
         }
 
         // 作文批改
         else if (action === 'switch-essay-sub') {
           const sub = target.dataset.sub;
           document.querySelectorAll('#view-essay .chip').forEach(c => c.classList.toggle('active', c === target));
-          ['practice', 'bank', 'history'].forEach(s => { document.getElementById('essay-sub-' + s).style.display = s === sub ? 'block' : 'none'; });
+          ['practice', 'bank', 'history'].forEach(s => {
+            document.getElementById('essay-sub-' + s).style.display = s === sub ? 'block' : 'none';
+          });
           if (sub === 'history') renderEssayHistory();
         }
 
@@ -3205,8 +2527,8 @@
           fb.textContent =
             '【離線節奏與贅字健檢】\n' +
             '• 總字數：' + text.length + ' 字 ｜ 總句數：' + sentences.length + ' 句\n' +
-            '• 平均句長：' + avgLen + ' 字/句（' + (avgLen > 32 ? '長句偏多，建議適度斷句營造頓挫感' : '長短句節奏均衡') + '）\n' +
-            '• 口語贅詞（「然後／其實／覺得／非常」）：共 ' + filler + ' 次，建議改寫為精準動詞或意象。';
+            '• 平均句長：' + avgLen + ' 字/句（' + (avgLen > 32 ? '長句偏多，建議適度斷句營造頓挫感' : '長短句節奏流暢') + '）\n' +
+            '• 口語贅詞（「然後／其實／覺得／非常」）：共 ' + filler + ' 次，建議替換為具體動詞或意象。';
         }
 
         else if (action === 'ai-grade-essay') {
@@ -3215,16 +2537,23 @@
           if (!text) return showToast('請先撰寫作文');
           const fb = document.getElementById('essay-feedback-box');
           fb.style.display = 'block';
-          fb.textContent = '閱卷教授批改與升格中...';
+          fb.textContent = '閱卷教授批改與意象升格中...';
           try {
-            fb.textContent = await callGemini('你是台灣大考中心學測國寫／英文作文嚴格閱卷教授，請針對題目「' + promptTitle + '」批改：\n1. 模擬等第與分數\n2. 結構與論證扣分點\n3. 挑選 2 句改寫為 A+ 滿級分升格句\n\n學生文章：\n' + text);
-          } catch (err) { fb.textContent = err.message; }
+            const reply = await callGemini('你是台灣大考中心學測國寫／英文作文嚴格閱卷教授，請針對題目「' + promptTitle + '」批改：\n1. 模擬等第與分數\n2. 結構與論證扣分點\n3. 挑選 2 句改寫為 A+ 滿級分升格句\n\n學生文章：\n' + text);
+            fb.textContent = reply;
+          } catch (err) {
+            fb.textContent = err.message;
+          }
         }
 
         else if (action === 'save-essay-history') {
           const text = document.getElementById('essay-editor').value.trim();
           if (!text) return showToast('沒有可儲存的內容');
-          state.essayHistory.unshift({ prompt: document.getElementById('essay-prompt-select').value, content: text, date: new Date().toLocaleDateString('zh-TW') });
+          state.essayHistory.unshift({
+            prompt: document.getElementById('essay-prompt-select').value,
+            content: text,
+            date: new Date().toLocaleDateString('zh-TW')
+          });
           state.coins += 20;
           persistState();
           renderDashboard();
@@ -3232,7 +2561,8 @@
         }
 
         else if (action === 'delete-essay-history') {
-          state.essayHistory.splice(Number(target.dataset.idx), 1);
+          const idx = Number(target.dataset.idx);
+          state.essayHistory.splice(idx, 1);
           persistState();
           renderEssayHistory();
         }
@@ -3247,19 +2577,25 @@
           let sec = 45 * 60;
           window._essayInterval = setInterval(() => {
             sec--;
-            target.textContent = '剩餘 ' + String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0');
-            if (sec <= 0) { clearInterval(window._essayInterval); window._essayInterval = null; playPentatonicChime(); showToast('45 分鐘實戰時間到！'); }
+            const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+            const ss = String(sec % 60).padStart(2, '0');
+            target.textContent = '剩餘 ' + mm + ':' + ss;
+            if (sec <= 0) {
+              clearInterval(window._essayInterval);
+              window._essayInterval = null;
+              showToast('45 分鐘實戰時間到！');
+            }
           }, 1000);
         }
 
-        // 單字
+        // 單字與犬舍
         else if (action === 'set-vocab-mode') {
           state.vocabMode = target.dataset.mode;
-          document.querySelectorAll('#kennel-sub-vocab .chip').forEach(c => c.classList.toggle('active', c === target));
+          document.querySelectorAll('#view-kennel .chip').forEach(c => c.classList.toggle('active', c === target));
           const isSpell = state.vocabMode === 'spell';
           document.getElementById('vocab-card-area').style.display = isSpell ? 'none' : 'block';
           document.getElementById('vocab-spell-area').style.display = isSpell ? 'block' : 'none';
-          renderVocab();
+          renderVocabAndKennel();
         }
 
         else if (action === 'flip-card') {
@@ -3269,8 +2605,9 @@
 
         else if (action === 'speak-current-word') {
           e.stopPropagation();
+          const w = document.getElementById('card-word').textContent;
           if ('speechSynthesis' in window) {
-            const u = new SpeechSynthesisUtterance(document.getElementById('card-word').textContent);
+            const u = new SpeechSynthesisUtterance(w);
             u.lang = 'en-US';
             speechSynthesis.speak(u);
           }
@@ -3280,9 +2617,8 @@
           document.getElementById('flashcard-stage').classList.remove('flipped');
           state.vocabIdx++;
           state.coins += 3;
-          addAffection(2);
           persistState();
-          renderVocab();
+          renderVocabAndKennel();
           renderDashboard();
         }
 
@@ -3295,7 +2631,7 @@
           document.getElementById('custom-mean-in').value = '';
           state.vocabIdx = 0;
           persistState();
-          renderVocab();
+          renderVocabAndKennel();
           showToast('已加入自訂單字：' + w);
         }
 
@@ -3316,15 +2652,35 @@
             resEl.style.color = '#54d18c';
             resEl.textContent = '拼寫正確！' + item.word + '（墨幣 +5）';
             state.coins += 5;
-            addAffection(4);
             state.spellTargetIdx++;
             document.getElementById('spell-input').value = '';
             persistState();
-            renderVocab();
+            renderVocabAndKennel();
             renderDashboard();
           } else {
             resEl.style.color = '#eb9b8e';
             resEl.textContent = '拼寫有誤，正確為：' + item.word;
+          }
+        }
+
+        else if (action === 'select-dog') {
+          state.selectedDogId = target.dataset.id;
+          state.roamingDogVisible = true;
+          persistState();
+          renderVocabAndKennel();
+          renderDashboard();
+          showToast('已切換出戰伴讀犬並駐守於首頁！');
+        }
+
+        else if (action === 'rename-dog') {
+          const id = target.dataset.id;
+          const d = DOG_ROSTER.find(x => x.id === id);
+          const newName = prompt('為「' + d.breed + '」取新名字：', state.customDogNames[id] || d.name);
+          if (newName && newName.trim()) {
+            state.customDogNames[id] = newName.trim();
+            persistState();
+            renderVocabAndKennel();
+            renderDashboard();
           }
         }
 
@@ -3334,9 +2690,11 @@
         }
 
         else if (action === 'assign-detected-img') {
-          const item = detectedGalleryList[Number(target.dataset.idx)];
+          const idx = Number(target.dataset.idx);
+          const item = detectedGalleryList[idx];
           if (!item) return;
-          const parts = document.getElementById('assign-target-select').value.split(':');
+          const slot = document.getElementById('assign-target-select').value;
+          const parts = slot.split(':');
           if (parts[0] === 'scene') {
             state.sceneBgs[parts[1]] = item.url;
             delete runtimeAssets['scene:' + parts[1]];
@@ -3344,49 +2702,49 @@
             persistState();
             applyBackground();
             renderDashboard();
-            showToast('已將 ' + item.name + ' 套用至「' + parts[1] + '」');
+            showToast('已將 ' + item.name + ' 套用至「' + parts[1] + '」背景');
           } else if (parts[0] === 'dog') {
-            state.dogRawUrls[parts[1]] = item.url;
-            state.dogImgs[parts[1]] = state.dogCutout ? await smartCutoutImage(item.url, state.dogTolerance) : item.url;
+            const finalImg = state.dogCutout ? await smartCutoutImage(item.url) : item.url;
+            state.dogImgs[parts[1]] = finalImg;
             delete runtimeAssets['dog:' + parts[1]];
-            state.kennelViewDogId = parts[1];
             persistState();
-            renderKennel();
+            renderVocabAndKennel();
             renderDashboard();
-            showToast('已指派並去背套用給伴讀犬');
+            showToast('已將 ' + item.name + ' 指派給伴讀犬');
           }
         }
 
         else if (action === 'reset-default-images') {
           state.sceneBgs = { '緣側': '', '平交道': '', '櫻橋': '' };
           state.dogImgs = {};
-          state.dogRawUrls = {};
           runtimeAssets = {};
-          state.albums = { dashboard: [], mistakes: [], ai: [], reading: [], essay: [], vocab: [] };
           await clearAllMediaAssets();
           persistState();
           applyBackground();
           renderDashboard();
-          renderKennel();
-          renderAllAlbums();
+          renderVocabAndKennel();
           showToast('已還原內建水墨繪卷與八大名犬');
-        }
-
-        else if (action === 'save-nickname') {
-          const v = document.getElementById('nickname-input').value.trim();
-          if (!v) return;
-          state.userName = v;
-          persistState();
-          renderDashboard();
-          showToast('稱號已更新為：' + v);
         }
 
         else if (action === 'save-firebase-config') {
           try {
             const parsed = JSON.parse(document.getElementById('firebase-config-textarea').value);
             localStorage.setItem('qingmo_firebase_cfg', JSON.stringify(parsed, null, 2));
-            showToast('Firebase 設定已保存');
-          } catch (err) { showToast('JSON 格式有誤，請檢查引號與逗號'); }
+            showToast('Firebase 設定已儲存');
+          } catch (err) {
+            showToast('JSON 格式有誤，請檢查引號與括號');
+          }
+        }
+
+        else if (action === 'firebase-google-login') {
+          const nick = prompt('請輸入書齋顯示稱號：', state.userName || 'Achille');
+          if (nick && nick.trim()) {
+            state.userName = nick.trim();
+            persistState();
+            renderDashboard();
+            document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
+            showToast('歡迎回來，' + state.userName);
+          }
         }
 
         else if (action === 'export-backup') {
@@ -3408,7 +2766,9 @@
           try {
             const reply = await callGemini('請回覆四個繁體中文字：晴墨連線');
             showToast('測試成功：' + reply.slice(0, 14));
-          } catch (err) { showToast(err.message); }
+          } catch (err) {
+            showToast(err.message);
+          }
         }
 
         // 硯台磨墨計時器
@@ -3434,15 +2794,14 @@
                 window._inkInterval = null;
                 state.coins += 25;
                 state.streak = Math.max(1, state.streak);
-                addAffection(12);
                 persistState();
                 renderDashboard();
-                playPentatonicChime([523.25, 659.25, 783.99, 1046.5]);
-                showToast('磨墨圓滿完成！獲得 +25 墨幣');
+                showToast('磨墨完成！獲得 +25 墨幣');
                 window._inkRemain = 25 * 60;
               }
-              document.getElementById('inkstone-clock').textContent =
-                String(Math.floor(window._inkRemain / 60)).padStart(2, '0') + ':' + String(window._inkRemain % 60).padStart(2, '0');
+              const mm = String(Math.floor(window._inkRemain / 60)).padStart(2, '0');
+              const ss = String(window._inkRemain % 60).padStart(2, '0');
+              document.getElementById('inkstone-clock').textContent = mm + ':' + ss;
             }, 1000);
           }
         }
@@ -3456,23 +2815,17 @@
         }
       });
 
-      /* ==================== 11. Input 與六大學科相簿 Change 監聽 ==================== */
+      /* ==================== 10. Input 與 Change 監聽 ==================== */
       document.addEventListener('input', (e) => {
         if (e.target.matches('input[type="range"][data-subj]')) {
           state.subjects[e.target.dataset.subj] = Number(e.target.value);
           persistState();
           renderDashboard();
         }
-        if (e.target.id === 'dog-tol-range') {
-          state.dogTolerance = Number(e.target.value);
-          document.getElementById('tol-val-label').textContent = state.dogTolerance;
-          persistState();
-        }
         if (e.target.id === 'dog-bright-range') {
           state.dogBrightness = Number(e.target.value);
-          document.getElementById('bright-val-label').textContent = state.dogBrightness + '%';
           persistState();
-          renderKennel();
+          renderVocabAndKennel();
           renderDashboard();
         }
         if (e.target.id === 'essay-editor') {
@@ -3482,52 +2835,13 @@
         }
       });
 
-      async function saveAlbumImage(cat, dataUrl) {
-        const key = 'album:' + cat + ':' + Date.now();
-        runtimeAssets[key] = dataUrl;
-        state.albums[cat] = state.albums[cat] || [];
-        state.albums[cat].unshift(key);
-        await saveMediaAsset(key, dataUrl);
-        persistState();
-        renderAllAlbums();
-      }
-
       document.addEventListener('change', (e) => {
         if (e.target.id === 'chk-cutout') {
           state.dogCutout = e.target.checked;
           persistState();
-          showToast('邊緣精準去背已' + (state.dogCutout ? '開啟' : '關閉'));
+          showToast('極速去背已' + (state.dogCutout ? '開啟' : '關閉'));
         }
 
-        // 六大學科通用相簿上傳
-        if (e.target.classList.contains('subj-album-input') && e.target.files && e.target.files[0]) {
-          const cat = e.target.dataset.album;
-          const reader = new FileReader();
-          reader.onload = async () => {
-            await saveAlbumImage(cat, reader.result);
-            showToast('已加入相簿留存！點擊縮圖可放大檢視');
-          };
-          reader.readAsDataURL(e.target.files[0]);
-        }
-
-        // 犬舍目前犬隻相簿換圖
-        if (e.target.id === 'active-dog-album-input' && e.target.files && e.target.files[0]) {
-          const dogId = state.kennelViewDogId;
-          const reader = new FileReader();
-          reader.onload = async () => {
-            runtimeAssets['dog_raw:' + dogId] = reader.result;
-            await saveMediaAsset('dog_raw:' + dogId, reader.result);
-            const processed = state.dogCutout ? await smartCutoutImage(reader.result, state.dogTolerance) : reader.result;
-            runtimeAssets['dog:' + dogId] = processed;
-            await saveMediaAsset('dog:' + dogId, processed);
-            renderKennel();
-            renderDashboard();
-            showToast('已從相簿更換伴讀犬並完成去背！');
-          };
-          reader.readAsDataURL(e.target.files[0]);
-        }
-
-        // 圖庫上傳自訂背景
         if (e.target.id === 'upload-custom-bg' && e.target.files && e.target.files[0]) {
           const reader = new FileReader();
           reader.onload = async () => {
@@ -3540,76 +2854,84 @@
           reader.readAsDataURL(e.target.files[0]);
         }
 
-        // 全科 AI 相簿傳圖解題
-        if (e.target.id === 'ai-vision-file' && e.target.files && e.target.files[0]) {
-          const file = e.target.files[0];
+        if (e.target.classList.contains('dog-upload-input') && e.target.files && e.target.files[0]) {
+          const dogId = e.target.dataset.dogid;
           const reader = new FileReader();
           reader.onload = async () => {
-            await saveAlbumImage('ai', reader.result);
-            const box = document.getElementById('ai-chat-history');
-            box.innerHTML += '<div style="margin-top:8px;color:#fff;"><strong>你（傳入題目圖片）：</strong>請幫我解析這題</div>';
-            try {
-              const prompt = state.socraticMode
-                ? '請用蘇格拉底引導法分析圖片中的題目，先點出核心條件與第一步列式，不要直接給最終答案。'
-                : '你是台灣學測全科名師，請精準解析圖片中的題目，列出核心觀念與完整計算推導步驟。';
-              const ans = await callGemini(prompt, reader.result);
-              box.innerHTML += '<div style="margin-top:8px;color:var(--gold-accent);white-space:pre-line;"><strong>書童看圖解析：</strong>' + escapeHtml(ans) + '</div>';
-              box.scrollTop = box.scrollHeight;
-            } catch (err) {
-              box.innerHTML += '<div style="margin-top:8px;color:#eb9b8e;">' + escapeHtml(err.message) + '</div>';
-            }
+            const processed = state.dogCutout ? await smartCutoutImage(reader.result) : reader.result;
+            const key = 'dog:' + dogId;
+            runtimeAssets[key] = processed;
+            await saveMediaAsset(key, processed);
+            renderVocabAndKennel();
+            renderDashboard();
+            showToast('伴讀犬照片已套用並保存！');
           };
-          reader.readAsDataURL(file);
-        }
-
-        // 錯題 & 作文相簿上傳（保留圖片縮圖＋OCR 轉文字）
-        if ((e.target.id === 'mistake-ocr-file' || e.target.id === 'essay-ocr-file') && e.target.files && e.target.files[0]) {
-          const isEssay = e.target.id === 'essay-ocr-file';
-          const cat = isEssay ? 'essay' : 'mistakes';
-          const targetBox = document.getElementById(isEssay ? 'essay-editor' : 'mistake-q-input');
-          const file = e.target.files[0];
-          const reader = new FileReader();
-          reader.onload = async () => {
-            await saveAlbumImage(cat, reader.result);
-            const apiKey = (localStorage.getItem('qingmo_gemini_key') || '').trim();
-            if (!apiKey) return showToast('圖片已存入相簿！若需自動轉文字請先設定 Gemini Key');
-            showToast('圖片已存入相簿，正在辨識文字...');
-            try {
-              const txt = await callGemini('請精準轉錄圖片中的所有文字，保留換行與標點，不要多餘說明：', reader.result);
-              targetBox.value = (targetBox.value ? targetBox.value + '\n' : '') + txt.trim();
-              targetBox.dispatchEvent(new Event('input'));
-              showToast('相簿圖片 OCR 轉錄完成！');
-            } catch (err) { showToast('已存相簿，OCR 轉錄失敗'); }
-          };
-          reader.readAsDataURL(file);
+          reader.readAsDataURL(e.target.files[0]);
         }
 
         if (e.target.id === 'import-backup-file' && e.target.files && e.target.files[0]) {
           const reader = new FileReader();
           reader.onload = () => {
             try {
-              state = Object.assign(state, JSON.parse(reader.result));
+              const obj = JSON.parse(reader.result);
+              state = Object.assign(state, obj);
               persistState();
               applyBackground();
               renderDashboard();
               renderMistakes();
               renderReading();
-              renderKennel();
-              renderVocab();
-              showToast('進度備份已匯入！');
-            } catch (err) { showToast('備份檔格式錯誤'); }
+              renderVocabAndKennel();
+              showToast('進度備份已成功匯入！');
+            } catch (err) {
+              showToast('備份檔格式錯誤');
+            }
           };
           reader.readAsText(e.target.files[0]);
         }
+
+        if ((e.target.id === 'mistake-ocr-file' || e.target.id === 'essay-ocr-file') && e.target.files && e.target.files[0]) {
+          const isEssay = e.target.id === 'essay-ocr-file';
+          const targetBox = document.getElementById(isEssay ? 'essay-editor' : 'mistake-q-input');
+          const file = e.target.files[0];
+          const apiKey = (localStorage.getItem('qingmo_gemini_key') || '').trim();
+          if (!apiKey) return showToast('請先點右上「AI模型」設定 Gemini Key 以啟用拍照 OCR');
+          showToast('正在辨識圖片文字...');
+          const reader = new FileReader();
+          reader.onload = async () => {
+            try {
+              const base64 = reader.result.split(',')[1];
+              const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(getActiveGeminiModel()) + ':generateContent?key=' + encodeURIComponent(apiKey), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  contents: [{
+                    parts: [
+                      { text: '請精準轉錄圖片中的所有文字，保留換行與標點，不要多餘說明：' },
+                      { inline_data: { mime_type: file.type || 'image/jpeg', data: base64 } }
+                    ]
+                  }]
+                })
+              });
+              const data = await res.json();
+              const txt = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts[0].text) || '';
+              targetBox.value = (targetBox.value ? targetBox.value + '\n' : '') + txt.trim();
+              targetBox.dispatchEvent(new Event('input'));
+              showToast('圖片 OCR 轉錄完成！');
+            } catch (err) {
+              showToast('OCR 辨識失敗，請確認網路與金鑰');
+            }
+          };
+          reader.readAsDataURL(file);
+        }
       });
 
-      /* ==================== 12. 雙層 60fps 電影感 × 武俠水墨華麗特效引擎 ==================== */
-      function startCinematicFX() {
+      /* ==================== 11. 雙層 60fps 電影感 × 武俠水墨粒子特效 ==================== */
+      (function initFX() {
         const bgCanvas = document.getElementById('fx-bg-canvas');
         const fgCanvas = document.getElementById('fx-fg-canvas');
         const bgCtx = bgCanvas.getContext('2d');
         const fgCtx = fgCanvas.getContext('2d');
-        let W = 0, H = 0, frame = 0;
+        let W = 0, H = 0;
 
         function resize() {
           W = bgCanvas.width = fgCanvas.width = window.innerWidth;
@@ -3618,189 +2940,56 @@
         window.addEventListener('resize', resize);
         resize();
 
-        const swallows = Array.from({ length: 7 }, (_, i) => ({
-          x: Math.random() * W,
-          y: 48 + Math.random() * Math.min(240, H * 0.34),
-          vx: 0.75 + Math.random() * 0.75,
-          vy: (Math.random() - 0.5) * 0.16,
-          size: 7 + Math.random() * 5,
-          phase: i * 1.1
-        }));
-
-        const dusts = Array.from({ length: 42 }, () => ({
+        const dusts = Array.from({ length: 34 }, () => ({
           x: Math.random() * W, y: Math.random() * H,
-          r: 1.0 + Math.random() * 2.5,
+          r: 1.1 + Math.random() * 2.1,
           vx: -0.22 + Math.random() * 0.44,
-          vy: -0.15 - Math.random() * 0.35,
-          a: 0.25 + Math.random() * 0.58
+          vy: -0.14 - Math.random() * 0.30,
+          a: 0.28 + Math.random() * 0.55
         }));
 
-        const sparkles = Array.from({ length: 28 }, () => ({
-          x: Math.random() * W,
-          y: H * (0.68 + Math.random() * 0.3),
-          phase: Math.random() * Math.PI * 2,
-          speed: 0.04 + Math.random() * 0.06
-        }));
-
-        const rains = Array.from({ length: 58 }, () => ({
-          x: Math.random() * W, y: Math.random() * H,
-          len: 12 + Math.random() * 18,
-          speed: 6 + Math.random() * 6,
-          layer: Math.random() > 0.5 ? 1 : 0.6
-        }));
-        const petals = Array.from({ length: 26 }, () => ({
-          x: Math.random() * W, y: Math.random() * H,
-          vx: -0.9 - Math.random() * 0.8, vy: 0.9 + Math.random() * 1.1,
-          rot: Math.random() * Math.PI * 2, vrot: 0.02 + Math.random() * 0.04,
-          size: 4 + Math.random() * 4.5
-        }));
-
-        let meteor = null;
         const trails = [];
         const ripples = [];
-        const bursts = [];
 
         window.addEventListener('pointermove', (e) => {
           if (state.fxMode === '靜音') return;
           trails.push({ x: e.clientX, y: e.clientY, life: 1 });
-          if (trails.length > 26) trails.shift();
+          if (trails.length > 24) trails.shift();
         }, { passive: true });
 
         window.addEventListener('pointerdown', (e) => {
           if (state.fxMode === '靜音') return;
           ripples.push({ x: e.clientX, y: e.clientY, r: 4, life: 1 });
-          ripples.push({ x: e.clientX, y: e.clientY, r: 1, life: 0.75 });
-          const count = state.fxMode === '華麗' ? 12 : 6;
-          for (let i = 0; i < count; i++) {
-            const ang = (Math.PI * 2 * i) / count + Math.random() * 0.4;
-            const spd = 1.2 + Math.random() * 2.8;
-            bursts.push({
-              x: e.clientX, y: e.clientY,
-              vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
-              r: 1.4 + Math.random() * 2.2,
-              gold: i % 2 === 0,
-              life: 1
-            });
-          }
         }, { passive: true });
 
         function loop() {
-          frame++;
           bgCtx.clearRect(0, 0, W, H);
           fgCtx.clearRect(0, 0, W, H);
 
           if (state.fxMode !== '靜音') {
-            const ultra = state.fxMode === '華麗';
-
-            if (state.scene === '平交道' && ultra) {
-              const grad = bgCtx.createLinearGradient(W * 0.75, 0, W * 0.18, H * 0.85);
-              grad.addColorStop(0, 'rgba(255, 240, 200, 0.18)');
-              grad.addColorStop(1, 'rgba(255, 240, 200, 0)');
+            if (state.fxMode === '華麗') {
+              const grad = bgCtx.createLinearGradient(W * 0.72, 0, W * 0.22, H * 0.78);
+              grad.addColorStop(0, 'rgba(255, 245, 218, 0.11)');
+              grad.addColorStop(1, 'rgba(255, 245, 218, 0)');
               bgCtx.fillStyle = grad;
               bgCtx.beginPath();
-              bgCtx.moveTo(W * 0.56, 0); bgCtx.lineTo(W * 0.94, 0);
-              bgCtx.lineTo(W * 0.42, H * 0.88); bgCtx.lineTo(W * 0.04, H * 0.88);
+              bgCtx.moveTo(W * 0.62, 0);
+              bgCtx.lineTo(W * 0.90, 0);
+              bgCtx.lineTo(W * 0.42, H * 0.80);
+              bgCtx.lineTo(W * 0.08, H * 0.80);
               bgCtx.closePath();
               bgCtx.fill();
-
-              const flare = bgCtx.createLinearGradient(0, H * 0.22, W, H * 0.22);
-              flare.addColorStop(0, 'rgba(255,235,190,0)');
-              flare.addColorStop(0.65, 'rgba(255,235,190,0.22)');
-              flare.addColorStop(1, 'rgba(255,235,190,0)');
-              bgCtx.fillStyle = flare;
-              bgCtx.fillRect(0, H * 0.215, W, 3.5);
-            } else if (state.scene === '緣側') {
-              const pulse = 0.08 + Math.sin(frame * 0.025) * 0.03;
-              const mg = bgCtx.createRadialGradient(W * 0.7, H * 0.12, 10, W * 0.7, H * 0.12, 180);
-              mg.addColorStop(0, 'rgba(255, 248, 226, ' + (pulse + 0.08) + ')');
-              mg.addColorStop(1, 'rgba(255, 248, 226, 0)');
-              bgCtx.fillStyle = mg;
-              bgCtx.fillRect(0, 0, W, H * 0.45);
-
-              if (ultra) {
-                const tyndall = bgCtx.createLinearGradient(W * 0.78, 0, W * 0.25, H * 0.82);
-                tyndall.addColorStop(0, 'rgba(255, 245, 215, 0.12)');
-                tyndall.addColorStop(1, 'rgba(255, 245, 215, 0)');
-                bgCtx.fillStyle = tyndall;
-                bgCtx.beginPath();
-                bgCtx.moveTo(W * 0.60, 0); bgCtx.lineTo(W * 0.95, 0);
-                bgCtx.lineTo(W * 0.46, H * 0.84); bgCtx.lineTo(W * 0.10, H * 0.84);
-                bgCtx.closePath();
-                bgCtx.fill();
-
-                sparkles.forEach(s => {
-                  s.phase += s.speed;
-                  const a = Math.max(0, Math.sin(s.phase)) * 0.75;
-                  if (a > 0.1) {
-                    bgCtx.fillStyle = 'rgba(235, 248, 255, ' + a + ')';
-                    bgCtx.fillRect(s.x - 3, s.y, 6, 1.2);
-                    bgCtx.fillRect(s.x, s.y - 3, 1.2, 6);
-                  }
-                });
-                if (!meteor && Math.random() < 0.004) {
-                  meteor = { x: W * (0.55 + Math.random() * 0.4), y: 20 + Math.random() * 90, vx: -7.5, vy: 3.2, life: 1 };
-                }
-                if (meteor) {
-                  meteor.x += meteor.vx; meteor.y += meteor.vy; meteor.life -= 0.028;
-                  bgCtx.strokeStyle = 'rgba(255, 248, 220, ' + Math.max(0, meteor.life) + ')';
-                  bgCtx.lineWidth = 2;
-                  bgCtx.beginPath();
-                  bgCtx.moveTo(meteor.x, meteor.y);
-                  bgCtx.lineTo(meteor.x - meteor.vx * 6, meteor.y - meteor.vy * 6);
-                  bgCtx.stroke();
-                  if (meteor.life <= 0) meteor = null;
-                }
-              }
-            } else if (state.scene === '櫻橋') {
-              bgCtx.strokeStyle = 'rgba(225, 232, 245, 0.24)';
-              rains.forEach(r => {
-                r.x -= r.speed * 0.28 * r.layer;
-                r.y += r.speed * r.layer;
-                if (r.y > H) { r.y = -20; r.x = Math.random() * (W + 120); }
-                bgCtx.lineWidth = r.layer;
-                bgCtx.beginPath();
-                bgCtx.moveTo(r.x, r.y);
-                bgCtx.lineTo(r.x - 4 * r.layer, r.y + r.len * r.layer);
-                bgCtx.stroke();
-              });
-              if (ultra) {
-                petals.forEach(p => {
-                  p.x += p.vx; p.y += p.vy; p.rot += p.vrot;
-                  if (p.y > H + 10) { p.y = -10; p.x = Math.random() * (W + 100); }
-                  if (p.x < -10) p.x = W + 10;
-                  bgCtx.save();
-                  bgCtx.translate(p.x, p.y);
-                  bgCtx.rotate(p.rot);
-                  bgCtx.scale(1, 0.55 + Math.abs(Math.sin(p.rot)) * 0.45);
-                  bgCtx.fillStyle = 'rgba(255, 210, 226, 0.78)';
-                  bgCtx.beginPath();
-                  bgCtx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
-                  bgCtx.fill();
-                  bgCtx.restore();
-                });
-              }
             }
 
-            swallows.forEach(s => {
-              s.x += s.vx;
-              s.y += s.vy + Math.sin(frame * 0.03 + s.phase) * 0.18;
-              if (s.x > W + 30) { s.x = -30; s.y = 45 + Math.random() * Math.min(240, H * 0.34); }
-              const flap = Math.sin(frame * 0.14 + s.phase) * s.size * 0.48;
-              bgCtx.strokeStyle = 'rgba(32, 36, 40, 0.62)';
-              bgCtx.lineWidth = 1.6;
-              bgCtx.beginPath();
-              bgCtx.moveTo(s.x - s.size, s.y - flap);
-              bgCtx.quadraticCurveTo(s.x - s.size * 0.4, s.y - s.size * 0.35, s.x, s.y);
-              bgCtx.quadraticCurveTo(s.x + s.size * 0.4, s.y - s.size * 0.35, s.x + s.size, s.y - flap);
-              bgCtx.stroke();
-            });
-
+            const isSakura = state.scene === '櫻橋';
             dusts.forEach(p => {
-              p.x += p.vx; p.y += p.vy;
+              p.x += isSakura ? (p.vx - 0.5) : p.vx;
+              p.y += isSakura ? (Math.abs(p.vy) + 0.65) : p.vy;
               if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
+              if (p.y > H + 10) { p.y = -10; p.x = Math.random() * W; }
               if (p.x < -10) p.x = W + 10;
               if (p.x > W + 10) p.x = -10;
-              bgCtx.fillStyle = 'rgba(248, 228, 178, ' + p.a + ')';
+              bgCtx.fillStyle = isSakura ? ('rgba(255, 206, 222, ' + p.a + ')') : ('rgba(246, 226, 178, ' + p.a + ')');
               bgCtx.beginPath();
               bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
               bgCtx.fill();
@@ -3808,48 +2997,42 @@
 
             for (let i = 1; i < trails.length; i++) {
               const t0 = trails[i - 1], t1 = trails[i];
-              t1.life -= 0.05;
+              t1.life -= 0.048;
               if (t1.life <= 0) continue;
+              fgCtx.strokeStyle = 'rgba(244, 228, 192, ' + (t1.life * 0.52) + ')';
+              fgCtx.lineWidth = t1.life * 3.0;
               fgCtx.lineCap = 'round';
-              fgCtx.strokeStyle = 'rgba(20, 26, 30, ' + (t1.life * 0.42) + ')';
-              fgCtx.lineWidth = t1.life * 6.5;
-              fgCtx.beginPath(); fgCtx.moveTo(t0.x, t0.y); fgCtx.lineTo(t1.x, t1.y); fgCtx.stroke();
-
-              fgCtx.strokeStyle = 'rgba(246, 224, 166, ' + (t1.life * 0.78) + ')';
-              fgCtx.lineWidth = t1.life * 2.2;
-              fgCtx.beginPath(); fgCtx.moveTo(t0.x, t0.y); fgCtx.lineTo(t1.x, t1.y); fgCtx.stroke();
+              fgCtx.beginPath();
+              fgCtx.moveTo(t0.x, t0.y);
+              fgCtx.lineTo(t1.x, t1.y);
+              fgCtx.stroke();
             }
 
             for (let i = ripples.length - 1; i >= 0; i--) {
               const rp = ripples[i];
-              rp.r += 2.3; rp.life -= 0.032;
+              rp.r += 2.2;
+              rp.life -= 0.032;
               if (rp.life <= 0) { ripples.splice(i, 1); continue; }
-              fgCtx.strokeStyle = 'rgba(238, 212, 152, ' + (rp.life * 0.65) + ')';
+              fgCtx.strokeStyle = 'rgba(235, 208, 146, ' + (rp.life * 0.62) + ')';
               fgCtx.lineWidth = 1.5;
-              fgCtx.beginPath(); fgCtx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); fgCtx.stroke();
-            }
-            for (let i = bursts.length - 1; i >= 0; i--) {
-              const b = bursts[i];
-              b.x += b.vx; b.y += b.vy; b.vy += 0.06; b.life -= 0.035;
-              if (b.life <= 0) { bursts.splice(i, 1); continue; }
-              fgCtx.fillStyle = b.gold
-                ? ('rgba(248, 222, 154, ' + b.life + ')')
-                : ('rgba(28, 34, 38, ' + (b.life * 0.78) + ')');
-              fgCtx.beginPath(); fgCtx.arc(b.x, b.y, b.r, 0, Math.PI * 2); fgCtx.fill();
+              fgCtx.beginPath();
+              fgCtx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+              fgCtx.stroke();
             }
           }
 
           requestAnimationFrame(loop);
         }
         requestAnimationFrame(loop);
-      }
+      })();
 
-      /* ==================== 13. 零阻塞啟動 ==================== */
+      /* ==================== 12. 零阻塞啟動初始化 ==================== */
       setInterval(() => {
         if (document.getElementById('view-reading').classList.contains('active')) {
           state.readingSeconds++;
-          document.getElementById('reading-timer-badge').textContent =
-            '計時 ' + String(Math.floor(state.readingSeconds / 60)).padStart(2, '0') + ':' + String(state.readingSeconds % 60).padStart(2, '0');
+          const mm = String(Math.floor(state.readingSeconds / 60)).padStart(2, '0');
+          const ss = String(state.readingSeconds % 60).padStart(2, '0');
+          document.getElementById('reading-timer-badge').textContent = '計時 ' + mm + ':' + ss;
         }
       }, 1000);
 
@@ -3862,18 +3045,12 @@
         renderMistakes();
         renderFormulas();
         renderReading();
-        renderKennel();
-        renderVocab();
-        renderAllAlbums();
-        startCinematicFX();
-        setTimeout(() => runThreeLayerImageDetection(true), 220);
+        renderVocabAndKennel();
+        // 背景非阻塞自動偵測倉庫圖片，絕不卡住畫面或按鍵
+        setTimeout(() => runThreeLayerImageDetection(true), 200);
       }
 
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', boot);
-      } else {
-        boot();
-      }
+      boot();
     })();
   </script>
 </body>
