@@ -9,21 +9,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-deep: #131a1e;
-      --glass-card: rgba(58, 63, 66, 0.44);
-      --glass-card-dark: rgba(24, 30, 35, 0.72);
-      --glass-modal: rgba(20, 26, 30, 0.92);
-      --glass-pill: rgba(34, 40, 44, 0.58);
-      --corner-line: rgba(242, 236, 224, 0.76);
-      --gold-accent: #e8cd96;
-      --cinnabar: #b64a3b;
-      --cinnabar-hover: #c95747;
-      --paper-cream: rgba(235, 226, 208, 0.78);
-      --text-main: #f6f2ea;
-      --text-sub: rgba(242, 237, 226, 0.80);
-      --jade: #7ec2ad;
-      --border-soft: rgba(245, 240, 230, 0.20);
-      --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.28);
+      --bg-deep: #152129;
+      --glass-card: rgba(30, 44, 54, 0.25);
+      --glass-card-dark: rgba(22, 33, 41, 0.36);
+      --glass-modal: rgba(18, 26, 33, 0.88);
+      --glass-pill: rgba(24, 34, 42, 0.38);
+      --glass-highlight: rgba(255, 252, 242, 0.28);
+      --corner-line: rgba(248, 241, 226, 0.78);
+      --gold-accent: #f0d69e;
+      --cinnabar: #b84b3c;
+      --cinnabar-hover: #cc5949;
+      --paper-cream: rgba(244, 236, 220, 0.78);
+      --text-main: #faf6ee;
+      --text-sub: rgba(246, 241, 230, 0.86);
+      --jade: #86ceb9;
+      --border-soft: rgba(252, 246, 234, 0.25);
+      --shadow-soft: 0 14px 36px rgba(8, 15, 22, 0.20);
+      --scene-tint-overlay: rgba(218, 238, 244, 0.10);
+      --vignette-bottom: rgba(12, 22, 28, 0.56);
     }
 
     * {
@@ -42,23 +45,23 @@
       overflow-x: hidden;
     }
 
-    /* ==================== 智慧雙層景深水墨背景 ==================== */
+    /* ==================== 1. 新海誠天光 × 水墨活態背景舞台 ==================== */
     #bg-stage {
       position: fixed;
       inset: 0;
       z-index: 0;
       overflow: hidden;
-      background: linear-gradient(180deg, #98978f 0%, #7d827e 38%, #3f4b4d 72%, #172126 100%);
+      background: linear-gradient(180deg, #749cb8 0%, #c8dbd8 38%, #4d6a75 72%, #16242d 100%);
     }
 
     #bg-ambient {
       position: absolute;
-      inset: -44px;
+      inset: -48px;
       background-size: cover;
       background-position: center;
-      filter: blur(28px) brightness(0.80) saturate(1.06);
-      transform: scale(1.12);
-      opacity: 0.94;
+      filter: blur(34px) brightness(0.90) saturate(1.16);
+      transform: scale(1.14);
+      opacity: 0.96;
       transition: background-image 0.7s ease;
     }
 
@@ -68,16 +71,15 @@
       background-size: cover;
       background-position: center top;
       background-repeat: no-repeat;
-      transition: background-image 0.7s ease, filter 0.5s ease;
+      transition: background-image 0.7s ease, filter 0.55s ease;
     }
 
-    /* 電腦寬螢幕直圖自動柔和羽化，不再裁切或出現死黑邊 */
     @media (min-width: 768px) {
       #bg-sharp.portrait-fit {
         background-size: auto 100%;
         background-position: center center;
-        -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.4) 14%, black 26%, black 74%, rgba(0,0,0,0.4) 86%, transparent 100%);
-        mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.4) 14%, black 26%, black 74%, rgba(0,0,0,0.4) 86%, transparent 100%);
+        -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.48) 14%, black 26%, black 74%, rgba(0,0,0,0.48) 86%, transparent 100%);
+        mask-image: linear-gradient(to right, transparent 0%, rgba(0,0,0,0.48) 14%, black 26%, black 74%, rgba(0,0,0,0.48) 86%, transparent 100%);
       }
       #bg-sharp.landscape-fit {
         background-size: cover;
@@ -87,18 +89,73 @@
       }
     }
 
+    /* 活態天光雲海、水墨飛鳥與水波光影層 */
+    #living-sky-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: 0.88;
+      mix-blend-mode: screen;
+    }
+    .sky-cloud-slow {
+      animation: cloudDriftSlow 48s linear infinite alternate;
+    }
+    .sky-cloud-fast {
+      animation: cloudDriftFast 34s linear infinite alternate;
+    }
+    .sky-godray {
+      animation: rayPulse 7s ease-in-out infinite alternate;
+    }
+    .water-shimmer {
+      animation: waterRipple 4.5s ease-in-out infinite alternate;
+    }
+    @keyframes cloudDriftSlow {
+      0% { transform: translateX(-28px); }
+      100% { transform: translateX(34px); }
+    }
+    @keyframes cloudDriftFast {
+      0% { transform: translateX(26px); }
+      100% { transform: translateX(-32px); }
+    }
+    @keyframes rayPulse {
+      0% { opacity: 0.24; }
+      100% { opacity: 0.44; }
+    }
+    @keyframes waterRipple {
+      0% { transform: scaleX(0.96) translateX(-8px); opacity: 0.26; }
+      100% { transform: scaleX(1.05) translateX(8px); opacity: 0.46; }
+    }
+
     #bg-vignette {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg,
-        rgba(18, 24, 28, 0.36) 0%,
-        rgba(18, 24, 28, 0.04) 24%,
-        rgba(18, 24, 28, 0.14) 56%,
-        rgba(12, 18, 22, 0.76) 100%);
+      background:
+        radial-gradient(circle at 68% 16%, var(--scene-tint-overlay) 0%, transparent 62%),
+        linear-gradient(180deg,
+          rgba(14, 22, 30, 0.20) 0%,
+          rgba(14, 22, 30, 0.01) 24%,
+          rgba(14, 22, 30, 0.06) 58%,
+          var(--vignette-bottom) 100%);
       pointer-events: none;
+      transition: background 0.55s ease;
     }
 
-    /* 雙層 60fps 特效畫布：強制點擊穿透 */
+    /* 宣紙微肌理叠層：統一背景繪卷與毛玻璃卡片的材質感 */
+    #paper-grain {
+      position: fixed;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0.05;
+      background-image: radial-gradient(rgba(255, 250, 240, 0.85) 0.6px, transparent 0.6px),
+                        radial-gradient(rgba(18, 24, 30, 0.75) 0.6px, transparent 0.6px);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
+    }
+
+    /* 雙層 60fps 粒子畫布：強制點擊穿透 */
     #fx-bg-canvas, #fx-fg-canvas {
       position: fixed;
       inset: 0;
@@ -109,16 +166,16 @@
     #fx-bg-canvas { z-index: 1; }
     #fx-fg-canvas { z-index: 45; }
 
-    /* ==================== 頂部固定膠囊狀態列（還原截圖） ==================== */
+    /* ==================== 2. 頂部通透霧面狀態列 ==================== */
     .top-strip {
       position: sticky;
       top: 0;
       z-index: 30;
       width: 100%;
-      background: rgba(24, 30, 34, 0.62);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+      background: rgba(20, 30, 38, 0.28);
+      backdrop-filter: blur(20px) saturate(135%);
+      -webkit-backdrop-filter: blur(20px) saturate(135%);
+      border-bottom: 1px solid rgba(255, 250, 240, 0.16);
     }
 
     .top-bar {
@@ -137,8 +194,9 @@
       gap: 6px;
       padding: 5px 11px;
       border-radius: 999px;
-      border: 1px solid rgba(245, 240, 230, 0.24);
+      border: 1px solid rgba(252, 246, 234, 0.26);
       background: var(--glass-pill);
+      box-shadow: inset 0 1px 0 rgba(255, 252, 242, 0.20);
       color: var(--text-main);
       font-size: 12px;
       font-weight: 500;
@@ -148,12 +206,12 @@
       transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease;
     }
     .pill-btn:hover {
-      background: rgba(52, 60, 66, 0.82);
-      border-color: rgba(232, 205, 150, 0.6);
+      background: rgba(46, 58, 68, 0.56);
+      border-color: rgba(240, 214, 158, 0.72);
     }
     .pill-btn:active { transform: scale(0.96); }
     .pill-btn.highlight-ring {
-      border-color: rgba(245, 240, 230, 0.72);
+      border-color: rgba(250, 244, 232, 0.72);
     }
 
     .pill-group {
@@ -170,23 +228,19 @@
       width: 7px;
       height: 7px;
       border-radius: 50%;
-      background: #42d68d;
-      box-shadow: 0 0 6px #42d68d;
+      background: #55e49f;
+      box-shadow: 0 0 8px #55e49f;
       flex-shrink: 0;
-    }
-    .status-dot.offline {
-      background: #e6a84c;
-      box-shadow: 0 0 6px #e6a84c;
     }
     .user-avatar-mini {
       width: 18px;
       height: 18px;
       border-radius: 50%;
-      background: radial-gradient(circle at 35% 35%, #d9d0c1, #6b7275);
+      background: radial-gradient(circle at 35% 35%, #ece2d0, #68767e);
       flex-shrink: 0;
     }
 
-    /* ==================== 主版面容器（鎖定截圖視覺比例） ==================== */
+    /* ==================== 3. 主版面容器 ==================== */
     #app-shell {
       position: relative;
       z-index: 10;
@@ -197,7 +251,6 @@
       transition: max-width 0.25s ease;
     }
 
-    /* 閱讀、作文、錯題、犬舍在電腦寬螢幕自動加寬雙欄操作更順手 */
     @media (min-width: 920px) {
       #app-shell.wide-mode {
         max-width: 1040px;
@@ -210,17 +263,18 @@
       }
     }
 
-    /* ==================== 煙墨毛玻璃卡片 + L 型角落細框 ==================== */
+    /* ==================== 4. 高通透天光水墨毛玻璃卡片 + L 型角落細框 ==================== */
     .ink-card {
       position: relative;
       background: var(--glass-card);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(22px) saturate(135%);
+      -webkit-backdrop-filter: blur(22px) saturate(135%);
       border: 1px solid var(--border-soft);
-      border-radius: 18px;
+      border-radius: 20px;
       padding: 18px;
       margin-bottom: 14px;
-      box-shadow: var(--shadow-soft);
+      box-shadow: var(--shadow-soft), inset 0 1px 0 var(--glass-highlight);
+      transition: background 0.45s ease, border-color 0.45s ease;
     }
 
     .ink-card.dark-glass {
@@ -238,26 +292,27 @@
       border-style: solid;
     }
     .ink-card.l-frame::before {
-      top: 8px;
-      left: 8px;
+      top: 9px;
+      left: 9px;
       border-width: 1.5px 0 0 1.5px;
       border-top-left-radius: 5px;
     }
     .ink-card.l-frame::after {
-      bottom: 8px;
-      right: 8px;
+      bottom: 9px;
+      right: 9px;
       border-width: 0 1.5px 1.5px 0;
       border-bottom-right-radius: 5px;
     }
 
-    /* ==================== 首頁透明水墨天空區（100% 還原截圖） ==================== */
+    /* ==================== 5. 首頁透明水墨天空區 & 晴墨流蘇風鈴 ==================== */
     .hero-sky {
       position: relative;
-      min-height: 256px;
+      min-height: 274px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       padding: 6px 2px 16px;
+      cursor: pointer;
     }
 
     .hero-header {
@@ -265,6 +320,8 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 10px;
+      position: relative;
+      z-index: 15;
     }
 
     .brand-title {
@@ -274,55 +331,202 @@
       font-weight: 700;
       letter-spacing: 0.1em;
       color: #ffffff;
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      text-shadow: 0 2px 18px rgba(10, 18, 26, 0.45);
     }
 
     .brand-sub {
       margin: 5px 0 0;
       font-size: 13px;
-      color: rgba(250, 246, 238, 0.92);
+      color: rgba(252, 248, 240, 0.95);
       letter-spacing: 0.05em;
-      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.42);
+      text-shadow: 0 1px 12px rgba(10, 18, 26, 0.46);
     }
 
-    /* 駐守伴讀犬 */
+    /* 晴墨流蘇風鈴 */
+    .wind-chime-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+      animation: chimeBreeze 5.2s ease-in-out infinite;
+      cursor: pointer;
+      padding: 0 4px;
+      filter: drop-shadow(0 6px 12px rgba(12, 20, 28, 0.35));
+    }
+    .wind-chime-wrap.chime-ringing {
+      animation: chimeRingSwing 1.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    @keyframes chimeBreeze {
+      0%, 100% { transform: rotate(-2.5deg); }
+      50% { transform: rotate(3.2deg); }
+    }
+    @keyframes chimeRingSwing {
+      0% { transform: rotate(0deg); }
+      15% { transform: rotate(15deg); }
+      32% { transform: rotate(-13deg); }
+      50% { transform: rotate(9deg); }
+      68% { transform: rotate(-6deg); }
+      84% { transform: rotate(3deg); }
+      100% { transform: rotate(0deg); }
+    }
+
+    /* ==================== 6. 多關節會走會跑會搖尾的伴讀犬動畫引擎 ==================== */
     #roaming-dog-wrap {
       position: absolute;
-      right: 10px;
-      top: 50px;
+      left: 58%;
+      bottom: 74px;
+      transform: translateX(-50%);
       display: flex;
       flex-direction: column;
       align-items: center;
       cursor: pointer;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      z-index: 12;
+      transition: opacity 0.25s ease;
+      z-index: 14;
+      user-select: none;
     }
     #roaming-dog-wrap.hidden {
       opacity: 0;
       pointer-events: none;
-      transform: scale(0.88);
     }
-    #roaming-dog-img {
-      width: 82px;
-      height: 82px;
-      object-fit: contain;
-      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.42));
-      animation: floatDog 3.5s ease-in-out infinite;
+
+    .dog-rig-scaler {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.22s ease;
     }
-    @keyframes floatDog {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-5px); }
+    .dog-rig-scaler.facing-left {
+      transform: scaleX(-1);
     }
+
+    .dog-rig-svg {
+      width: 96px;
+      height: 96px;
+      overflow: visible;
+      filter: drop-shadow(0 8px 14px rgba(10, 16, 22, 0.36));
+    }
+    .kennel-dog-sprite .dog-rig-svg {
+      width: 172px;
+      height: 172px;
+    }
+
+    /* 關節獨立動作：呼吸起伏、搖尾巴、眨眼、抖耳朵、小碎步奔跑 */
+    .dog-body-group {
+      transform-origin: 60px 78px;
+      animation: dogIdleBreath 2.8s ease-in-out infinite;
+    }
+    .dog-tail {
+      transform-origin: 28px 68px;
+      animation: tailWagNormal 0.85s ease-in-out infinite;
+    }
+    .dog-excited .dog-tail {
+      animation: tailWagFast 0.22s ease-in-out infinite;
+    }
+    .dog-ear-l {
+      transform-origin: 72px 34px;
+      animation: earTwitch 4.4s ease-in-out infinite;
+    }
+    .dog-ear-r {
+      transform-origin: 94px 34px;
+      animation: earTwitch 4.4s ease-in-out infinite 0.35s;
+    }
+    .dog-head-group {
+      transform-origin: 84px 46px;
+      animation: headTiltIdle 5.6s ease-in-out infinite;
+    }
+    .dog-eye-open {
+      transform-origin: center;
+      animation: eyeBlink 4.2s infinite;
+    }
+    .dog-eye-happy {
+      display: none;
+    }
+    .dog-excited .dog-eye-open {
+      display: none;
+    }
+    .dog-excited .dog-eye-happy {
+      display: inline;
+    }
+    .dog-tongue {
+      transform-origin: 102px 58px;
+      animation: tonguePant 0.45s ease-in-out infinite alternate;
+    }
+
+    /* 行走與奔跑四肢擺動 */
+    .dog-walking .dog-body-group {
+      animation: dogTrotBounce 0.28s ease-in-out infinite alternate;
+    }
+    .dog-walking .dog-leg-fl {
+      transform-origin: 82px 76px;
+      animation: legSwingA 0.28s ease-in-out infinite alternate;
+    }
+    .dog-walking .dog-leg-br {
+      transform-origin: 42px 76px;
+      animation: legSwingA 0.28s ease-in-out infinite alternate;
+    }
+    .dog-walking .dog-leg-fr {
+      transform-origin: 76px 76px;
+      animation: legSwingB 0.28s ease-in-out infinite alternate;
+    }
+    .dog-walking .dog-leg-bl {
+      transform-origin: 36px 76px;
+      animation: legSwingB 0.28s ease-in-out infinite alternate;
+    }
+
+    @keyframes dogIdleBreath {
+      0%, 100% { transform: translateY(0px) scaleY(1); }
+      50% { transform: translateY(-2.2px) scaleY(1.02); }
+    }
+    @keyframes dogTrotBounce {
+      0% { transform: translateY(0px) rotate(-1.5deg); }
+      100% { transform: translateY(-5px) rotate(1.5deg); }
+    }
+    @keyframes legSwingA {
+      0% { transform: rotate(-24deg); }
+      100% { transform: rotate(24deg); }
+    }
+    @keyframes legSwingB {
+      0% { transform: rotate(24deg); }
+      100% { transform: rotate(-24deg); }
+    }
+    @keyframes tailWagNormal {
+      0%, 100% { transform: rotate(-14deg); }
+      50% { transform: rotate(18deg); }
+    }
+    @keyframes tailWagFast {
+      0%, 100% { transform: rotate(-28deg); }
+      50% { transform: rotate(30deg); }
+    }
+    @keyframes earTwitch {
+      0%, 86%, 100% { transform: rotate(0deg); }
+      90% { transform: rotate(-9deg); }
+      94% { transform: rotate(6deg); }
+    }
+    @keyframes headTiltIdle {
+      0%, 72%, 100% { transform: rotate(0deg); }
+      80%, 92% { transform: rotate(7deg); }
+    }
+    @keyframes eyeBlink {
+      0%, 92%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.08); }
+    }
+    @keyframes tonguePant {
+      0% { transform: scaleY(0.85); }
+      100% { transform: scaleY(1.18); }
+    }
+
     .dog-bubble {
-      margin-top: 2px;
-      background: rgba(22, 28, 32, 0.78);
-      border: 1px solid rgba(232, 205, 150, 0.45);
-      color: #f8f2e6;
+      margin-bottom: 3px;
+      background: rgba(20, 29, 36, 0.66);
+      border: 1px solid rgba(240, 214, 158, 0.48);
+      color: #fcf6ea;
       font-size: 11px;
-      padding: 3px 9px;
+      padding: 3px 10px;
       border-radius: 999px;
       white-space: nowrap;
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 4px 12px rgba(8, 14, 20, 0.25);
     }
 
     .hero-bottom-row {
@@ -330,7 +534,9 @@
       align-items: flex-end;
       justify-content: space-between;
       gap: 12px;
-      margin-top: 66px;
+      margin-top: 86px;
+      position: relative;
+      z-index: 15;
     }
 
     /* 學測倒數 L 型金框方卡 */
@@ -339,11 +545,11 @@
       width: 108px;
       padding: 13px 14px 12px;
       border-radius: 18px;
-      background: rgba(74, 78, 78, 0.48);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+      background: rgba(36, 48, 56, 0.30);
+      backdrop-filter: blur(18px) saturate(130%);
+      -webkit-backdrop-filter: blur(18px) saturate(130%);
+      border: 1px solid rgba(255, 250, 240, 0.28);
+      box-shadow: 0 8px 24px rgba(8, 15, 22, 0.20), inset 0 1px 0 rgba(255, 252, 242, 0.24);
       cursor: pointer;
     }
     .countdown-box::before,
@@ -368,7 +574,7 @@
     }
     .countdown-label {
       font-size: 11.5px;
-      color: rgba(248, 244, 236, 0.88);
+      color: rgba(252, 248, 240, 0.92);
     }
     .countdown-num {
       margin-top: 4px;
@@ -382,10 +588,9 @@
       font-size: 13px;
       font-weight: 400;
       margin-left: 4px;
-      color: rgba(248, 244, 236, 0.88);
+      color: rgba(252, 248, 240, 0.92);
     }
 
-    /* 僅保留截圖裡的雙按鈕：硯台磨墨 & 每日閱測 */
     .hero-actions {
       display: flex;
       align-items: center;
@@ -394,15 +599,16 @@
     .btn-cinnabar {
       padding: 10px 18px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 222, 214, 0.28);
-      background: var(--cinnabar);
+      border: 1px solid rgba(255, 228, 220, 0.36);
+      background: rgba(184, 75, 60, 0.88);
+      backdrop-filter: blur(8px);
       color: #fffaf5;
       font-size: 13.5px;
       font-weight: 600;
       font-family: inherit;
       letter-spacing: 0.04em;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(182, 74, 59, 0.42);
+      box-shadow: 0 6px 20px rgba(184, 75, 60, 0.36), inset 0 1px 0 rgba(255, 242, 236, 0.28);
       transition: background 0.18s ease, transform 0.12s ease;
     }
     .btn-cinnabar:hover { background: var(--cinnabar-hover); }
@@ -411,38 +617,39 @@
     .btn-cream {
       padding: 10px 18px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.56);
-      background: var(--paper-cream);
+      border: 1px solid rgba(255, 252, 245, 0.58);
+      background: rgba(244, 236, 220, 0.62);
       color: #ffffff;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+      text-shadow: 0 1px 6px rgba(14, 20, 26, 0.35);
       font-size: 13.5px;
       font-weight: 600;
       font-family: inherit;
       letter-spacing: 0.04em;
       cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: background 0.18s ease, transform 0.12s ease;
+      backdrop-filter: blur(12px);
+      transition: background 0.18s ease, color 0.18s ease, transform 0.12s ease;
     }
-    .btn-cream:hover { background: rgba(244, 237, 222, 0.92); color: #26221e; text-shadow: none; }
+    .btn-cream:hover { background: rgba(250, 244, 232, 0.92); color: #1f2529; text-shadow: none; }
     .btn-cream:active { transform: scale(0.96); }
 
     .btn-ghost {
       padding: 7px 13px;
-      border-radius: 10px;
-      border: 1px solid rgba(245, 240, 230, 0.24);
-      background: rgba(255, 255, 255, 0.08);
+      border-radius: 11px;
+      border: 1px solid rgba(252, 246, 234, 0.26);
+      background: rgba(255, 252, 245, 0.09);
       color: var(--text-main);
       font-size: 12.5px;
       font-family: inherit;
       cursor: pointer;
-      transition: background 0.18s ease, border-color 0.18s ease;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.1s ease;
     }
     .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(255, 252, 245, 0.18);
       border-color: var(--gold-accent);
     }
+    .btn-ghost:active { transform: scale(0.96); }
 
-    /* ==================== 戰情總覽圓環卡片 ==================== */
+    /* ==================== 7. 戰情總覽、雷達、曲線與八科滑桿 ==================== */
     .overview-flex {
       display: flex;
       align-items: center;
@@ -455,10 +662,11 @@
       font-size: 17px;
       font-weight: 700;
       color: #ffffff;
+      text-shadow: 0 1px 8px rgba(10, 16, 22, 0.26);
     }
     .overview-meta {
       font-size: 12.5px;
-      color: rgba(246, 242, 234, 0.88);
+      color: rgba(250, 246, 238, 0.94);
       line-height: 1.75;
     }
     .ring-box {
@@ -482,7 +690,6 @@
       color: #ffffff;
     }
 
-    /* ==================== 五科雷達 & 十四日專注曲線 ==================== */
     .chart-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -497,10 +704,9 @@
       font-family: 'Noto Serif TC', serif;
       font-size: 15px;
       font-weight: 700;
-      color: #fbf7ef;
+      color: #fcf8f0;
     }
 
-    /* 八科滑桿 */
     .slider-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -510,9 +716,9 @@
       .slider-grid { grid-template-columns: repeat(4, 1fr); }
     }
     .subj-slider-item {
-      background: rgba(16, 22, 26, 0.44);
-      border: 1px solid rgba(255, 255, 255, 0.10);
-      border-radius: 12px;
+      background: rgba(16, 24, 30, 0.30);
+      border: 1px solid rgba(255, 250, 240, 0.16);
+      border-radius: 13px;
       padding: 8px 10px;
     }
     .subj-slider-head {
@@ -529,7 +735,7 @@
       cursor: pointer;
     }
 
-    /* ==================== 分頁切換 ==================== */
+    /* ==================== 8. 分頁切換 & 底部六格浮動導航列 ==================== */
     .tab-view {
       display: none;
       animation: fadeUp 0.2s ease;
@@ -540,7 +746,6 @@
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* ==================== 底部六格浮動導航列（100% 還原截圖） ==================== */
     .bottom-nav {
       position: fixed;
       left: 50%;
@@ -551,13 +756,13 @@
       max-width: 660px;
       display: grid;
       grid-template-columns: repeat(6, 1fr);
-      background: rgba(24, 29, 34, 0.88);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(245, 240, 230, 0.22);
-      border-radius: 20px;
+      background: rgba(18, 26, 33, 0.64);
+      backdrop-filter: blur(22px) saturate(135%);
+      -webkit-backdrop-filter: blur(22px) saturate(135%);
+      border: 1px solid rgba(252, 246, 234, 0.25);
+      border-radius: 22px;
       padding: 6px 5px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.48);
+      box-shadow: 0 12px 34px rgba(8, 14, 20, 0.36), inset 0 1px 0 rgba(255, 250, 240, 0.20);
     }
     .nav-item {
       position: relative;
@@ -569,16 +774,16 @@
       padding: 7px 2px;
       border: none;
       background: transparent;
-      color: rgba(242, 237, 226, 0.72);
+      color: rgba(246, 241, 230, 0.78);
       font-size: 11px;
       font-family: inherit;
       cursor: pointer;
-      border-radius: 13px;
+      border-radius: 14px;
       transition: background 0.18s ease, color 0.18s ease;
     }
     .nav-item.active {
       color: #ffffff;
-      background: rgba(255, 255, 255, 0.14);
+      background: rgba(255, 250, 240, 0.18);
       font-weight: 600;
     }
     .nav-item svg {
@@ -601,20 +806,22 @@
       box-shadow: 0 0 6px #e45243;
     }
 
-    /* ==================== 表單、標籤、閱讀與單字卡 ==================== */
+    /* ==================== 9. 表單、標籤、相簿附件列 ==================== */
     .field-input, .field-textarea, .field-select {
       width: 100%;
-      background: rgba(14, 20, 24, 0.72);
-      border: 1px solid rgba(245, 240, 230, 0.22);
-      border-radius: 10px;
+      background: rgba(14, 22, 28, 0.46);
+      border: 1px solid rgba(252, 246, 234, 0.24);
+      border-radius: 11px;
       padding: 9px 12px;
-      color: #f8f3ea;
+      color: #fcf7ee;
       font-size: 13.5px;
       font-family: inherit;
       outline: none;
+      transition: border-color 0.18s ease, background 0.18s ease;
     }
     .field-input:focus, .field-textarea:focus, .field-select:focus {
       border-color: var(--gold-accent);
+      background: rgba(14, 22, 28, 0.62);
     }
     .field-textarea { resize: vertical; line-height: 1.65; }
 
@@ -625,46 +832,94 @@
       margin-bottom: 10px;
     }
     .chip {
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
-      border: 1px solid rgba(245, 240, 230, 0.22);
-      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(252, 246, 234, 0.26);
+      background: rgba(255, 252, 245, 0.08);
       color: var(--text-sub);
-      font-size: 12px;
+      font-size: 12.5px;
       font-family: inherit;
       cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .chip:hover {
+      border-color: var(--gold-accent);
+      color: #ffffff;
     }
     .chip.active {
-      background: rgba(182, 74, 59, 0.82);
-      border-color: #f2b7a5;
+      background: rgba(184, 75, 60, 0.86);
+      border-color: #f6c2b2;
       color: #ffffff;
       font-weight: 600;
+      box-shadow: 0 4px 12px rgba(184, 75, 60, 0.32);
     }
     .badge-tag {
       display: inline-block;
-      padding: 2px 8px;
-      border-radius: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
       font-size: 11px;
-      background: rgba(232, 205, 150, 0.16);
+      background: rgba(240, 214, 158, 0.18);
       color: var(--gold-accent);
-      border: 1px solid rgba(232, 205, 150, 0.34);
+      border: 1px solid rgba(240, 214, 158, 0.38);
     }
 
+    .album-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(252, 246, 234, 0.18);
+    }
+    .album-thumb-item {
+      position: relative;
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(240, 214, 158, 0.48);
+      cursor: pointer;
+    }
+    .album-thumb-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .album-thumb-del {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(18, 22, 26, 0.82);
+      color: #fff;
+      font-size: 10px;
+      line-height: 16px;
+      text-align: center;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    /* ==================== 10. 閱讀、單字卡與無底座伴讀犬互動舞台 ==================== */
     .passage-body {
       font-family: 'Noto Serif TC', serif;
       font-size: 15px;
       line-height: 1.92;
-      color: #f6f0e4;
-      background: rgba(14, 19, 23, 0.62);
+      color: #faf4e8;
+      background: rgba(14, 21, 28, 0.42);
       padding: 15px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      border: 1px solid rgba(255, 250, 240, 0.16);
       white-space: pre-line;
       user-select: text;
     }
     .passage-body mark {
-      background: rgba(232, 205, 150, 0.34);
-      color: #fff9ec;
+      background: rgba(240, 214, 158, 0.36);
+      color: #fffcf2;
       padding: 1px 4px;
       border-radius: 4px;
       border-bottom: 1.5px solid var(--gold-accent);
@@ -675,9 +930,9 @@
       text-align: left;
       padding: 10px 12px;
       margin-top: 7px;
-      border-radius: 10px;
-      border: 1px solid rgba(245, 240, 230, 0.18);
-      background: rgba(255, 255, 255, 0.06);
+      border-radius: 11px;
+      border: 1px solid rgba(252, 246, 234, 0.20);
+      background: rgba(255, 252, 245, 0.06);
       color: var(--text-main);
       font-size: 13px;
       font-family: inherit;
@@ -687,10 +942,9 @@
     .quiz-option.correct { border-color: #54d18c; background: rgba(52, 168, 108, 0.26); }
     .quiz-option.wrong { border-color: #e06353; background: rgba(201, 74, 58, 0.26); }
 
-    /* 3D 翻轉單字卡 */
     .flashcard-stage {
       perspective: 1100px;
-      height: 205px;
+      height: 210px;
       margin: 12px 0;
       cursor: pointer;
     }
@@ -707,9 +961,10 @@
       inset: 0;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      border-radius: 16px;
-      background: rgba(20, 26, 30, 0.86);
-      border: 1px solid rgba(232, 205, 150, 0.40);
+      border-radius: 18px;
+      background: rgba(18, 26, 33, 0.54);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(240, 214, 158, 0.40);
       padding: 18px;
       display: flex;
       flex-direction: column;
@@ -719,43 +974,119 @@
     }
     .flashcard-back { transform: rotateY(180deg); }
 
-    /* 八大伴讀犬舍 */
-    .dog-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+    /* 犬舍互動主舞台（無底座、會跑追球與轉圈） */
+    .kennel-stage {
+      position: relative;
+      height: 238px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 10px;
+      margin: 6px 0 8px;
+      overflow: hidden;
     }
-    @media (min-width: 680px) {
-      .dog-grid { grid-template-columns: repeat(4, 1fr); }
+    .kennel-aura {
+      position: absolute;
+      top: 12px;
+      width: 184px;
+      height: 184px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(252, 242, 214, 0.26) 0%, rgba(134, 206, 185, 0.10) 52%, transparent 74%);
+      pointer-events: none;
     }
-    .dog-card {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(245, 240, 230, 0.16);
-      border-radius: 14px;
-      padding: 11px 9px;
-      text-align: center;
+    #kennel-actor {
+      position: relative;
+      z-index: 4;
+      cursor: pointer;
+      transition: transform 0.65s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
-    .dog-card.selected {
-      border-color: var(--gold-accent);
-      background: rgba(232, 205, 150, 0.16);
+    #kennel-actor.spin-trick {
+      animation: dogSpinJump 0.72s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    .dog-thumb {
-      width: 78px;
-      height: 78px;
+    @keyframes dogSpinJump {
+      0% { transform: translateY(0) rotate(0deg) scale(1); }
+      45% { transform: translateY(-34px) rotate(180deg) scale(1.08); }
+      100% { transform: translateY(0) rotate(360deg) scale(1); }
+    }
+    #kennel-custom-img {
+      width: 162px;
+      height: 162px;
       object-fit: contain;
-      border-radius: 12px;
-      background: radial-gradient(circle, rgba(255, 248, 232, 0.28) 0%, transparent 74%);
-      margin: 0 auto 6px;
-      display: block;
+      filter: drop-shadow(0 12px 22px rgba(10, 16, 22, 0.40));
+      animation: dogIdleBreath 2.8s ease-in-out infinite;
+    }
+    #kennel-actor.dog-walking #kennel-custom-img {
+      animation: dogTrotBounce 0.26s ease-in-out infinite alternate;
     }
 
-    /* ==================== 彈窗與提示 ==================== */
+    /* 拋球與墨糧互動道具 */
+    #kennel-ball {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 32%, #fff8dc, #e3a84b 65%, #9c5624);
+      box-shadow: 0 4px 12px rgba(240, 214, 158, 0.65);
+      display: none;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .kennel-treat {
+      position: absolute;
+      top: 14px;
+      font-size: 16px;
+      color: var(--gold-accent);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      animation: treatDrop 0.65s ease-in forwards;
+      pointer-events: none;
+      z-index: 6;
+    }
+    @keyframes treatDrop {
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(108px) scale(1.1); opacity: 0; }
+    }
+
+    .kennel-speech {
+      margin-top: 4px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(18, 26, 33, 0.56);
+      border: 1px solid rgba(240, 214, 158, 0.38);
+      font-size: 12.5px;
+      color: #fcf6ea;
+      text-align: center;
+      max-width: 94%;
+    }
+    .bond-bar-wrap {
+      width: 100%;
+      max-width: 360px;
+      margin: 8px auto 10px;
+    }
+    .bond-bar-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 250, 240, 0.18);
+      overflow: hidden;
+    }
+    .bond-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #86ceb9, #f0d69e);
+      transition: width 0.35s ease;
+    }
+
+    /* ==================== 11. 彈窗與提示 ==================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(8, 12, 15, 0.72);
-      backdrop-filter: blur(8px);
+      background: rgba(10, 15, 20, 0.64);
+      backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -768,10 +1099,10 @@
       max-height: 86vh;
       overflow-y: auto;
       background: var(--glass-modal);
-      border: 1px solid rgba(232, 224, 208, 0.34);
-      border-radius: 18px;
+      border: 1px solid rgba(244, 236, 220, 0.34);
+      border-radius: 20px;
       padding: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.58);
     }
     .modal-head {
       display: flex;
@@ -792,13 +1123,13 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 90;
-      background: rgba(20, 26, 30, 0.94);
+      background: rgba(18, 26, 33, 0.92);
       border: 1px solid var(--gold-accent);
       color: #fff8eb;
       padding: 8px 16px;
       border-radius: 999px;
       font-size: 13px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.22s ease;
@@ -809,12 +1140,41 @@
   </style>
 </head>
 <body>
-  <!-- 智慧雙層景深背景 -->
+  <!-- 新海誠天光 × 水墨活態背景舞台 -->
   <div id="bg-stage">
     <div id="bg-ambient"></div>
     <div id="bg-sharp"></div>
+
+    <!-- 動態天光束、層疊積雲、飛鳥與水面波光 SVG -->
+    <svg id="living-sky-svg" viewBox="0 0 1200 1600" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <linearGradient id="godRayGrad" x1="0.8" y1="0" x2="0.2" y2="1">
+          <stop offset="0%" stop-color="#fff8e2" stop-opacity="0.34"/>
+          <stop offset="100%" stop-color="#fff8e2" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="shinkaiCloud" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.65"/>
+          <stop offset="100%" stop-color="#b8ccd8" stop-opacity="0.12"/>
+        </linearGradient>
+      </defs>
+      <polygon class="sky-godray" points="760,0 1080,0 520,1150 120,1150" fill="url(#godRayGrad)"/>
+      <polygon class="sky-godray" points="920,0 1200,0 840,1100 540,1100" fill="url(#godRayGrad)" opacity="0.6"/>
+      <g class="sky-cloud-slow">
+        <path d="M80 340 Q150 250 245 278 Q325 205 430 250 Q520 225 580 305 Q645 312 660 365 Z" fill="url(#shinkaiCloud)"/>
+      </g>
+      <g class="sky-cloud-fast">
+        <path d="M620 420 Q700 340 805 365 Q895 305 995 360 Q1080 350 1130 415 Z" fill="url(#shinkaiCloud)" opacity="0.72"/>
+      </g>
+      <g class="water-shimmer">
+        <ellipse cx="840" cy="1020" rx="190" ry="10" fill="#fff6dc"/>
+        <ellipse cx="830" cy="1075" rx="140" ry="7" fill="#fff6dc"/>
+        <ellipse cx="855" cy="1130" rx="95" ry="5" fill="#fff6dc"/>
+      </g>
+    </svg>
+
     <div id="bg-vignette"></div>
   </div>
+  <div id="paper-grain"></div>
 
   <!-- 雙層 60fps 電影感 × 武俠水墨粒子畫布 -->
   <canvas id="fx-bg-canvas"></canvas>
@@ -842,21 +1202,38 @@
   </div>
 
   <div id="app-shell">
-    <!-- ==================== 1. 戰情首頁（嚴格還原截圖結構） ==================== -->
+    <!-- ==================== 1. 戰情首頁 ==================== -->
     <main id="view-dashboard" class="tab-view active">
-      <section class="hero-sky">
+      <section class="hero-sky" id="hero-sky-stage" data-action="hero-sky-tap">
         <div class="hero-header">
           <div>
             <h1 class="brand-title">晴墨書齋</h1>
             <p class="brand-sub" id="hero-subtitle">海濱緣側 · 墨幣 360 · 秀才</p>
           </div>
-          <button type="button" class="pill-btn" data-action="toggle-roaming-dog" id="btn-roaming-toggle">伴讀犬駐守：隱</button>
+
+          <div style="display:flex;align-items:flex-start;gap:8px;">
+            <button type="button" class="pill-btn" data-action="toggle-roaming-dog" id="btn-roaming-toggle">伴讀犬駐守：顯</button>
+            <!-- 晴墨流蘇風鈴 -->
+            <div class="wind-chime-wrap" id="wind-chime" data-action="ring-chime" title="輕觸晴墨流蘇風鈴">
+              <svg width="28" height="68" viewBox="0 0 28 68">
+                <line x1="14" y1="0" x2="14" y2="10" stroke="#f0d69e" stroke-width="1.4"/>
+                <path d="M5 24 C5 14 23 14 23 24 L25 30 L3 30 Z" fill="rgba(248,242,226,0.34)" stroke="#f8f2e2" stroke-width="1.2"/>
+                <circle cx="14" cy="28" r="2.2" fill="#f0d69e"/>
+                <line x1="14" y1="30" x2="14" y2="41" stroke="#f0d69e" stroke-width="1.1"/>
+                <rect x="9" y="41" width="10" height="22" rx="2" fill="rgba(184,75,60,0.88)" stroke="#f0d69e" stroke-width="0.9"/>
+                <text x="14" y="55" fill="#fff9ed" font-size="7.5" font-family="Noto Serif TC, serif" text-anchor="middle">晴</text>
+              </svg>
+            </div>
+          </div>
         </div>
 
-        <!-- 駐守伴讀犬 -->
-        <div id="roaming-dog-wrap" class="hidden" data-action="pet-dog" title="點擊撫摸伴讀犬">
-          <img id="roaming-dog-img" alt="伴讀犬" />
+        <!-- 會自己左右巡邏走動、點天空會跑過去的伴讀犬 -->
+        <div id="roaming-dog-wrap" data-action="pet-dog" title="點擊撫摸伴讀犬，或點擊天空引導牠奔跑">
           <div class="dog-bubble" id="roaming-dog-quote">邊牧・墨影：今日也要穩步推進！</div>
+          <div class="dog-rig-scaler" id="hero-dog-scaler">
+            <div id="hero-dog-rig-host"></div>
+            <img id="hero-dog-custom-img" style="display:none;width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(10,16,22,0.36));" alt="伴讀犬" />
+          </div>
         </div>
 
         <div class="hero-bottom-row">
@@ -878,14 +1255,14 @@
           <div>
             <h2 class="overview-title">今日開卷與戰情總覽</h2>
             <div class="overview-meta">
-              開卷連勝 <strong style="color:var(--gold-accent);" id="streak-days">0</strong> 日 ｜ 今日閱測：<span style="color:#f09c90;" id="today-reading-status">待開卷</span><br />
+              開卷連勝 <strong style="color:var(--gold-accent);" id="streak-days">0</strong> 日 ｜ 今日閱測：<span style="color:#f6b2a6;" id="today-reading-status">待開卷</span><br />
               八科綜合掌握率達 <strong id="mastery-pct-text">71%</strong>，持續穩步推進
             </div>
           </div>
           <div class="ring-box">
             <svg viewBox="0 0 84 84">
-              <circle cx="42" cy="42" r="34" stroke="rgba(255,255,255,0.18)" stroke-width="6.5" fill="none" />
-              <circle id="mastery-ring-circle" cx="42" cy="42" r="34" stroke="#ebf6f2" stroke-width="6.5" stroke-linecap="round" fill="none" stroke-dasharray="213.6" stroke-dashoffset="61.9" />
+              <circle cx="42" cy="42" r="34" stroke="rgba(255,255,255,0.22)" stroke-width="6.5" fill="none" />
+              <circle id="mastery-ring-circle" cx="42" cy="42" r="34" stroke="#f5fcf9" stroke-width="6.5" stroke-linecap="round" fill="none" stroke-dasharray="213.6" stroke-dashoffset="61.9" />
             </svg>
             <div class="ring-text" id="mastery-ring-label">71%</div>
           </div>
@@ -916,19 +1293,25 @@
         <div class="slider-grid" id="subject-sliders"></div>
       </section>
 
-      <!-- 卡片 4：15 級分落點與每日微衝刺清單 -->
+      <!-- 卡片 4：15 級分落點、每日微衝刺與戰情相簿 -->
       <section class="ink-card dark-glass l-frame">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
           <h3 class="sub-heading" style="margin:0;">學測 15 級分試算與今日微衝刺</h3>
           <span class="badge-tag" id="total-grade-badge">國英數自 46 級</span>
         </div>
         <div id="grade-convert-row" style="font-size:12.5px;color:var(--text-sub);line-height:1.75;margin-bottom:10px;"></div>
-        <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:10px;">
+        <div style="border-top:1px solid rgba(255,255,255,0.14);padding-top:10px;">
           <div id="todo-list"></div>
           <div style="display:flex;gap:6px;margin-top:8px;">
             <input id="new-todo-input" class="field-input" placeholder="新增今日衝刺任務（勾選領墨幣 +10）" />
             <button type="button" class="btn-ghost" data-action="add-todo" style="white-space:nowrap;">新增</button>
           </div>
+        </div>
+        <div class="album-strip" id="album-strip-dashboard">
+          <label class="btn-ghost" style="cursor:pointer;font-size:12px;">
+            + 戰情相簿傳圖（成績單／模考分析）
+            <input type="file" accept="image/*" class="subj-album-input" data-album="dashboard" style="display:none;" />
+          </label>
         </div>
       </section>
     </main>
@@ -937,7 +1320,7 @@
     <main id="view-mistakes" class="tab-view">
       <div class="wide-grid-2">
         <section class="ink-card dark-glass l-frame">
-          <h2 class="overview-title">錯題登錄與拍照 OCR 轉錄</h2>
+          <h2 class="overview-title">錯題登錄與相簿 OCR 轉錄</h2>
           <div class="chip-row" id="mistake-subj-chips">
             <button type="button" class="chip active" data-action="set-mistake-subj" data-val="數學">數學</button>
             <button type="button" class="chip" data-action="set-mistake-subj" data-val="物理">物理</button>
@@ -949,7 +1332,7 @@
           </div>
           <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
             <label class="btn-ghost" style="cursor:pointer;">
-              拍照 / 上傳題目圖 OCR
+              相簿傳圖 / 拍照 OCR
               <input type="file" accept="image/*" id="mistake-ocr-file" style="display:none;" />
             </label>
             <select id="mistake-cause-select" class="field-select" style="width:auto;flex:1;">
@@ -960,13 +1343,14 @@
               <option value="時間不足">錯因：時間不足</option>
             </select>
           </div>
-          <textarea id="mistake-q-input" class="field-textarea" rows="3" placeholder="輸入題幹或由上方拍照 OCR 自動填入..."></textarea>
+          <div class="album-strip" id="album-strip-mistakes" style="margin-top:0;margin-bottom:8px;border-top:none;padding-top:0;"></div>
+          <textarea id="mistake-q-input" class="field-textarea" rows="3" placeholder="輸入題幹或由上方相簿圖片 OCR 自動填入..."></textarea>
           <textarea id="mistake-a-input" class="field-textarea" rows="2" style="margin-top:8px;" placeholder="解題關鍵 / 易錯陷阱備註..."></textarea>
           <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
             <button type="button" class="btn-cinnabar" data-action="save-mistake">收入錯題庫（艾賓浩斯排程）</button>
             <button type="button" class="btn-ghost" data-action="ai-solve-mistake">AI 解析＋出同型變式題</button>
           </div>
-          <div id="mistake-ai-output" style="margin-top:10px;font-size:13px;line-height:1.7;color:#f4eee1;white-space:pre-line;"></div>
+          <div id="mistake-ai-output" style="margin-top:10px;font-size:13px;line-height:1.7;color:#f6f0e4;white-space:pre-line;"></div>
         </section>
 
         <section class="ink-card dark-glass l-frame">
@@ -991,12 +1375,18 @@
               <button type="button" class="pill-btn" data-action="clear-ai-chat">清空</button>
             </div>
           </div>
-          <p style="font-size:12px;color:var(--text-sub);margin:0 0 10px;">支援數理推導驗證、地科圖表判讀與蘇格拉底逐步引導（右上「AI模型」填入 Gemini Key）。</p>
-          <div id="ai-chat-history" style="max-height:330px;overflow-y:auto;background:rgba(12,17,21,0.62);border-radius:12px;padding:12px;margin-bottom:10px;font-size:13.5px;line-height:1.7;">
-            <div style="color:var(--gold-accent);">書童：今日欲攻克哪一科？可直接輸入題目，或點右側「必考公式」讓我出題考你。</div>
+          <p style="font-size:12px;color:var(--text-sub);margin:0 0 10px;">支援傳相簿題目圖直接看圖詳解、數理推導與地科圖表判讀。</p>
+          <div id="ai-chat-history" style="max-height:320px;overflow-y:auto;background:rgba(14,20,26,0.44);border-radius:14px;padding:12px;margin-bottom:10px;font-size:13.5px;line-height:1.7;">
+            <div style="color:var(--gold-accent);">書童：今日欲攻克哪一科？可直接傳相簿題目照或輸入問題。</div>
+          </div>
+          <div class="album-strip" id="album-strip-ai" style="margin-top:0;margin-bottom:8px;border-top:none;padding-top:0;">
+            <label class="btn-ghost" style="cursor:pointer;font-size:12px;">
+              + 相簿傳題目圖問 AI
+              <input type="file" accept="image/*" id="ai-vision-file" style="display:none;" />
+            </label>
           </div>
           <div style="display:flex;gap:8px;">
-            <textarea id="ai-prompt-input" class="field-textarea" rows="2" placeholder="輸入問題（如：請推導柯氏力與地轉風平衡關係）"></textarea>
+            <textarea id="ai-prompt-input" class="field-textarea" rows="2" placeholder="輸入問題（如：解析這張圖片的計算過程，或推導柯氏力平衡）"></textarea>
             <button type="button" class="btn-cinnabar" data-action="send-ai-chat" style="white-space:nowrap;">發問</button>
           </div>
         </section>
@@ -1034,7 +1424,7 @@
         <div class="wide-grid-2" style="margin-top:10px;">
           <div>
             <h3 id="passage-title" style="font-family:'Noto Serif TC',serif;font-size:16.5px;color:#fff8eb;margin:0 0 8px;"></h3>
-            <div id="passage-vocab-box" style="display:none;background:rgba(232,205,150,0.14);border:1px solid rgba(232,205,150,0.34);border-radius:10px;padding:10px;margin-bottom:10px;font-size:12.5px;line-height:1.65;white-space:pre-line;"></div>
+            <div id="passage-vocab-box" style="display:none;background:rgba(240,214,158,0.16);border:1px solid rgba(240,214,158,0.36);border-radius:12px;padding:10px;margin-bottom:10px;font-size:12.5px;line-height:1.65;white-space:pre-line;"></div>
             <div class="passage-body" id="passage-content"></div>
           </div>
 
@@ -1045,11 +1435,17 @@
             </div>
             <div id="passage-questions"></div>
 
-            <div style="margin-top:14px;border-top:1px solid rgba(255,255,255,0.14);padding-top:12px;">
-              <h4 class="sub-heading">康乃爾閱讀筆記</h4>
+            <div style="margin-top:14px;border-top:1px solid rgba(255,255,255,0.16);padding-top:12px;">
+              <h4 class="sub-heading">康乃爾閱讀筆記與相簿講義</h4>
               <input id="cornell-cue" class="field-input" style="margin-bottom:6px;" placeholder="線索欄：核心命題 / 關鍵詞" />
               <textarea id="cornell-notes" class="field-textarea" rows="3" placeholder="筆記欄：段落結構與推論邏輯..."></textarea>
               <input id="cornell-summary" class="field-input" style="margin-top:6px;" placeholder="一句話總結：這篇文章真正想證明什麼？" />
+              <div class="album-strip" id="album-strip-reading">
+                <label class="btn-ghost" style="cursor:pointer;font-size:12px;">
+                  + 閱讀相簿傳圖（講義／圖表）
+                  <input type="file" accept="image/*" class="subj-album-input" data-album="reading" style="display:none;" />
+                </label>
+              </div>
               <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
                 <button type="button" class="btn-cinnabar" data-action="save-cornell">儲存筆記並結算語速</button>
                 <button type="button" class="btn-ghost" data-action="clear-highlights">清除畫線</button>
@@ -1083,10 +1479,11 @@
             <button type="button" class="btn-ghost" data-action="insert-scaffold">匯入四段鷹架</button>
             <button type="button" class="btn-ghost" data-action="start-essay-timer" id="btn-essay-timer">實戰計時 45:00</button>
             <label class="btn-ghost" style="cursor:pointer;">
-              手寫稿 OCR
+              相簿傳手寫稿 OCR
               <input type="file" accept="image/*" id="essay-ocr-file" style="display:none;" />
             </label>
           </div>
+          <div class="album-strip" id="album-strip-essay" style="margin-top:0;margin-bottom:8px;border-top:none;padding-top:0;"></div>
 
           <textarea id="essay-editor" class="field-textarea" rows="10" placeholder="在此撰寫國寫或英文作文..."></textarea>
 
@@ -1099,12 +1496,12 @@
             </div>
           </div>
 
-          <div id="essay-feedback-box" style="margin-top:12px;background:rgba(12,17,21,0.72);border-radius:12px;padding:12px;font-size:13px;line-height:1.75;white-space:pre-line;display:none;"></div>
+          <div id="essay-feedback-box" style="margin-top:12px;background:rgba(14,20,26,0.54);border-radius:12px;padding:12px;font-size:13px;line-height:1.75;white-space:pre-line;display:none;"></div>
         </div>
 
         <div id="essay-sub-bank" style="display:none;">
           <div class="wide-grid-2">
-            <div style="background:rgba(16,22,26,0.54);padding:12px;border-radius:12px;margin-bottom:10px;">
+            <div style="background:rgba(16,22,26,0.40);padding:12px;border-radius:14px;margin-bottom:10px;">
               <h4 class="sub-heading">平庸句 → 滿級分意象升格對照</h4>
               <p style="font-size:13px;line-height:1.75;color:var(--text-sub);margin:0;">
                 • <strong style="color:#eb9b8e;">平庸：</strong>我練琴練得很累，但還是堅持下去了。<br/>
@@ -1113,7 +1510,7 @@
                 • <strong style="color:#8cd8b6;">升格：</strong>曾經無話不談的餐桌，不知何時橫亙了一道名為「期待」的透明屏風，問候只剩克制的叮嚀。
               </p>
             </div>
-            <div style="background:rgba(16,22,26,0.54);padding:12px;border-radius:12px;">
+            <div style="background:rgba(16,22,26,0.40);padding:12px;border-radius:14px;">
               <h4 class="sub-heading">英文作文高分論證與轉折模板</h4>
               <p style="font-size:13px;line-height:1.75;color:var(--text-sub);margin:0;">
                 • <strong>讓步轉折：</strong>Admittedly, generative AI streamlines research; nonetheless, uncritical reliance risks eroding independent reasoning.<br/><br/>
@@ -1130,78 +1527,147 @@
       </section>
     </main>
 
-    <!-- ==================== 6. 伴讀犬舍 & SM-2 單字 ==================== -->
+    <!-- ==================== 6. 伴讀犬舍（多關節動態犬互動養成 與 SM-2 單字徹底分家） ==================== -->
     <main id="view-kennel" class="tab-view">
-      <div class="wide-grid-2">
-        <section class="ink-card dark-glass l-frame">
-          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
-            <h2 class="overview-title" style="margin:0;">SM-2 記憶閃卡與熟詞僻義</h2>
-            <div class="chip-row" style="margin:0;">
-              <button type="button" class="chip active" data-action="set-vocab-mode" data-mode="all">核心高頻</button>
-              <button type="button" class="chip" data-action="set-vocab-mode" data-mode="polysemy">熟詞僻義</button>
-              <button type="button" class="chip" data-action="set-vocab-mode" data-mode="spell">聽音拼字</button>
-            </div>
-          </div>
-
-          <div id="vocab-card-area">
-            <div class="flashcard-stage" id="flashcard-stage" data-action="flip-card">
-              <div class="flashcard-inner">
-                <div class="flashcard-face">
-                  <span class="badge-tag" id="card-tag">點擊翻面</span>
-                  <div id="card-word" style="font-family:'Noto Serif TC',serif;font-size:30px;font-weight:700;margin:10px 0 4px;">ephemeral</div>
-                  <div id="card-phonetic" style="font-size:13px;color:var(--text-sub);">/ɪˈfem.ər.əl/</div>
-                  <button type="button" class="btn-ghost" data-action="speak-current-word" style="margin-top:10px;padding:4px 10px;font-size:11.5px;">朗讀發音</button>
-                </div>
-                <div class="flashcard-face flashcard-back">
-                  <div id="card-meaning" style="font-size:17.5px;font-weight:700;color:var(--gold-accent);margin-bottom:8px;">adj. 短暫的</div>
-                  <div id="card-example" style="font-size:13px;color:var(--text-sub);line-height:1.6;"></div>
-                </div>
-              </div>
-            </div>
-
-            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
-              <button type="button" class="btn-ghost" data-action="rate-card" data-q="1">忘記(1m)</button>
-              <button type="button" class="btn-ghost" data-action="rate-card" data-q="3">困難(1d)</button>
-              <button type="button" class="btn-ghost" data-action="rate-card" data-q="4">良好(3d)</button>
-              <button type="button" class="btn-cinnabar" data-action="rate-card" data-q="5" style="padding:8px 4px;">秒答(7d)</button>
-            </div>
-
-            <div style="display:flex;gap:6px;margin-top:10px;">
-              <input id="custom-word-in" class="field-input" placeholder="新增自訂單字（如：resilient）" style="flex:1;" />
-              <input id="custom-mean-in" class="field-input" placeholder="中文釋義" style="flex:1;" />
-              <button type="button" class="btn-ghost" data-action="add-custom-word" style="white-space:nowrap;">加入</button>
-            </div>
-          </div>
-
-          <div id="vocab-spell-area" style="display:none;margin-top:12px;">
-            <div style="background:rgba(14,20,24,0.65);padding:14px;border-radius:12px;">
-              <div id="spell-clue" style="font-size:14px;color:var(--gold-accent);margin-bottom:8px;"></div>
-              <div style="display:flex;gap:8px;">
-                <input id="spell-input" class="field-input" placeholder="輸入英文拼字..." />
-                <button type="button" class="btn-ghost" data-action="speak-spell-word">發音</button>
-                <button type="button" class="btn-cinnabar" data-action="check-spell">送出</button>
-              </div>
-              <div id="spell-result" style="font-size:13px;margin-top:8px;"></div>
-            </div>
-          </div>
-        </section>
-
-        <section class="ink-card dark-glass l-frame">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">
-            <h2 class="overview-title" style="margin:0;">緣側伴讀犬舍（八大名犬）</h2>
-            <span class="badge-tag" id="kennel-bond-badge">親密度 Lv.3</span>
-          </div>
-          <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:12px;color:var(--text-sub);flex-wrap:wrap;">
-            <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
-              <input type="checkbox" id="chk-cutout" checked /> 極速去背
-            </label>
-            <label style="display:flex;align-items:center;gap:6px;flex:1;min-width:150px;">
-              犬臉提亮 <input type="range" id="dog-bright-range" min="90" max="140" value="108" style="width:100px;" />
-            </label>
-          </div>
-          <div class="dog-grid" id="dog-grid"></div>
-        </section>
+      <div class="chip-row" style="justify-content:center;margin-bottom:12px;">
+        <button type="button" class="chip active" data-action="switch-kennel-sub" data-sub="pet">伴讀犬互動養成</button>
+        <button type="button" class="chip" data-action="switch-kennel-sub" data-sub="vocab">SM-2 記憶閃卡</button>
       </div>
+
+      <!-- 子分頁 A：多關節會動會追球的無底座伴讀犬舍 -->
+      <section id="kennel-sub-pet" class="ink-card dark-glass l-frame">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px;">
+          <h2 class="overview-title" style="margin:0;">緣側伴讀犬舍</h2>
+          <span class="badge-tag" id="kennel-bond-badge">Lv.1 默契初成 · 親密度 35/100</span>
+        </div>
+
+        <!-- 橫向品種名稱膠囊列（直接點品種名稱切換） -->
+        <div class="chip-row" id="dog-breed-pills" style="margin-bottom:6px;"></div>
+
+        <!-- 無底座伴讀犬動態互動舞台 -->
+        <div class="kennel-stage" id="kennel-stage-area">
+          <div class="kennel-aura"></div>
+          <div id="kennel-ball"></div>
+
+          <div id="kennel-actor" class="kennel-dog-sprite" data-action="kennel-pet-action" data-kind="pet" title="點擊撫摸伴讀犬">
+            <div class="dog-rig-scaler" id="kennel-dog-scaler">
+              <div id="kennel-dog-rig-host"></div>
+              <img id="kennel-custom-img" style="display:none;" alt="伴讀犬" />
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div class="kennel-speech" id="kennel-dog-speech">邊牧・墨影：點我摸摸頭，或拋球看我衝刺接球！</div>
+
+          <div class="bond-bar-wrap">
+            <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-sub);margin-bottom:4px;">
+              <span id="kennel-dog-title">邊境牧羊犬 · 墨影</span>
+              <span id="kennel-mood-text">心情：精神飽滿 ｜ 飽食 85%</span>
+            </div>
+            <div class="bond-bar-track">
+              <div class="bond-bar-fill" id="kennel-bond-fill" style="width:35%;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 互動養成動作列 -->
+        <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:12px;">
+          <button type="button" class="btn-ghost" data-action="kennel-pet-action" data-kind="pet">撫摸頭頂</button>
+          <button type="button" class="btn-ghost" data-action="kennel-pet-action" data-kind="feed">餵食墨糧 (-10幣)</button>
+          <button type="button" class="btn-ghost" data-action="kennel-pet-action" data-kind="play">拋球追逐</button>
+          <button type="button" class="btn-ghost" data-action="kennel-pet-action" data-kind="spin">轉圈特技</button>
+          <button type="button" class="btn-cinnabar" data-action="deploy-current-dog" id="btn-deploy-dog" style="padding:7px 14px;font-size:12.5px;">首頁駐守中</button>
+        </div>
+
+        <!-- 精簡相簿換圖、改名與四邊 BFS 精準去背滑桿 -->
+        <div style="border-top:1px solid rgba(255,255,255,0.14);padding-top:10px;display:flex;flex-direction:column;gap:8px;">
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between;">
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <label class="btn-ghost" style="cursor:pointer;font-size:12px;">
+                相簿換圖
+                <input type="file" accept="image/*" id="current-dog-upload" style="display:none;" />
+              </label>
+              <button type="button" class="btn-ghost" data-action="rename-current-dog" style="font-size:12px;">改名</button>
+              <button type="button" class="btn-ghost" data-action="reprocess-current-dog" style="font-size:12px;">重算去背</button>
+              <button type="button" class="btn-ghost" data-action="restore-rig-dog" style="font-size:12px;">用動態犬體</button>
+            </div>
+            <label style="display:flex;align-items:center;gap:5px;font-size:12px;color:var(--text-sub);cursor:pointer;">
+              <input type="checkbox" id="chk-cutout" checked /> 四邊向內 BFS 精準去背（護白毛柔邊）
+            </label>
+          </div>
+
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px;color:var(--text-sub);">
+            <label style="display:flex;align-items:center;gap:6px;">
+              去背容差 <input type="range" id="dog-tol-range" min="18" max="95" value="44" />
+            </label>
+            <label style="display:flex;align-items:center;gap:6px;">
+              犬臉提亮 <input type="range" id="dog-bright-range" min="90" max="140" value="108" />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 子分頁 B：完全獨立的 SM-2 記憶閃卡與單字筆記 -->
+      <section id="kennel-sub-vocab" class="ink-card dark-glass l-frame" style="display:none;">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+          <h2 class="overview-title" style="margin:0;">SM-2 記憶閃卡與熟詞僻義</h2>
+          <div class="chip-row" style="margin:0;">
+            <button type="button" class="chip active" data-action="set-vocab-mode" data-mode="all">核心高頻</button>
+            <button type="button" class="chip" data-action="set-vocab-mode" data-mode="polysemy">熟詞僻義</button>
+            <button type="button" class="chip" data-action="set-vocab-mode" data-mode="spell">聽音拼字</button>
+          </div>
+        </div>
+
+        <div id="vocab-card-area">
+          <div class="flashcard-stage" id="flashcard-stage" data-action="flip-card">
+            <div class="flashcard-inner">
+              <div class="flashcard-face">
+                <span class="badge-tag" id="card-tag">點擊翻面</span>
+                <div id="card-word" style="font-family:'Noto Serif TC',serif;font-size:30px;font-weight:700;margin:10px 0 4px;">ephemeral</div>
+                <div id="card-phonetic" style="font-size:13px;color:var(--text-sub);">/ɪˈfem.ər.əl/</div>
+                <button type="button" class="btn-ghost" data-action="speak-current-word" style="margin-top:10px;padding:4px 10px;font-size:11.5px;">朗讀發音</button>
+              </div>
+              <div class="flashcard-face flashcard-back">
+                <div id="card-meaning" style="font-size:17.5px;font-weight:700;color:var(--gold-accent);margin-bottom:8px;">adj. 短暫的</div>
+                <div id="card-example" style="font-size:13px;color:var(--text-sub);line-height:1.6;"></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+            <button type="button" class="btn-ghost" data-action="rate-card" data-q="1">忘記(1m)</button>
+            <button type="button" class="btn-ghost" data-action="rate-card" data-q="3">困難(1d)</button>
+            <button type="button" class="btn-ghost" data-action="rate-card" data-q="4">良好(3d)</button>
+            <button type="button" class="btn-cinnabar" data-action="rate-card" data-q="5" style="padding:8px 4px;">秒答(7d)</button>
+          </div>
+
+          <div style="display:flex;gap:6px;margin-top:10px;">
+            <input id="custom-word-in" class="field-input" placeholder="新增自訂單字（如：resilient）" style="flex:1;" />
+            <input id="custom-mean-in" class="field-input" placeholder="中文釋義" style="flex:1;" />
+            <button type="button" class="btn-ghost" data-action="add-custom-word" style="white-space:nowrap;">加入</button>
+          </div>
+        </div>
+
+        <div id="vocab-spell-area" style="display:none;margin-top:12px;">
+          <div style="background:rgba(14,20,24,0.44);padding:14px;border-radius:12px;">
+            <div id="spell-clue" style="font-size:14px;color:var(--gold-accent);margin-bottom:8px;"></div>
+            <div style="display:flex;gap:8px;">
+              <input id="spell-input" class="field-input" placeholder="輸入英文拼字..." />
+              <button type="button" class="btn-ghost" data-action="speak-spell-word">發音</button>
+              <button type="button" class="btn-cinnabar" data-action="check-spell">送出</button>
+            </div>
+            <div id="spell-result" style="font-size:13px;margin-top:8px;"></div>
+          </div>
+        </div>
+
+        <div class="album-strip" id="album-strip-vocab">
+          <label class="btn-ghost" style="cursor:pointer;font-size:12px;">
+            + 單字相簿傳圖（字卡／考卷生字截圖）
+            <input type="file" accept="image/*" class="subj-album-input" data-album="vocab" style="display:none;" />
+          </label>
+        </div>
+      </section>
     </main>
   </div>
 
@@ -1245,7 +1711,7 @@
         <input id="repo-owner-input" class="field-input" style="flex:1;" value="superachilleschen-max/gsat-30day-plan" placeholder="owner/repo" />
         <button type="button" class="btn-cinnabar" data-action="run-image-detection">立即掃描偵測</button>
       </div>
-      <div id="detect-log" style="font-size:12px;color:var(--gold-accent);background:rgba(0,0,0,0.38);padding:8px 10px;border-radius:8px;margin-bottom:10px;line-height:1.65;">
+      <div id="detect-log" style="font-size:12px;color:var(--gold-accent);background:rgba(0,0,0,0.34);padding:8px 10px;border-radius:8px;margin-bottom:10px;line-height:1.65;">
         啟動時已自動掃描本機與倉庫圖片，也可點上方重新掃描或直接點縮圖指派。
       </div>
       <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px;font-size:12px;color:var(--text-sub);flex-wrap:wrap;">
@@ -1254,14 +1720,14 @@
           <option value="scene:緣側">場景：海濱緣側</option>
           <option value="scene:平交道">場景：墨韻平交道</option>
           <option value="scene:櫻橋">場景：雨落櫻橋</option>
-          <option value="dog:border">伴讀犬：邊境牧羊犬</option>
+          <option value="dog:border">伴讀犬：邊牧</option>
           <option value="dog:shiba">伴讀犬：柴犬</option>
           <option value="dog:golden">伴讀犬：黃金獵犬</option>
-          <option value="dog:corgi">伴讀犬：柯基犬</option>
-          <option value="dog:poodle">伴讀犬：貴賓狗</option>
+          <option value="dog:corgi">伴讀犬：柯基</option>
+          <option value="dog:poodle">伴讀犬：貴賓</option>
           <option value="dog:taiwan">伴讀犬：台灣犬</option>
           <option value="dog:husky">伴讀犬：哈士奇</option>
-          <option value="dog:bichon">伴讀犬：比熊犬</option>
+          <option value="dog:bichon">伴讀犬：比熊</option>
         </select>
       </div>
       <div id="detected-thumbs-grid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px;"></div>
@@ -1339,12 +1805,49 @@
     </div>
   </div>
 
+  <!-- ==================== 彈窗 5：相簿圖片大圖檢視 ==================== -->
+  <div class="modal-backdrop" id="modal-lightbox">
+    <div class="modal-panel" style="text-align:center;">
+      <div class="modal-head">
+        <h3>學習筆記相簿預覽</h3>
+        <button type="button" class="pill-btn" data-action="close-modal">關閉</button>
+      </div>
+      <img id="lightbox-img" style="max-width:100%;max-height:70vh;border-radius:12px;" alt="預覽圖片" />
+    </div>
+  </div>
+
   <script>
     (function () {
       'use strict';
 
-      /* ==================== 1. IndexedDB 圖片儲存（不爆 localStorage） ==================== */
-      const DB_NAME = 'qingmo_media_db_v1';
+      /* ==================== 1. Web Audio 五聲音階風鈴音色 ==================== */
+      let audioCtx = null;
+      function playWindChimeSound() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const notes = [587.33, 783.99, 880.00, 1174.66];
+          const now = audioCtx.currentTime;
+          notes.forEach((freq, i) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now + i * 0.12);
+            gain.gain.setValueAtTime(0.001, now + i * 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.11, now + i * 0.12 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.0005, now + i * 0.12 + 1.05);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + i * 0.12);
+            osc.stop(now + i * 0.12 + 1.1);
+          });
+        } catch (e) {}
+      }
+
+      /* ==================== 2. IndexedDB 圖片儲存 ==================== */
+      const DB_NAME = 'qingmo_media_db_v3';
       const STORE_NAME = 'assets';
       let idbPromise = null;
 
@@ -1409,77 +1912,164 @@
         });
       }
 
-      /* ==================== 2. 離線水墨繪卷 & 八大名犬保底 SVG ==================== */
+      /* ==================== 3. 新海誠天光 × 水墨繪卷 SVG & 八大名犬多關節動態骨架 ==================== */
       function makeInkSceneSVG(mode) {
-        const palettes = {
-          '緣側': ['#b9b3a4', '#d9d1c2', '#4f5d60', '#1c262b', '#f8f2e4'],
-          '平交道': ['#c4ae92', '#e0cdb0', '#5e5652', '#26282f', '#ffe8be'],
-          '櫻橋': ['#a79ba6', '#d8ccd4', '#564b5c', '#211c29', '#ffe0ea']
+        const themes = {
+          '緣側': {
+            skyTop: '#6b96b8', skyMid: '#cde0dc', skyHor: '#f7eedc',
+            mountainFar: '#628396', mountainNear: '#273c47', sea: '#385f72',
+            sunColor: '#fff9e6', cloudHi: '#ffffff', cloudShadow: '#93aec0'
+          },
+          '平交道': {
+            skyTop: '#847b92', skyMid: '#e2c3a8', skyHor: '#fce5c8',
+            mountainFar: '#786976', mountainNear: '#312c36', sea: '#46404d',
+            sunColor: '#ffedc2', cloudHi: '#fff7ed', cloudShadow: '#b49ba0'
+          },
+          '櫻橋': {
+            skyTop: '#736d8e', skyMid: '#d2c2d2', skyHor: '#f7dee6',
+            mountainFar: '#665e7a', mountainNear: '#262133', sea: '#3a344c',
+            sunColor: '#ffe8f2', cloudHi: '#fff8fb', cloudShadow: '#a292ae'
+          }
         };
-        const p = palettes[mode] || palettes['緣側'];
+        const t = themes[mode] || themes['緣側'];
         const svg =
           '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600">' +
           '<defs>' +
           '<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">' +
-          '<stop offset="0%" stop-color="' + p[0] + '"/>' +
-          '<stop offset="36%" stop-color="' + p[1] + '"/>' +
-          '<stop offset="70%" stop-color="' + p[2] + '"/>' +
-          '<stop offset="100%" stop-color="' + p[3] + '"/>' +
+          '<stop offset="0%" stop-color="' + t.skyTop + '"/>' +
+          '<stop offset="40%" stop-color="' + t.skyMid + '"/>' +
+          '<stop offset="66%" stop-color="' + t.skyHor + '"/>' +
+          '<stop offset="100%" stop-color="' + t.mountainNear + '"/>' +
           '</linearGradient>' +
-          '<radialGradient id="moonGlow" cx="69%" cy="10%" r="24%">' +
-          '<stop offset="0%" stop-color="' + p[4] + '" stop-opacity="0.95"/>' +
-          '<stop offset="45%" stop-color="' + p[4] + '" stop-opacity="0.28"/>' +
-          '<stop offset="100%" stop-color="' + p[4] + '" stop-opacity="0"/>' +
+          '<radialGradient id="sunGlow" cx="72%" cy="15%" r="36%">' +
+          '<stop offset="0%" stop-color="' + t.sunColor + '" stop-opacity="0.96"/>' +
+          '<stop offset="38%" stop-color="' + t.sunColor + '" stop-opacity="0.36"/>' +
+          '<stop offset="100%" stop-color="' + t.sunColor + '" stop-opacity="0"/>' +
           '</radialGradient>' +
+          '<linearGradient id="cloudGrad" x1="0" y1="0" x2="0" y2="1">' +
+          '<stop offset="0%" stop-color="' + t.cloudHi + '" stop-opacity="0.90"/>' +
+          '<stop offset="100%" stop-color="' + t.cloudShadow + '" stop-opacity="0.54"/>' +
+          '</linearGradient>' +
           '</defs>' +
           '<rect width="1200" height="1600" fill="url(#sky)"/>' +
-          '<rect width="1200" height="1600" fill="url(#moonGlow)"/>' +
-          '<circle cx="825" cy="145" r="78" fill="' + p[4] + '" opacity="0.82"/>' +
-          '<ellipse cx="520" cy="210" rx="420" ry="70" fill="#777973" opacity="0.28"/>' +
-          '<ellipse cx="920" cy="285" rx="340" ry="62" fill="#6d706c" opacity="0.24"/>' +
-          '<path d="M680 265 Q694 256 708 265 Q722 256 736 265" stroke="#2d2f2e" stroke-width="4" fill="none" opacity="0.58"/>' +
-          '<path d="M880 310 Q896 300 912 310 Q928 300 944 310" stroke="#2d2f2e" stroke-width="4" fill="none" opacity="0.52"/>' +
-          '<path d="M1070 365 Q1086 355 1102 365 Q1118 355 1134 365" stroke="#2d2f2e" stroke-width="4" fill="none" opacity="0.52"/>' +
-          '<path d="M0 980 Q320 840 640 940 T1200 880 L1200 1600 L0 1600 Z" fill="' + p[2] + '" opacity="0.56"/>' +
-          '<path d="M0 1120 Q400 1000 780 1120 T1200 1060 L1200 1600 L0 1600 Z" fill="' + p[3] + '" opacity="0.88"/>' +
+          '<rect width="1200" height="1600" fill="url(#sunGlow)"/>' +
+          '<circle cx="860" cy="235" r="70" fill="' + t.sunColor + '" opacity="0.88"/>' +
+          '<path d="M120 420 Q180 330 270 355 Q340 280 440 325 Q530 295 590 370 Q660 375 680 430 Z" fill="url(#cloudGrad)"/>' +
+          '<path d="M680 470 Q750 395 845 415 Q925 360 1015 410 Q1095 400 1140 465 Z" fill="url(#cloudGrad)" opacity="0.80"/>' +
+          '<path d="M0 910 Q260 800 540 875 T1200 830 L1200 1600 L0 1600 Z" fill="' + t.mountainFar + '" opacity="0.54"/>' +
+          '<rect x="0" y="960" width="1200" height="640" fill="' + t.sea + '" opacity="0.64"/>' +
+          '<path d="M0 1080 Q340 975 690 1090 T1200 1030 L1200 1600 L0 1600 Z" fill="' + t.mountainNear + '" opacity="0.84"/>' +
           '</svg>';
         return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
       }
 
-      function makeDogAvatarSVG(furMain, furSub, earStyle) {
-        const earLeft = earStyle === 'flop'
-          ? '<ellipse cx="32" cy="48" rx="9" ry="18" transform="rotate(18 32 48)" fill="' + furSub + '"/>'
-          : '<polygon points="28,42 36,16 50,36" fill="' + furSub + '"/>';
-        const earRight = earStyle === 'flop'
-          ? '<ellipse cx="88" cy="48" rx="9" ry="18" transform="rotate(-18 88 48)" fill="' + furSub + '"/>'
-          : '<polygon points="92,42 84,16 70,36" fill="' + furSub + '"/>';
-        const svg =
-          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
-          '<circle cx="60" cy="64" r="42" fill="rgba(255,248,232,0.18)"/>' +
-          earLeft + earRight +
-          '<circle cx="60" cy="62" r="30" fill="' + furMain + '"/>' +
-          '<ellipse cx="60" cy="70" rx="18" ry="14" fill="#f7f1e6"/>' +
-          '<circle cx="48" cy="56" r="3.8" fill="#1e1b18"/>' +
-          '<circle cx="72" cy="56" r="3.8" fill="#1e1b18"/>' +
-          '<circle cx="49" cy="55" r="1.2" fill="#fff"/>' +
-          '<circle cx="73" cy="55" r="1.2" fill="#fff"/>' +
-          '<ellipse cx="60" cy="66" rx="5" ry="3.5" fill="#231f1d"/>' +
-          '<path d="M54 73 Q60 79 66 73" stroke="#231f1d" stroke-width="2.2" fill="none" stroke-linecap="round"/>' +
-          '</svg>';
-        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+      /* 八大名犬專屬多關節動態 SVG 骨架（獨立尾巴、四肢、耳朵、眨眼與吐舌） */
+      function buildArticulatedDogSVG(breedId) {
+        const specs = {
+          border: { main: '#2b3036', sub: '#17191c', chest: '#f8f3ea', muzzle: '#f8f3ea', ear: 'point', legH: 22, tail: 'plume' },
+          shiba:  { main: '#da8d42', sub: '#b86c28', chest: '#faf1e2', muzzle: '#faf1e2', ear: 'point', legH: 21, tail: 'curl' },
+          golden: { main: '#e6ba6e', sub: '#c99846', chest: '#f9eed8', muzzle: '#f7ebd4', ear: 'flop',  legH: 23, tail: 'plume' },
+          corgi:  { main: '#de8b4b', sub: '#ba6c32', chest: '#ffffff', muzzle: '#ffffff', ear: 'point', legH: 13, tail: 'bob' },
+          poodle: { main: '#a6704e', sub: '#825235', chest: '#c99672', muzzle: '#c99672', ear: 'flop',  legH: 21, tail: 'pom' },
+          taiwan: { main: '#32363a', sub: '#1b1d20', chest: '#4f555b', muzzle: '#474c52', ear: 'point', legH: 23, tail: 'sickle' },
+          husky:  { main: '#657685', sub: '#394652', chest: '#ffffff', muzzle: '#ffffff', ear: 'point', legH: 23, tail: 'plume' },
+          bichon: { main: '#f6f2ea', sub: '#e2dacb', chest: '#ffffff', muzzle: '#ffffff', ear: 'flop',  legH: 18, tail: 'pom' }
+        };
+        const s = specs[breedId] || specs.border;
+        const pawY = 74 + s.legH;
+
+        let tailSvg = '';
+        if (s.tail === 'curl') {
+          tailSvg = '<path d="M32 68 C16 62 16 44 28 46 C36 48 34 58 26 58" stroke="' + s.main + '" stroke-width="8" fill="none" stroke-linecap="round"/>';
+        } else if (s.tail === 'bob') {
+          tailSvg = '<ellipse cx="27" cy="66" rx="7" ry="6" fill="' + s.chest + '"/>';
+        } else if (s.tail === 'pom') {
+          tailSvg = '<circle cx="25" cy="64" r="8" fill="' + s.main + '"/>';
+        } else {
+          tailSvg = '<path d="M32 68 Q14 54 20 38 Q26 48 34 62 Z" fill="' + s.main + '"/><circle cx="20" cy="40" r="3.5" fill="' + s.chest + '"/>';
+        }
+
+        const earBack = s.ear === 'flop'
+          ? '<ellipse cx="75" cy="36" rx="7" ry="15" transform="rotate(-14 75 36)" fill="' + s.sub + '"/>'
+          : '<polygon points="69,36 74,13 84,32" fill="' + s.sub + '"/>';
+        const earFront = s.ear === 'flop'
+          ? '<ellipse cx="90" cy="38" rx="7.5" ry="16" transform="rotate(12 90 38)" fill="' + s.sub + '"/>'
+          : '<polygon points="83,35 91,12 98,34" fill="' + s.sub + '"/>';
+
+        return (
+          '<svg class="dog-rig-svg" viewBox="0 0 130 112" xmlns="http://www.w3.org/2000/svg">' +
+          /* 地面柔和接觸陰影 */
+          '<ellipse cx="62" cy="' + (pawY + 3) + '" rx="34" ry="5.5" fill="rgba(12,20,26,0.28)"/>' +
+
+          '<g class="dog-body-group">' +
+            /* 獨立搖擺尾巴 */
+            '<g class="dog-tail">' + tailSvg + '</g>' +
+
+            /* 後側雙腿（先繪製產生前後景深） */
+            '<g class="dog-leg-bl">' +
+              '<rect x="35" y="72" width="9" height="' + s.legH + '" rx="4.5" fill="' + s.sub + '"/>' +
+              '<ellipse cx="41" cy="' + pawY + '" rx="6" ry="3.5" fill="' + s.chest + '"/>' +
+            '</g>' +
+            '<g class="dog-leg-fr">' +
+              '<rect x="74" y="72" width="9" height="' + s.legH + '" rx="4.5" fill="' + s.sub + '"/>' +
+              '<ellipse cx="80" cy="' + pawY + '" rx="6" ry="3.5" fill="' + s.chest + '"/>' +
+            '</g>' +
+
+            /* 軀幹與胸毛 */
+            '<rect x="30" y="54" width="58" height="28" rx="14" fill="' + s.main + '"/>' +
+            '<path d="M72 55 C86 55 90 66 86 78 C78 82 68 80 68 72 Z" fill="' + s.chest + '"/>' +
+
+            /* 朱砂紅水墨項圈與金鈴鐺 */
+            '<path d="M70 50 Q82 56 88 50" stroke="#b84b3c" stroke-width="4.5" fill="none" stroke-linecap="round"/>' +
+            '<circle cx="85" cy="55" r="3.4" fill="#f0d69e"/>' +
+
+            /* 前側雙腿 */
+            '<g class="dog-leg-br">' +
+              '<rect x="41" y="73" width="9.5" height="' + s.legH + '" rx="4.5" fill="' + s.main + '"/>' +
+              '<ellipse cx="47" cy="' + pawY + '" rx="6.2" ry="3.6" fill="' + s.chest + '"/>' +
+            '</g>' +
+            '<g class="dog-leg-fl">' +
+              '<rect x="79" y="73" width="9.5" height="' + s.legH + '" rx="4.5" fill="' + s.main + '"/>' +
+              '<ellipse cx="85" cy="' + pawY + '" rx="6.2" ry="3.6" fill="' + s.chest + '"/>' +
+            '</g>' +
+
+            /* 頭部與五官關節群組 */
+            '<g class="dog-head-group">' +
+              '<g class="dog-ear-l">' + earBack + '</g>' +
+              '<circle cx="85" cy="41" r="20" fill="' + s.main + '"/>' +
+              '<ellipse cx="97" cy="46" rx="12" ry="9.5" fill="' + s.muzzle + '"/>' +
+              /* 開心喘氣小舌頭 */
+              '<path class="dog-tongue" d="M97 52 Q101 60 105 52 Z" fill="#f0828c"/>' +
+              '<path d="M92 50 Q98 54 104 50" stroke="#231f1d" stroke-width="2" fill="none" stroke-linecap="round"/>' +
+              '<ellipse cx="106" cy="43" rx="3.8" ry="2.8" fill="#1e1b18"/>' +
+              /* 正常眨眼眼睛 */
+              '<g class="dog-eye-open">' +
+                '<circle cx="91" cy="37" r="3.2" fill="#1c1917"/>' +
+                '<circle cx="92" cy="35.8" r="1.1" fill="#ffffff"/>' +
+              '</g>' +
+              /* 撫摸／餵食時的彎月笑眼 */
+              '<path class="dog-eye-happy" d="M87 38 Q91 33 95 38" stroke="#1c1917" stroke-width="2.3" fill="none" stroke-linecap="round"/>' +
+              /* 腮紅微光 */
+              '<ellipse cx="86" cy="44" rx="3.5" ry="2" fill="rgba(240,128,128,0.45)"/>' +
+              '<g class="dog-ear-r">' + earFront + '</g>' +
+            '</g>' +
+          '</g>' +
+          '</svg>'
+        );
       }
 
-      /* ==================== 3. 客戶端極速去背引擎（CORS 安全） ==================== */
-      function smartCutoutImage(srcUrl) {
+      /* ==================== 4. 四邊取樣＋邊緣向內 BFS 精準去背（保護白毛與柔邊抗鋸齒） ==================== */
+      function smartCutoutImage(srcUrl, tolerance) {
+        const tol = Number(tolerance) || 44;
         return new Promise((resolve) => {
           if (!srcUrl || srcUrl.startsWith('data:image/svg')) return resolve(srcUrl);
           const img = new Image();
           img.crossOrigin = 'anonymous';
           img.onload = () => {
             try {
-              const size = 256;
+              const maxDim = 360;
               const canvas = document.createElement('canvas');
-              const ratio = Math.min(size / img.naturalWidth, size / img.naturalHeight, 1);
+              const ratio = Math.min(maxDim / img.naturalWidth, maxDim / img.naturalHeight, 1);
               canvas.width = Math.max(1, Math.round(img.naturalWidth * ratio));
               canvas.height = Math.max(1, Math.round(img.naturalHeight * ratio));
               const ctx = canvas.getContext('2d');
@@ -1487,33 +2077,56 @@
               const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
               const d = imgData.data;
               const w = canvas.width, h = canvas.height;
-              const bgR = d[0], bgG = d[1], bgB = d[2], bgA = d[3];
-              if (bgA < 30) return resolve(srcUrl);
+
+              let sumR = 0, sumG = 0, sumB = 0, count = 0;
+              const samplePx = (x, y) => {
+                const p = (y * w + x) * 4;
+                if (d[p + 3] > 200) {
+                  sumR += d[p]; sumG += d[p + 1]; sumB += d[p + 2]; count++;
+                }
+              };
+              for (let x = 0; x < w; x += 2) { samplePx(x, 0); samplePx(x, h - 1); }
+              for (let y = 0; y < h; y += 2) { samplePx(0, y); samplePx(w - 1, y); }
+              if (count === 0) return resolve(srcUrl);
+
+              const bgR = sumR / count, bgG = sumG / count, bgB = sumB / count;
               const visited = new Uint8Array(w * h);
-              const queue = [];
-              const pushIfMatch = (x, y) => {
+              const queue = new Int32Array(w * h);
+              let head = 0, tail = 0;
+
+              const colorDist = (p) => {
+                const dr = d[p] - bgR, dg = d[p + 1] - bgG, db = d[p + 2] - bgB;
+                return Math.sqrt(dr * dr + dg * dg + db * db);
+              };
+
+              const tryEnqueue = (x, y) => {
                 if (x < 0 || x >= w || y < 0 || y >= h) return;
                 const idx = y * w + x;
                 if (visited[idx]) return;
                 const p = idx * 4;
-                const dist = Math.abs(d[p] - bgR) + Math.abs(d[p + 1] - bgG) + Math.abs(d[p + 2] - bgB);
-                if (dist < 68) {
+                const dist = colorDist(p);
+                if (dist <= tol) {
                   visited[idx] = 1;
-                  queue.push(idx);
+                  queue[tail++] = idx;
+                } else if (dist <= tol * 1.45) {
+                  const alphaFactor = (dist - tol) / (tol * 0.45);
+                  d[p + 3] = Math.min(d[p + 3], Math.round(255 * alphaFactor));
                 }
               };
-              for (let x = 0; x < w; x++) { pushIfMatch(x, 0); pushIfMatch(x, h - 1); }
-              for (let y = 0; y < h; y++) { pushIfMatch(0, y); pushIfMatch(w - 1, y); }
-              let head = 0;
-              while (head < queue.length) {
+
+              for (let x = 0; x < w; x++) { tryEnqueue(x, 0); tryEnqueue(x, h - 1); }
+              for (let y = 0; y < h; y++) { tryEnqueue(0, y); tryEnqueue(w - 1, y); }
+
+              while (head < tail) {
                 const idx = queue[head++];
                 d[idx * 4 + 3] = 0;
                 const x = idx % w, y = (idx - x) / w;
-                pushIfMatch(x + 1, y);
-                pushIfMatch(x - 1, y);
-                pushIfMatch(x, y + 1);
-                pushIfMatch(x, y - 1);
+                tryEnqueue(x + 1, y);
+                tryEnqueue(x - 1, y);
+                tryEnqueue(x, y + 1);
+                tryEnqueue(x, y - 1);
               }
+
               ctx.putImageData(imgData, 0, 0);
               resolve(canvas.toDataURL('image/png'));
             } catch (err) {
@@ -1525,7 +2138,7 @@
         });
       }
 
-      /* ==================== 4. 資料庫與應用狀態 ==================== */
+      /* ==================== 5. 資料庫與應用狀態 ==================== */
       const DEFAULT_FIREBASE_CONFIG = {
         apiKey: '',
         authDomain: 'gsat-study-hub-b2d10.firebaseapp.com',
@@ -1538,14 +2151,14 @@
       const SCENE_NAMES = { '緣側': '海濱緣側', '平交道': '墨韻平交道', '櫻橋': '雨落櫻橋' };
 
       const DOG_ROSTER = [
-        { id: 'border', breed: '邊境牧羊犬', name: '墨影', quote: '邏輯先拆題幹，再破選項陷阱！', img: makeDogAvatarSVG('#2b2f33', '#16181a', 'point') },
-        { id: 'shiba', breed: '柴犬', name: '赤丸', quote: '節奏穩住，一題一題啃下來！', img: makeDogAvatarSVG('#d68b45', '#b56c2a', 'point') },
-        { id: 'golden', breed: '黃金獵犬', name: '暖陽', quote: '深呼吸，你累積的實力比想像更厚！', img: makeDogAvatarSVG('#e2b66b', '#c79646', 'flop') },
-        { id: 'corgi', breed: '柯基犬', name: '短腿墨', quote: '短衝刺最有效，先拿下這 25 分鐘！', img: makeDogAvatarSVG('#d98a4e', '#f5ede0', 'point') },
-        { id: 'poodle', breed: '貴賓狗', name: '捲雲', quote: '修辭與句法講究精準，再潤色一次！', img: makeDogAvatarSVG('#9e6b4b', '#7d5034', 'flop') },
-        { id: 'taiwan', breed: '台灣犬', name: '黑虎', quote: '山林之風在側，專注力全開！', img: makeDogAvatarSVG('#333638', '#1c1e20', 'point') },
-        { id: 'husky', breed: '哈士奇', name: '霜狼', quote: '別被複雜圖表嚇到，先看座標軸單位！', img: makeDogAvatarSVG('#697886', '#3d4954', 'point') },
-        { id: 'bichon', breed: '比熊犬', name: '雪糰', quote: '寫完這篇長文就一起休息五分鐘吧！', img: makeDogAvatarSVG('#f3efe6', '#dcd4c4', 'flop') }
+        { id: 'border', pill: '邊牧', breed: '邊境牧羊犬', name: '墨影', quote: '邏輯先拆題幹，再破選項陷阱！' },
+        { id: 'shiba', pill: '柴犬', breed: '柴犬', name: '赤丸', quote: '節奏穩住，一題一題啃下來！' },
+        { id: 'golden', pill: '黃金獵犬', breed: '黃金獵犬', name: '暖陽', quote: '深呼吸，你累積的實力比想像更厚！' },
+        { id: 'corgi', pill: '柯基', breed: '柯基犬', name: '短腿墨', quote: '短衝刺最有效，先拿下這 25 分鐘！' },
+        { id: 'poodle', pill: '貴賓', breed: '貴賓狗', name: '捲雲', quote: '修辭與句法講究精準，再潤色一次！' },
+        { id: 'taiwan', pill: '台灣犬', breed: '台灣犬', name: '黑虎', quote: '山林之風在側，專注力全開！' },
+        { id: 'husky', pill: '哈士奇', breed: '哈士奇', name: '霜狼', quote: '別被複雜圖表嚇到，先看座標軸單位！' },
+        { id: 'bichon', pill: '比熊', breed: '比熊犬', name: '雪糰', quote: '寫完這篇長文就一起休息五分鐘吧！' }
       ];
 
       const LONG_PASSAGES = [
@@ -1640,6 +2253,28 @@
           ]
         },
         {
+          id: 'zh-3',
+          tag: '國文頂標・器物美學',
+          title: '斷紋與金繕：時間在器物上刻寫的第二重生命',
+          vocab: '• 蛇腹斷、冰裂紋：古琴漆面因歲月張力產生的細密裂紋。\n• 金繕（Kintsugi）：以天然生漆黏合碎瓷並敷以金粉的修復工藝。',
+          text:
+            '鑑賞宋元古琴者，往往不先論其音色，而先俯身細察琴面漆胎上的「斷紋」。歷經數百年寒暑乾濕交替，木胎微縮而大漆漸脆，表面遂裂出如蛇腹、如冰裂、如牛毛的細密紋路。在現代工業追求「無瑕如新」的標準下，裂痕意味著損耗與報廢；然而在文人美學的視野裡，斷紋卻是時間親手蓋上的印璽，證明這具樂器曾真實地呼吸過數百個春秋。\n\n' +
+            '與此相映成趣的，是東亞傳統工藝中的「金繕」。當一只茶碗不慎墜地碎裂，匠人並不試圖用化學膠水掩蓋傷口、偽裝它從未破碎，而是以天然生漆仔細黏合碎片，再沿著裂縫描上一道溫潤的金粉。那道金色脈絡既承認了脆弱與無常，又將殘缺轉化為獨一無二的山水紋理。器物也因此超越了最初的實用功能，獲得了與使用者共同經歷歲月的第二重生命。',
+          questions: [
+            {
+              q: '1. 關於古琴「斷紋」與「金繕」的共同美學精神，下列敘述何者最貼切？',
+              opts: [
+                'A. 強調透過現代工業技術消除器物使用痕跡',
+                'B. 接納時間與殘缺的印記，將歲月裂痕轉化為獨特的藝術生命',
+                'C. 認為破損的器物比完好的器物更具實用價值',
+                'D. 批判文人過度追求奢華金飾的風氣'
+              ],
+              ans: 1,
+              explain: '【解析】兩者皆不掩飾歲月或破碎痕跡，反而將其轉化為時間印記與第二重生命，選 B。'
+            }
+          ]
+        },
+        {
           id: 'en-2',
           tag: 'CEFR C1・板塊與海洋',
           title: 'Subduction Zones and the Hidden Architecture of Deep-Focus Earthquakes',
@@ -1658,6 +2293,28 @@
               ],
               ans: 1,
               explain: '【解析】第二段指出深處高溫高壓應使地函岩石具延展性（ductile）而平滑變形，而非突然脆性破裂，選 B。'
+            }
+          ]
+        },
+        {
+          id: 'en-3',
+          tag: 'CEFR C1・生態與都市',
+          title: 'Acoustic Ecology and the Evolutionary Cost of Urban Noise Pollution',
+          vocab: '• acoustic masking：聲學遮蔽（背景噪音蓋過生物通訊訊號）。\n• Lombard effect：隆巴德效應（生物在嘈雜環境中不自主提高發聲音量與音頻）。',
+          text:
+            'Long before concrete skylines reshaped terrestrial landscapes, animal vocalizations evolved within specific acoustic niches—frequency bands left unoccupied by wind, rushing water, or neighboring species. Today, chronic anthropogenic noise from highways, shipping lanes, and aviation systematically saturates low-frequency spectra, inducing widespread acoustic masking across both urban parks and coastal waters.\n\n' +
+            'To maintain territorial defense and mate attraction, many songbirds exhibit the Lombard effect, shifting their melodies upward in pitch and amplitude. Yet this behavioral plasticity carries subtle energetic and reproductive trade-offs: higher-frequency calls attenuate more rapidly through foliage, while females of several avian species still associate lower-pitched songs with superior male body condition. Consequently, even species that appear to persist alongside urban sprawl may suffer silent declines in reproductive fitness.',
+          questions: [
+            {
+              q: '1. What evolutionary trade-off arises when urban songbirds raise the pitch of their songs?',
+              opts: [
+                'A. High-pitched calls travel farther through dense leaves than low-pitched ones.',
+                'B. Raising pitch requires zero metabolic energy.',
+                'C. Higher-pitched songs fade faster over distance and may be less attractive to mates.',
+                'D. Urban noise occurs exclusively at ultrasonic frequencies.'
+              ],
+              ans: 2,
+              explain: '【解析】第二段指出高頻叫聲在樹葉間衰減更快（attenuate more rapidly），且雌鳥仍偏好低音頻雄鳥，選 C。'
             }
           ]
         }
@@ -1689,14 +2346,18 @@
         userName: 'Achille',
         scene: '緣側',
         timeOfDay: '午後',
-        fxMode: '靜音',
+        fxMode: '華麗',
         coins: 360,
         streak: 0,
         examDate: '2027-01-18',
-        roamingDogVisible: false,
+        roamingDogVisible: true,
         selectedDogId: 'border',
         dogCutout: true,
+        dogTolerance: 44,
         dogBrightness: 108,
+        dogBondExp: 35,
+        dogHunger: 85,
+        dogMood: '精神飽滿',
         sceneBgs: { '緣側': '', '平交道': '', '櫻橋': '' },
         dogImgs: {},
         customDogNames: {},
@@ -1727,7 +2388,7 @@
       };
 
       try {
-        const saved = JSON.parse(localStorage.getItem('qingmo_state_v4') || 'null');
+        const saved = JSON.parse(localStorage.getItem('qingmo_state_v6') || localStorage.getItem('qingmo_state_v5') || 'null');
         if (saved && typeof saved === 'object') {
           state = Object.assign(state, saved);
           if (!state.sceneBgs) state.sceneBgs = { '緣側': '', '平交道': '', '櫻橋': '' };
@@ -1737,12 +2398,13 @@
       } catch (e) {}
 
       let runtimeAssets = {};
+      let rawDogSources = {};
       let detectedGalleryList = [];
+      let subjectAlbums = { dashboard: [], mistakes: [], ai: [], reading: [], essay: [], vocab: [] };
 
       function persistState() {
         try {
-          const lightState = Object.assign({}, state);
-          localStorage.setItem('qingmo_state_v4', JSON.stringify(lightState));
+          localStorage.setItem('qingmo_state_v6', JSON.stringify(state));
         } catch (e) {}
       }
 
@@ -1754,14 +2416,59 @@
         window._toastTimer = setTimeout(() => el.classList.remove('show'), 2500);
       }
 
-      /* ==================== 5. 智慧背景（自動判別直圖/橫圖適配電腦版） ==================== */
+      /* ==================== 6. 首頁伴讀犬自主巡邏與點擊奔跑控制器 ==================== */
+      const heroPatrol = {
+        xPct: 62,
+        targetPct: 62,
+        facingLeft: false,
+        walking: false,
+        pauseTicks: 24
+      };
+
+      function updateHeroDogPosition() {
+        const wrap = document.getElementById('roaming-dog-wrap');
+        const scaler = document.getElementById('hero-dog-scaler');
+        if (!wrap || !scaler || !state.roamingDogVisible) return;
+
+        const diff = heroPatrol.targetPct - heroPatrol.xPct;
+        if (Math.abs(diff) > 0.6) {
+          heroPatrol.walking = true;
+          heroPatrol.facingLeft = diff < 0;
+          heroPatrol.xPct += Math.sign(diff) * Math.min(Math.abs(diff), 0.42);
+        } else {
+          heroPatrol.walking = false;
+          if (heroPatrol.pauseTicks > 0) {
+            heroPatrol.pauseTicks--;
+          } else {
+            // 隨機選取下一個巡邏目標點（避開左下倒數方塊 30%～86%）
+            heroPatrol.targetPct = 34 + Math.random() * 52;
+            heroPatrol.pauseTicks = 90 + Math.floor(Math.random() * 120);
+          }
+        }
+        wrap.style.left = heroPatrol.xPct.toFixed(2) + '%';
+        scaler.classList.toggle('facing-left', heroPatrol.facingLeft);
+        scaler.classList.toggle('dog-walking', heroPatrol.walking);
+      }
+
+      function triggerDogExcitement(durationMs) {
+        const hScaler = document.getElementById('hero-dog-scaler');
+        const kScaler = document.getElementById('kennel-dog-scaler');
+        if (hScaler) hScaler.classList.add('dog-excited');
+        if (kScaler) kScaler.classList.add('dog-excited');
+        clearTimeout(window._exciteTimer);
+        window._exciteTimer = setTimeout(() => {
+          if (hScaler) hScaler.classList.remove('dog-excited');
+          if (kScaler) kScaler.classList.remove('dog-excited');
+        }, durationMs || 2200);
+      }
+
+      /* ==================== 7. 場景天光與毛玻璃色彩融合引擎 ==================== */
       function getSceneUrl(sceneKey) {
         return runtimeAssets['scene:' + sceneKey] || state.sceneBgs[sceneKey] || makeInkSceneSVG(sceneKey);
       }
 
-      function getDogUrl(dogId) {
-        const roster = DOG_ROSTER.find(d => d.id === dogId) || DOG_ROSTER[0];
-        return runtimeAssets['dog:' + dogId] || state.dogImgs[dogId] || roster.img;
+      function getCustomDogPhoto(dogId) {
+        return runtimeAssets['dog:' + dogId] || state.dogImgs[dogId] || '';
       }
 
       function applyBackground() {
@@ -1780,15 +2487,27 @@
         probe.src = bgUrl;
 
         const timeFilters = {
-          '清晨': 'brightness(1.06) sepia(0.06)',
-          '午後': 'brightness(1.0) contrast(1.02)',
-          '暮色': 'brightness(0.86) sepia(0.22) hue-rotate(-8deg)',
-          '月夜': 'brightness(0.72) saturate(0.9) hue-rotate(12deg)'
+          '清晨': 'brightness(1.07) sepia(0.05)',
+          '午後': 'brightness(1.02) contrast(1.02)',
+          '暮色': 'brightness(0.90) sepia(0.18) hue-rotate(-6deg)',
+          '月夜': 'brightness(0.76) saturate(0.92) hue-rotate(12deg)'
         };
         sharp.style.filter = timeFilters[state.timeOfDay] || 'none';
+
+        const root = document.documentElement.style;
+        const atmosphereMap = {
+          '緣側': { card: 'rgba(28, 44, 54, 0.24)', dark: 'rgba(20, 33, 42, 0.35)', tint: 'rgba(218, 240, 246, 0.12)', bot: 'rgba(12, 22, 28, 0.54)' },
+          '平交道': { card: 'rgba(46, 38, 40, 0.26)', dark: 'rgba(34, 28, 32, 0.38)', tint: 'rgba(250, 224, 196, 0.12)', bot: 'rgba(20, 16, 20, 0.56)' },
+          '櫻橋': { card: 'rgba(40, 34, 50, 0.26)', dark: 'rgba(28, 24, 38, 0.38)', tint: 'rgba(246, 214, 230, 0.12)', bot: 'rgba(16, 14, 24, 0.58)' }
+        };
+        const atm = atmosphereMap[state.scene] || atmosphereMap['緣側'];
+        root.setProperty('--glass-card', atm.card);
+        root.setProperty('--glass-card-dark', atm.dark);
+        root.setProperty('--scene-tint-overlay', atm.tint);
+        root.setProperty('--vignette-bottom', state.timeOfDay === '月夜' ? 'rgba(10, 14, 22, 0.68)' : atm.bot);
       }
 
-      /* ==================== 6. 核心渲染函數 ==================== */
+      /* ==================== 8. 核心渲染函數 ==================== */
       function updateCountdown() {
         const target = new Date(state.examDate + 'T00:00:00');
         const now = new Date();
@@ -1806,10 +2525,46 @@
         return Math.max(5, Math.round(pct / 7));
       }
 
+      function renderDogVisuals() {
+        const activeDog = DOG_ROSTER.find(d => d.id === state.selectedDogId) || DOG_ROSTER[0];
+        const customPhoto = getCustomDogPhoto(activeDog.id);
+        const rigHtml = buildArticulatedDogSVG(activeDog.id);
+        const brightFilter = 'brightness(' + (state.dogBrightness / 100) + ')';
+
+        // 首頁伴讀犬
+        const hHost = document.getElementById('hero-dog-rig-host');
+        const hImg = document.getElementById('hero-dog-custom-img');
+        if (customPhoto) {
+          hHost.style.display = 'none';
+          hImg.style.display = 'block';
+          hImg.src = customPhoto;
+          hImg.style.filter = 'drop-shadow(0 8px 14px rgba(10,16,22,0.36)) ' + brightFilter;
+        } else {
+          hImg.style.display = 'none';
+          hHost.style.display = 'block';
+          hHost.innerHTML = rigHtml;
+          hHost.style.filter = brightFilter;
+        }
+
+        // 犬舍互動伴讀犬
+        const kHost = document.getElementById('kennel-dog-rig-host');
+        const kImg = document.getElementById('kennel-custom-img');
+        if (customPhoto) {
+          kHost.style.display = 'none';
+          kImg.style.display = 'block';
+          kImg.src = customPhoto;
+          kImg.style.filter = 'drop-shadow(0 12px 22px rgba(10,16,22,0.40)) ' + brightFilter;
+        } else {
+          kImg.style.display = 'none';
+          kHost.style.display = 'block';
+          kHost.innerHTML = rigHtml;
+          kHost.style.filter = brightFilter;
+        }
+      }
+
       function renderDashboard() {
         const activeDog = DOG_ROSTER.find(d => d.id === state.selectedDogId) || DOG_ROSTER[0];
         const dogName = state.customDogNames[activeDog.id] || activeDog.name;
-        const dogImg = getDogUrl(activeDog.id);
 
         const rank = state.coins >= 600 ? '翰林' : state.coins >= 450 ? '舉人' : '秀才';
         const sceneTitle = SCENE_NAMES[state.scene] || '海濱緣側';
@@ -1822,10 +2577,8 @@
 
         const wrap = document.getElementById('roaming-dog-wrap');
         wrap.classList.toggle('hidden', !state.roamingDogVisible);
-        const rImg = document.getElementById('roaming-dog-img');
-        rImg.src = dogImg;
-        rImg.style.filter = 'drop-shadow(0 6px 14px rgba(0,0,0,0.45)) brightness(' + (state.dogBrightness / 100) + ')';
-        document.getElementById('roaming-dog-quote').textContent = activeDog.breed.slice(0, 2) + '・' + dogName + '：' + activeDog.quote;
+        document.getElementById('roaming-dog-quote').textContent = activeDog.pill + '・' + dogName + '：' + activeDog.quote;
+        renderDogVisuals();
 
         const vals = Object.values(state.subjects);
         const avg = Math.round(vals.reduce((a, b) => a + b, 0) / vals.length);
@@ -1882,12 +2635,12 @@
           const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
           const x = (cx + (maxR + 18) * Math.cos(a)).toFixed(1);
           const y = (cy + (maxR + 16) * Math.sin(a)).toFixed(1);
-          return '<text x="' + x + '" y="' + y + '" fill="#ece6da" font-size="11" text-anchor="middle" dominant-baseline="middle">' + k + '</text>';
+          return '<text x="' + x + '" y="' + y + '" fill="#f5efe2" font-size="11" text-anchor="middle" dominant-baseline="middle">' + k + '</text>';
         }).join('');
         document.getElementById('radar-svg').innerHTML =
-          '<circle cx="' + cx + '" cy="' + cy + '" r="' + maxR + '" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>' +
-          '<polygon points="' + ringPath(0.6) + '" fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="1"/>' +
-          '<polygon points="' + pts + '" fill="rgba(126,194,173,0.34)" stroke="#8ad7bf" stroke-width="2"/>' +
+          '<circle cx="' + cx + '" cy="' + cy + '" r="' + maxR + '" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1"/>' +
+          '<polygon points="' + ringPath(0.6) + '" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1"/>' +
+          '<polygon points="' + pts + '" fill="rgba(134,206,185,0.38)" stroke="#98e4ce" stroke-width="2"/>' +
           labels;
 
         const data = [26, 34, 38, 30, 50, 62, 48, 72, 76, 60, 84, 78, 90];
@@ -1896,10 +2649,10 @@
         const dots = data.map((v, i) => {
           const x = (10 + (i * (w - 20)) / (data.length - 1)).toFixed(1);
           const y = (h - 14 - (v / 100) * (h - 32)).toFixed(1);
-          return '<circle cx="' + x + '" cy="' + y + '" r="2.7" fill="#8ad7bf"/>';
+          return '<circle cx="' + x + '" cy="' + y + '" r="2.7" fill="#98e4ce"/>';
         }).join('');
         document.getElementById('trend-svg').innerHTML =
-          '<polyline points="' + poly + '" fill="none" stroke="#f5ead4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' + dots;
+          '<polyline points="' + poly + '" fill="none" stroke="#faf2e4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' + dots;
       }
 
       function escapeHtml(s) {
@@ -1918,12 +2671,12 @@
         document.getElementById('mistake-list').innerHTML = state.mistakes.map(m => {
           const stLabel = REVIEW_STAGES[Math.min(m.stage || 0, REVIEW_STAGES.length - 1)];
           return (
-            '<div style="background:rgba(14,20,24,0.62);border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:10px 12px;margin-bottom:8px;">' +
+            '<div style="background:rgba(16,22,28,0.40);border:1px solid rgba(255,250,240,0.16);border-radius:13px;padding:10px 12px;margin-bottom:8px;">' +
             '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;gap:6px;flex-wrap:wrap;">' +
             '<span class="badge-tag">' + escapeHtml(m.subj) + ' · ' + escapeHtml(m.cause) + '</span>' +
-            '<span style="font-size:11px;color:#8ad7bf;">' + stLabel + '</span></div>' +
+            '<span style="font-size:11px;color:#98e4ce;">' + stLabel + '</span></div>' +
             '<div style="font-size:13px;line-height:1.6;margin-bottom:6px;">' + escapeHtml(m.q) + '</div>' +
-            '<div style="font-size:12.5px;color:var(--gold-accent);background:rgba(255,255,255,0.05);padding:6px 8px;border-radius:8px;filter:' + (state.blindMode ? 'blur(5px)' : 'none') + ';">' +
+            '<div style="font-size:12.5px;color:var(--gold-accent);background:rgba(255,255,255,0.06);padding:6px 8px;border-radius:8px;filter:' + (state.blindMode ? 'blur(5px)' : 'none') + ';">' +
             '關鍵解析：' + escapeHtml(m.a) + '</div>' +
             '<div style="display:flex;gap:6px;margin-top:8px;">' +
             '<button type="button" class="btn-ghost" data-action="advance-mistake" data-id="' + m.id + '" style="padding:3px 9px;font-size:11.5px;">本次答對（進下一輪）</button>' +
@@ -1935,7 +2688,7 @@
       function renderFormulas() {
         const filtered = FORMULAS.filter(f => f.subj === state.formulaSubj);
         document.getElementById('formula-list').innerHTML = filtered.map((f, idx) =>
-          '<div style="background:rgba(14,20,24,0.60);border:1px solid rgba(255,255,255,0.10);border-radius:12px;padding:10px 12px;margin-bottom:8px;">' +
+          '<div style="background:rgba(16,22,28,0.40);border:1px solid rgba(255,250,240,0.14);border-radius:13px;padding:10px 12px;margin-bottom:8px;">' +
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
           '<strong style="font-size:13.5px;color:var(--gold-accent);">' + escapeHtml(f.title) + '</strong>' +
           '<button type="button" class="btn-ghost" data-action="quiz-formula" data-idx="' + idx + '" style="padding:3px 9px;font-size:11.5px;">AI 出題考我</button></div>' +
@@ -1965,12 +2718,12 @@
         document.getElementById('reading-meta-info').textContent = '篇幅：' + p.text.length + ' 字元 ｜ 反白選取文字後點擊上方「螢光畫線」';
 
         document.getElementById('passage-questions').innerHTML = p.questions.map((item, qIdx) =>
-          '<div style="background:rgba(14,20,24,0.58);border-radius:12px;padding:12px;margin-bottom:10px;">' +
+          '<div style="background:rgba(16,22,28,0.40);border-radius:13px;padding:12px;margin-bottom:10px;">' +
           '<div style="font-size:13.5px;font-weight:600;line-height:1.6;">' + escapeHtml(item.q) + '</div>' +
           item.opts.map((opt, oIdx) =>
             '<button type="button" class="quiz-option" data-action="answer-reading-q" data-qidx="' + qIdx + '" data-oidx="' + oIdx + '">' + escapeHtml(opt) + '</button>'
           ).join('') +
-          '<div id="reading-exp-' + qIdx + '" style="display:none;margin-top:8px;font-size:12.5px;color:var(--gold-accent);line-height:1.65;background:rgba(255,255,255,0.06);padding:8px;border-radius:8px;">' +
+          '<div id="reading-exp-' + qIdx + '" style="display:none;margin-top:8px;font-size:12.5px;color:var(--gold-accent);line-height:1.65;background:rgba(255,255,255,0.08);padding:8px;border-radius:8px;">' +
           escapeHtml(item.explain) + '</div></div>'
         ).join('') || '<div style="font-size:12.5px;color:var(--text-sub);">本篇為自由閱讀模式，請直接於下方填寫康乃爾筆記。</div>';
 
@@ -1995,25 +2748,44 @@
         const spellItem = state.vocabList[state.spellTargetIdx % state.vocabList.length];
         document.getElementById('spell-clue').textContent = '中文釋義：' + spellItem.meaning + '（首字母 ' + spellItem.word.charAt(0).toUpperCase() + '...）';
 
-        document.getElementById('chk-cutout').checked = !!state.dogCutout;
-        document.getElementById('dog-bright-range').value = state.dogBrightness;
+        document.getElementById('dog-breed-pills').innerHTML = DOG_ROSTER.map(d =>
+          '<button type="button" class="chip ' + (d.id === state.selectedDogId ? 'active' : '') + '" data-action="select-dog" data-id="' + d.id + '">' +
+          escapeHtml(d.pill) + '</button>'
+        ).join('');
 
-        document.getElementById('dog-grid').innerHTML = DOG_ROSTER.map(d => {
-          const isSel = d.id === state.selectedDogId;
-          const displayName = state.customDogNames[d.id] || d.name;
-          const displayImg = getDogUrl(d.id);
-          return (
-            '<div class="dog-card ' + (isSel ? 'selected' : '') + '">' +
-            '<img class="dog-thumb" src="' + displayImg + '" style="filter:brightness(' + (state.dogBrightness / 100) + ');" alt="' + d.breed + '" />' +
-            '<div style="font-size:13px;font-weight:700;color:#fff8eb;">' + escapeHtml(displayName) + '</div>' +
-            '<div style="font-size:11px;color:var(--text-sub);margin-bottom:6px;">' + d.breed + '</div>' +
-            '<div style="display:flex;gap:4px;justify-content:center;flex-wrap:wrap;">' +
-            '<button type="button" class="btn-ghost" data-action="select-dog" data-id="' + d.id + '" style="padding:3px 7px;font-size:11px;">' + (isSel ? '駐守中' : '出戰') + '</button>' +
-            '<button type="button" class="btn-ghost" data-action="rename-dog" data-id="' + d.id + '" style="padding:3px 7px;font-size:11px;">改名</button>' +
-            '<label class="btn-ghost" style="padding:3px 7px;font-size:11px;cursor:pointer;">換圖<input type="file" accept="image/*" class="dog-upload-input" data-dogid="' + d.id + '" style="display:none;" /></label>' +
-            '</div></div>'
-          );
-        }).join('');
+        const curDog = DOG_ROSTER.find(d => d.id === state.selectedDogId) || DOG_ROSTER[0];
+        const curName = state.customDogNames[curDog.id] || curDog.name;
+        renderDogVisuals();
+
+        const lv = Math.floor((state.dogBondExp || 35) / 100) + 1;
+        const remExp = (state.dogBondExp || 35) % 100;
+        document.getElementById('kennel-bond-badge').textContent = 'Lv.' + lv + ' 伴讀默契 · 親密度 ' + remExp + '/100';
+        document.getElementById('kennel-bond-fill').style.width = remExp + '%';
+        document.getElementById('kennel-dog-title').textContent = curDog.breed + ' · ' + curName;
+        document.getElementById('kennel-mood-text').textContent = '心情：' + (state.dogMood || '精神飽滿') + ' ｜ 飽食 ' + (state.dogHunger || 85) + '%';
+        document.getElementById('btn-deploy-dog').textContent = state.roamingDogVisible ? '首頁駐守中' : '派遣首頁駐守';
+
+        document.getElementById('chk-cutout').checked = !!state.dogCutout;
+        document.getElementById('dog-tol-range').value = state.dogTolerance || 44;
+        document.getElementById('dog-bright-range').value = state.dogBrightness || 108;
+      }
+
+      function renderSubjectAlbums() {
+        Object.keys(subjectAlbums).forEach(key => {
+          const strip = document.getElementById('album-strip-' + key);
+          if (!strip) return;
+          const existingThumbs = strip.querySelectorAll('.album-thumb-item');
+          existingThumbs.forEach(el => el.remove());
+
+          (subjectAlbums[key] || []).forEach((dataUrl, idx) => {
+            const box = document.createElement('div');
+            box.className = 'album-thumb-item';
+            box.innerHTML =
+              '<img src="' + dataUrl + '" data-action="preview-album-img" data-album="' + key + '" data-idx="' + idx + '" alt="附件" />' +
+              '<button type="button" class="album-thumb-del" data-action="remove-album-img" data-album="' + key + '" data-idx="' + idx + '">×</button>';
+            strip.appendChild(box);
+          });
+        });
       }
 
       function renderEssayHistory() {
@@ -2023,7 +2795,7 @@
           return;
         }
         box.innerHTML = state.essayHistory.map((h, idx) =>
-          '<div style="background:rgba(14,20,24,0.62);border-radius:12px;padding:12px;margin-bottom:8px;">' +
+          '<div style="background:rgba(16,22,28,0.42);border-radius:12px;padding:12px;margin-bottom:8px;">' +
           '<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--gold-accent);margin-bottom:5px;gap:8px;">' +
           '<span>' + escapeHtml(h.prompt) + '</span><span>' + escapeHtml(h.date) + '</span></div>' +
           '<div style="font-size:13px;line-height:1.65;white-space:pre-line;">' + escapeHtml(h.content) + '</div>' +
@@ -2031,7 +2803,7 @@
         ).join('');
       }
 
-      /* ==================== 7. 三層圖片偵測（修好 GitHub API + 平行原圖探測 + 自動配對三景與八犬） ==================== */
+      /* ==================== 9. 三層圖片偵測 ==================== */
       function detectCurrentRepo() {
         try {
           if (location.hostname && location.hostname.endsWith('.github.io')) {
@@ -2048,7 +2820,6 @@
         const inputEl = document.getElementById('repo-owner-input');
         const userRepo = (inputEl.value || '').trim() || detectCurrentRepo();
         const logEl = document.getElementById('detect-log');
-        const gridEl = document.getElementById('detected-thumbs-grid');
 
         if (!silent) logEl.textContent = '第一層：正在掃描 GitHub 倉庫目錄與相對路徑...';
         const foundMap = new Map();
@@ -2060,7 +2831,6 @@
           'superachilleschen-max/superachilleschen-max.github.io'
         ]));
 
-        // 第一層：GitHub Contents API（支援根目錄、images/、assets/）
         for (const repo of candidateRepos) {
           for (const sub of ['', 'images', 'assets']) {
             try {
@@ -2086,18 +2856,15 @@
           if (foundMap.size >= 3) break;
         }
 
-        // 第二層：無 API 限流的平行 Image 探測（IMG_4134 ~ IMG_4144 大小寫副檔名）
         const probeList = [];
         const exts = ['PNG', 'png', 'JPG', 'jpg', 'jpeg', 'JPEG', 'webp'];
         for (let n = 4134; n <= 4144; n++) {
           const base = 'IMG_' + n;
-          const already = Array.from(foundMap.keys()).some(k => k.includes(String(n)));
-          if (already) continue;
+          if (Array.from(foundMap.keys()).some(k => k.includes(String(n)))) continue;
           exts.forEach(ext => {
             probeList.push({ tag: base + '.' + ext, url: './' + base + '.' + ext });
             probeList.push({ tag: base + '.' + ext, url: './img_' + n + '.' + ext });
             probeList.push({ tag: base + '.' + ext, url: 'https://raw.githubusercontent.com/' + userRepo + '/main/' + base + '.' + ext });
-            probeList.push({ tag: base + '.' + ext, url: 'https://raw.githubusercontent.com/' + userRepo + '/main/img_' + n + '.' + ext });
           });
         }
 
@@ -2117,11 +2884,10 @@
         renderGalleryThumbs();
 
         if (detectedGalleryList.length === 0) {
-          logEl.textContent = '未在倉庫偵測到 IMG_4134~IMG_4144 圖檔，目前使用內建高畫質水墨繪卷。請確認倉庫名稱或直接從相簿上傳圖片。';
+          logEl.textContent = '未在倉庫偵測到 IMG_4134~IMG_4144 圖檔，目前使用內建新海誠水墨天光繪卷。請確認倉庫名稱或直接從相簿上傳圖片。';
           return;
         }
 
-        // 自動依編號配對三景（4134/4135/4136）與八大伴讀犬（4137~4144）
         let paired = 0;
         for (const item of detectedGalleryList) {
           const upper = item.name.toUpperCase();
@@ -2133,7 +2899,8 @@
             const idx = parseInt(m[1], 10) - 37;
             const d = DOG_ROSTER[idx];
             if (d && !state.dogImgs[d.id]) {
-              state.dogImgs[d.id] = state.dogCutout ? await smartCutoutImage(item.url) : item.url;
+              rawDogSources[d.id] = item.url;
+              state.dogImgs[d.id] = state.dogCutout ? await smartCutoutImage(item.url, state.dogTolerance) : item.url;
               paired++;
             }
           }
@@ -2143,7 +2910,7 @@
         applyBackground();
         renderDashboard();
         renderVocabAndKennel();
-        logEl.textContent = '偵測成功！共找到 ' + detectedGalleryList.length + ' 張圖檔（自動配對 ' + paired + ' 組）。點擊下方任一縮圖可手動指派給場景或伴讀犬。';
+        logEl.textContent = '偵測成功！共找到 ' + detectedGalleryList.length + ' 張圖檔（自動配對 ' + paired + ' 組）。點擊下方縮圖可手動指派給場景或伴讀犬。';
       }
 
       function renderGalleryThumbs() {
@@ -2159,7 +2926,7 @@
         ).join('');
       }
 
-      /* ==================== 8. Gemini API 呼叫 ==================== */
+      /* ==================== 10. Gemini API 呼叫（自動遷移舊 2.5 模型） ==================== */
       function getActiveGeminiModel() {
         let model = (localStorage.getItem('qingmo_gemini_model') || '').trim();
         if (!model || model === 'gemini-2.5-flash') {
@@ -2172,15 +2939,21 @@
         return model;
       }
 
-      async function callGemini(promptText) {
+      async function callGemini(promptText, imageDataUrl) {
         const apiKey = (localStorage.getItem('qingmo_gemini_key') || '').trim();
         const model = getActiveGeminiModel();
         if (!apiKey) throw new Error('尚未設定 Gemini API Key，請點右上「AI模型」貼上金鑰。');
         const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
+        const parts = [{ text: promptText }];
+        if (imageDataUrl && imageDataUrl.includes(',')) {
+          const mime = imageDataUrl.split(';')[0].replace('data:', '') || 'image/jpeg';
+          const b64 = imageDataUrl.split(',')[1];
+          parts.push({ inline_data: { mime_type: mime, data: b64 } });
+        }
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: [{ text: promptText }] }] })
+          body: JSON.stringify({ contents: [{ parts: parts }] })
         });
         if (!res.ok) {
           const errObj = await res.json().catch(() => ({}));
@@ -2190,7 +2963,7 @@
         return (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts[0].text) || '（無回傳內容）';
       }
 
-      /* ==================== 9. 統一事件委派（全站所有按鈕 100% 暢通） ==================== */
+      /* ==================== 11. 統一事件委派 ==================== */
       document.addEventListener('click', async (e) => {
         const target = e.target.closest('[data-action]');
         if (!target) return;
@@ -2231,6 +3004,26 @@
           document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
         }
 
+        else if (action === 'ring-chime') {
+          e.stopPropagation();
+          const chime = document.getElementById('wind-chime');
+          chime.classList.remove('chime-ringing');
+          void chime.offsetWidth;
+          chime.classList.add('chime-ringing');
+          playWindChimeSound();
+          triggerDogExcitement(2000);
+          showToast('清風拂鈴，餘音繞樑');
+        }
+
+        else if (action === 'hero-sky-tap') {
+          if (e.target.closest('button, .countdown-box, #roaming-dog-wrap, .wind-chime-wrap')) return;
+          const rect = document.getElementById('hero-sky-stage').getBoundingClientRect();
+          const clickPct = ((e.clientX - rect.left) / rect.width) * 100;
+          heroPatrol.targetPct = Math.max(24, Math.min(88, clickPct));
+          heroPatrol.pauseTicks = 130;
+          triggerDogExcitement(1600);
+        }
+
         else if (action === 'cycle-scene') {
           const list = ['緣側', '平交道', '櫻橋'];
           state.scene = list[(list.indexOf(state.scene) + 1) % list.length];
@@ -2256,19 +3049,26 @@
         }
 
         else if (action === 'toggle-roaming-dog') {
+          e.stopPropagation();
           state.roamingDogVisible = !state.roamingDogVisible;
           persistState();
           renderDashboard();
+          renderVocabAndKennel();
         }
 
         else if (action === 'pet-dog') {
+          e.stopPropagation();
           state.coins += 2;
+          state.dogBondExp = (state.dogBondExp || 35) + 4;
+          triggerDogExcitement(2400);
           persistState();
           renderDashboard();
-          showToast('撫摸伴讀犬！墨幣 +2');
+          renderVocabAndKennel();
+          showToast('撫摸伴讀犬！親密度 +4，墨幣 +2');
         }
 
         else if (action === 'edit-exam-date') {
+          e.stopPropagation();
           const val = prompt('設定學測目標日期（格式 YYYY-MM-DD）：', state.examDate);
           if (val && /^\d{4}-\d{2}-\d{2}$/.test(val.trim())) {
             state.examDate = val.trim();
@@ -2356,11 +3156,12 @@
 
         else if (action === 'ai-solve-mistake') {
           const q = document.getElementById('mistake-q-input').value.trim();
-          if (!q) return showToast('請先輸入題目');
+          const attImg = (subjectAlbums.mistakes && subjectAlbums.mistakes[0]) || '';
+          if (!q && !attImg) return showToast('請先輸入題目或上傳題目圖片');
           const out = document.getElementById('mistake-ai-output');
           out.textContent = '書童推演中...';
           try {
-            const reply = await callGemini('你是台灣學測頂標名師，請針對這題「' + state.mistakeSubj + '」題目提供：\n1. 核心觀念與分步詳解\n2. 考場常見陷阱\n3. 一題同觀念變式題（附簡答）\n\n題目：' + q);
+            const reply = await callGemini('你是台灣學測頂標名師，請針對這題「' + state.mistakeSubj + '」題目提供：\n1. 核心觀念與分步詳解\n2. 考場常見陷阱\n3. 一題同觀念變式題（附簡答）\n\n題目：' + q, attImg);
             out.textContent = reply;
           } catch (err) {
             out.textContent = err.message;
@@ -2374,21 +3175,24 @@
         }
 
         else if (action === 'clear-ai-chat') {
+          subjectAlbums.ai = [];
+          renderSubjectAlbums();
           document.getElementById('ai-chat-history').innerHTML = '<div style="color:var(--gold-accent);">書童：對話已清空，隨時可重新發問。</div>';
         }
 
         else if (action === 'send-ai-chat') {
           const inp = document.getElementById('ai-prompt-input');
           const msg = inp.value.trim();
-          if (!msg) return;
+          const attImg = (subjectAlbums.ai && subjectAlbums.ai[0]) || '';
+          if (!msg && !attImg) return;
           const box = document.getElementById('ai-chat-history');
-          box.innerHTML += '<div style="margin-top:8px;color:#fff;"><strong>你：</strong>' + escapeHtml(msg) + '</div>';
+          box.innerHTML += '<div style="margin-top:8px;color:#fff;"><strong>你：</strong>' + escapeHtml(msg || '（傳送了一張題目圖片請求解析）') + '</div>';
           inp.value = '';
           const sys = state.socraticMode
             ? '請採用蘇格拉底引導法，不要直接給最終答案，先點出第一步關鍵並反問學生下一步：'
             : '你是台灣學測全科名師，請條理清楚且簡潔精準地解答：';
           try {
-            const ans = await callGemini(sys + '\n' + msg);
+            const ans = await callGemini(sys + '\n' + (msg || '請逐步驟詳細解析圖片中的題目'), attImg);
             box.innerHTML += '<div style="margin-top:8px;color:var(--gold-accent);white-space:pre-line;"><strong>書童：</strong>' + escapeHtml(ans) + '</div>';
             box.scrollTop = box.scrollHeight;
           } catch (err) {
@@ -2588,10 +3392,153 @@
           }, 1000);
         }
 
-        // 單字與犬舍
+        // ==================== 伴讀犬舍雙子分頁與真實動態互動（追球、餵食、轉圈） ====================
+        else if (action === 'switch-kennel-sub') {
+          const sub = target.dataset.sub;
+          document.querySelectorAll('#view-kennel > .chip-row .chip').forEach(c => c.classList.toggle('active', c === target));
+          document.getElementById('kennel-sub-pet').style.display = sub === 'pet' ? 'block' : 'none';
+          document.getElementById('kennel-sub-vocab').style.display = sub === 'vocab' ? 'block' : 'none';
+        }
+
+        else if (action === 'select-dog') {
+          state.selectedDogId = target.dataset.id;
+          const d = DOG_ROSTER.find(x => x.id === state.selectedDogId) || DOG_ROSTER[0];
+          const nm = state.customDogNames[d.id] || d.name;
+          document.getElementById('kennel-dog-speech').textContent = d.pill + '・' + nm + '：' + d.quote;
+          triggerDogExcitement(1800);
+          persistState();
+          renderVocabAndKennel();
+          renderDashboard();
+        }
+
+        else if (action === 'kennel-pet-action') {
+          const kind = target.dataset.kind;
+          const d = DOG_ROSTER.find(x => x.id === state.selectedDogId) || DOG_ROSTER[0];
+          const nm = state.customDogNames[d.id] || d.name;
+          const actor = document.getElementById('kennel-actor');
+          const scaler = document.getElementById('kennel-dog-scaler');
+
+          if (kind === 'feed') {
+            if (state.coins < 10) return showToast('墨幣不足 10 枚，完成任務或閱測可賺取墨幣！');
+            state.coins -= 10;
+            state.dogHunger = Math.min(100, (state.dogHunger || 85) + 15);
+            state.dogBondExp = (state.dogBondExp || 35) + 12;
+            state.dogMood = '滿足搖尾';
+            triggerDogExcitement(2600);
+
+            const stage = document.getElementById('kennel-stage-area');
+            ['✦ 墨糧', '♥', '✦'].forEach((txt, idx) => {
+              const el = document.createElement('div');
+              el.className = 'kennel-treat';
+              el.textContent = txt;
+              el.style.left = (44 + idx * 7) + '%';
+              stage.appendChild(el);
+              setTimeout(() => el.remove(), 700);
+            });
+            document.getElementById('kennel-dog-speech').textContent = nm + '：大口吃光墨糧！體力滿格繼續陪你衝刺！（親密度 +12）';
+          }
+          else if (kind === 'play') {
+            state.dogBondExp = (state.dogBondExp || 35) + 10;
+            state.dogHunger = Math.max(30, (state.dogHunger || 85) - 5);
+            state.dogMood = '興奮追球';
+            triggerDogExcitement(3000);
+
+            // 拋出金球，伴讀犬向右奔跑追球再跑回中央
+            const ball = document.getElementById('kennel-ball');
+            ball.style.display = 'block';
+            ball.style.transition = 'none';
+            ball.style.transform = 'translate(0px, -40px)';
+            void ball.offsetWidth;
+            ball.style.transition = 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)';
+            ball.style.transform = 'translate(108px, 0px)';
+
+            scaler.classList.remove('facing-left');
+            actor.classList.add('dog-walking');
+            actor.style.transform = 'translateX(84px)';
+
+            setTimeout(() => {
+              ball.style.display = 'none';
+              scaler.classList.add('facing-left');
+              actor.style.transform = 'translateX(0px)';
+            }, 680);
+
+            setTimeout(() => {
+              actor.classList.remove('dog-walking');
+              scaler.classList.remove('facing-left');
+            }, 1360);
+
+            document.getElementById('kennel-dog-speech').textContent = nm + '：接住金球跑回來啦！大腦重新充電完畢！（親密度 +10）';
+          }
+          else if (kind === 'spin') {
+            state.dogBondExp = (state.dogBondExp || 35) + 8;
+            state.dogMood = '得意轉圈';
+            triggerDogExcitement(2400);
+            actor.classList.remove('spin-trick');
+            void actor.offsetWidth;
+            actor.classList.add('spin-trick');
+            document.getElementById('kennel-dog-speech').textContent = nm + '：凌空旋轉 360 度！學測運勢全面起飛！（親密度 +8）';
+          }
+          else {
+            state.dogBondExp = (state.dogBondExp || 35) + 6;
+            state.dogMood = '安心依偎';
+            triggerDogExcitement(2200);
+            actor.classList.remove('spin-trick');
+            void actor.offsetWidth;
+            actor.classList.add('spin-trick');
+            document.getElementById('kennel-dog-speech').textContent = nm + '：呼嚕呼嚕⋯⋯最喜歡被摸頭了，有我在陪你！（親密度 +6）';
+          }
+          persistState();
+          renderVocabAndKennel();
+          renderDashboard();
+        }
+
+        else if (action === 'deploy-current-dog') {
+          state.roamingDogVisible = !state.roamingDogVisible;
+          persistState();
+          renderVocabAndKennel();
+          renderDashboard();
+          showToast(state.roamingDogVisible ? '已派遣伴讀犬至首頁巡邏！' : '已讓伴讀犬回犬舍休息');
+        }
+
+        else if (action === 'rename-current-dog') {
+          const id = state.selectedDogId;
+          const d = DOG_ROSTER.find(x => x.id === id) || DOG_ROSTER[0];
+          const newName = prompt('為「' + d.breed + '」取新名字：', state.customDogNames[id] || d.name);
+          if (newName && newName.trim()) {
+            state.customDogNames[id] = newName.trim();
+            persistState();
+            renderVocabAndKennel();
+            renderDashboard();
+            showToast('已更名為「' + newName.trim() + '」');
+          }
+        }
+
+        else if (action === 'reprocess-current-dog') {
+          const id = state.selectedDogId;
+          const src = rawDogSources[id] || runtimeAssets['dog_raw:' + id] || state.dogImgs[id];
+          if (!src || src.startsWith('data:image/svg')) return showToast('目前為內建多關節動態犬體，無需去背');
+          const out = state.dogCutout ? await smartCutoutImage(src, state.dogTolerance) : src;
+          runtimeAssets['dog:' + id] = out;
+          await saveMediaAsset('dog:' + id, out);
+          renderVocabAndKennel();
+          renderDashboard();
+          showToast('已依目前容差重算邊緣去背！');
+        }
+
+        else if (action === 'restore-rig-dog') {
+          const id = state.selectedDogId;
+          delete runtimeAssets['dog:' + id];
+          delete state.dogImgs[id];
+          persistState();
+          renderVocabAndKennel();
+          renderDashboard();
+          showToast('已切換回多關節動態犬體！');
+        }
+
+        // 單字卡操作
         else if (action === 'set-vocab-mode') {
           state.vocabMode = target.dataset.mode;
-          document.querySelectorAll('#view-kennel .chip').forEach(c => c.classList.toggle('active', c === target));
+          document.querySelectorAll('#kennel-sub-vocab .chip').forEach(c => c.classList.toggle('active', c === target));
           const isSpell = state.vocabMode === 'spell';
           document.getElementById('vocab-card-area').style.display = isSpell ? 'none' : 'block';
           document.getElementById('vocab-spell-area').style.display = isSpell ? 'block' : 'none';
@@ -2663,24 +3610,25 @@
           }
         }
 
-        else if (action === 'select-dog') {
-          state.selectedDogId = target.dataset.id;
-          state.roamingDogVisible = true;
-          persistState();
-          renderVocabAndKennel();
-          renderDashboard();
-          showToast('已切換出戰伴讀犬並駐守於首頁！');
+        // 相簿附件預覽與刪除
+        else if (action === 'preview-album-img') {
+          const alb = target.dataset.album;
+          const idx = Number(target.dataset.idx);
+          const url = subjectAlbums[alb] && subjectAlbums[alb][idx];
+          if (url) {
+            document.getElementById('lightbox-img').src = url;
+            document.getElementById('modal-lightbox').classList.add('open');
+          }
         }
 
-        else if (action === 'rename-dog') {
-          const id = target.dataset.id;
-          const d = DOG_ROSTER.find(x => x.id === id);
-          const newName = prompt('為「' + d.breed + '」取新名字：', state.customDogNames[id] || d.name);
-          if (newName && newName.trim()) {
-            state.customDogNames[id] = newName.trim();
-            persistState();
-            renderVocabAndKennel();
-            renderDashboard();
+        else if (action === 'remove-album-img') {
+          e.stopPropagation();
+          const alb = target.dataset.album;
+          const idx = Number(target.dataset.idx);
+          if (subjectAlbums[alb]) {
+            subjectAlbums[alb].splice(idx, 1);
+            await saveMediaAsset('albums_map', subjectAlbums);
+            renderSubjectAlbums();
           }
         }
 
@@ -2704,7 +3652,8 @@
             renderDashboard();
             showToast('已將 ' + item.name + ' 套用至「' + parts[1] + '」背景');
           } else if (parts[0] === 'dog') {
-            const finalImg = state.dogCutout ? await smartCutoutImage(item.url) : item.url;
+            rawDogSources[parts[1]] = item.url;
+            const finalImg = state.dogCutout ? await smartCutoutImage(item.url, state.dogTolerance) : item.url;
             state.dogImgs[parts[1]] = finalImg;
             delete runtimeAssets['dog:' + parts[1]];
             persistState();
@@ -2718,12 +3667,13 @@
           state.sceneBgs = { '緣側': '', '平交道': '', '櫻橋': '' };
           state.dogImgs = {};
           runtimeAssets = {};
+          rawDogSources = {};
           await clearAllMediaAssets();
           persistState();
           applyBackground();
           renderDashboard();
           renderVocabAndKennel();
-          showToast('已還原內建水墨繪卷與八大名犬');
+          showToast('已還原內建新海誠水墨天光繪卷與多關節動態犬');
         }
 
         else if (action === 'save-firebase-config') {
@@ -2796,6 +3746,7 @@
                 state.streak = Math.max(1, state.streak);
                 persistState();
                 renderDashboard();
+                playWindChimeSound();
                 showToast('磨墨完成！獲得 +25 墨幣');
                 window._inkRemain = 25 * 60;
               }
@@ -2815,12 +3766,16 @@
         }
       });
 
-      /* ==================== 10. Input 與 Change 監聽 ==================== */
+      /* ==================== 12. Input 與 Change 監聽 ==================== */
       document.addEventListener('input', (e) => {
         if (e.target.matches('input[type="range"][data-subj]')) {
           state.subjects[e.target.dataset.subj] = Number(e.target.value);
           persistState();
           renderDashboard();
+        }
+        if (e.target.id === 'dog-tol-range') {
+          state.dogTolerance = Number(e.target.value);
+          persistState();
         }
         if (e.target.id === 'dog-bright-range') {
           state.dogBrightness = Number(e.target.value);
@@ -2839,7 +3794,7 @@
         if (e.target.id === 'chk-cutout') {
           state.dogCutout = e.target.checked;
           persistState();
-          showToast('極速去背已' + (state.dogCutout ? '開啟' : '關閉'));
+          showToast('四邊向內 BFS 精準去背已' + (state.dogCutout ? '開啟' : '關閉'));
         }
 
         if (e.target.id === 'upload-custom-bg' && e.target.files && e.target.files[0]) {
@@ -2854,17 +3809,44 @@
           reader.readAsDataURL(e.target.files[0]);
         }
 
-        if (e.target.classList.contains('dog-upload-input') && e.target.files && e.target.files[0]) {
-          const dogId = e.target.dataset.dogid;
+        if (e.target.id === 'current-dog-upload' && e.target.files && e.target.files[0]) {
+          const dogId = state.selectedDogId;
           const reader = new FileReader();
           reader.onload = async () => {
-            const processed = state.dogCutout ? await smartCutoutImage(reader.result) : reader.result;
+            rawDogSources[dogId] = reader.result;
+            await saveMediaAsset('dog_raw:' + dogId, reader.result);
+            const processed = state.dogCutout ? await smartCutoutImage(reader.result, state.dogTolerance) : reader.result;
             const key = 'dog:' + dogId;
             runtimeAssets[key] = processed;
             await saveMediaAsset(key, processed);
             renderVocabAndKennel();
             renderDashboard();
-            showToast('伴讀犬照片已套用並保存！');
+            showToast('伴讀犬相簿照片已去背並套用！');
+          };
+          reader.readAsDataURL(e.target.files[0]);
+        }
+
+        if (e.target.classList.contains('subj-album-input') && e.target.files && e.target.files[0]) {
+          const alb = e.target.dataset.album;
+          const reader = new FileReader();
+          reader.onload = async () => {
+            subjectAlbums[alb] = subjectAlbums[alb] || [];
+            subjectAlbums[alb].unshift(reader.result);
+            if (subjectAlbums[alb].length > 6) subjectAlbums[alb].pop();
+            await saveMediaAsset('albums_map', subjectAlbums);
+            renderSubjectAlbums();
+            showToast('已加入相簿附件縮圖！');
+          };
+          reader.readAsDataURL(e.target.files[0]);
+        }
+
+        if (e.target.id === 'ai-vision-file' && e.target.files && e.target.files[0]) {
+          const reader = new FileReader();
+          reader.onload = async () => {
+            subjectAlbums.ai = [reader.result];
+            await saveMediaAsset('albums_map', subjectAlbums);
+            renderSubjectAlbums();
+            showToast('題目圖已附加，請按「發問」或補充說明！');
           };
           reader.readAsDataURL(e.target.files[0]);
         }
@@ -2892,46 +3874,39 @@
         if ((e.target.id === 'mistake-ocr-file' || e.target.id === 'essay-ocr-file') && e.target.files && e.target.files[0]) {
           const isEssay = e.target.id === 'essay-ocr-file';
           const targetBox = document.getElementById(isEssay ? 'essay-editor' : 'mistake-q-input');
+          const albKey = isEssay ? 'essay' : 'mistakes';
           const file = e.target.files[0];
-          const apiKey = (localStorage.getItem('qingmo_gemini_key') || '').trim();
-          if (!apiKey) return showToast('請先點右上「AI模型」設定 Gemini Key 以啟用拍照 OCR');
-          showToast('正在辨識圖片文字...');
           const reader = new FileReader();
           reader.onload = async () => {
+            subjectAlbums[albKey] = subjectAlbums[albKey] || [];
+            subjectAlbums[albKey].unshift(reader.result);
+            if (subjectAlbums[albKey].length > 4) subjectAlbums[albKey].pop();
+            await saveMediaAsset('albums_map', subjectAlbums);
+            renderSubjectAlbums();
+
+            const apiKey = (localStorage.getItem('qingmo_gemini_key') || '').trim();
+            if (!apiKey) return showToast('已保存相簿縮圖！若需自動轉文字請設定 Gemini Key');
+            showToast('正在辨識相簿圖片文字...');
             try {
-              const base64 = reader.result.split(',')[1];
-              const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(getActiveGeminiModel()) + ':generateContent?key=' + encodeURIComponent(apiKey), {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  contents: [{
-                    parts: [
-                      { text: '請精準轉錄圖片中的所有文字，保留換行與標點，不要多餘說明：' },
-                      { inline_data: { mime_type: file.type || 'image/jpeg', data: base64 } }
-                    ]
-                  }]
-                })
-              });
-              const data = await res.json();
-              const txt = (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts[0].text) || '';
+              const txt = await callGemini('請精準轉錄圖片中的所有文字，保留換行與標點，不要多餘說明：', reader.result);
               targetBox.value = (targetBox.value ? targetBox.value + '\n' : '') + txt.trim();
               targetBox.dispatchEvent(new Event('input'));
               showToast('圖片 OCR 轉錄完成！');
             } catch (err) {
-              showToast('OCR 辨識失敗，請確認網路與金鑰');
+              showToast('OCR 辨識失敗：' + err.message);
             }
           };
           reader.readAsDataURL(file);
         }
       });
 
-      /* ==================== 11. 雙層 60fps 電影感 × 武俠水墨粒子特效 ==================== */
+      /* ==================== 13. 雙層 60fps 電影感 × 武俠水墨粒子特效 + 飛鳥 + 流星 ==================== */
       (function initFX() {
         const bgCanvas = document.getElementById('fx-bg-canvas');
         const fgCanvas = document.getElementById('fx-fg-canvas');
         const bgCtx = bgCanvas.getContext('2d');
         const fgCtx = fgCanvas.getContext('2d');
-        let W = 0, H = 0;
+        let W = 0, H = 0, tick = 0;
 
         function resize() {
           W = bgCanvas.width = fgCanvas.width = window.innerWidth;
@@ -2940,21 +3915,30 @@
         window.addEventListener('resize', resize);
         resize();
 
-        const dusts = Array.from({ length: 34 }, () => ({
+        const dusts = Array.from({ length: 42 }, () => ({
           x: Math.random() * W, y: Math.random() * H,
-          r: 1.1 + Math.random() * 2.1,
+          r: 1.1 + Math.random() * 2.3,
           vx: -0.22 + Math.random() * 0.44,
-          vy: -0.14 - Math.random() * 0.30,
-          a: 0.28 + Math.random() * 0.55
+          vy: -0.14 - Math.random() * 0.32,
+          a: 0.30 + Math.random() * 0.58
         }));
 
+        const birds = Array.from({ length: 5 }, (_, i) => ({
+          x: Math.random() * W,
+          y: 65 + i * 28 + Math.random() * 30,
+          vx: 0.55 + Math.random() * 0.45,
+          phase: i * 1.4,
+          scale: 0.75 + Math.random() * 0.45
+        }));
+
+        let meteor = null;
         const trails = [];
         const ripples = [];
 
         window.addEventListener('pointermove', (e) => {
           if (state.fxMode === '靜音') return;
           trails.push({ x: e.clientX, y: e.clientY, life: 1 });
-          if (trails.length > 24) trails.shift();
+          if (trails.length > 26) trails.shift();
         }, { passive: true });
 
         window.addEventListener('pointerdown', (e) => {
@@ -2963,33 +3947,70 @@
         }, { passive: true });
 
         function loop() {
+          tick++;
+          updateHeroDogPosition();
           bgCtx.clearRect(0, 0, W, H);
           fgCtx.clearRect(0, 0, W, H);
 
           if (state.fxMode !== '靜音') {
             if (state.fxMode === '華麗') {
               const grad = bgCtx.createLinearGradient(W * 0.72, 0, W * 0.22, H * 0.78);
-              grad.addColorStop(0, 'rgba(255, 245, 218, 0.11)');
-              grad.addColorStop(1, 'rgba(255, 245, 218, 0)');
+              grad.addColorStop(0, 'rgba(255, 248, 224, 0.14)');
+              grad.addColorStop(1, 'rgba(255, 248, 224, 0)');
               bgCtx.fillStyle = grad;
               bgCtx.beginPath();
-              bgCtx.moveTo(W * 0.62, 0);
-              bgCtx.lineTo(W * 0.90, 0);
-              bgCtx.lineTo(W * 0.42, H * 0.80);
-              bgCtx.lineTo(W * 0.08, H * 0.80);
+              bgCtx.moveTo(W * 0.60, 0);
+              bgCtx.lineTo(W * 0.92, 0);
+              bgCtx.lineTo(W * 0.40, H * 0.82);
+              bgCtx.lineTo(W * 0.06, H * 0.82);
               bgCtx.closePath();
               bgCtx.fill();
+
+              // 遠空水墨飛鳥
+              bgCtx.strokeStyle = 'rgba(34, 42, 48, 0.46)';
+              bgCtx.lineWidth = 1.6;
+              birds.forEach(b => {
+                b.x += b.vx;
+                if (b.x > W + 30) { b.x = -30; b.y = 60 + Math.random() * 140; }
+                const flap = Math.sin(tick * 0.09 + b.phase) * 5 * b.scale;
+                const span = 10 * b.scale;
+                bgCtx.beginPath();
+                bgCtx.moveTo(b.x - span, b.y - flap);
+                bgCtx.quadraticCurveTo(b.x - span * 0.4, b.y - 3, b.x, b.y);
+                bgCtx.quadraticCurveTo(b.x + span * 0.4, b.y - 3, b.x + span, b.y - flap);
+                bgCtx.stroke();
+              });
+
+              // 偶發天際流星光痕
+              if (!meteor && Math.random() < 0.004) {
+                meteor = { x: W * (0.4 + Math.random() * 0.5), y: 24 + Math.random() * 90, vx: -6.5, vy: 2.6, life: 1 };
+              }
+              if (meteor) {
+                meteor.x += meteor.vx;
+                meteor.y += meteor.vy;
+                meteor.life -= 0.025;
+                if (meteor.life <= 0) {
+                  meteor = null;
+                } else {
+                  bgCtx.strokeStyle = 'rgba(255, 248, 220, ' + (meteor.life * 0.72) + ')';
+                  bgCtx.lineWidth = 1.8;
+                  bgCtx.beginPath();
+                  bgCtx.moveTo(meteor.x, meteor.y);
+                  bgCtx.lineTo(meteor.x - meteor.vx * 7, meteor.y - meteor.vy * 7);
+                  bgCtx.stroke();
+                }
+              }
             }
 
             const isSakura = state.scene === '櫻橋';
             dusts.forEach(p => {
-              p.x += isSakura ? (p.vx - 0.5) : p.vx;
-              p.y += isSakura ? (Math.abs(p.vy) + 0.65) : p.vy;
+              p.x += isSakura ? (p.vx - 0.55) : p.vx;
+              p.y += isSakura ? (Math.abs(p.vy) + 0.72) : p.vy;
               if (p.y < -10) { p.y = H + 10; p.x = Math.random() * W; }
               if (p.y > H + 10) { p.y = -10; p.x = Math.random() * W; }
               if (p.x < -10) p.x = W + 10;
               if (p.x > W + 10) p.x = -10;
-              bgCtx.fillStyle = isSakura ? ('rgba(255, 206, 222, ' + p.a + ')') : ('rgba(246, 226, 178, ' + p.a + ')');
+              bgCtx.fillStyle = isSakura ? ('rgba(255, 208, 226, ' + p.a + ')') : ('rgba(248, 228, 180, ' + p.a + ')');
               bgCtx.beginPath();
               bgCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
               bgCtx.fill();
@@ -2999,8 +4020,8 @@
               const t0 = trails[i - 1], t1 = trails[i];
               t1.life -= 0.048;
               if (t1.life <= 0) continue;
-              fgCtx.strokeStyle = 'rgba(244, 228, 192, ' + (t1.life * 0.52) + ')';
-              fgCtx.lineWidth = t1.life * 3.0;
+              fgCtx.strokeStyle = 'rgba(246, 230, 194, ' + (t1.life * 0.56) + ')';
+              fgCtx.lineWidth = t1.life * 3.2;
               fgCtx.lineCap = 'round';
               fgCtx.beginPath();
               fgCtx.moveTo(t0.x, t0.y);
@@ -3010,11 +4031,11 @@
 
             for (let i = ripples.length - 1; i >= 0; i--) {
               const rp = ripples[i];
-              rp.r += 2.2;
-              rp.life -= 0.032;
+              rp.r += 2.3;
+              rp.life -= 0.030;
               if (rp.life <= 0) { ripples.splice(i, 1); continue; }
-              fgCtx.strokeStyle = 'rgba(235, 208, 146, ' + (rp.life * 0.62) + ')';
-              fgCtx.lineWidth = 1.5;
+              fgCtx.strokeStyle = 'rgba(240, 214, 158, ' + (rp.life * 0.66) + ')';
+              fgCtx.lineWidth = 1.6;
               fgCtx.beginPath();
               fgCtx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
               fgCtx.stroke();
@@ -3026,7 +4047,7 @@
         requestAnimationFrame(loop);
       })();
 
-      /* ==================== 12. 零阻塞啟動初始化 ==================== */
+      /* ==================== 14. 零阻塞啟動初始化 ==================== */
       setInterval(() => {
         if (document.getElementById('view-reading').classList.contains('active')) {
           state.readingSeconds++;
@@ -3039,6 +4060,9 @@
       async function boot() {
         document.getElementById('repo-owner-input').value = detectCurrentRepo();
         runtimeAssets = await loadAllMediaAssets();
+        if (runtimeAssets.albums_map && typeof runtimeAssets.albums_map === 'object') {
+          subjectAlbums = Object.assign(subjectAlbums, runtimeAssets.albums_map);
+        }
         applyBackground();
         updateCountdown();
         renderDashboard();
@@ -3046,7 +4070,7 @@
         renderFormulas();
         renderReading();
         renderVocabAndKennel();
-        // 背景非阻塞自動偵測倉庫圖片，絕不卡住畫面或按鍵
+        renderSubjectAlbums();
         setTimeout(() => runThreeLayerImageDetection(true), 200);
       }
 
