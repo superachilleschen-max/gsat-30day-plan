@@ -7,26 +7,30 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <!-- KaTeX 標準數學公式渲染引擎 -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
   <style>
     :root {
       --bg-deep: #152129;
-      --glass-card: rgba(30, 44, 54, 0.25);
-      --glass-card-dark: rgba(22, 33, 41, 0.36);
-      --glass-modal: rgba(18, 26, 33, 0.88);
-      --glass-pill: rgba(24, 34, 42, 0.38);
-      --glass-highlight: rgba(255, 252, 242, 0.28);
-      --corner-line: rgba(248, 241, 226, 0.78);
-      --gold-accent: #f0d69e;
+      --glass-card: rgba(20, 32, 42, 0.24);
+      --glass-card-dark: rgba(16, 26, 36, 0.34);
+      --glass-modal: rgba(16, 24, 32, 0.84);
+      --glass-pill: rgba(20, 32, 42, 0.34);
+      --glass-highlight: rgba(255, 252, 242, 0.32);
+      --corner-line: rgba(248, 241, 226, 0.82);
+      --gold-accent: #f2d9a0;
       --cinnabar: #b84b3c;
       --cinnabar-hover: #cc5949;
       --paper-cream: rgba(244, 236, 220, 0.78);
-      --text-main: #faf6ee;
-      --text-sub: rgba(246, 241, 230, 0.86);
-      --jade: #86ceb9;
-      --border-soft: rgba(252, 246, 234, 0.25);
-      --shadow-soft: 0 14px 36px rgba(8, 15, 22, 0.20);
-      --scene-tint-overlay: rgba(218, 238, 244, 0.10);
-      --vignette-bottom: rgba(12, 22, 28, 0.56);
+      --text-main: #fcf9f2;
+      --text-sub: rgba(248, 243, 233, 0.90);
+      --jade: #88d6be;
+      --border-soft: rgba(252, 246, 234, 0.30);
+      --shadow-soft: 0 14px 38px rgba(8, 15, 22, 0.18);
+      --scene-tint-overlay: rgba(218, 238, 244, 0.08);
+      --vignette-bottom: rgba(12, 22, 28, 0.32);
     }
 
     * {
@@ -271,10 +275,10 @@
     .ink-card {
       position: relative;
       background: var(--glass-card);
-      backdrop-filter: blur(16px) saturate(128%);
-      -webkit-backdrop-filter: blur(16px) saturate(128%);
+      backdrop-filter: blur(18px) saturate(142%);
+      -webkit-backdrop-filter: blur(18px) saturate(142%);
       border: 1px solid var(--border-soft);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 18px;
       margin-bottom: 14px;
       box-shadow: var(--shadow-soft), inset 0 1px 0 var(--glass-highlight);
@@ -1763,6 +1767,262 @@
     .math-formatted sup { font-size: 0.75em; vertical-align: super; color: #ffe9b8; }
     .math-formatted sub { font-size: 0.75em; vertical-align: sub; color: #a6ead6; }
 
+
+    /* ==================== 15. 升級模組樣式：精美筆記庫 / AI 富文本解析 / KaTeX / 閱測複習 / 考卷分析 / SRS ==================== */
+    .top-strip {
+      background: rgba(18, 28, 36, 0.22);
+    }
+    .ink-card, .ink-card p, .ink-card div {
+      text-shadow: 0 1px 6px rgba(8, 14, 20, 0.28);
+    }
+
+    /* AI 富文本結構化解析卡片與摺疊區塊（需求 7） */
+    .ai-msg-card {
+      margin-top: 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(14, 22, 30, 0.48);
+      border: 1px solid rgba(252, 246, 234, 0.18);
+      line-height: 1.88;
+      letter-spacing: 0.015em;
+    }
+    .ai-msg-card.is-ai {
+      border-left: 3.5px solid var(--gold-accent);
+      background: linear-gradient(155deg, rgba(16, 26, 36, 0.56), rgba(14, 22, 30, 0.44));
+    }
+    .ai-rich-body p {
+      margin: 0 0 10px;
+      line-height: 1.88;
+    }
+    .ai-rich-body ul, .ai-rich-body ol {
+      margin: 6px 0 12px;
+      padding-left: 20px;
+    }
+    .ai-rich-body li {
+      margin-bottom: 6px;
+      line-height: 1.82;
+    }
+    .ai-section-block {
+      margin: 10px 0;
+      padding: 11px 14px;
+      border-radius: 13px;
+      background: rgba(255, 252, 245, 0.06);
+      border: 1px solid rgba(252, 246, 234, 0.14);
+      border-left: 3.5px solid var(--jade);
+    }
+    .ai-section-block.sec-trap {
+      background: rgba(184, 75, 60, 0.14);
+      border-color: rgba(235, 118, 104, 0.28);
+      border-left-color: #eb7668;
+    }
+    .ai-section-block.sec-tip {
+      background: rgba(240, 214, 158, 0.13);
+      border-color: rgba(240, 214, 158, 0.30);
+      border-left-color: var(--gold-accent);
+    }
+    .ai-section-block.sec-concept {
+      background: rgba(134, 206, 185, 0.12);
+      border-color: rgba(134, 206, 185, 0.28);
+      border-left-color: var(--jade);
+    }
+    .ai-section-title {
+      font-family: 'Noto Serif TC', serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--gold-accent);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    details.ai-collapse {
+      margin: 10px 0;
+      border-radius: 13px;
+      background: rgba(14, 22, 30, 0.42);
+      border: 1px solid rgba(240, 214, 158, 0.26);
+      overflow: hidden;
+    }
+    details.ai-collapse > summary {
+      padding: 9px 13px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13.5px;
+      color: var(--gold-accent);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+    details.ai-collapse > summary::after {
+      content: "▾";
+      font-size: 12px;
+      transition: transform 0.2s ease;
+    }
+    details.ai-collapse[open] > summary::after {
+      transform: rotate(180deg);
+    }
+    details.ai-collapse .ai-collapse-body {
+      padding: 4px 14px 12px;
+      border-top: 1px dashed rgba(252, 246, 234, 0.14);
+    }
+    .katex {
+      font-size: 1.06em;
+      color: #fffcf4;
+    }
+    .katex-display {
+      margin: 10px 0 !important;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(255, 252, 242, 0.06);
+      overflow-x: auto;
+      overflow-y: hidden;
+    }
+
+    /* 筆記庫：康奈爾雙欄與精美卡片（需求 1） */
+    .note-paper-card {
+      background: linear-gradient(150deg, rgba(22, 34, 44, 0.56), rgba(16, 24, 32, 0.46));
+      border: 1px solid rgba(240, 214, 158, 0.34);
+      border-radius: 16px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+      box-shadow: 0 8px 24px rgba(8, 14, 20, 0.20), inset 0 1px 0 rgba(255, 250, 236, 0.18);
+    }
+    .note-summary-banner {
+      background: linear-gradient(135deg, rgba(240, 214, 158, 0.16), rgba(134, 206, 185, 0.12));
+      border: 1px solid rgba(240, 214, 158, 0.34);
+      border-radius: 12px;
+      padding: 10px 13px;
+      margin: 8px 0 10px;
+      font-size: 13px;
+      line-height: 1.78;
+      color: #fffcf5;
+    }
+    .cornell-grid {
+      display: grid;
+      grid-template-columns: 0.34fr 0.66fr;
+      gap: 10px;
+      margin: 10px 0;
+    }
+    @media (max-width: 560px) {
+      .cornell-grid { grid-template-columns: 1fr; }
+    }
+    .cornell-cue-col {
+      background: rgba(240, 214, 158, 0.10);
+      border: 1px solid rgba(240, 214, 158, 0.24);
+      border-radius: 11px;
+      padding: 10px 11px;
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--gold-accent);
+      font-weight: 600;
+    }
+    .cornell-note-col {
+      background: rgba(255, 252, 245, 0.05);
+      border: 1px solid rgba(252, 246, 234, 0.14);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.78;
+      color: #faf6ee;
+    }
+    .note-kw-chip {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      background: rgba(134, 206, 185, 0.18);
+      border: 1px solid rgba(134, 206, 185, 0.38);
+      color: #b4f2df;
+      margin: 0 5px 5px 0;
+    }
+
+    /* 閱讀測驗題型標籤 & 克漏字練習（需求 3, 4） */
+    .qtype-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-right: 6px;
+      background: rgba(184, 75, 60, 0.28);
+      border: 1px solid rgba(240, 214, 158, 0.44);
+      color: var(--gold-accent);
+      vertical-align: middle;
+    }
+    .cloze-blank-input {
+      display: inline-block;
+      width: 132px;
+      padding: 3px 8px;
+      margin: 0 4px;
+      border-radius: 7px;
+      border: 1px solid rgba(240, 214, 158, 0.52);
+      background: rgba(14, 22, 30, 0.65);
+      color: #fffdf7;
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+    }
+    .cloze-blank-input.ok {
+      border-color: #55e49f;
+      background: rgba(52, 168, 108, 0.28);
+    }
+    .cloze-blank-input.bad {
+      border-color: #eb7668;
+      background: rgba(201, 74, 58, 0.28);
+    }
+    .history-card {
+      background: rgba(16, 24, 32, 0.46);
+      border: 1px solid rgba(252, 246, 234, 0.18);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    /* 考卷與成績分析（需求 6） */
+    .exam-score-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 8px 0 10px;
+    }
+    @media (max-width: 560px) {
+      .exam-score-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .exam-score-cell {
+      background: rgba(14, 22, 30, 0.44);
+      border: 1px solid rgba(252, 246, 234, 0.16);
+      border-radius: 10px;
+      padding: 6px 8px;
+      font-size: 12px;
+    }
+    .exam-score-cell input {
+      width: 100%;
+      margin-top: 3px;
+      padding: 4px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(240, 214, 158, 0.28);
+      background: rgba(12, 18, 24, 0.62);
+      color: #fffdf7;
+      font-size: 13px;
+    }
+    .srs-badge-due {
+      background: rgba(201, 74, 58, 0.34);
+      border: 1px solid #f0a296;
+      color: #fff5f2;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .srs-badge-ok {
+      background: rgba(85, 228, 159, 0.20);
+      border: 1px solid rgba(85, 228, 159, 0.46);
+      color: #b4f5d6;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
   </style>
 </head>
 <body>
@@ -1827,6 +2087,7 @@
         <button type="button" class="pill-btn" data-action="toggle-fx" id="btn-fx">華麗</button>
         <button type="button" class="pill-btn" data-action="toggle-scenic" id="btn-scenic">賞景</button>
         <button type="button" class="pill-btn" data-action="open-modal" data-modal="modal-gallery">圖庫</button>
+        <button type="button" class="pill-btn" data-action="open-modal" data-modal="modal-firebase">備份</button>
         <button type="button" class="pill-btn highlight-ring" data-action="open-modal" data-modal="modal-ai">AI模型</button>
       </div>
     </header>
@@ -1882,9 +2143,10 @@
 
       <!-- 智慧進度提醒橫幅 -->
       <div class="reminder-banner" id="progress-reminder-banner"></div>
-      <!-- 戰情五子分頁：戰情總覽 / 科學讀法實驗室 / 適性能力測驗 / 里程碑卷軸 / 分科提分計畫 -->
+      <!-- 戰情六子分頁：戰情總覽 / 成績與考卷分析 / 科學讀法實驗室 / 適性能力測驗 / 里程碑卷軸 / 分科提分計畫 -->
       <div class="subtab-bar-center" id="dash-sub-tabs">
         <button type="button" class="chip active" data-action="switch-dash-sub" data-sub="overview">戰情總覽</button>
+        <button type="button" class="chip" data-action="switch-dash-sub" data-sub="exam">成績與考卷分析</button>
         <button type="button" class="chip" data-action="switch-dash-sub" data-sub="science">科學讀法實驗室</button>
         <button type="button" class="chip" data-action="switch-dash-sub" data-sub="adaptive">適性能力測驗</button>
         <button type="button" class="chip" data-action="switch-dash-sub" data-sub="milestone">里程碑可視化</button>
@@ -1953,7 +2215,7 @@
         <div class="album-strip" id="album-strip-dashboard">
           <label class="btn-ghost" style="cursor:pointer;font-size:12px;">
             + 戰情相簿傳圖（成績單／模考分析）
-            <input type="file" accept="image/*" class="subj-album-input" data-album="dashboard" style="display:none;" />
+            <input type="file" accept="image/*" multiple class="subj-album-input" data-album="dashboard" style="display:none;" />
           </label>
         </div>
       </section>
@@ -2069,6 +2331,7 @@
             </div>
             <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
               <span class="badge-tag">1450 → 班排一 1680+</span>
+              <button type="button" class="btn-cinnabar" data-action="switch-dash-sub" data-sub="exam" style="padding:4px 11px;font-size:11.5px;">成績與考卷分析</button>
               <button type="button" class="btn-ghost" data-action="switch-dash-sub" data-sub="science" style="padding:4px 10px;font-size:11.5px;">進入科學讀法艙</button>
             </div>
           </div>
@@ -2210,10 +2473,73 @@
           </div>
         </section>
       </div>
+
+      <!-- 子分頁 6：提升實力・成績單與考卷深度分析（需求 6） -->
+      <div id="dash-sub-exam" style="display:none;">
+        <section class="ink-card dark-glass l-frame">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <div>
+              <h2 class="overview-title" style="margin:0;">成績單與考卷弱點分析引擎</h2>
+              <div style="font-size:12px;color:var(--text-sub);margin-top:2px;">支援一次多選上傳成績單與多頁考卷照片，AI 自動判讀錯題分佈、成績趨勢與具體弱點單元讀書計畫</div>
+            </div>
+            <span class="badge-tag" id="exam-record-count">累計登錄 0 次考試</span>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+            <input id="exam-title-input" class="field-input" style="flex:1;min-width:180px;" placeholder="考試名稱（如：高一第二次段考 / 第一次全模）" />
+            <input id="exam-date-input" type="date" class="field-input" style="width:auto;" />
+            <button type="button" class="btn-ghost" data-action="exam-pull-sliders" style="font-size:12px;">帶入目前八科滑桿</button>
+          </div>
+
+          <div class="exam-score-grid" id="exam-score-inputs">
+            <div class="exam-score-cell">國文<input type="number" min="0" max="100" data-exam-subj="國文" value="74" /></div>
+            <div class="exam-score-cell">英文<input type="number" min="0" max="100" data-exam-subj="英文" value="79" /></div>
+            <div class="exam-score-cell">數學<input type="number" min="0" max="100" data-exam-subj="數學" value="78" /></div>
+            <div class="exam-score-cell">物理<input type="number" min="0" max="100" data-exam-subj="物理" value="74" /></div>
+            <div class="exam-score-cell">化學<input type="number" min="0" max="100" data-exam-subj="化學" value="85" /></div>
+            <div class="exam-score-cell">地科<input type="number" min="0" max="100" data-exam-subj="地科" value="76" /></div>
+            <div class="exam-score-cell">地理<input type="number" min="0" max="100" data-exam-subj="地理" value="56" /></div>
+            <div class="exam-score-cell">公民/社會<input type="number" min="0" max="100" data-exam-subj="社會" value="76" /></div>
+          </div>
+
+          <div class="album-strip" id="album-strip-exam" style="margin-top:6px;margin-bottom:8px;">
+            <label class="btn-ghost" style="cursor:pointer;font-size:12px;">
+              + 多選上傳成績單／考卷照片
+              <input type="file" accept="image/*" multiple id="exam-images-file" style="display:none;" />
+            </label>
+          </div>
+
+          <textarea id="exam-notes-input" class="field-textarea" rows="3" placeholder="補充考卷錯題分佈或班平均（例：地理 DEM 與突堤效應錯 5 題、數學多選雙解漏看、英文翻譯扣 2 分...）"></textarea>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+            <button type="button" class="btn-cinnabar" data-action="ai-analyze-exam">AI 深度診斷弱點與生成計畫</button>
+            <button type="button" class="btn-ghost" data-action="save-exam-record">僅儲存本次成績紀錄</button>
+            <button type="button" class="btn-ghost" data-action="exam-sync-to-radar">將此成績同步至八科雷達</button>
+          </div>
+
+          <div id="exam-ai-result" style="display:none;margin-top:12px;"></div>
+        </section>
+
+        <section class="ink-card dark-glass l-frame">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+            <h3 class="sub-heading" style="margin:0;">歷次考試成績趨勢與歷史診斷報告</h3>
+            <span style="font-size:11.5px;color:var(--text-sub);">自動追蹤平均分走勢</span>
+          </div>
+          <svg id="exam-trend-svg" viewBox="0 0 560 150" style="width:100%;display:block;border-radius:12px;background:rgba(12,19,26,0.38);border:1px solid rgba(252,246,234,0.14);margin-bottom:12px;"></svg>
+          <div id="exam-history-list"></div>
+        </section>
+      </div>
     </main>
 
-    <!-- ==================== 2. 錯題診斷 ==================== -->
+    <!-- ==================== 2. 錯題本與筆記庫（整合大區塊・獨立分區） ==================== -->
     <main id="view-mistakes" class="tab-view">
+      <div class="subtab-bar-center" id="mistakes-sub-tabs">
+        <button type="button" class="chip active" data-action="switch-mistakes-sub" data-sub="errors">錯題本（艾賓浩斯重刷）</button>
+        <button type="button" class="chip" data-action="switch-mistakes-sub" data-sub="notes">筆記庫（AI 重點排版整理）</button>
+      </div>
+
+      <!-- 分區 A：錯題本 -->
+      <div id="mistakes-sub-errors">
       <div class="wide-grid-2">
         <section class="ink-card dark-glass l-frame">
           <h2 class="overview-title">錯題登錄與相簿 OCR 轉錄</h2>
@@ -2229,8 +2555,8 @@
           </div>
           <div style="display:flex;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
             <label class="btn-ghost" style="cursor:pointer;">
-              相簿傳圖 / 拍照 OCR
-              <input type="file" accept="image/*" id="mistake-ocr-file" style="display:none;" />
+              多選相簿傳圖 / OCR
+              <input type="file" accept="image/*" multiple id="mistake-ocr-file" style="display:none;" />
             </label>
             <select id="mistake-cause-select" class="field-select" style="width:auto;flex:1;">
               <option value="觀念盲點">錯因：觀念盲點</option>
@@ -2275,6 +2601,72 @@
           <div id="mistake-list"></div>
         </section>
       </div>
+      </div>
+
+      <!-- 分區 B：筆記庫（康奈爾／條列／核心對照表 AI 智慧排版整理） -->
+      <div id="mistakes-sub-notes" style="display:none;">
+        <div class="wide-grid-2">
+          <section class="ink-card dark-glass l-frame">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+              <h2 class="overview-title" style="margin:0;">AI 精美筆記整理工坊</h2>
+              <span class="badge-tag">康奈爾 × 重點色塊 × KaTeX</span>
+            </div>
+            <div class="chip-row" id="note-subj-chips">
+              <button type="button" class="chip active" data-action="set-note-subj" data-val="數學">數學</button>
+              <button type="button" class="chip" data-action="set-note-subj" data-val="物理">物理</button>
+              <button type="button" class="chip" data-action="set-note-subj" data-val="化學">化學</button>
+              <button type="button" class="chip" data-action="set-note-subj" data-val="地科">地科</button>
+              <button type="button" class="chip" data-action="set-note-subj" data-val="國文">國文</button>
+              <button type="button" class="chip" data-action="set-note-subj" data-val="英文">英文</button>
+              <button type="button" class="chip" data-action="set-note-subj" data-val="地理">地理</button>
+              <button type="button" class="chip" data-action="set-note-subj" data-val="公民">公民</button>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+              <input id="note-title-input" class="field-input" style="flex:1;min-width:170px;" placeholder="筆記單元標題（例：龍騰地理 Ch.4 河流與海岸地形）" />
+              <select id="note-style-select" class="field-select" style="width:auto;">
+                <option value="cornell">版型：康奈爾筆記法</option>
+                <option value="bullet">版型：條列式結構重點</option>
+                <option value="compare">版型：易混淆核心對照</option>
+              </select>
+            </div>
+            <div class="album-strip" id="album-strip-notes" style="margin-top:0;margin-bottom:8px;border-top:none;padding-top:0;">
+              <label class="btn-ghost" style="cursor:pointer;font-size:12px;">
+                + 多選上傳講義／板書／課本照片
+                <input type="file" accept="image/*" multiple id="note-images-file" style="display:none;" />
+              </label>
+            </div>
+            <textarea id="note-raw-input" class="field-textarea" rows="5" placeholder="貼上課堂筆記文字、重點段落，或由上方多選上傳多張課本/黑板照片後，點擊下方按鈕讓 AI 自動提取重點並精美排版..."></textarea>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+              <button type="button" class="btn-cinnabar" data-action="ai-organize-note">AI 分析圖片與文字並精美排版</button>
+              <button type="button" class="btn-ghost" data-action="offline-organize-note">離線快速結構化排版</button>
+              <button type="button" class="btn-ghost" data-action="save-smart-note" id="btn-save-smart-note">儲存進筆記庫 (+15幣)</button>
+            </div>
+            <div id="note-preview-stage" style="margin-top:12px;"></div>
+          </section>
+
+          <section class="ink-card dark-glass l-frame">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+              <h3 class="sub-heading" style="margin:0;">我的精美筆記庫</h3>
+              <span class="badge-tag" id="notes-count-badge">共 0 篇筆記</span>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+              <input id="note-search-input" class="field-input" style="flex:1;min-width:150px;" placeholder="搜尋筆記標題、關鍵字或內文..." />
+              <select id="note-filter-subj" class="field-select" style="width:auto;">
+                <option value="ALL">全部科目</option>
+                <option value="數學">數學</option>
+                <option value="物理">物理</option>
+                <option value="化學">化學</option>
+                <option value="地科">地科</option>
+                <option value="國文">國文</option>
+                <option value="英文">英文</option>
+                <option value="地理">地理</option>
+                <option value="公民">公民</option>
+              </select>
+            </div>
+            <div id="smart-notes-list"></div>
+          </section>
+        </div>
+      </div>
     </main>
 
     <!-- ==================== 3. 全科 AI ==================== -->
@@ -2294,8 +2686,8 @@
           </div>
           <div class="album-strip" id="album-strip-ai" style="margin-top:0;margin-bottom:8px;border-top:none;padding-top:0;">
             <label class="btn-ghost" style="cursor:pointer;font-size:12px;">
-              + 相簿傳題目圖問 AI
-              <input type="file" accept="image/*" id="ai-vision-file" style="display:none;" />
+              + 多選傳題目圖問 AI
+              <input type="file" accept="image/*" multiple id="ai-vision-file" style="display:none;" />
             </label>
             <button type="button" class="btn-ghost" data-action="toggle-sym-pad" id="btn-toggle-sym-pad" style="font-size:12px;">符號鍵盤：開</button>
           </div>
@@ -2334,15 +2726,23 @@
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
           <div>
             <h2 class="overview-title" style="margin:0;">每日頂標／CEFR C1 實戰長文閱測</h2>
-            <div style="font-size:12px;color:var(--text-sub);margin-top:3px;" id="reading-meta-info">支援每日自動輪替／AI 更新、三色點句螢光筆與逐句精讀分析</div>
+            <div style="font-size:12px;color:var(--text-sub);margin-top:3px;" id="reading-meta-info">升級 5 題高鑑別度（主旨／推論／語氣態度／字義猜測）、克漏字複習與歷史紀錄</div>
           </div>
           <div class="pill-group">
-            <button type="button" class="pill-btn" data-action="toggle-vocab-table">逐句與文法精讀</button>
-            <button type="button" class="pill-btn" data-action="reveal-all-reading-exp">展開全題逐項解析</button>
-            <button type="button" class="pill-btn highlight-ring" data-action="generate-ai-passage">AI 更新今日新閱測</button>
+            <button type="button" class="pill-btn" data-action="toggle-vocab-table">逐句精讀</button>
+            <button type="button" class="pill-btn" data-action="reveal-all-reading-exp">全題詳解</button>
+            <button type="button" class="pill-btn highlight-ring" data-action="generate-ai-en-passage">AI 出5題C1英文</button>
+            <button type="button" class="pill-btn" data-action="generate-ai-passage">AI 隨機新閱測</button>
           </div>
         </div>
 
+        <div class="subtab-bar-center" id="reading-sub-tabs" style="margin-bottom:10px;">
+          <button type="button" class="chip active" data-action="switch-reading-sub" data-sub="practice">精讀與實戰作答</button>
+          <button type="button" class="chip" data-action="switch-reading-sub" data-sub="review" id="tab-btn-reading-review">文章複習與克漏字</button>
+          <button type="button" class="chip" data-action="switch-reading-sub" data-sub="history" id="tab-btn-reading-history">閱測歷史紀錄 (0)</button>
+        </div>
+
+        <div id="reading-sub-practice">
         <!-- 每日自動更新狀態列 -->
         <div class="daily-status-bar" id="reading-daily-bar">
           <div><strong style="color:var(--jade);">今日精選閱測</strong> · <span id="reading-daily-date-label">載入中...</span></div>
@@ -2405,6 +2805,10 @@
               <span class="badge-tag" id="reading-timer-badge">計時 00:00</span>
             </div>
             <div id="passage-questions"></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+              <button type="button" class="btn-cinnabar" data-action="finish-reading-attempt">結算本次作答・存紀錄並排複習 (+20幣)</button>
+              <button type="button" class="btn-ghost" data-action="switch-reading-sub" data-sub="review">立即進入克漏字複習</button>
+            </div>
 
             <div style="margin-top:14px;border-top:1px solid rgba(255,255,255,0.16);padding-top:12px;">
               <h4 class="sub-heading">康乃爾閱讀筆記與相簿講義</h4>
@@ -2414,7 +2818,7 @@
               <div class="album-strip" id="album-strip-reading">
                 <label class="btn-ghost" style="cursor:pointer;font-size:12px;">
                   + 閱讀相簿傳圖（講義／圖表）
-                  <input type="file" accept="image/*" class="subj-album-input" data-album="reading" style="display:none;" />
+                  <input type="file" accept="image/*" multiple class="subj-album-input" data-album="reading" style="display:none;" />
                 </label>
               </div>
               <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap;">
@@ -2423,6 +2827,51 @@
               </div>
             </div>
           </div>
+        </div>
+        </div>
+
+        <!-- 閱測子分頁 2：文章複習機制（核心單字匯入 + 互動克漏字 + 間隔複習排程） -->
+        <div id="reading-sub-review" style="display:none;">
+          <div class="daily-status-bar" id="reading-srs-banner">
+            <div><strong style="color:var(--gold-accent);">間隔複習排程（1/3/7/14天）</strong> · <span id="reading-srs-summary">載入中...</span></div>
+          </div>
+          <div id="reading-due-list" style="margin-bottom:14px;"></div>
+
+          <div class="wide-grid-2">
+            <div class="note-paper-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+                <h3 class="sub-heading" style="margin:0;">① 本篇核心單字與片語提取</h3>
+                <button type="button" class="btn-cinnabar" data-action="import-passage-vocab" style="padding:5px 11px;font-size:12px;">全部匯入間隔單字庫</button>
+              </div>
+              <div id="reading-review-vocab"></div>
+            </div>
+
+            <div class="note-paper-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:8px;">
+                <h3 class="sub-heading" style="margin:0;">② 互動克漏字挖空練習</h3>
+                <button type="button" class="btn-ghost" data-action="rebuild-reading-cloze" style="padding:4px 10px;font-size:11.5px;">重新挖空出題</button>
+              </div>
+              <div style="font-size:12px;color:var(--text-sub);margin-bottom:8px;">從本篇文章核心詞彙自動挖空，檢測深度吸收率（輸入關鍵詞或依提示拼寫）：</div>
+              <div id="reading-cloze-box"></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+                <button type="button" class="btn-cinnabar" data-action="check-reading-cloze" style="padding:6px 14px;font-size:12.5px;">批改克漏字 (+15幣)</button>
+                <button type="button" class="btn-ghost" data-action="show-reading-cloze-ans" style="font-size:12px;">顯示標準答案</button>
+              </div>
+              <div id="reading-cloze-result" style="margin-top:8px;font-size:12.5px;"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 閱測子分頁 3：閱測歷史紀錄與作答重看 -->
+        <div id="reading-sub-history" style="display:none;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <div>
+              <h3 class="sub-heading" style="margin:0;">歷次閱測作答紀錄與錯題重看</h3>
+              <div style="font-size:12px;color:var(--text-sub);">所有完成過的閱測文章、答對率、耗時與你的作答選項都會永久保存</div>
+            </div>
+            <span class="badge-tag" id="reading-history-stat">累計 0 篇</span>
+          </div>
+          <div id="reading-history-list"></div>
         </div>
       </section>
     </main>
@@ -2452,8 +2901,8 @@
             <button type="button" class="btn-ghost" data-action="insert-scaffold">匯入四段鷹架</button>
             <button type="button" class="btn-ghost" data-action="start-essay-timer" id="btn-essay-timer">實戰計時 45:00</button>
             <label class="btn-ghost" style="cursor:pointer;">
-              相簿傳手寫稿 OCR
-              <input type="file" accept="image/*" id="essay-ocr-file" style="display:none;" />
+              多選傳手寫稿 OCR
+              <input type="file" accept="image/*" multiple id="essay-ocr-file" style="display:none;" />
             </label>
           </div>
           <div class="album-strip" id="album-strip-essay" style="margin-top:0;margin-bottom:8px;border-top:none;padding-top:0;"></div>
@@ -2651,7 +3100,7 @@
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <label class="btn-ghost" style="cursor:pointer;font-size:12px;">
                 相簿換圖
-                <input type="file" accept="image/*" id="current-dog-upload" style="display:none;" />
+                <input type="file" accept="image/*" multiple id="current-dog-upload" style="display:none;" />
               </label>
               <button type="button" class="btn-ghost" data-action="rename-current-dog" style="font-size:12px;">改名</button>
               <button type="button" class="btn-ghost" data-action="reprocess-current-dog" style="font-size:12px;">重算去背</button>
@@ -2678,8 +3127,10 @@
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">
           <h2 class="overview-title" style="margin:0;">SM-2 記憶閃卡與深度單字解析庫</h2>
           <div class="chip-row" id="vocab-mode-chips" style="margin:0;">
+            <button type="button" class="chip" data-action="set-vocab-mode" data-mode="due" id="vocab-due-chip">到期複習 (0)</button>
             <button type="button" class="chip active" data-action="set-vocab-mode" data-mode="daily">今日新字</button>
-            <button type="button" class="chip" data-action="set-vocab-mode" data-mode="all">全部閃卡</button>
+            <button type="button" class="chip" data-action="set-vocab-mode" data-mode="quiz">單字測驗小卡</button>
+            <button type="button" class="chip" data-action="set-vocab-mode" data-mode="upload">單字上傳匯入</button>
             <button type="button" class="chip" data-action="set-vocab-mode" data-mode="polysemy">熟詞僻義</button>
             <button type="button" class="chip" data-action="set-vocab-mode" data-mode="spell">聽音拼字</button>
             <button type="button" class="chip" data-action="set-vocab-mode" data-mode="library">深度單字庫</button>
@@ -2716,11 +3167,12 @@
           <!-- 當前單字深度解析折疊板（詞根詞綴／熟詞僻義陷阱／搭配詞／同反義辨析／AI 深度剖析） -->
           <div id="card-deep-detail" class="vocab-deep-box"></div>
 
-          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px;">
-            <button type="button" class="btn-ghost" data-action="rate-card" data-q="1">忘記(1m)</button>
-            <button type="button" class="btn-ghost" data-action="rate-card" data-q="3">困難(1d)</button>
-            <button type="button" class="btn-ghost" data-action="rate-card" data-q="4">良好(3d)</button>
-            <button type="button" class="btn-cinnabar" data-action="rate-card" data-q="5" style="padding:8px 4px;">秒答(7d)</button>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:12px;color:var(--text-sub);flex-wrap:wrap;gap:6px;" id="card-srs-status"></div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px;">
+            <button type="button" class="btn-ghost" data-action="rate-card" data-q="1">忘記(重設今日)</button>
+            <button type="button" class="btn-ghost" data-action="rate-card" data-q="3">模糊(1天後)</button>
+            <button type="button" class="btn-ghost" data-action="rate-card" data-q="4">記住(進階曲線)</button>
+            <button type="button" class="btn-cinnabar" data-action="rate-card" data-q="5" style="padding:8px 4px;">秒答(跳階7/14天)</button>
           </div>
 
           <div style="display:flex;gap:6px;margin-top:10px;flex-wrap:wrap;">
@@ -2744,6 +3196,37 @@
           </div>
         </div>
 
+        <!-- 單字測驗小卡（自動連動 1/3/7/14 天記憶曲線） -->
+        <div id="vocab-quiz-area" style="display:none;margin-top:12px;">
+          <div class="note-paper-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+              <h3 class="sub-heading" style="margin:0;">互動單字測驗小卡（自動更新記憶曲線）</h3>
+              <span class="badge-tag" id="vocab-quiz-score">本輪答對 0 / 0</span>
+            </div>
+            <div id="vocab-quiz-stage"></div>
+          </div>
+        </div>
+
+        <!-- 單字表上傳（文字批次貼上 / 多選照片 OCR 自動整理詞性、音標、例句、同義字） -->
+        <div id="vocab-upload-area" style="display:none;margin-top:12px;">
+          <div class="note-paper-card">
+            <h3 class="sub-heading" style="margin-top:0;">批次上傳單字表（文字貼上或拍多張單字頁）</h3>
+            <p style="font-size:12px;color:var(--text-sub);margin:0 0 8px;">支援貼上多行英文單字（或「單字 - 中文」），也可一次多選上傳多張 7000 單／考卷生字照片；AI 會自動補全詞性、音標、例句、同義字並排入 1/3/7/14 天記憶曲線！</p>
+            <div class="album-strip" id="album-strip-vocab-upload" style="margin-top:0;margin-bottom:8px;border-top:none;padding-top:0;">
+              <label class="btn-ghost" style="cursor:pointer;font-size:12px;">
+                + 多選上傳單字表照片
+                <input type="file" accept="image/*" multiple id="vocab-upload-images-file" style="display:none;" />
+              </label>
+            </div>
+            <textarea id="vocab-batch-text" class="field-textarea" rows="5" placeholder="貼上單字清單（每行一個單字，或用逗號分隔），例如：&#10;pragmatic&#10;scrutinize&#10;alleviate&#10;或貼上整段英文文章，讓 AI 自動抓取核心高階單字..."></textarea>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+              <button type="button" class="btn-cinnabar" data-action="ai-import-vocab-batch">AI 辨識並自動整理詞性/音標/例句/同義字</button>
+              <button type="button" class="btn-ghost" data-action="offline-import-vocab-batch">離線快速匯入文字清單</button>
+            </div>
+            <div id="vocab-upload-status" style="margin-top:8px;font-size:12.5px;color:var(--jade);"></div>
+          </div>
+        </div>
+
         <!-- 完整可搜尋、可篩選的深度單字解析庫 -->
         <div id="vocab-library-area" style="display:none;margin-top:12px;">
           <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
@@ -2763,7 +3246,7 @@
         <div class="album-strip" id="album-strip-vocab">
           <label class="btn-ghost" style="cursor:pointer;font-size:12px;">
             + 單字相簿傳圖（字卡／考卷生字截圖）
-            <input type="file" accept="image/*" class="subj-album-input" data-album="vocab" style="display:none;" />
+            <input type="file" accept="image/*" multiple class="subj-album-input" data-album="vocab" style="display:none;" />
           </label>
         </div>
       </section>
@@ -2781,7 +3264,7 @@
     </button>
     <button type="button" class="nav-item" data-action="switch-tab" data-tab="mistakes">
       <svg viewBox="0 0 24 24"><polygon points="12 2 21 7 21 17 12 22 3 17 3 7 12 2"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg>
-      <span>錯題</span>
+      <span>錯題筆記</span>
     </button>
     <button type="button" class="nav-item" data-action="switch-tab" data-tab="ai">
       <svg viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z"/></svg>
@@ -2836,7 +3319,7 @@
       <div style="border-top:1px solid rgba(255,255,255,0.14);padding-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
         <label class="btn-ghost" style="cursor:pointer;">
           從相簿上傳至「目前場景」
-          <input type="file" accept="image/*" id="upload-custom-bg" style="display:none;" />
+          <input type="file" accept="image/*" multiple id="upload-custom-bg" style="display:none;" />
         </label>
         <button type="button" class="btn-ghost" data-action="reset-default-images">還原水墨繪卷預設</button>
       </div>
@@ -2850,14 +3333,19 @@
         <h3>帳號稱號、備份與 Firebase 設定</h3>
         <button type="button" class="pill-btn" data-action="close-modal">關閉</button>
       </div>
-      <p style="font-size:12.5px;color:var(--text-sub);margin-top:0;">為保護專案安全，<code>apiKey</code> 僅保存於你的裝置本機。可先修改書齋稱號或匯出備份檔。</p>
+      <p style="font-size:12.5px;color:var(--text-sub);margin-top:0;">所有筆記、錯題、單字記憶曲線、閱測歷史與考卷分析均同步雙重保存於 <code>localStorage</code> 與 <code>IndexedDB</code>。更新程式碼前建議一鍵下載備份檔，隨時無痛還原！</p>
+      <div id="backup-summary-bar" style="font-size:12px;color:var(--gold-accent);background:rgba(240,214,158,0.12);border:1px solid rgba(240,214,158,0.28);border-radius:10px;padding:8px 10px;margin-bottom:10px;line-height:1.6;"></div>
       <div style="display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-        <button type="button" class="btn-cinnabar" data-action="firebase-google-login">設定稱號 / 登入</button>
-        <button type="button" class="btn-ghost" data-action="export-backup">匯出進度 JSON</button>
+        <button type="button" class="btn-cinnabar" data-action="export-backup">匯出完整備份檔 (.json)</button>
         <label class="btn-ghost" style="cursor:pointer;">
-          匯入進度
+          智慧合併還原 JSON
+          <input type="file" accept="application/json" id="import-backup-merge-file" style="display:none;" />
+        </label>
+        <label class="btn-ghost" style="cursor:pointer;">
+          完整覆蓋還原 JSON
           <input type="file" accept="application/json" id="import-backup-file" style="display:none;" />
         </label>
+        <button type="button" class="btn-ghost" data-action="firebase-google-login">修改書齋稱號</button>
       </div>
       <textarea id="firebase-config-textarea" class="field-textarea" rows="7"></textarea>
       <div style="display:flex;gap:8px;margin-top:10px;">
@@ -3397,7 +3885,25 @@
             'Crucially, the remedy lies not in Neo-Luddite prohibition, which ignores the realities of modern intellectual work, but in metacognitive calibration. Effective learners treat generative models as dialectical sparring partners rather than oracles—attempting an independent derivation first, interrogating hidden premises, and deliberately re-introducing productive friction into their study workflows.',
           questions: [
             {
-              q: '1. How do generative AI systems differ fundamentally from earlier tools like calculators?',
+              qType: 'Main Idea 主旨題',
+              q: '1. Which of the following best captures the central thesis of the passage?',
+              opts: [
+                'A. Generative AI should be banned in classrooms because it destroys working memory.',
+                'B. While cognitive offloading can aid higher-order thinking, uncritical reliance on fluent AI explanations fosters an illusion of competence that requires deliberate metacognitive calibration.',
+                'C. Pocket calculators and large language models exert identical effects on neural encoding.',
+                'D. Processing fluency is the most reliable indicator of durable long-term retention.'
+              ],
+              ans: 1,
+              optDetails: [
+                '❌ (A) 錯誤：末段明確反對 Neo-Luddite prohibition（全面禁止）。',
+                '✅ (B) 正確：精準涵蓋三段脈絡——適度認知卸載有益、流暢 AI 易造成能力錯覺、解方在後設認知校準。',
+                '❌ (C) 錯誤：第一段強調 LLM 帶來「本質迥異（qualitatively distinct）」的外包。',
+                '❌ (D) 錯誤：第二段明言 processing fluency 是「惡名昭彰的不可靠指標（notoriously unreliable proxy）」。'
+              ]
+            },
+            {
+              qType: 'Reasoning 深度推論題',
+              q: '2. How do generative AI systems differ fundamentally from earlier tools like calculators?',
               opts: [
                 'A. They eliminate the need for working memory entirely.',
                 'B. They mimic the architecture of reasoning rather than merely storing data or running fixed formulas.',
@@ -3413,19 +3919,54 @@
               ]
             },
             {
-              q: '2. What does the author advocate through "metacognitive calibration" in the final paragraph?',
+              qType: 'Vocabulary in Context 字義猜測題',
+              q: '3. In paragraph 2, the word "isomorphic" in "an isomorphic problem devoid of scaffolding" is closest in meaning to:',
               opts: [
-                'A. Banning generative AI in schools completely.',
-                'B. Accepting fluent AI prose at face value.',
-                'C. Attempting independent derivations first and critically testing AI assumptions.',
-                'D. Removing all friction from study routines.'
+                'A. structurally equivalent in underlying logic despite surface differences',
+                'B. completely unrelated to any topic previously studied',
+                'C. intentionally misleading and impossible to solve',
+                'D. already accompanied by step-by-step hints'
+              ],
+              ans: 0,
+              optDetails: [
+                '✅ (A) 正確：iso-（相同）+ morph（形態/結構），上下文對比「看過詳解覺得懂，但遇到結構相同卻無提示的題目就卡住」，故指底層邏輯相同的同型題。',
+                '❌ (B) 錯誤：若毫無關聯就無法測出「能力錯覺」。',
+                '❌ (C) 錯誤：無「故意誤導且無解」之意。',
+                '❌ (D) 錯誤：後方明寫 devoid of scaffolding（缺乏鷹架提示），正好相反。'
+              ]
+            },
+            {
+              qType: 'Tone / Attitude 語氣態度題',
+              q: '4. What is the author\'s overall attitude toward integrating generative AI into education?',
+              opts: [
+                'A. Unconditionally enthusiastic and dismissive of cognitive risks',
+                'B. Hostile and nostalgic for a pre-digital era',
+                'C. Cautiously pragmatic—acknowledging its utility while advocating disciplined, friction-retaining use',
+                'D. Indifferent and cynical about whether human learning still matters'
               ],
               ans: 2,
               optDetails: [
-                '❌ (A) 錯誤：末段明確反對 Neo-Luddite prohibition（全面禁止）。',
-                '❌ (B) 錯誤：作者反對把 AI 當神諭（oracles）照單全收。',
-                '✅ (C) 正確：對應破折號後 attempting an independent derivation first, interrogating hidden premises。',
-                '❌ (D) 錯誤：作者主張「重新引入有益的摩擦（re-introducing productive friction）」，而非移除。'
+                '❌ (A) 錯誤：第二段深入剖析能力錯覺風險，非無條件盲目擁護。',
+                '❌ (B) 錯誤：第三段批評 Neo-Luddite prohibition（新盧德式全面禁止），並非反科技。',
+                '✅ (C) 正確：作者肯定適度卸載的價值，但主張把 AI 當「辯證切磋夥伴（dialectical sparring partners）」而非神諭，態度審慎而務實。',
+                '❌ (D) 錯誤：全文積極提出具體學習解方，絕非冷漠犬儒。'
+              ]
+            },
+            {
+              qType: 'Inference 推論題',
+              q: '5. Based on the final paragraph, which study habit would the author most strongly endorse?',
+              opts: [
+                'A. Asking an AI model for a full essay draft immediately to maximize reading fluency.',
+                'B. Refusing to use any digital dictionary or search engine while preparing for exams.',
+                'C. Struggling through an independent solution attempt first, then challenging the AI\'s assumptions and checking blind spots.',
+                'D. Eliminating all challenging errors from daily review so study sessions feel effortless.'
+              ],
+              ans: 2,
+              optDetails: [
+                '❌ (A) 錯誤：這正是作者警告會導致 illusion of competence 的無摩擦依賴。',
+                '❌ (B) 錯誤：屬於作者反對的全面禁止立場。',
+                '✅ (C) 正確：直接推論自 attempting an independent derivation first, interrogating hidden premises, and deliberately re-introducing productive friction。',
+                '❌ (D) 錯誤：作者強調需要 desirable difficulties（必要難度）與 productive friction。'
               ]
             }
           ]
@@ -3496,7 +4037,25 @@
             'For decades, deep-focus earthquakes posed a geophysical paradox. At depths exceeding 300 kilometers, intense heat and confining pressure should render mantle rock ductile, causing it to deform smoothly rather than fracture abruptly. Modern mineral physics resolves much of this puzzle through transformational faulting: as the relatively cold subducting slab descends, olivine crystals undergo abrupt phase transformations into denser spinel structures, triggering sudden volume collapse and brittle shear instability even within the deep mantle.',
           questions: [
             {
-              q: '1. Why did deep-focus earthquakes originally puzzle geophysicists?',
+              qType: 'Main Idea 主旨題',
+              q: '1. What is the primary purpose of this passage?',
+              opts: [
+                'A. To compare volcanic eruptions in Sumatra with those in Japan.',
+                'B. To explain the geological setting of subduction zones and how mineral phase transformations account for deep-focus earthquakes.',
+                'C. To argue that continental plates are denser than oceanic lithosphere.',
+                'D. To prove that earthquakes never occur below 300 kilometers.'
+              ],
+              ans: 1,
+              optDetails: [
+                '❌ (A) 錯誤：文中並未比較蘇門答臘與日本火山。',
+                '✅ (B) 正確：首段說明隱沒帶與班尼奧夫帶，次段以礦物相變（transformational faulting）解開深源地震之謎。',
+                '❌ (C) 錯誤：原文寫 dense oceanic lithosphere plunges beneath buoyant continental plates，海洋岩石圈密度較大。',
+                '❌ (D) 錯誤：原文指出震源可深達 670 公里。'
+              ]
+            },
+            {
+              qType: 'Reasoning 深度推論題',
+              q: '2. Why did deep-focus earthquakes originally puzzle geophysicists?',
               opts: [
                 'A. Subducting slabs were believed to melt completely at 50 kilometers.',
                 'B. High temperature and pressure at great depths were expected to cause smooth ductile flow rather than brittle fracturing.',
@@ -3509,6 +4068,57 @@
                 '✅ (B) 正確：對應第二段 intense heat and confining pressure should render mantle rock ductile, causing it to deform smoothly rather than fracture abruptly。',
                 '❌ (C) 錯誤：第一段舉蘇門答臘海溝為例，正說明班尼奧夫帶可深達 670 公里。',
                 '❌ (D) 錯誤：原文為 denser spinel structures... sudden volume collapse（體積收縮崩塌，非膨脹）。'
+              ]
+            },
+            {
+              qType: 'Vocabulary in Context 字義猜測題',
+              q: '3. In paragraph 2, the word "ductile" most nearly means:',
+              opts: [
+                'A. capable of bending or deforming gradually without snapping',
+                'B. completely hollow and porous',
+                'C. instantaneously explosive upon cooling',
+                'D. chemically immune to high pressure'
+              ],
+              ans: 0,
+              optDetails: [
+                '✅ (A) 正確：後文緊接著用 causing it to deform smoothly rather than fracture abruptly 作為定義線索，故指「具延展性、可平滑變形而不驟然斷裂」。',
+                '❌ (B) 錯誤：高圍壓下岩石緻密非中空多孔。',
+                '❌ (C) 錯誤：與 smoothly deform 相反。',
+                '❌ (D) 錯誤：後文正說明壓力促使橄欖石相變，並非不受影響。'
+              ]
+            },
+            {
+              qType: 'Inference 推論題',
+              q: '4. What can be inferred about the temperature of a subducting oceanic slab relative to the surrounding deep mantle?',
+              opts: [
+                'A. It is significantly hotter than the deep mantle before descending.',
+                'B. It remains cool enough during descent to delay equilibrium until olivine abruptly converts to spinel.',
+                'C. It instantaneously reaches the exact same temperature as the mantle at 10 kilometers.',
+                'D. Its temperature has no bearing on mineral crystal structure.'
+              ],
+              ans: 1,
+              optDetails: [
+                '❌ (A) 錯誤：原文稱其為 the relatively cold subducting slab（相對低溫）。',
+                '✅ (B) 正確：正因下沉板塊相對低溫，才能把橄欖石帶到深處後引發突然的相變斷層。',
+                '❌ (C) 錯誤：若在 10 公里即達熱平衡，深部便不會維持相對低溫。',
+                '❌ (D) 錯誤：低溫與高壓正是相變不穩定的關鍵背景。'
+              ]
+            },
+            {
+              qType: 'Tone / Attitude 語氣態度題',
+              q: '5. How would you characterize the author\'s tone regarding modern mineral physics\' explanation?',
+              opts: [
+                'A. Skeptical and dismissive',
+                'B. Objective yet measured—noting it resolves much, though not necessarily every detail, of the puzzle',
+                'C. Alarmist and emotional',
+                'D. Sarcastic toward earlier geologists'
+              ],
+              ans: 1,
+              optDetails: [
+                '❌ (A) 錯誤：作者肯定其解釋力，非懷疑駁斥。',
+                '✅ (B) 正確：注意精細措辭 resolves much of this puzzle（解開了「大部分」謎題），展現嚴謹客觀且留有餘地的科學寫作態度！',
+                '❌ (C) 錯誤：全文為冷靜學術科普，無情緒化渲染。',
+                '❌ (D) 錯誤：並無諷刺早期學者。'
               ]
             }
           ]
@@ -3576,7 +4186,25 @@
             'To maintain territorial defense and mate attraction, many songbirds exhibit the Lombard effect, shifting their melodies upward in pitch and amplitude. Yet this behavioral plasticity carries subtle energetic and reproductive trade-offs: higher-frequency calls attenuate more rapidly through foliage, while females of several avian species still associate lower-pitched songs with superior male body condition. Consequently, even species that appear to persist alongside urban sprawl may suffer silent declines in reproductive fitness.',
           questions: [
             {
-              q: '1. What evolutionary trade-off arises when urban songbirds raise the pitch of their songs?',
+              qType: 'Main Idea 主旨題',
+              q: '1. What is the main point the author develops in this passage?',
+              opts: [
+                'A. Urban songbirds have completely overcome city noise without any biological cost.',
+                'B. Although some birds adjust their vocal pitch to cope with urban low-frequency noise, these adaptations carry hidden energetic and reproductive penalties.',
+                'C. Highways and wind occupy identical acoustic niches in natural ecosystems.',
+                'D. Songbirds only sing to mark territory and never to attract mates.'
+              ],
+              ans: 1,
+              optDetails: [
+                '❌ (A) 錯誤：第二段明言存在 energetic and reproductive trade-offs，非毫無代價。',
+                '✅ (B) 正確：完整串連首段人為低頻噪音遮蔽，與次段鳥類提高音頻後的雙重演化代價。',
+                '❌ (C) 錯誤：原文對比自然聲學棲位與飽和低頻的人為噪音。',
+                '❌ (D) 錯誤：文中提及 both territorial defense and mate attraction。'
+              ]
+            },
+            {
+              qType: 'Reasoning 深度推論題',
+              q: '2. What evolutionary trade-off arises when urban songbirds raise the pitch of their songs?',
               opts: [
                 'A. High-pitched calls travel farther through dense leaves than low-pitched ones.',
                 'B. Raising pitch requires zero metabolic energy.',
@@ -3589,6 +4217,57 @@
                 '❌ (B) 錯誤：原文提及 energetic trade-offs（會消耗額外能量）。',
                 '✅ (C) 正確：對應 attenuate more rapidly（fade faster）與 females associate lower-pitched songs with superior male condition。',
                 '❌ (D) 錯誤：原文為 low-frequency spectra（低頻），非超音波。'
+              ]
+            },
+            {
+              qType: 'Vocabulary in Context 字義猜測題',
+              q: '3. In paragraph 2, the phrase "behavioral plasticity" refers to an organism\'s ability to:',
+              opts: [
+                'A. physically ingest synthetic plastic materials in cities',
+                'B. flexibly modify its behavior in response to changing environmental conditions',
+                'C. permanently lose its capacity for vocal communication',
+                'D. migrate instantaneously to quieter continents'
+              ],
+              ans: 1,
+              optDetails: [
+                '❌ (A) 錯誤：切勿望文生義把 plasticity 當塑膠！',
+                '✅ (B) 正確：前句描述鳥類依噪音調整音高與音量（Lombard effect），故 plasticity 在生物學中指「面對環境變動的可塑性與彈性調整能力」。',
+                '❌ (C) 錯誤：與調整叫聲維持溝通相反。',
+                '❌ (D) 錯誤：文中談的是留在都市中的行為調整，非遷徙。'
+              ]
+            },
+            {
+              qType: 'Inference 推論題',
+              q: '4. What does the author imply in the closing sentence about relying solely on simple species counts to judge urban ecological health?',
+              opts: [
+                'A. Mere presence of a species in a city can mask gradual, hidden declines in its breeding success.',
+                'B. Any bird visible in an urban park must be thriving reproductively.',
+                'C. Urban sprawl immediately drives every songbird species to instant extinction.',
+                'D. Noise pollution only affects marine mammals, not park birds.'
+              ],
+              ans: 0,
+              optDetails: [
+                '✅ (A) 正確：推論自末句 even species that appear to persist alongside urban sprawl may suffer silent declines in reproductive fitness（表面存活可能掩蓋無聲的繁殖力下滑）。',
+                '❌ (B) 錯誤：與末句警告正好相反。',
+                '❌ (C) 錯誤：原文說 appear to persist... silent declines，非立刻滅絕。',
+                '❌ (D) 錯誤：原文涵蓋 urban parks and coastal waters。'
+              ]
+            },
+            {
+              qType: 'Tone / Attitude 語氣態度題',
+              q: '5. Which pair of adjectives best describes the author\'s tone in this passage?',
+              opts: [
+                'A. Analytical and quietly cautionary',
+                'B. Humorous and lighthearted',
+                'C. Indignant and accusatory toward songbirds',
+                'D. Optimistic and celebratory of highway expansion'
+              ],
+              ans: 0,
+              optDetails: [
+                '✅ (A) 正確：作者以冷靜科學術語分析聲學機制，並在結尾提醒「無聲的繁殖適應度衰退（silent declines）」，語氣理性分析且帶有低調警醒。',
+                '❌ (B) 錯誤：無幽默輕鬆語氣。',
+                '❌ (C) 錯誤：作者同情鳥類面臨的演化兩難，並非指責鳥類。',
+                '❌ (D) 錯誤：完全背離原文生態憂慮。'
               ]
             }
           ]
@@ -3958,12 +4637,12 @@
       ];
 
       const FORMULAS = [
-        { subj: '數學', title: '點到直線距離與圓切線判別', body: '點 P(x0, y0) 到 L: ax + by + c = 0 距離 d = |ax0 + by0 + c| / sqrt(a^2 + b^2)。過圓外一點求切線若只算出一條斜率，務必檢查斜率不存在的鉛直線 x = x0！' },
-        { subj: '數學', title: '餘式定理與多項式除式假設', body: '除以 (x - a)(x - b) 設餘式 px + q；除以 (x - a)^2 可泰勒展開設為 k(x - a)^2 + m(x - a) + r。' },
-        { subj: '物理', title: '光電效應截止頻率與最大動能', body: 'K_max = hν - W = eV_s。最大動能只取決於入射光頻率 ν 與金屬功函數 W，與光強度無關；光強度決定飽和光電流。' },
-        { subj: '物理', title: '德布羅意物質波與駐波條件', body: 'λ = h / p；圓軌道駐波條件 2πr = nλ，由此推導角動量量子化 L = n(h / 2π)。' },
-        { subj: '化學', title: '溶液稀釋與 ppm 換算', body: '稀釋溶質莫耳數守恆 M1V1 = M2V2；稀薄水溶液中 1 ppm ≈ 1 mg/L。' },
-        { subj: '地科', title: '地轉風平衡與北半球風向', body: '高空無摩擦力時，氣壓梯度力（高壓→低壓）與柯氏力（北半球向右偏）平衡，風向平行於等壓線（北半球背風而立，高壓在右）。' }
+        { subj: '數學', title: '點到直線距離與圓切線判別', body: '點 $P(x_0, y_0)$ 到 $L: ax + by + c = 0$ 之距離 $d = \\frac{|ax_0 + by_0 + c|}{\\sqrt{a^2 + b^2}}$。過圓外一點求切線若只算出一條斜率，務必檢查鉛直線 $x = x_0$！' },
+        { subj: '數學', title: '餘式定理與多項式除式假設', body: '除以 $(x - a)(x - b)$ 設餘式 $px + q$；除以 $(x - a)^2$ 可展開設為 $k(x - a)^2 + m(x - a) + r$。' },
+        { subj: '物理', title: '光電效應截止頻率與最大動能', body: '$K_{\\max} = h\\nu - W = eV_s$。最大動能只取決於入射光頻率 $\\nu$ 與金屬功函數 $W$，與光強度無關；光強度決定飽和光電流。' },
+        { subj: '物理', title: '德布羅意物質波與駐波條件', body: '$\\lambda = \\frac{h}{p}$；圓軌道駐波條件 $2\\pi r = n\\lambda$，由此推導角動量量子化 $L = n\\frac{h}{2\\pi}$。' },
+        { subj: '化學', title: '溶液稀釋與 ppm 換算', body: '稀釋溶質莫耳數守恆 $M_1V_1 = M_2V_2$；稀薄水溶液中 $1\\text{ ppm} \\approx 1\\text{ mg/L}$。' },
+        { subj: '地科', title: '地轉風平衡與北半球風向', body: '高空無摩擦力時，氣壓梯度力（高壓 $\\to$ 低壓）與柯氏力（北半球向右偏）平衡，風向平行於等壓線（北半球背風而立，高壓在右）。' }
       ];
 
       const SUBJECT_PLANS = [
@@ -4472,7 +5151,16 @@
         passageSentenceHighlights: {},
         aiChatLog: [],
         symPadOpen: true,
-        symPadCat: 'math'
+        symPadCat: 'math',
+        mistakesSub: 'errors',
+        noteSubj: '地理',
+        noteStyle: 'cornell',
+        smartNotes: [],
+        readingSub: 'practice',
+        readingHistory: [],
+        readingSRS: {},
+        examRecords: [],
+        vocabQuizStats: { right: 0, total: 0 }
       };
 
       try {
@@ -4488,6 +5176,11 @@
           if (!state.passageSentenceHighlights) state.passageSentenceHighlights = {};
           if (!Array.isArray(state.aiChatLog)) state.aiChatLog = [];
           if (!Array.isArray(state.dailyVocabWords)) state.dailyVocabWords = [];
+          if (!Array.isArray(state.smartNotes)) state.smartNotes = [];
+          if (!Array.isArray(state.readingHistory)) state.readingHistory = [];
+          if (!state.readingSRS || typeof state.readingSRS !== 'object') state.readingSRS = {};
+          if (!Array.isArray(state.examRecords)) state.examRecords = [];
+          if (!state.vocabQuizStats) state.vocabQuizStats = { right: 0, total: 0 };
           if (!state.subjects || typeof state.subjects !== 'object') state.subjects = { '國文': 74, '英文': 79, '數學': 78, '物理': 74, '化學': 85, '地科': 76, '地理': 56, '社會': 76 };
           if (!Array.isArray(state.todos)) state.todos = [];
           if (!Array.isArray(state.mistakes)) state.mistakes = [];
@@ -4527,7 +5220,11 @@
       let runtimeAssets = {};
       let rawDogSources = {};
       let detectedGalleryList = [];
-      let subjectAlbums = { dashboard: [], mistakes: [], ai: [], reading: [], essay: [], vocab: [] };
+      let subjectAlbums = { dashboard: [], mistakes: [], ai: [], reading: [], essay: [], vocab: [], notes: [], exam: [], vocabUpload: [] };
+      let draftOrganizedNote = null;
+      let currentReadingAnswers = {};
+      let currentClozeItems = [];
+      let currentVocabQuiz = null;
       let customPromptCallback = null;
       let currentAdaptiveQ = null;
       let currentAdaptiveAnswered = false;
@@ -4588,10 +5285,187 @@
         return { zh, en, ma, sci, soc, total75: zh + en + ma + sci + soc };
       }
 
+      let _idbMirrorTimer = null;
       function persistState() {
         try {
-          safeStorageSet('qingmo_state_v6', JSON.stringify(state));
+          const serialized = JSON.stringify(state);
+          safeStorageSet('qingmo_state_v6', serialized);
+          clearTimeout(_idbMirrorTimer);
+          _idbMirrorTimer = setTimeout(() => {
+            saveMediaAsset('state_mirror_v6', serialized).catch(() => {});
+          }, 250);
         } catch (e) {}
+      }
+
+      /* ==================== 日期與間隔記憶曲線共用工具（1/3/7/14 天） ==================== */
+      const SRS_INTERVALS = [0, 1, 3, 7, 14, 30];
+      function addDaysToDate(dateStr, days) {
+        const d = dateStr ? new Date(dateStr + 'T00:00:00') : new Date();
+        d.setDate(d.getDate() + Number(days || 0));
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+      function ensureVocabSRS(v) {
+        if (!v) return v;
+        if (typeof v.srsStage !== 'number') v.srsStage = 0;
+        if (!v.nextReviewDate) v.nextReviewDate = getTodayStr();
+        return v;
+      }
+      function getDueVocabList() {
+        const today = getTodayStr();
+        return state.vocabList.filter(v => {
+          ensureVocabSRS(v);
+          return v.nextReviewDate <= today;
+        });
+      }
+
+      /* ==================== 多圖安全壓縮讀取器（需求 2） ==================== */
+      function readSingleImageCompressed(file, maxDim) {
+        return new Promise((resolve) => {
+          const reader = new FileReader();
+          reader.onload = () => {
+            const rawUrl = reader.result;
+            const img = new Image();
+            img.onload = () => {
+              try {
+                const limit = maxDim || 1400;
+                if (img.naturalWidth <= limit && img.naturalHeight <= limit) return resolve(rawUrl);
+                const ratio = Math.min(limit / img.naturalWidth, limit / img.naturalHeight);
+                const cv = document.createElement('canvas');
+                cv.width = Math.max(1, Math.round(img.naturalWidth * ratio));
+                cv.height = Math.max(1, Math.round(img.naturalHeight * ratio));
+                cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+                resolve(cv.toDataURL('image/jpeg', 0.86));
+              } catch (err) {
+                resolve(rawUrl);
+              }
+            };
+            img.onerror = () => resolve(rawUrl);
+            img.src = rawUrl;
+          };
+          reader.onerror = () => resolve('');
+          reader.readAsDataURL(file);
+        });
+      }
+      async function readFilesAsDataURLs(fileList, maxDim) {
+        const arr = Array.from(fileList || []).filter(f => f && (!f.type || f.type.startsWith('image/')));
+        const results = await Promise.all(arr.map(f => readSingleImageCompressed(f, maxDim)));
+        return results.filter(Boolean);
+      }
+
+      /* ==================== KaTeX 數學公式渲染 ＋ AI 富文本排版引擎（需求 7） ==================== */
+      function typesetMath(el) {
+        if (!el) return;
+        try {
+          if (typeof window.renderMathInElement === 'function') {
+            window.renderMathInElement(el, {
+              delimiters: [
+                { left: '$$', right: '$$', display: true },
+                { left: '\\[', right: '\\]', display: true },
+                { left: '$', right: '$', display: false },
+                { left: '\\(', right: '\\)', display: false }
+              ],
+              throwOnError: false,
+              strict: false
+            });
+          }
+        } catch (e) {}
+      }
+
+      function renderRichAiHtml(rawText) {
+        const text = String(rawText || '').replace(/\r\n/g, '\n');
+        // 1. 保護所有 LaTeX 區塊，避免 Markdown 解析破壞下標 _ 或乘號 *
+        const mathTokens = [];
+        const holdMath = (match) => {
+          const id = '@@MATH_' + mathTokens.length + '@@';
+          mathTokens.push(match);
+          return id;
+        };
+        let safe = text
+          .replace(/\$\$[\s\S]*?\$\$/g, holdMath)
+          .replace(/\\\[[\s\S]*?\\\]/g, holdMath)
+          .replace(/\\\([\s\S]*?\\\)/g, holdMath)
+          .replace(/\$([^$\n]+?)\$/g, holdMath);
+
+        // 若 AI 忘記加 $ 但寫了明顯的 LaTeX 指令（如 \frac{a}{b} 或 \sqrt{x}），自動包上 $...$
+        safe = safe.replace(/(\\(?:frac|sqrt|sum|int|lim|vec|overline|Delta|theta|pi|alpha|beta|gamma|pm|leq|geq|neq|times|cdot|approx|infty|rightarrow|Rightarrow|rightleftharpoons)(?:\{[^{}]*\}){0,2})/g, (m) => {
+          return holdMath('$' + m + '$');
+        });
+
+        const restoreMath = (htmlStr) => {
+          return htmlStr.replace(/@@MATH_(\d+)@@/g, (_, idx) => {
+            const rawM = mathTokens[Number(idx)] || '';
+            if (typeof window.renderMathInElement === 'function' || typeof window.katex !== 'undefined') {
+              return escapeHtml(rawM);
+            }
+            return formatMathText(rawM);
+          });
+        };
+
+        const formatInline = (line) => {
+          let h = escapeHtml(line);
+          h = h.replace(/\*\*([^*\n]+?)\*\*/g, '<strong style="color:#fffdf6;">$1</strong>');
+          h = h.replace(/`([^`\n]+?)`/g, '<code style="background:rgba(240,214,158,0.16);padding:1px 5px;border-radius:5px;color:#ffeab8;">$1</code>');
+          return restoreMath(h);
+        };
+
+        // 2. 依標題（### / ## / 【...】）分段為視覺重點色塊與可摺疊區塊
+        const lines = safe.split('\n');
+        const sections = [];
+        let curSec = { title: '', lines: [] };
+
+        lines.forEach(rawLine => {
+          const trimmed = rawLine.trim();
+          const hMatch = trimmed.match(/^(?:#{2,4}\s+|【([^】]{2,24})】[:：]?\s*)(.*)$/);
+          if (hMatch) {
+            if (curSec.title || curSec.lines.some(l => l.trim())) sections.push(curSec);
+            const titleText = hMatch[1] ? hMatch[1] : trimmed.replace(/^#{2,4}\s+/, '');
+            const rest = hMatch[1] ? (hMatch[2] || '') : '';
+            curSec = { title: titleText.replace(/\*\*/g, '').trim(), lines: rest ? [rest] : [] };
+          } else {
+            curSec.lines.push(rawLine);
+          }
+        });
+        if (curSec.title || curSec.lines.some(l => l.trim())) sections.push(curSec);
+
+        const renderBodyLines = (arr) => {
+          let out = '';
+          let inUl = false;
+          arr.forEach(l => {
+            const t = l.trim();
+            if (!t) {
+              if (inUl) { out += '</ul>'; inUl = false; }
+              return;
+            }
+            const liMatch = t.match(/^(?:[-•*]\s+|\d+[\.、\)]\s+)(.+)$/);
+            if (liMatch) {
+              if (!inUl) { out += '<ul>'; inUl = true; }
+              out += '<li>' + formatInline(liMatch[1]) + '</li>';
+            } else {
+              if (inUl) { out += '</ul>'; inUl = false; }
+              out += '<p>' + formatInline(t) + '</p>';
+            }
+          });
+          if (inUl) out += '</ul>';
+          return out;
+        };
+
+        if (sections.length === 1 && !sections[0].title) {
+          return '<div class="ai-rich-body">' + renderBodyLines(sections[0].lines) + '</div>';
+        }
+
+        return '<div class="ai-rich-body">' + sections.map((sec, idx) => {
+          const bodyHtml = renderBodyLines(sec.lines);
+          if (!sec.title) return bodyHtml;
+          const t = sec.title;
+          if (/變式|延伸|補充|詳細推導|分步詳解|完整步驟/.test(t)) {
+            return '<details class="ai-collapse" ' + (idx <= 2 ? 'open' : '') + '><summary>' + escapeHtml(t) + '</summary><div class="ai-collapse-body">' + bodyHtml + '</div></details>';
+          }
+          let cls = 'ai-section-block';
+          if (/陷阱|錯因|注意|盲點|地雷/.test(t)) cls += ' sec-trap';
+          else if (/口訣|結論|答案|總結|建議|計畫/.test(t)) cls += ' sec-tip';
+          else if (/觀念|原理|核心|定義/.test(t)) cls += ' sec-concept';
+          return '<div class="' + cls + '"><div class="ai-section-title">' + escapeHtml(t) + '</div>' + bodyHtml + '</div>';
+        }).join('') + '</div>';
       }
 
       function showToast(msg) {
@@ -4681,9 +5555,9 @@
 
         const root = document.documentElement.style;
         const atmosphereMap = {
-          '緣側': { card: 'rgba(22, 34, 44, 0.54)', dark: 'rgba(18, 29, 38, 0.62)', tint: 'rgba(248, 236, 206, 0.14)', bot: 'rgba(14, 22, 28, 0.24)' },
-          '平交道': { card: 'rgba(34, 30, 34, 0.54)', dark: 'rgba(26, 23, 28, 0.62)', tint: 'rgba(255, 224, 192, 0.16)', bot: 'rgba(18, 16, 20, 0.24)' },
-          '櫻橋': { card: 'rgba(28, 28, 42, 0.54)', dark: 'rgba(22, 22, 34, 0.62)', tint: 'rgba(246, 220, 234, 0.15)', bot: 'rgba(14, 16, 24, 0.28)' }
+          '緣側': { card: 'rgba(18, 30, 40, 0.30)', dark: 'rgba(14, 24, 34, 0.40)', tint: 'rgba(248, 236, 206, 0.10)', bot: 'rgba(14, 22, 28, 0.18)' },
+          '平交道': { card: 'rgba(30, 26, 32, 0.30)', dark: 'rgba(22, 19, 26, 0.40)', tint: 'rgba(255, 224, 192, 0.12)', bot: 'rgba(18, 16, 20, 0.18)' },
+          '櫻橋': { card: 'rgba(24, 24, 38, 0.30)', dark: 'rgba(18, 18, 32, 0.40)', tint: 'rgba(246, 220, 234, 0.11)', bot: 'rgba(14, 16, 24, 0.22)' }
         };
         const atm = atmosphereMap[state.scene] || atmosphereMap['緣側'];
         root.setProperty('--glass-card', atm.card);
@@ -4852,6 +5726,7 @@
             '<button type="button" class="btn-ghost" data-action="delete-mistake" data-id="' + m.id + '" style="padding:3px 9px;font-size:11.5px;">刪除</button></div></div>'
           );
         }).join('') || '<div style="font-size:13px;color:var(--text-sub);">目前沒有待複習錯題。</div>';
+        typesetMath(document.getElementById('mistake-list'));
       }
 
       function renderFormulas() {
@@ -4861,8 +5736,9 @@
           '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">' +
           '<strong style="font-size:13.5px;color:var(--gold-accent);">' + escapeHtml(f.title) + '</strong>' +
           '<button type="button" class="btn-ghost" data-action="quiz-formula" data-idx="' + idx + '" style="padding:3px 9px;font-size:11.5px;">AI 出題考我</button></div>' +
-          '<p style="font-size:12.5px;color:var(--text-sub);margin:6px 0 0;line-height:1.65;">' + escapeHtml(f.body) + '</p></div>'
+          '<p style="font-size:12.5px;color:var(--text-sub);margin:6px 0 0;line-height:1.75;">' + escapeHtml(f.body) + '</p></div>'
         ).join('');
+        typesetMath(document.getElementById('formula-list'));
       }
 
       function renderSymPad() {
@@ -4886,21 +5762,25 @@
         if (!box) return;
         const logs = Array.isArray(state.aiChatLog) ? state.aiChatLog : [];
         if (!logs.length) {
-          box.innerHTML = '<div style="color:var(--gold-accent);">書童：今日欲攻克哪一科？可直接傳相簿題目照、點下方數理化符號鍵盤輸入算式，問完還可直接存入錯題本！</div>';
+          box.innerHTML = '<div class="ai-section-block sec-concept"><div class="ai-section-title">晴墨全科 AI 書童已就緒</div><p style="margin:0;font-size:13px;">支援<strong>多選上傳題目照片</strong>、<strong>KaTeX 標準數學公式渲染</strong>（如 $\\frac{-b \\pm \\sqrt{b^2-4ac}}{2a}$）與重點色塊摺疊排版；問完可直接一鍵收入錯題本或筆記庫！</p></div>';
+          typesetMath(box);
           return;
         }
         const subjs = ['數學', '物理', '化學', '地科', '國文', '英文', '地理', '公民'];
         const causes = ['觀念盲點', '條件漏看', '寫對改錯', '計算失誤', '公式誤用', '時間不足'];
         box.innerHTML = logs.map((item, idx) => {
           if (item.role === 'user') {
-            return '<div class="ai-msg-card"><strong style="color:#fffdf7;">你：</strong><span class="math-formatted">' + formatMathText(item.text) + '</span></div>';
+            return '<div class="ai-msg-card"><div style="font-size:12px;color:var(--jade);font-weight:600;margin-bottom:4px;">你的提問' + (item.imgCount ? (' · 附 ' + item.imgCount + ' 張圖') : '') + '</div><div class="ai-rich-body">' + renderRichAiHtml(item.text) + '</div></div>';
           }
           const recSubj = item.subj || detectSubjectFromText((item.q || '') + ' ' + (item.text || ''));
           const savedFlag = !!item.savedToMistake;
           return (
             '<div class="ai-msg-card is-ai">' +
-              '<div style="color:var(--gold-accent);font-weight:600;margin-bottom:4px;">書童詳解：</div>' +
-              '<div class="math-formatted" style="color:#faf5ea;white-space:pre-line;">' + formatMathText(item.text) + '</div>' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">' +
+                '<span style="color:var(--gold-accent);font-weight:700;font-family:\'Noto Serif TC\',serif;">書童結構化詳解</span>' +
+                '<span class="badge-tag">' + escapeHtml(recSubj) + '</span>' +
+              '</div>' +
+              renderRichAiHtml(item.text) +
               '<div class="ai-save-bar">' +
                 '<select class="field-select" id="ai-save-subj-' + idx + '" style="width:auto;padding:4px 8px;font-size:11.5px;">' +
                   subjs.map(s => '<option value="' + s + '"' + (s === recSubj ? ' selected' : '') + '>' + s + '</option>').join('') +
@@ -4909,13 +5789,14 @@
                   causes.map(c => '<option value="' + c + '">' + c + '</option>').join('') +
                 '</select>' +
                 '<button type="button" class="' + (savedFlag ? 'btn-ghost' : 'btn-cinnabar') + '" data-action="ai-msg-to-mistake" data-idx="' + idx + '" style="padding:4px 11px;font-size:11.5px;min-height:28px;">' +
-                  (savedFlag ? '✓ 已存入錯題本' : '+ 直接存入錯題本 (+15幣)') +
+                  (savedFlag ? '✓ 已存入錯題本' : '+ 存入錯題本 (+15幣)') +
                 '</button>' +
-                (savedFlag ? '<button type="button" class="btn-ghost" data-action="switch-tab" data-tab="mistakes" style="padding:4px 9px;font-size:11.5px;min-height:28px;">查看錯題本</button>' : '') +
+                '<button type="button" class="btn-ghost" data-action="ai-msg-to-note" data-idx="' + idx + '" style="padding:4px 10px;font-size:11.5px;min-height:28px;">+ 存入筆記庫</button>' +
               '</div>' +
             '</div>'
           );
         }).join('');
+        typesetMath(box);
         box.scrollTop = box.scrollHeight;
       }
 
@@ -5079,24 +5960,40 @@
           if (el) el.style.display = s === curDeep ? 'block' : 'none';
         });
 
-        // 3. 題目與逐項詳解
+        // 3. 題目（含高鑑別度題型標籤）與逐項詳解
+        const savedAnsMap = currentReadingAnswers[p.id] || {};
         document.getElementById('passage-questions').innerHTML = (p.questions || []).map((item, qIdx) => {
+          const picked = savedAnsMap[qIdx];
+          const hasPicked = typeof picked === 'number';
           const detailHtml = (item.optDetails || [item.explain || '']).map((line, i) => {
             const cls = (item.optDetails && i === item.ans) ? 'is-right' : 'is-wrong';
             return '<div class="opt-detail-row ' + cls + '">' + escapeHtml(line) + '</div>';
           }).join('');
+          const qBadge = item.qType ? '<span class="qtype-badge">' + escapeHtml(item.qType) + '</span>' : '';
           return (
-            '<div style="background:rgba(16,22,28,0.42);border:1px solid rgba(252,246,234,0.14);border-radius:13px;padding:12px;margin-bottom:10px;">' +
-            '<div style="font-size:13.5px;font-weight:600;line-height:1.6;">' + escapeHtml(item.q) + '</div>' +
-            item.opts.map((opt, oIdx) =>
-              '<button type="button" class="quiz-option" data-action="answer-reading-q" data-qidx="' + qIdx + '" data-oidx="' + oIdx + '">' + escapeHtml(opt) + '</button>'
-            ).join('') +
-            '<div id="reading-exp-' + qIdx + '" class="reading-exp-block" style="display:none;margin-top:9px;padding-top:8px;border-top:1px dashed rgba(240,214,158,0.32);">' +
+            '<div style="background:rgba(16,22,28,0.42);border:1px solid rgba(252,246,234,0.16);border-radius:13px;padding:12px;margin-bottom:10px;">' +
+            '<div style="font-size:13.5px;font-weight:600;line-height:1.65;">' + qBadge + escapeHtml(item.q) + '</div>' +
+            item.opts.map((opt, oIdx) => {
+              let optCls = 'quiz-option';
+              if (hasPicked) {
+                if (oIdx === item.ans) optCls += ' correct';
+                else if (oIdx === picked) optCls += ' wrong';
+              }
+              return '<button type="button" class="' + optCls + '" data-action="answer-reading-q" data-qidx="' + qIdx + '" data-oidx="' + oIdx + '">' + escapeHtml(opt) + '</button>';
+            }).join('') +
+            '<div id="reading-exp-' + qIdx + '" class="reading-exp-block" style="display:' + (hasPicked ? 'block' : 'none') + ';margin-top:9px;padding-top:8px;border-top:1px dashed rgba(240,214,158,0.32);">' +
               '<div style="font-size:12px;color:var(--gold-accent);font-weight:600;margin-bottom:4px;">【逐項詳細解析】</div>' +
               detailHtml +
             '</div></div>'
           );
         }).join('') || '<div style="font-size:12.5px;color:var(--text-sub);">本篇為自由閱讀模式，請直接於下方填寫康乃爾筆記。</div>';
+
+        const histBtn = document.getElementById('tab-btn-reading-history');
+        if (histBtn) histBtn.textContent = '閱測歷史紀錄 (' + (state.readingHistory || []).length + ')';
+        const todayStr = getTodayStr();
+        const dueReadingCount = Object.values(state.readingSRS || {}).filter(r => r && r.nextReviewDate <= todayStr).length;
+        const revBtn = document.getElementById('tab-btn-reading-review');
+        if (revBtn) revBtn.textContent = dueReadingCount > 0 ? ('文章複習與克漏字 (' + dueReadingCount + '待複習)') : '文章複習與克漏字';
 
         const note = state.cornellNotes[p.id] || { cue: '', notes: '', summary: '' };
         document.getElementById('cornell-cue').value = note.cue || '';
@@ -5134,8 +6031,13 @@
         const curMode = state.vocabMode || 'daily';
         document.querySelectorAll('#vocab-mode-chips .chip').forEach(c => c.classList.toggle('active', c.dataset.mode === curMode));
 
+        const dueList = getDueVocabList();
+        const dueChip = document.getElementById('vocab-due-chip');
+        if (dueChip) dueChip.textContent = '到期複習 (' + dueList.length + ')';
+
         let pool = state.vocabList;
-        if (curMode === 'daily') pool = dailyPool;
+        if (curMode === 'due') pool = dueList.length ? dueList : dailyPool;
+        else if (curMode === 'daily') pool = dailyPool;
         else if (curMode === 'polysemy') pool = state.vocabList.filter(v => v.polysemy);
         const activePool = pool.length ? pool : state.vocabList;
         const item = activePool[state.vocabIdx % activePool.length] || DEFAULT_VOCAB[0];
@@ -5160,6 +6062,16 @@
             (colls.length ? '<div class="vocab-tag-row">' + colls.map(c => '<span class="mini-pill">' + escapeHtml(c) + '</span>').join('') + '</div>' : '') +
             (item.synonyms ? '<div style="color:var(--text-sub);"><strong>同反／易混辨析：</strong>' + escapeHtml(item.synonyms) + '</div>' : '') +
             (item.trap ? '<div style="color:#f7c59f;margin-top:3px;"><strong>★ 學測提分提醒：</strong>' + escapeHtml(item.trap) + '</div>' : '');
+        }
+
+        ensureVocabSRS(item);
+        const srsStatusEl = document.getElementById('card-srs-status');
+        if (srsStatusEl) {
+          const stageNames = ['新字（今日）', '第1階（1天後）', '第2階（3天後）', '第3階（7天後）', '第4階（14天後）', '已熟記（30天）'];
+          const isDue = item.nextReviewDate <= today;
+          srsStatusEl.innerHTML =
+            '<span>記憶曲線：<strong>' + (stageNames[Math.min(item.srsStage || 0, 5)]) + '</strong></span>' +
+            '<span class="' + (isDue ? 'srs-badge-due' : 'srs-badge-ok') + '">' + (isDue ? '今日到期複習' : ('下次複習：' + item.nextReviewDate)) + '</span>';
         }
 
         const spellItem = state.vocabList[state.spellTargetIdx % state.vocabList.length];
@@ -5211,6 +6123,7 @@
               '<div><strong style="font-family:\'Noto Serif TC\',serif;font-size:17px;color:#fffdf7;">' + escapeHtml(v.word) + '</strong> <span style="font-size:12px;color:var(--text-sub);">' + escapeHtml((v.pos || '') + ' ' + (v.phonetic || '')) + '</span></div>' +
               '<div style="display:flex;gap:5px;align-items:center;">' +
                 (v.polysemy ? '<span class="mini-pill trap">熟詞僻義</span>' : '<span class="mini-pill">' + escapeHtml(v.level || 'C1') + '</span>') +
+                '<span class="' + (((ensureVocabSRS(v).nextReviewDate) <= getTodayStr()) ? 'srs-badge-due' : 'srs-badge-ok') + '">下次 ' + escapeHtml(v.nextReviewDate) + '</span>' +
                 '<button type="button" class="btn-ghost" data-action="speak-lib-word" data-word="' + escapeHtml(v.word) + '" style="padding:2px 8px;font-size:11px;min-height:26px;">發音</button>' +
               '</div>' +
             '</div>' +
@@ -5225,8 +6138,9 @@
       }
 
       function renderSubjectAlbums() {
+        const idMap = { vocabUpload: 'album-strip-vocab-upload' };
         Object.keys(subjectAlbums).forEach(key => {
-          const strip = document.getElementById('album-strip-' + key);
+          const strip = document.getElementById(idMap[key] || ('album-strip-' + key));
           if (!strip) return;
           const existingThumbs = strip.querySelectorAll('.album-thumb-item');
           existingThumbs.forEach(el => el.remove());
@@ -5274,7 +6188,7 @@
           '<div style="font-size:12.5px;line-height:1.6;flex:1;min-width:210px;">' +
             '<span class="reminder-pulse"></span>' +
             '<strong style="color:var(--gold-accent);">雙軌戰情提醒：</strong>建議進行 <strong>' + slotText + '</strong><br/>' +
-            '<span style="color:var(--text-sub);">短期班排一：' + total + '/1680 ｜ 長期全科15級：' + g.total75 + '/75級 ｜ 待辦 ' + undoneTodos + ' 項</span>' +
+            '<span style="color:var(--text-sub);">班排一 ' + total + '/1680 ｜ 全科15級 ' + g.total75 + '/75 ｜ 到期單字 ' + getDueVocabList().length + ' 字 ｜ 待辦 ' + undoneTodos + ' 項</span>' +
           '</div>' +
           '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
             '<button type="button" class="btn-cinnabar" data-action="launch-ink-block" data-m="' + slotMin + '" style="padding:6px 12px;font-size:12px;">開啟 ' + slotMin + 'm</button>' +
@@ -5872,17 +6786,20 @@
         return model;
       }
 
-      async function callGemini(promptText, imageDataUrl) {
+      async function callGemini(promptText, imageDataOrList) {
         const apiKey = (safeStorageGet('qingmo_gemini_key') || '').trim();
         const model = getActiveGeminiModel();
         if (!apiKey) throw new Error('尚未設定 Gemini API Key，請點右上「AI模型」貼上金鑰。');
         const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
         const parts = [{ text: promptText }];
-        if (imageDataUrl && imageDataUrl.includes(',')) {
-          const mime = imageDataUrl.split(';')[0].replace('data:', '') || 'image/jpeg';
-          const b64 = imageDataUrl.split(',')[1];
-          parts.push({ inline_data: { mime_type: mime, data: b64 } });
-        }
+        const imgs = Array.isArray(imageDataOrList) ? imageDataOrList : (imageDataOrList ? [imageDataOrList] : []);
+        imgs.slice(0, 8).forEach(dataUrl => {
+          if (typeof dataUrl === 'string' && dataUrl.includes(',')) {
+            const mime = dataUrl.split(';')[0].replace('data:', '') || 'image/jpeg';
+            const b64 = dataUrl.split(',')[1];
+            parts.push({ inline_data: { mime_type: mime, data: b64 } });
+          }
+        });
         const res = await fetch(url, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -5897,16 +6814,16 @@
       }
 
       /* ==================== 10.5 每日自動更新引擎（閱測文章＋每日單字） ==================== */
-      async function generateDailyAiPassage(isAuto) {
+      async function generateDailyAiPassage(isAuto, forceLang) {
         const today = getTodayStr();
         const seed = getDaySeed(today) + (Number(state.dailyReadingOffset) || 0);
-        const isEn = seed % 2 === 1;
-        if (!isAuto) showToast('正在為你撰寫今日全新' + (isEn ? ' CEFR C1 英文' : '學測頂標國文') + '閱測（含逐句分析）...');
+        const isEn = forceLang ? (forceLang === 'en') : (seed % 2 === 1);
+        if (!isAuto) showToast('正在為你撰寫全新' + (isEn ? ' CEFR C1 高難度 5 題英文' : '學測頂標 4 題國文') + '閱測（含逐句分析）...');
         const prompt = isEn
-          ? '請為台灣學測衝 15 級分的高中生撰寫一篇約 260 字的 CEFR C1 英文閱讀長文（主題可選認知科學、環境、科技倫理或地球科學），並附上完整解析。嚴格只回傳純 JSON（不可有 markdown 標記）：' +
-            '{"tag":"今日C1・英文精讀","title":"英文標題","text":"兩段英文文章（段間用\\n\\n）","vocabDetails":[{"term":"單字","pos":"詞性","usage":"用法與熟詞僻義","example":"例句"}],"grammarPoints":[{"pattern":"關鍵句型","note":"文法拆解"}],"sentenceAnalysis":[{"s":"原文重要句子1","trans":"中文精譯","grammar":"文法結構拆解","focus":"考點提示"}],"questions":[{"q":"英文推論題","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":0,"optDetails":["✅ (A) ...","❌ (B) ...","❌ (C) ...","❌ (D) ..."]}]}'
-          : '請為台灣學測衝 15 級分的高中生撰寫一篇約 380 字的頂標知識性或古今對讀國文閱測長文（主題可選文化史、科學哲學、地理空間或經典對讀），並附上完整解析。嚴格只回傳純 JSON（不可有 markdown 標記）：' +
-            '{"tag":"今日頂標・國文精讀","title":"文章標題","text":"兩到三段中文文章（段間用\\n\\n）","vocabDetails":[{"term":"詞彙","pos":"詞性","usage":"精確詞義與用法","example":"考點例句"}],"grammarPoints":[{"pattern":"論證或修辭結構","note":"結構分析"}],"sentenceAnalysis":[{"s":"原文重要句子1","trans":"白話語譯或重點翻譯","grammar":"修辭或句法結構","focus":"閱讀命題考點"}],"questions":[{"q":"高難度推論題","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":0,"optDetails":["✅ (A) ...","❌ (B) ...","❌ (C) ...","❌ (D) ..."]}]}';
+          ? '請為台灣學測衝 15 級分的高中生撰寫一篇約 340 字的 CEFR C1 學術英文閱讀長文（三段，主題可選認知科學、環境生態、科技倫理、行為經濟或地球科學），並設計「恰好 5 題高鑑別度測驗題」（不可太直白，必須涵蓋：① Main Idea 主旨題 ② Inference 推論題 ③ Tone / Attitude 作者語氣態度題 ④ Vocabulary in Context 字義猜測題 ⑤ Logical Reasoning 深度推論題），每題皆附四選項逐項繁體中文解析。嚴格只回傳純 JSON（不可有 markdown 標記）：' +
+            '{"tag":"C1進階・5題英文閱測","title":"英文標題","text":"三段英文文章（段間用\\n\\n）","vocabDetails":[{"term":"單字或片語","pos":"詞性","usage":"核心義、熟詞僻義與搭配詞","example":"例句"}],"grammarPoints":[{"pattern":"關鍵長難句型","note":"文法拆解"}],"sentenceAnalysis":[{"s":"原文重要句子1","trans":"中文精譯","grammar":"文法結構拆解","focus":"考點提示"}],"questions":[{"qType":"Main Idea 主旨題","q":"1. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":0,"optDetails":["✅ (A) ...","❌ (B) ...","❌ (C) ...","❌ (D) ..."]},{"qType":"Inference 推論題","q":"2. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":1,"optDetails":["❌ (A) ...","✅ (B) ...","❌ (C) ...","❌ (D) ..."]},{"qType":"Tone / Attitude 語氣態度題","q":"3. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":2,"optDetails":["❌ (A) ...","❌ (B) ...","✅ (C) ...","❌ (D) ..."]},{"qType":"Vocabulary in Context 字義猜測題","q":"4. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":0,"optDetails":["✅ (A) ...","❌ (B) ...","❌ (C) ...","❌ (D) ..."]},{"qType":"Reasoning 深度推論題","q":"5. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":3,"optDetails":["❌ (A) ...","❌ (B) ...","❌ (C) ...","✅ (D) ..."]}]}'
+          : '請為台灣學測衝 15 級分的高中生撰寫一篇約 420 字的頂標知識性或古今對讀國文閱測長文，並設計 4 題高鑑別度測驗題（含主旨統整、文意推論、作者觀點態度、詞語情境判讀），每題附逐項解析。嚴格只回傳純 JSON（不可有 markdown 標記）：' +
+            '{"tag":"頂標・4題國文精讀","title":"文章標題","text":"兩到三段中文文章（段間用\\n\\n）","vocabDetails":[{"term":"詞彙","pos":"詞性","usage":"精確詞義與用法","example":"考點例句"}],"grammarPoints":[{"pattern":"論證或修辭結構","note":"結構分析"}],"sentenceAnalysis":[{"s":"原文重要句子1","trans":"白話語譯或重點翻譯","grammar":"修辭或句法結構","focus":"閱讀命題考點"}],"questions":[{"qType":"主旨統整題","q":"1. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":0,"optDetails":["✅ (A) ...","❌ (B) ...","❌ (C) ...","❌ (D) ..."]}]}';
         const raw = await callGemini(prompt);
         const jsonMatch = raw.match(/\{[\s\S]*\}/);
         if (!jsonMatch) throw new Error('回傳格式解析失敗，請再試一次');
@@ -5993,6 +6910,370 @@
         }
       }
 
+
+      /* ==================== 10.8 升級模組渲染器：筆記庫 / 閱測複習與歷史 / 考卷分析 / 單字測驗 ==================== */
+      function renderFormattedNoteHtml(note) {
+        if (!note) return '';
+        const kws = Array.isArray(note.keywords) ? note.keywords : [];
+        const cues = Array.isArray(note.cues) ? note.cues : [];
+        const bullets = Array.isArray(note.bullets) ? note.bullets : [];
+        const formulas = Array.isArray(note.formulas) ? note.formulas : [];
+        const reviewQs = Array.isArray(note.reviewQuestions) ? note.reviewQuestions : [];
+        const styleMap = { cornell: '康奈爾筆記法', bullet: '條列結構重點', compare: '核心對照表' };
+
+        let bodyHtml = '';
+        if (cues.length) {
+          bodyHtml += cues.map(c =>
+            '<div class="cornell-grid">' +
+              '<div class="cornell-cue-col">' + escapeHtml(c.cue || '核心提問') + '</div>' +
+              '<div class="cornell-note-col">' + renderRichAiHtml(c.detail || '') + '</div>' +
+            '</div>'
+          ).join('');
+        }
+        if (bullets.length) {
+          bodyHtml += bullets.map(b =>
+            '<div class="ai-section-block sec-concept">' +
+              '<div class="ai-section-title">' + escapeHtml(b.heading || '核心重點') + '</div>' +
+              '<ul style="margin:4px 0 0;padding-left:18px;">' +
+                (Array.isArray(b.points) ? b.points : [String(b.points || '')]).map(pt =>
+                  '<li style="margin-bottom:4px;">' + renderRichAiHtml(pt) + '</li>'
+                ).join('') +
+              '</ul>' +
+            '</div>'
+          ).join('');
+        }
+        if (formulas.length) {
+          bodyHtml +=
+            '<div class="ai-section-block sec-tip">' +
+              '<div class="ai-section-title">必考公式與符號速覽</div>' +
+              formulas.map(fm => '<div style="margin-bottom:5px;">' + renderRichAiHtml(fm) + '</div>').join('') +
+            '</div>';
+        }
+        if (reviewQs.length) {
+          bodyHtml +=
+            '<details class="ai-collapse"><summary>考前 30 秒自我檢核題 (' + reviewQs.length + ' 題)</summary><div class="ai-collapse-body">' +
+              reviewQs.map((rq, i) => '<p style="margin:4px 0;"><strong>Q' + (i + 1) + '.</strong> ' + escapeHtml(rq) + '</p>').join('') +
+            '</div></details>';
+        }
+        const thumbs = Array.isArray(note.images) && note.images.length
+          ? '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' +
+              note.images.map((srcUrl, i) => '<img src="' + srcUrl + '" data-action="preview-raw-img" style="width:54px;height:54px;object-fit:cover;border-radius:8px;border:1px solid rgba(240,214,158,0.45);cursor:pointer;" alt="筆記附圖' + (i + 1) + '" />').join('') +
+            '</div>'
+          : '';
+
+        return (
+          '<div class="note-paper-card">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:6px;">' +
+              '<strong style="font-family:\'Noto Serif TC\',serif;font-size:16px;color:#fffdf6;">' + escapeHtml(note.title || '未命名學習筆記') + '</strong>' +
+              '<div style="display:flex;gap:5px;flex-wrap:wrap;">' +
+                '<span class="badge-tag">' + escapeHtml(note.subject || '全科') + '</span>' +
+                '<span class="mini-pill">' + escapeHtml(styleMap[note.style] || note.style || '康奈爾筆記') + '</span>' +
+              '</div>' +
+            '</div>' +
+            (note.summary ? '<div class="note-summary-banner"><strong style="color:var(--gold-accent);">★ 核心觀念總結：</strong>' + renderRichAiHtml(note.summary) + '</div>' : '') +
+            (kws.length ? '<div style="margin-bottom:8px;">' + kws.map(k => '<span class="note-kw-chip"># ' + escapeHtml(k) + '</span>').join('') + '</div>' : '') +
+            bodyHtml +
+            thumbs +
+          '</div>'
+        );
+      }
+
+      function renderSmartNotes() {
+        const listEl = document.getElementById('smart-notes-list');
+        const cntEl = document.getElementById('notes-count-badge');
+        const previewEl = document.getElementById('note-preview-stage');
+        if (previewEl) {
+          if (draftOrganizedNote) {
+            previewEl.innerHTML =
+              '<div style="font-size:12px;color:var(--jade);margin-bottom:6px;">✨ 排版預覽（確認後點上方「儲存進筆記庫」永久保存）：</div>' +
+              renderFormattedNoteHtml(draftOrganizedNote);
+            typesetMath(previewEl);
+          } else {
+            previewEl.innerHTML = '';
+          }
+        }
+        if (!listEl) return;
+        const notes = Array.isArray(state.smartNotes) ? state.smartNotes : [];
+        const q = (document.getElementById('note-search-input')?.value || '').trim().toLowerCase();
+        const subjFlt = document.getElementById('note-filter-subj')?.value || 'ALL';
+        const filtered = notes.filter(n => {
+          if (subjFlt !== 'ALL' && n.subject !== subjFlt) return false;
+          if (q) {
+            const hay = [n.title, n.subject, n.summary, (n.keywords || []).join(' '), JSON.stringify(n.cues || []), JSON.stringify(n.bullets || [])].join(' ').toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+        if (cntEl) cntEl.textContent = '共 ' + filtered.length + ' / ' + notes.length + ' 篇筆記';
+        if (!filtered.length) {
+          listEl.innerHTML = '<div style="font-size:13px;color:var(--text-sub);padding:10px 2px;">筆記庫尚無符合條件的筆記。在左側上傳課本／講義照片或貼上文字，讓 AI 幫你一鍵精美排版！</div>';
+          return;
+        }
+        listEl.innerHTML = filtered.map(n => {
+          const noteImgs = runtimeAssets['note_imgs:' + n.id] || [];
+          const noteWithImgs = Object.assign({}, n, { images: noteImgs });
+          return (
+            '<details class="ai-collapse" style="margin-bottom:10px;">' +
+              '<summary>' +
+                '<span><span class="badge-tag" style="margin-right:6px;">' + escapeHtml(n.subject || '全科') + '</span>' + escapeHtml(n.title || '學習筆記') + '</span>' +
+                '<span style="font-size:11px;color:var(--text-sub);margin-left:auto;margin-right:8px;">' + escapeHtml(n.date || '') + '</span>' +
+              '</summary>' +
+              '<div class="ai-collapse-body">' +
+                renderFormattedNoteHtml(noteWithImgs) +
+                '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:6px;">' +
+                  '<button type="button" class="btn-ghost" data-action="load-note-to-editor" data-id="' + n.id + '" style="padding:3px 10px;font-size:11.5px;">載入重新編輯</button>' +
+                  '<button type="button" class="btn-ghost" data-action="delete-smart-note" data-id="' + n.id + '" style="padding:3px 10px;font-size:11.5px;">刪除筆記</button>' +
+                '</div>' +
+              '</div>' +
+            '</details>'
+          );
+        }).join('');
+        typesetMath(listEl);
+      }
+
+      function buildClozeForPassage(p) {
+        if (!p) return [];
+        const items = [];
+        const sents = [];
+        splitTextIntoSentences(p.text).forEach(arr => arr.forEach(x => sents.push(x.text)));
+        const vocabList = Array.isArray(p.vocabDetails) ? p.vocabDetails : [];
+        vocabList.forEach(v => {
+          const cleanTerm = String(v.term || '').split(/[\/（(]/)[0].trim();
+          if (!cleanTerm || cleanTerm.length < 2) return;
+          const found = sents.find(s => s.toLowerCase().includes(cleanTerm.toLowerCase()));
+          if (found) {
+            const re = new RegExp(cleanTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i');
+            const m = found.match(re);
+            if (m) {
+              items.push({
+                answer: m[0],
+                hint: (v.pos ? '[' + v.pos + '] ' : '') + String(v.usage || '').slice(0, 38),
+                sentenceBefore: found.slice(0, m.index),
+                sentenceAfter: found.slice(m.index + m[0].length)
+              });
+            }
+          }
+        });
+        if (items.length < 5) {
+          const isEn = (p.text.match(/[a-zA-Z]/g) || []).length > p.text.length * 0.35;
+          sents.forEach(s => {
+            if (items.length >= 6) return;
+            if (isEn) {
+              const words = s.match(/\b[a-zA-Z]{7,}\b/g) || [];
+              const pick = words.find(w => !items.some(it => it.answer.toLowerCase() === w.toLowerCase()));
+              if (pick) {
+                const idx = s.indexOf(pick);
+                items.push({
+                  answer: pick,
+                  hint: '提示首尾字母：' + pick[0] + '___' + pick[pick.length - 1] + '（共 ' + pick.length + ' 字母）',
+                  sentenceBefore: s.slice(0, idx),
+                  sentenceAfter: s.slice(idx + pick.length)
+                });
+              }
+            }
+          });
+        }
+        return items.slice(0, 6);
+      }
+
+      function renderReadingReviewAndHistory() {
+        const all = getAllPassages();
+        const p = all[state.currentPassageIdx] || all[0];
+        const today = getTodayStr();
+        const srsMap = state.readingSRS || {};
+        const entries = Object.entries(srsMap);
+        const dueEntries = entries.filter(([, r]) => r && r.nextReviewDate <= today);
+
+        const sumEl = document.getElementById('reading-srs-summary');
+        if (sumEl) {
+          sumEl.textContent = '已追蹤 ' + entries.length + ' 篇文章 ｜ 今日到期複習：' + dueEntries.length + ' 篇';
+        }
+        const dueEl = document.getElementById('reading-due-list');
+        if (dueEl) {
+          if (!entries.length) {
+            dueEl.innerHTML = '<div style="font-size:12.5px;color:var(--text-sub);padding:6px 4px;">在「精讀與實戰作答」完成並結算任一篇文章後，系統會自動排入 1 / 3 / 7 / 14 天間隔複習提醒！</div>';
+          } else {
+            dueEl.innerHTML = entries.map(([pid, r]) => {
+              const isDue = r.nextReviewDate <= today;
+              const stageTxt = REVIEW_STAGES[Math.min(r.stage || 0, REVIEW_STAGES.length - 1)];
+              return (
+                '<div class="history-card" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 12px;">' +
+                  '<div>' +
+                    '<strong style="font-size:13.5px;color:#fffdf7;">' + escapeHtml(r.title || pid) + '</strong>' +
+                    '<div style="font-size:11.5px;color:var(--text-sub);margin-top:2px;">目前階段：' + stageTxt + ' ｜ 下次複習：' + escapeHtml(r.nextReviewDate) + '</div>' +
+                  '</div>' +
+                  '<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">' +
+                    '<span class="' + (isDue ? 'srs-badge-due' : 'srs-badge-ok') + '">' + (isDue ? '今日待複習' : '記憶穩固中') + '</span>' +
+                    '<button type="button" class="btn-ghost" data-action="advance-reading-srs" data-pid="' + escapeHtml(pid) + '" style="padding:4px 10px;font-size:11.5px;min-height:28px;">完成本日複習</button>' +
+                  '</div>' +
+                '</div>'
+              );
+            }).join('');
+          }
+        }
+
+        const rvVocabEl = document.getElementById('reading-review-vocab');
+        if (rvVocabEl && p) {
+          const vList = Array.isArray(p.vocabDetails) ? p.vocabDetails : [];
+          rvVocabEl.innerHTML = vList.length
+            ? vList.map(v =>
+                '<div class="vocab-pill-card">' +
+                  '<strong style="color:var(--gold-accent);">' + escapeHtml(v.term) + '</strong> <span class="badge-tag">' + escapeHtml(v.pos || '詞彙') + '</span>' +
+                  '<div style="color:var(--text-sub);margin-top:3px;">' + escapeHtml(v.usage || '') + '</div>' +
+                '</div>'
+              ).join('')
+            : '<div style="font-size:12.5px;color:var(--text-sub);">本篇尚無預抽單字，可先於原文頁按「AI 深度精講」或直接做右側克漏字。</div>';
+        }
+
+        if (!currentClozeItems.length || currentClozeItems._pid !== (p && p.id)) {
+          currentClozeItems = buildClozeForPassage(p);
+          currentClozeItems._pid = p && p.id;
+        }
+        const clozeEl = document.getElementById('reading-cloze-box');
+        if (clozeEl) {
+          clozeEl.innerHTML = currentClozeItems.length
+            ? currentClozeItems.map((it, idx) =>
+                '<div class="vocab-pill-card" style="line-height:1.85;">' +
+                  '<div style="font-size:11.5px;color:var(--jade);margin-bottom:4px;">第 ' + (idx + 1) + ' 題提示：' + escapeHtml(it.hint) + '</div>' +
+                  '<div>' + escapeHtml(it.sentenceBefore) +
+                    '<input type="text" class="cloze-blank-input" id="cloze-in-' + idx + '" placeholder="填入關鍵詞" autocomplete="off" />' +
+                    escapeHtml(it.sentenceAfter) +
+                  '</div>' +
+                '</div>'
+              ).join('')
+            : '<div style="font-size:12.5px;color:var(--text-sub);">本篇為中文古文／短文，請切換至英文 C1 閱測或按「重新挖空出題」練習克漏字。</div>';
+        }
+
+        const hist = Array.isArray(state.readingHistory) ? state.readingHistory : [];
+        const statEl = document.getElementById('reading-history-stat');
+        if (statEl) {
+          const avgAcc = hist.length ? Math.round(hist.reduce((a, b) => a + (b.accuracy || 0), 0) / hist.length) : 0;
+          statEl.textContent = '累計 ' + hist.length + ' 篇 ｜ 平均正確率 ' + avgAcc + '%';
+        }
+        const histEl = document.getElementById('reading-history-list');
+        if (histEl) {
+          if (!hist.length) {
+            histEl.innerHTML = '<div style="font-size:13px;color:var(--text-sub);padding:10px 2px;">尚無閱測作答紀錄。作答完題目後，點「結算本次作答・存紀錄並排複習」即可永久保存！</div>';
+          } else {
+            histEl.innerHTML = hist.map((h, idx) =>
+              '<div class="history-card">' +
+                '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:5px;">' +
+                  '<div><span class="badge-tag" style="margin-right:6px;">' + escapeHtml(h.tag || '閱測') + '</span><strong style="color:#fffdf6;">' + escapeHtml(h.title) + '</strong></div>' +
+                  '<span style="font-size:11.5px;color:var(--text-sub);">' + escapeHtml(h.date) + '</span>' +
+                '</div>' +
+                '<div style="font-size:12.5px;color:var(--gold-accent);margin-bottom:8px;">' +
+                  '得分：<strong>' + h.correct + ' / ' + h.total + '</strong>（正確率 ' + h.accuracy + '%） ｜ 用時 ' + h.seconds + ' 秒 ｜ 下次複習：' + escapeHtml(h.nextReviewDate || '已排程') +
+                '</div>' +
+                '<div style="display:flex;gap:7px;flex-wrap:wrap;">' +
+                  '<button type="button" class="btn-cinnabar" data-action="reopen-reading-history" data-idx="' + idx + '" style="padding:5px 12px;font-size:12px;">重看文章與作答紀錄</button>' +
+                  '<button type="button" class="btn-ghost" data-action="review-reading-history" data-idx="' + idx + '" style="padding:5px 11px;font-size:12px;">開始克漏字複習</button>' +
+                  '<button type="button" class="btn-ghost" data-action="delete-reading-history" data-idx="' + idx + '" style="padding:5px 10px;font-size:11.5px;">刪除</button>' +
+                '</div>' +
+              '</div>'
+            ).join('');
+          }
+        }
+      }
+
+      function renderExamAnalysis() {
+        const recs = Array.isArray(state.examRecords) ? state.examRecords : [];
+        const cntEl = document.getElementById('exam-record-count');
+        if (cntEl) cntEl.textContent = '累計登錄 ' + recs.length + ' 次考試';
+        const dateIn = document.getElementById('exam-date-input');
+        if (dateIn && !dateIn.value) dateIn.value = getTodayStr();
+
+        const svg = document.getElementById('exam-trend-svg');
+        if (svg) {
+          if (!recs.length) {
+            svg.innerHTML = '<text x="280" y="78" fill="rgba(246,241,230,0.70)" font-size="13" text-anchor="middle">登錄兩次以上考試成績後，將自動繪製你的平均分進步曲線</text>';
+          } else {
+            const ordered = recs.slice().reverse().slice(-8);
+            const padX = 48, w = 560, h = 150;
+            const stepX = ordered.length > 1 ? (w - padX * 2) / (ordered.length - 1) : 0;
+            const pts = ordered.map((r, i) => {
+              const x = ordered.length > 1 ? (padX + i * stepX) : (w / 2);
+              const avg = Number(r.avg) || 70;
+              const y = h - 30 - ((Math.max(40, Math.min(100, avg)) - 40) / 60) * (h - 56);
+              return { x, y, avg, title: r.title };
+            });
+            const poly = pts.map(pt => pt.x.toFixed(1) + ',' + pt.y.toFixed(1)).join(' ');
+            svg.innerHTML =
+              '<line x1="36" y1="30" x2="530" y2="30" stroke="rgba(134,206,185,0.22)" stroke-dasharray="4 4"/>' +
+              '<text x="32" y="34" fill="#88d6be" font-size="10" text-anchor="end">90</text>' +
+              '<line x1="36" y1="74" x2="530" y2="74" stroke="rgba(240,214,158,0.18)" stroke-dasharray="4 4"/>' +
+              '<text x="32" y="78" fill="#f0d69e" font-size="10" text-anchor="end">70</text>' +
+              (pts.length > 1 ? '<polyline points="' + poly + '" fill="none" stroke="#f0d69e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>' : '') +
+              pts.map(pt =>
+                '<circle cx="' + pt.x.toFixed(1) + '" cy="' + pt.y.toFixed(1) + '" r="5" fill="#b84b3c" stroke="#fffdf7" stroke-width="2"/>' +
+                '<text x="' + pt.x.toFixed(1) + '" y="' + (pt.y - 10).toFixed(1) + '" fill="#fffdf7" font-size="11" font-weight="700" text-anchor="middle">' + pt.avg + '</text>' +
+                '<text x="' + pt.x.toFixed(1) + '" y="' + (h - 10) + '" fill="#e8e2d5" font-size="10" text-anchor="middle">' + escapeHtml(String(pt.title || '').slice(0, 8)) + '</text>'
+              ).join('');
+          }
+        }
+
+        const listEl = document.getElementById('exam-history-list');
+        if (listEl) {
+          if (!recs.length) {
+            listEl.innerHTML = '<div style="font-size:13px;color:var(--text-sub);">尚無考試分析紀錄。填入上方成績或上傳考卷照片，點擊「AI 深度診斷弱點與生成計畫」！</div>';
+          } else {
+            listEl.innerHTML = recs.map((r, idx) => {
+              const scoreLine = Object.entries(r.scores || {}).map(([k, v]) => k + ' ' + v).join(' ｜ ');
+              return (
+                '<details class="ai-collapse" ' + (idx === 0 ? 'open' : '') + '>' +
+                  '<summary><span><strong>' + escapeHtml(r.title) + '</strong>（均分 ' + r.avg + '）</span><span style="font-size:11.5px;color:var(--text-sub);margin-left:auto;margin-right:8px;">' + escapeHtml(r.date) + '</span></summary>' +
+                  '<div class="ai-collapse-body">' +
+                    '<div style="font-size:12px;color:var(--gold-accent);margin:6px 0 8px;">' + escapeHtml(scoreLine) + '</div>' +
+                    (r.analysis ? renderRichAiHtml(r.analysis) : '<div style="font-size:12.5px;color:var(--text-sub);">（僅登錄成績，尚未執行 AI 考卷診斷）</div>') +
+                    '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:8px;">' +
+                      '<button type="button" class="btn-ghost" data-action="exam-apply-record-radar" data-idx="' + idx + '" style="padding:3px 10px;font-size:11.5px;">同步此場成績至雷達</button>' +
+                      '<button type="button" class="btn-ghost" data-action="delete-exam-record" data-idx="' + idx + '" style="padding:3px 10px;font-size:11.5px;">刪除紀錄</button>' +
+                    '</div>' +
+                  '</div>' +
+                '</details>'
+              );
+            }).join('');
+            typesetMath(listEl);
+          }
+        }
+      }
+
+      function renderVocabQuiz() {
+        const stage = document.getElementById('vocab-quiz-stage');
+        const scoreEl = document.getElementById('vocab-quiz-score');
+        if (!stage) return;
+        const st = state.vocabQuizStats || { right: 0, total: 0 };
+        if (scoreEl) scoreEl.textContent = '本輪答對 ' + st.right + ' / ' + st.total;
+
+        if (!currentVocabQuiz) {
+          const due = getDueVocabList();
+          const pool = due.length ? due : state.vocabList;
+          const target = pool[Math.floor(Math.random() * pool.length)] || DEFAULT_VOCAB[0];
+          const distractors = state.vocabList.filter(v => v.word !== target.word).sort(() => Math.random() - 0.5).slice(0, 3);
+          const choices = [target].concat(distractors).sort(() => Math.random() - 0.5);
+          currentVocabQuiz = { target, choices, answered: false };
+        }
+        const q = currentVocabQuiz;
+        stage.innerHTML =
+          '<div style="text-align:center;margin-bottom:12px;">' +
+            '<span class="badge-tag">' + (q.target.polysemy ? '熟詞僻義測驗' : '間隔記憶測驗卡') + '</span>' +
+            '<div style="font-family:\'Noto Serif TC\',serif;font-size:28px;font-weight:700;color:#fffdf7;margin:8px 0 3px;">' + escapeHtml(q.target.word) + '</div>' +
+            '<div style="font-size:12.5px;color:var(--text-sub);">' + escapeHtml((q.target.pos || '') + ' ' + (q.target.phonetic || '')) +
+              ' <button type="button" class="btn-ghost" data-action="speak-lib-word" data-word="' + escapeHtml(q.target.word) + '" style="padding:2px 8px;font-size:11px;min-height:24px;margin-left:6px;">發音</button></div>' +
+          '</div>' +
+          q.choices.map((ch, idx) =>
+            '<button type="button" class="quiz-option" data-action="answer-vocab-quiz" data-idx="' + idx + '">' + String.fromCharCode(65 + idx) + '. ' + escapeHtml(ch.meaning) + '</button>'
+          ).join('') +
+          '<div id="vocab-quiz-exp" style="display:none;margin-top:10px;padding:10px 12px;border-radius:10px;background:rgba(240,214,158,0.14);font-size:12.5px;line-height:1.7;"></div>' +
+          '<div style="margin-top:10px;text-align:right;"><button type="button" class="btn-cinnabar" data-action="next-vocab-quiz" style="padding:6px 14px;font-size:12.5px;">下一張測驗小卡 →</button></div>';
+      }
+
+      function renderBackupSummary() {
+        const el = document.getElementById('backup-summary-bar');
+        if (!el) return;
+        el.innerHTML =
+          '目前本機已安全保存：錯題 <strong>' + (state.mistakes || []).length + '</strong> 題 ｜ 筆記庫 <strong>' + (state.smartNotes || []).length + '</strong> 篇 ｜ 單字庫 <strong>' + (state.vocabList || []).length + '</strong> 字 ｜ 閱測紀錄 <strong>' + (state.readingHistory || []).length + '</strong> 篇 ｜ 考卷分析 <strong>' + (state.examRecords || []).length + '</strong> 筆';
+      }
+
       /* ==================== 11. 統一事件委派 ==================== */
       document.addEventListener('click', async (e) => {
         try {
@@ -6029,9 +7310,10 @@
             document.getElementById('reading-nav-dot').style.display = 'none';
             renderReading();
           }
-          if (tab === 'mistakes') renderMistakes();
+          if (tab === 'mistakes') { renderMistakes(); renderSmartNotes(); }
           if (tab === 'ai') { renderFormulas(); renderSymPad(); renderAiChat(); }
-          if (tab === 'kennel') { renderVocabAndKennel(); renderVocabLibrary(); }
+          if (tab === 'reading') { renderReadingReviewAndHistory(); }
+          if (tab === 'kennel') { renderVocabAndKennel(); renderVocabLibrary(); renderVocabQuiz(); }
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -6040,6 +7322,7 @@
           const modalEl = document.getElementById(mId);
           if (modalEl) modalEl.classList.add('open');
           if (mId === 'modal-firebase') {
+            renderBackupSummary();
             document.getElementById('firebase-config-textarea').value =
               safeStorageGet('qingmo_firebase_cfg') || JSON.stringify(DEFAULT_FIREBASE_CONFIG, null, 2);
           }
@@ -6203,13 +7486,17 @@
 
         else if (action === 'ai-solve-mistake') {
           const q = document.getElementById('mistake-q-input').value.trim();
-          const attImg = (subjectAlbums.mistakes && subjectAlbums.mistakes[0]) || '';
-          if (!q && !attImg) return showToast('請先輸入題目或上傳題目圖片');
+          const attImgs = (subjectAlbums.mistakes && subjectAlbums.mistakes.length) ? subjectAlbums.mistakes : [];
+          if (!q && !attImgs.length) return showToast('請先輸入題目或上傳題目圖片');
           const out = document.getElementById('mistake-ai-output');
           out.textContent = '書童推演中...';
           try {
-            const reply = await callGemini('你是台灣學測頂標名師，請針對這題「' + state.mistakeSubj + '」題目提供（請使用清晰數學符號如 x²、√、≤、≥、Δ）：\n1. 核心觀念與分步詳解\n2. 考場常見陷阱\n3. 一題同觀念變式題（附簡答）\n\n題目：' + q, attImg);
-            out.innerHTML = '<div class="math-formatted">' + formatMathText(reply) + '</div>';
+            const reply = await callGemini(
+              '你是台灣學測頂標名師，請針對這題「' + state.mistakeSubj + '」題目提供結構化解析，所有數學與化學公式請使用標準 LaTeX（行內用 $...$，獨立公式用 $$...$$），並依下列標題輸出：\n### 核心觀念\n### 分步詳解\n### 考場易錯陷阱\n### 同觀念變式題（附簡答）\n\n題目：' + q,
+              attImgs
+            );
+            out.innerHTML = renderRichAiHtml(reply);
+            typesetMath(out);
           } catch (err) {
             out.textContent = err.message;
           }
@@ -6250,26 +7537,26 @@
         else if (action === 'send-ai-chat') {
           const inp = document.getElementById('ai-prompt-input');
           const msg = inp.value.trim();
-          const attImg = (subjectAlbums.ai && subjectAlbums.ai[0]) || '';
-          if (!msg && !attImg) return;
-          const qText = msg || '（附圖題目請求分步解析）';
+          const attImgs = (subjectAlbums.ai && subjectAlbums.ai.length) ? subjectAlbums.ai.slice() : [];
+          if (!msg && !attImgs.length) return;
+          const qText = msg || ('（附 ' + attImgs.length + ' 張題目圖請求分步解析）');
           state.aiChatLog = Array.isArray(state.aiChatLog) ? state.aiChatLog : [];
-          state.aiChatLog.push({ role: 'user', text: qText });
+          state.aiChatLog.push({ role: 'user', text: qText, imgCount: attImgs.length });
           inp.value = '';
           renderAiChat();
 
           const box = document.getElementById('ai-chat-history');
           const loadingDiv = document.createElement('div');
-          loadingDiv.style.cssText = 'margin-top:8px;color:var(--jade);font-size:12.5px;';
-          loadingDiv.textContent = '書童推演解題中...';
+          loadingDiv.style.cssText = 'margin-top:10px;color:var(--jade);font-size:13px;';
+          loadingDiv.textContent = '書童正在分步推演並以標準數學公式排版...';
           box.appendChild(loadingDiv);
           box.scrollTop = box.scrollHeight;
 
           const sys = state.socraticMode
-            ? '請採用蘇格拉底引導法，不要直接給最終答案，先點出第一步關鍵並反問學生下一步（請優先使用清晰 Unicode 數學符號如 x²、√、≤、≥、≠、Δ、→，避免複雜 LaTeX）：'
-            : '你是台灣學測全科名師，請條理清楚且簡潔精準地解答，並整理「關鍵解題口訣」（請優先使用清晰 Unicode 數學符號如 x²、√、≤、≥、≠、Δ、→，避免難以閱讀的複雜 LaTeX）：';
+            ? '請採用蘇格拉底引導法，不要直接給最終答案，請用 ### 核心線索 與 ### 思考引導 兩段輸出，所有數學公式請使用標準 LaTeX（行內用 $...$，獨立公式用 $$...$$）：'
+            : '你是台灣學測全科名師，請務必結構清晰、易於閱讀地解答。所有數學公式、分數、根號、次方務必使用標準 LaTeX（行內 $...$，重要公式 $$...$$），並嚴格分成以下小節輸出：\n### 核心觀念\n### 分步詳解\n### 易錯陷阱\n### 關鍵口訣\n';
           try {
-            const ans = await callGemini(sys + '\n' + (msg || '請逐步驟詳細解析圖片中的題目，並先簡短重述題幹'), attImg);
+            const ans = await callGemini(sys + '\n' + (msg || '請綜合解析這 ' + attImgs.length + ' 張圖片中的所有題目，並先簡短重述題幹'), attImgs);
             state.aiChatLog.push({
               role: 'ai',
               q: qText,
@@ -6532,11 +7819,20 @@
           const qIdx = Number(target.dataset.qidx);
           const oIdx = Number(target.dataset.oidx);
           const item = p.questions[qIdx];
-          target.classList.add(oIdx === item.ans ? 'correct' : 'wrong');
+          currentReadingAnswers[p.id] = currentReadingAnswers[p.id] || {};
+          currentReadingAnswers[p.id][qIdx] = oIdx;
+          const parentCard = target.parentElement;
+          if (parentCard) {
+            parentCard.querySelectorAll('.quiz-option').forEach((btn, idx) => {
+              btn.classList.remove('correct', 'wrong');
+              if (idx === item.ans) btn.classList.add('correct');
+              else if (idx === oIdx) btn.classList.add('wrong');
+            });
+          }
           document.getElementById('reading-exp-' + qIdx).style.display = 'block';
           if (oIdx === item.ans) {
             state.readingCompleted[p.id] = true;
-            state.coins += 15;
+            state.coins += 10;
             state.streak = Math.max(1, state.streak);
             persistState();
             renderDashboard();
@@ -6548,10 +7844,11 @@
         else if (action === 'switch-dash-sub') {
           const sub = target.dataset.sub;
           document.querySelectorAll('#dash-sub-tabs .chip').forEach(c => c.classList.toggle('active', c.dataset.sub === sub));
-          ['overview', 'science', 'adaptive', 'milestone', 'plan'].forEach(s => {
+          ['overview', 'exam', 'science', 'adaptive', 'milestone', 'plan'].forEach(s => {
             const el = document.getElementById('dash-sub-' + s);
             if (el) el.style.display = s === sub ? 'block' : 'none';
           });
+          if (sub === 'exam') renderExamAnalysis();
           if (sub === 'science') renderScienceLab();
           if (sub === 'adaptive') renderAdaptiveQuiz(true);
           if (sub === 'milestone') renderMilestones();
@@ -7379,10 +8676,15 @@
           document.querySelectorAll('#vocab-mode-chips .chip').forEach(c => c.classList.toggle('active', c === target));
           const isSpell = state.vocabMode === 'spell';
           const isLib = state.vocabMode === 'library';
-          document.getElementById('vocab-card-area').style.display = (!isSpell && !isLib) ? 'block' : 'none';
+          const isQuiz = state.vocabMode === 'quiz';
+          const isUpload = state.vocabMode === 'upload';
+          document.getElementById('vocab-card-area').style.display = (!isSpell && !isLib && !isQuiz && !isUpload) ? 'block' : 'none';
           document.getElementById('vocab-spell-area').style.display = isSpell ? 'block' : 'none';
           document.getElementById('vocab-library-area').style.display = isLib ? 'block' : 'none';
+          document.getElementById('vocab-quiz-area').style.display = isQuiz ? 'block' : 'none';
+          document.getElementById('vocab-upload-area').style.display = isUpload ? 'block' : 'none';
           if (isLib) renderVocabLibrary();
+          else if (isQuiz) { currentVocabQuiz = null; renderVocabQuiz(); }
           else renderVocabAndKennel();
         }
 
@@ -7444,12 +8746,28 @@
         }
 
         else if (action === 'rate-card') {
+          const q = Number(target.dataset.q) || 4;
+          const curWord = document.getElementById('card-word').textContent.trim();
+          const vObj = state.vocabList.find(x => x.word.toLowerCase() === curWord.toLowerCase());
+          const today = getTodayStr();
+          let msg = '已切換下一張閃卡';
+          if (vObj) {
+            ensureVocabSRS(vObj);
+            if (q <= 1) { vObj.srsStage = 0; vObj.nextReviewDate = today; msg = '已重置為今日重刷：' + vObj.word; }
+            else if (q === 3) { vObj.srsStage = 1; vObj.nextReviewDate = addDaysToDate(today, 1); msg = '1 天後提醒複習（' + vObj.nextReviewDate + '）'; }
+            else if (q === 4) { vObj.srsStage = Math.min((vObj.srsStage || 0) + 1, 5); const days = SRS_INTERVALS[vObj.srsStage] || 3; vObj.nextReviewDate = addDaysToDate(today, days); msg = '記憶升階！' + days + ' 天後複習（' + vObj.nextReviewDate + '）'; }
+            else { vObj.srsStage = Math.min(Math.max((vObj.srsStage || 0) + 2, 3), 5); const days = SRS_INTERVALS[vObj.srsStage] || 7; vObj.nextReviewDate = addDaysToDate(today, days); msg = '秒答跳階！' + days + ' 天後複習（' + vObj.nextReviewDate + '）'; }
+            vObj.lastReviewed = today;
+            vObj.reviewCount = (vObj.reviewCount || 0) + 1;
+          }
           document.getElementById('flashcard-stage').classList.remove('flipped');
           state.vocabIdx++;
           state.coins += 3;
           persistState();
           renderVocabAndKennel();
+          renderVocabLibrary();
           renderDashboard();
+          showToast(msg + ' (+3幣)');
         }
 
         else if (action === 'add-custom-word') {
@@ -7514,6 +8832,564 @@
             await saveMediaAsset('albums_map', subjectAlbums);
             renderSubjectAlbums();
           }
+        }
+
+
+        // ==================== 11.2 升級模組事件：筆記庫 / AI 存筆記 / 閱測複習與歷史 / 考卷分析 / 單字批次匯入與測驗 ====================
+        else if (action === 'switch-mistakes-sub') {
+          const sub = target.dataset.sub || 'errors';
+          state.mistakesSub = sub;
+          document.querySelectorAll('#mistakes-sub-tabs .chip').forEach(c => c.classList.toggle('active', c.dataset.sub === sub));
+          document.getElementById('mistakes-sub-errors').style.display = sub === 'errors' ? 'block' : 'none';
+          document.getElementById('mistakes-sub-notes').style.display = sub === 'notes' ? 'block' : 'none';
+          if (sub === 'notes') renderSmartNotes();
+          else renderMistakes();
+        }
+
+        else if (action === 'set-note-subj') {
+          state.noteSubj = target.dataset.val;
+          document.querySelectorAll('#note-subj-chips .chip').forEach(c => c.classList.toggle('active', c === target));
+        }
+
+        else if (action === 'ai-organize-note') {
+          const titleIn = document.getElementById('note-title-input').value.trim();
+          const styleVal = document.getElementById('note-style-select').value || 'cornell';
+          const rawTxt = document.getElementById('note-raw-input').value.trim();
+          const imgs = (subjectAlbums.notes && subjectAlbums.notes.length) ? subjectAlbums.notes.slice() : [];
+          if (!rawTxt && !imgs.length) return showToast('請先輸入筆記文字或上傳講義／板書照片！');
+          const stage = document.getElementById('note-preview-stage');
+          stage.innerHTML = '<div style="font-size:13px;color:var(--jade);padding:10px;">✨ AI 正在分析這 ' + imgs.length + ' 張圖片與文字，為你生成市面質感重點筆記...</div>';
+          try {
+            const stylePrompt = styleVal === 'cornell' ? '康奈爾筆記法（左側提問線索 cues + 右側核心詳解 detail）' : styleVal === 'compare' ? '易混淆觀念雙欄對照（cues 放對照主題，detail 放精準差異）' : '條列式結構重點（bullets 分層展開）';
+            const prompt =
+              '你是台灣頂尖學測筆記排版專家。請綜合分析我提供的所有圖片與文字，採用「' + stylePrompt + '」整理成精美高品質的「' + state.noteSubj + '」學習筆記。數學與科學公式請一律使用標準 LaTeX（$...$）。' +
+              '嚴格只回傳純 JSON（不可有 markdown 標記）：' +
+              '{"title":"精準單元標題","summary":"2~3句核心觀念總結","keywords":["關鍵詞1","關鍵詞2","關鍵詞3","關鍵詞4"],"cues":[{"cue":"康奈爾左側線索或核心問題","detail":"右側詳解重點（可含$公式$）"}],"bullets":[{"heading":"重點主題一","points":["條列重點1","條列重點2"]}],"formulas":["重要公式或口訣（可含$LaTeX$）"],"reviewQuestions":["考前自檢題1","考前自檢題2"]}' +
+              '\n\n使用者標題：' + (titleIn || '自動命名') + '\n使用者文字內容：' + (rawTxt || '（請完整提取圖片內所有重點）');
+            const raw = await callGemini(prompt, imgs);
+            const m = raw.match(/\{[\s\S]*\}/);
+            if (!m) throw new Error('AI 筆記格式解析失敗，請重試');
+            const parsed = JSON.parse(m[0]);
+            draftOrganizedNote = {
+              id: Date.now(),
+              title: titleIn || parsed.title || (state.noteSubj + ' 重點整理'),
+              subject: state.noteSubj,
+              style: styleVal,
+              date: getTodayStr(),
+              summary: parsed.summary || '',
+              keywords: Array.isArray(parsed.keywords) ? parsed.keywords : [],
+              cues: Array.isArray(parsed.cues) ? parsed.cues : [],
+              bullets: Array.isArray(parsed.bullets) ? parsed.bullets : [],
+              formulas: Array.isArray(parsed.formulas) ? parsed.formulas : [],
+              reviewQuestions: Array.isArray(parsed.reviewQuestions) ? parsed.reviewQuestions : [],
+              images: imgs
+            };
+            if (!titleIn && draftOrganizedNote.title) document.getElementById('note-title-input').value = draftOrganizedNote.title;
+            renderSmartNotes();
+            showToast('AI 精美筆記已生成！確認預覽後點「儲存進筆記庫」');
+          } catch (err) {
+            stage.innerHTML = '<div style="color:#eb9b8e;font-size:13px;">' + escapeHtml(err.message) + '</div>';
+          }
+        }
+
+        else if (action === 'offline-organize-note') {
+          const titleIn = document.getElementById('note-title-input').value.trim();
+          const styleVal = document.getElementById('note-style-select').value || 'cornell';
+          const rawTxt = document.getElementById('note-raw-input').value.trim();
+          const imgs = (subjectAlbums.notes && subjectAlbums.notes.length) ? subjectAlbums.notes.slice() : [];
+          if (!rawTxt && !imgs.length) return showToast('請先輸入文字或上傳圖片');
+          const lines = rawTxt.split(/\n+/).map(l => l.trim()).filter(Boolean);
+          const cues = [];
+          const pts = [];
+          lines.forEach((l) => {
+            if (l.includes('：') || l.includes(':')) {
+              const parts = l.split(/[:：]/);
+              cues.push({ cue: parts[0].trim(), detail: parts.slice(1).join('：').trim() });
+            } else {
+              pts.push(l);
+            }
+          });
+          if (!cues.length && pts.length) {
+            cues.push({ cue: '核心重點整理', detail: pts.slice(0, 3).join('\n') });
+          }
+          draftOrganizedNote = {
+            id: Date.now(),
+            title: titleIn || (state.noteSubj + ' 課堂筆記 ' + getTodayStr()),
+            subject: state.noteSubj,
+            style: styleVal,
+            date: getTodayStr(),
+            summary: lines[0] || ('包含 ' + imgs.length + ' 張課堂講義／板書附件'),
+            keywords: [state.noteSubj, '考前必讀', styleVal === 'cornell' ? '康奈爾筆記' : '重點條列'],
+            cues: cues,
+            bullets: pts.length ? [{ heading: '條列整理重點', points: pts }] : [],
+            formulas: [],
+            reviewQuestions: ['能否合上筆記，在 2 分鐘內口述出上述所有核心因果？'],
+            images: imgs
+          };
+          renderSmartNotes();
+          showToast('離線結構化排版完成！請點「儲存進筆記庫」保存');
+        }
+
+        else if (action === 'save-smart-note') {
+          if (!draftOrganizedNote) {
+            const rawTxt = document.getElementById('note-raw-input').value.trim();
+            if (!rawTxt && !(subjectAlbums.notes && subjectAlbums.notes.length)) {
+              return showToast('請先點「AI 分析排版」或「離線快速排版」再儲存！');
+            }
+            const btn = document.querySelector('[data-action="offline-organize-note"]');
+            if (btn) btn.click();
+          }
+          if (!draftOrganizedNote) return;
+          const noteId = draftOrganizedNote.id || Date.now();
+          const imgsToSave = Array.isArray(draftOrganizedNote.images) ? draftOrganizedNote.images.slice(0, 6) : [];
+          if (imgsToSave.length) {
+            runtimeAssets['note_imgs:' + noteId] = imgsToSave;
+            await saveMediaAsset('note_imgs:' + noteId, imgsToSave);
+          }
+          const cleanNote = Object.assign({}, draftOrganizedNote, { id: noteId, images: [] });
+          state.smartNotes = Array.isArray(state.smartNotes) ? state.smartNotes : [];
+          state.smartNotes.unshift(cleanNote);
+          draftOrganizedNote = null;
+          subjectAlbums.notes = [];
+          await saveMediaAsset('albums_map', subjectAlbums);
+          document.getElementById('note-title-input').value = '';
+          document.getElementById('note-raw-input').value = '';
+          state.coins += 15;
+          persistState();
+          renderSubjectAlbums();
+          renderSmartNotes();
+          renderDashboard();
+          showToast('精美筆記已永久收入「筆記庫」！墨幣 +15');
+        }
+
+        else if (action === 'delete-smart-note') {
+          const id = Number(target.dataset.id);
+          state.smartNotes = (state.smartNotes || []).filter(n => n.id !== id);
+          persistState();
+          renderSmartNotes();
+          showToast('已刪除該篇筆記');
+        }
+
+        else if (action === 'load-note-to-editor') {
+          const id = Number(target.dataset.id);
+          const n = (state.smartNotes || []).find(x => x.id === id);
+          if (!n) return;
+          document.getElementById('note-title-input').value = n.title || '';
+          document.getElementById('note-style-select').value = n.style || 'cornell';
+          const combined = [n.summary || ''].concat((n.cues || []).map(c => c.cue + '：' + c.detail)).join('\n');
+          document.getElementById('note-raw-input').value = combined;
+          draftOrganizedNote = Object.assign({}, n, { id: Date.now(), images: runtimeAssets['note_imgs:' + n.id] || [] });
+          renderSmartNotes();
+          showToast('已載入筆記至左側工坊，可補充後重新存檔');
+        }
+
+        else if (action === 'preview-raw-img') {
+          const srcUrl = target.getAttribute('src');
+          if (srcUrl) {
+            document.getElementById('lightbox-img').src = srcUrl;
+            document.getElementById('modal-lightbox').classList.add('open');
+          }
+        }
+
+        else if (action === 'ai-msg-to-note') {
+          const idx = Number(target.dataset.idx);
+          const item = state.aiChatLog && state.aiChatLog[idx];
+          if (!item) return;
+          const subjEl = document.getElementById('ai-save-subj-' + idx);
+          const subj = (subjEl && subjEl.value) || item.subj || '數學';
+          const newNote = {
+            id: Date.now(),
+            title: String(item.q || 'AI 詳解筆記').slice(0, 34),
+            subject: subj,
+            style: 'cornell',
+            date: getTodayStr(),
+            summary: '來自全科 AI 書童之深度解析整理',
+            keywords: [subj, 'AI詳解', '考點筆記'],
+            cues: [{ cue: '原題／提問', detail: item.q || '' }, { cue: '完整詳解', detail: item.text || '' }],
+            bullets: [],
+            formulas: [],
+            reviewQuestions: []
+          };
+          state.smartNotes = Array.isArray(state.smartNotes) ? state.smartNotes : [];
+          state.smartNotes.unshift(newNote);
+          state.coins += 10;
+          persistState();
+          renderSmartNotes();
+          renderDashboard();
+          showToast('已把此則 AI 詳解直接存入「筆記庫」！（墨幣 +10）');
+        }
+
+        // 閱讀測驗：C1 五題生成 / 子分頁切換 / 結算紀錄 / 複習克漏字 / 歷史重看
+        else if (action === 'generate-ai-en-passage') {
+          try {
+            await generateDailyAiPassage(false, 'en');
+          } catch (err) {
+            showToast(err.message);
+          }
+        }
+
+        else if (action === 'switch-reading-sub') {
+          const sub = target.dataset.sub || 'practice';
+          state.readingSub = sub;
+          document.querySelectorAll('#reading-sub-tabs .chip').forEach(c => c.classList.toggle('active', c.dataset.sub === sub));
+          ['practice', 'review', 'history'].forEach(s => {
+            const el = document.getElementById('reading-sub-' + s);
+            if (el) el.style.display = s === sub ? 'block' : 'none';
+          });
+          if (sub === 'review' || sub === 'history') renderReadingReviewAndHistory();
+          else renderReading();
+        }
+
+        else if (action === 'finish-reading-attempt') {
+          const all = getAllPassages();
+          const p = all[state.currentPassageIdx] || all[0];
+          const qs = p.questions || [];
+          const ansMap = currentReadingAnswers[p.id] || {};
+          let correct = 0;
+          qs.forEach((q, i) => { if (ansMap[i] === q.ans) correct++; });
+          const total = qs.length;
+          const acc = total ? Math.round((correct / total) * 100) : 100;
+          const today = getTodayStr();
+          const nextDate = addDaysToDate(today, 1);
+
+          state.readingHistory = Array.isArray(state.readingHistory) ? state.readingHistory : [];
+          state.readingHistory.unshift({
+            id: Date.now(),
+            passageId: p.id,
+            title: p.title,
+            tag: p.tag,
+            date: today,
+            correct: correct,
+            total: total,
+            accuracy: acc,
+            seconds: state.readingSeconds || 0,
+            answers: Object.assign({}, ansMap),
+            nextReviewDate: nextDate
+          });
+          state.readingSRS = state.readingSRS || {};
+          state.readingSRS[p.id] = { title: p.title, stage: 0, lastReviewed: today, nextReviewDate: nextDate };
+          state.readingCompleted[p.id] = true;
+          state.coins += 20;
+          state.streak = Math.max(1, state.streak);
+          persistState();
+          renderReading();
+          renderReadingReviewAndHistory();
+          renderDashboard();
+          if (typeof window.triggerCelebrationBurst === 'function') window.triggerCelebrationBurst();
+          showToast('結算完成（' + correct + '/' + total + '）！已存入歷史紀錄並排定明日複習 (+20幣)');
+        }
+
+        else if (action === 'advance-reading-srs') {
+          const pid = target.dataset.pid;
+          const rec = state.readingSRS && state.readingSRS[pid];
+          if (rec) {
+            rec.stage = Math.min((rec.stage || 0) + 1, 4);
+            const days = SRS_INTERVALS[rec.stage + 1] || 14;
+            rec.lastReviewed = getTodayStr();
+            rec.nextReviewDate = addDaysToDate(getTodayStr(), days);
+            state.coins += 12;
+            persistState();
+            renderReading();
+            renderReadingReviewAndHistory();
+            renderDashboard();
+            showToast('文章複習完成！下次提醒：' + days + ' 天後（' + rec.nextReviewDate + '）');
+          }
+        }
+
+        else if (action === 'import-passage-vocab') {
+          const all = getAllPassages();
+          const p = all[state.currentPassageIdx] || all[0];
+          const vList = (p && p.vocabDetails) || [];
+          if (!vList.length) return showToast('本篇尚無可提取之核心單字');
+          const seen = new Set(state.vocabList.map(v => v.word.toLowerCase()));
+          let added = 0;
+          const today = getTodayStr();
+          vList.forEach(v => {
+            const w = String(v.term || '').split(/[\/（(]/)[0].trim();
+            if (w && !seen.has(w.toLowerCase())) {
+              seen.add(w.toLowerCase());
+              state.vocabList.unshift({
+                word: w,
+                phonetic: '',
+                pos: v.pos || '核心詞彙',
+                level: '閱測精選',
+                polysemy: /熟詞僻義/.test((v.pos || '') + (v.usage || '')),
+                meaning: v.usage || w,
+                example: v.example || '',
+                exampleZh: '',
+                srsStage: 0,
+                nextReviewDate: today,
+                addedDate: today
+              });
+              added++;
+            }
+          });
+          persistState();
+          renderVocabAndKennel();
+          renderVocabLibrary();
+          showToast(added > 0 ? ('已將 ' + added + ' 個核心單字／片語匯入間隔記憶字庫！') : '本篇核心單字都已在你的字庫中囉！');
+        }
+
+        else if (action === 'rebuild-reading-cloze') {
+          currentClozeItems = [];
+          renderReadingReviewAndHistory();
+          showToast('已重新生成本篇克漏字挖空題！');
+        }
+
+        else if (action === 'check-reading-cloze') {
+          if (!currentClozeItems.length) return;
+          let ok = 0;
+          currentClozeItems.forEach((it, idx) => {
+            const inp = document.getElementById('cloze-in-' + idx);
+            if (!inp) return;
+            const userVal = inp.value.trim().toLowerCase();
+            const rightVal = String(it.answer || '').trim().toLowerCase();
+            const isRight = userVal && (userVal === rightVal);
+            inp.classList.remove('ok', 'bad');
+            inp.classList.add(isRight ? 'ok' : 'bad');
+            if (isRight) ok++;
+          });
+          const resEl = document.getElementById('reading-cloze-result');
+          if (resEl) {
+            resEl.style.color = ok === currentClozeItems.length ? '#55e49f' : 'var(--gold-accent)';
+            resEl.textContent = '克漏字批改結果：答對 ' + ok + ' / ' + currentClozeItems.length + ' 題！' + (ok === currentClozeItems.length ? '（完全吸收！墨幣 +15）' : '（紅框處可點「顯示標準答案」核對後再練一次）');
+          }
+          if (ok > 0) { state.coins += ok === currentClozeItems.length ? 15 : 5; persistState(); renderDashboard(); }
+        }
+
+        else if (action === 'show-reading-cloze-ans') {
+          currentClozeItems.forEach((it, idx) => {
+            const inp = document.getElementById('cloze-in-' + idx);
+            if (inp) { inp.value = it.answer; inp.classList.remove('bad'); inp.classList.add('ok'); }
+          });
+          showToast('已填入克漏字標準答案');
+        }
+
+        else if (action === 'reopen-reading-history' || action === 'review-reading-history') {
+          const idx = Number(target.dataset.idx);
+          const rec = state.readingHistory && state.readingHistory[idx];
+          if (!rec) return;
+          const all = getAllPassages();
+          const pIdx = all.findIndex(x => x.id === rec.passageId || x.title === rec.title);
+          if (pIdx >= 0) {
+            state.currentPassageIdx = pIdx;
+            if (rec.answers) currentReadingAnswers[all[pIdx].id] = Object.assign({}, rec.answers);
+          }
+          const targetSub = action === 'review-reading-history' ? 'review' : 'practice';
+          const btn = document.querySelector('#reading-sub-tabs [data-sub="' + targetSub + '"]');
+          if (btn) btn.click();
+          showToast(action === 'review-reading-history' ? '已載入此篇克漏字複習！' : '已載入歷史文章與你的作答紀錄！');
+        }
+
+        else if (action === 'delete-reading-history') {
+          const idx = Number(target.dataset.idx);
+          state.readingHistory.splice(idx, 1);
+          persistState();
+          renderReading();
+          renderReadingReviewAndHistory();
+          showToast('已刪除此筆閱測紀錄');
+        }
+
+        // 提升實力：成績單與考卷分析事件（需求 6）
+        else if (action === 'exam-pull-sliders') {
+          document.querySelectorAll('#exam-score-inputs input[data-exam-subj]').forEach(inp => {
+            const k = inp.dataset.examSubj;
+            if (state.subjects[k] !== undefined) inp.value = state.subjects[k];
+          });
+          showToast('已帶入目前八科滑桿分數');
+        }
+
+        else if (action === 'exam-sync-to-radar') {
+          document.querySelectorAll('#exam-score-inputs input[data-exam-subj]').forEach(inp => {
+            const k = inp.dataset.examSubj;
+            const v = Number(inp.value);
+            if (!isNaN(v) && v >= 0 && v <= 100) state.subjects[k] = v;
+          });
+          persistState();
+          renderDashboard();
+          showToast('本次考試成績已同步至八科雷達與 15 級分試算！');
+        }
+
+        else if (action === 'exam-apply-record-radar') {
+          const rec = state.examRecords && state.examRecords[Number(target.dataset.idx)];
+          if (!rec || !rec.scores) return;
+          Object.entries(rec.scores).forEach(([k, v]) => {
+            if (state.subjects[k] !== undefined && !isNaN(Number(v))) state.subjects[k] = Number(v);
+          });
+          persistState();
+          renderDashboard();
+          showToast('已將《' + rec.title + '》成績同步至雷達！');
+        }
+
+        else if (action === 'save-exam-record' || action === 'ai-analyze-exam') {
+          const title = document.getElementById('exam-title-input').value.trim() || ('考試紀錄 ' + getTodayStr());
+          const dateVal = document.getElementById('exam-date-input').value || getTodayStr();
+          const notes = document.getElementById('exam-notes-input').value.trim();
+          const scores = {};
+          let sum = 0, cnt = 0;
+          document.querySelectorAll('#exam-score-inputs input[data-exam-subj]').forEach(inp => {
+            const v = Number(inp.value);
+            if (!isNaN(v) && inp.value !== '') { scores[inp.dataset.examSubj] = v; sum += v; cnt++; }
+          });
+          const avg = cnt ? Number((sum / cnt).toFixed(1)) : 0;
+          const imgs = (subjectAlbums.exam && subjectAlbums.exam.length) ? subjectAlbums.exam.slice() : [];
+
+          let analysisText = '';
+          const resBox = document.getElementById('exam-ai-result');
+          if (action === 'ai-analyze-exam') {
+            resBox.style.display = 'block';
+            resBox.innerHTML = '<div style="color:var(--jade);font-size:13px;">正在深度分析成績單、考卷照片（共 ' + imgs.length + ' 張）與歷次趨勢...</div>';
+            try {
+              const pastSummary = (state.examRecords || []).slice(0, 4).map(r => r.date + ' ' + r.title + '(均' + r.avg + '): ' + JSON.stringify(r.scores)).join('\n');
+              const prompt =
+                '你是台灣附中／學測頂尖升學診斷顧問。請根據學生本次成績數據、補充的錯題分佈、歷次成績趨勢，以及附加的成績單／考卷照片，進行深度診斷。數學符號請使用標準 LaTeX（$...$），並嚴格分成四個標題輸出：\n' +
+                '### 成績趨勢與強弱科判讀\n### 具體弱點單元與失分歸因（條列高風險單元）\n### 未來 7 天精準讀書計畫建議\n### 考場防呆與立即提分口訣\n\n' +
+                '本次考試：' + title + '（' + dateVal + '）\n各科成績：' + JSON.stringify(scores) + '（平均 ' + avg + '）\n考卷錯題與備註：' + (notes || '請直接判讀圖片中的考卷錯題與成績單') +
+                (pastSummary ? ('\n\n歷次考試紀錄：\n' + pastSummary) : '');
+              analysisText = await callGemini(prompt, imgs);
+              resBox.innerHTML = '<div class="ai-msg-card is-ai">' + renderRichAiHtml(analysisText) + '</div>';
+              typesetMath(resBox);
+            } catch (err) {
+              resBox.innerHTML = '<div style="color:#eb9b8e;font-size:13px;">' + escapeHtml(err.message) + '</div>';
+              return;
+            }
+          }
+
+          state.examRecords = Array.isArray(state.examRecords) ? state.examRecords : [];
+          state.examRecords.unshift({ id: Date.now(), title, date: dateVal, scores, avg, notes, analysis: analysisText });
+          state.coins += action === 'ai-analyze-exam' ? 20 : 10;
+          persistState();
+          renderExamAnalysis();
+          renderDashboard();
+          showToast(action === 'ai-analyze-exam' ? '考卷與成績深度診斷完成並已存檔！(+20幣)' : '本次成績紀錄已保存！(+10幣)');
+        }
+
+        else if (action === 'delete-exam-record') {
+          state.examRecords.splice(Number(target.dataset.idx), 1);
+          persistState();
+          renderExamAnalysis();
+          showToast('已刪除此筆考試紀錄');
+        }
+
+        // 單字測驗小卡 & 批次單字上傳（需求 8）
+        else if (action === 'answer-vocab-quiz') {
+          if (!currentVocabQuiz || currentVocabQuiz.answered) return;
+          currentVocabQuiz.answered = true;
+          const idx = Number(target.dataset.idx);
+          const picked = currentVocabQuiz.choices[idx];
+          const right = currentVocabQuiz.target;
+          const isRight = picked && picked.word === right.word;
+          state.vocabQuizStats = state.vocabQuizStats || { right: 0, total: 0 };
+          state.vocabQuizStats.total++;
+          const today = getTodayStr();
+          ensureVocabSRS(right);
+          if (isRight) {
+            state.vocabQuizStats.right++;
+            right.srsStage = Math.min((right.srsStage || 0) + 1, 5);
+            right.nextReviewDate = addDaysToDate(today, SRS_INTERVALS[right.srsStage] || 3);
+            state.coins += 5;
+          } else {
+            right.srsStage = 0;
+            right.nextReviewDate = addDaysToDate(today, 1);
+          }
+          const stage = document.getElementById('vocab-quiz-stage');
+          if (stage) {
+            stage.querySelectorAll('.quiz-option').forEach((btn, i) => {
+              const ch = currentVocabQuiz.choices[i];
+              if (ch && ch.word === right.word) btn.classList.add('correct');
+              else if (i === idx) btn.classList.add('wrong');
+            });
+          }
+          const exp = document.getElementById('vocab-quiz-exp');
+          if (exp) {
+            exp.style.display = 'block';
+            exp.innerHTML = (isRight ? '<strong style="color:#55e49f;">答對了！</strong>記憶曲線推進至下次複習：' : '<strong style="color:#eb9b8e;">答錯了！</strong>已排定明日重刷：') +
+              '<strong>' + right.nextReviewDate + '</strong><br/>' +
+              (right.synonyms ? escapeHtml(right.synonyms) + '<br/>' : '') +
+              (right.example ? '例句：' + escapeHtml(right.example) : '');
+          }
+          persistState();
+          renderVocabAndKennel();
+          renderVocabLibrary();
+          const scoreEl = document.getElementById('vocab-quiz-score');
+          if (scoreEl) scoreEl.textContent = '本輪答對 ' + state.vocabQuizStats.right + ' / ' + state.vocabQuizStats.total;
+        }
+
+        else if (action === 'next-vocab-quiz') {
+          currentVocabQuiz = null;
+          renderVocabQuiz();
+        }
+
+        else if (action === 'ai-import-vocab-batch') {
+          const txt = document.getElementById('vocab-batch-text').value.trim();
+          const imgs = (subjectAlbums.vocabUpload && subjectAlbums.vocabUpload.length) ? subjectAlbums.vocabUpload.slice() : [];
+          if (!txt && !imgs.length) return showToast('請先貼上單字清單或上傳單字表照片！');
+          const stEl = document.getElementById('vocab-upload-status');
+          stEl.textContent = '正在辨識單字表（文字＋' + imgs.length + ' 張圖）並自動補全詞性、音標、例句與同義字...';
+          try {
+            const prompt =
+              '請從我提供的文字清單或單字表圖片中，提取所有英文核心單字（最多 15 個），並為每個單字整理完整的詞性、KK/IPA音標、精準中文釋義（含熟詞僻義標註）、詞根聯想、搭配詞、同反義字與 1 句實用英文例句及中譯。' +
+              '嚴格只回傳純 JSON 陣列（不要 markdown）：' +
+              '[{"word":"單字","phonetic":"/音標/","pos":"v./adj./n.","level":"上傳字庫","polysemy":false,"meaning":"中文釋義","etymology":"詞根詞綴","collocations":["搭配詞1","搭配詞2"],"synonyms":"同：... ｜ 反：...","trap":"記憶提醒","example":"英文例句","exampleZh":"中譯"}]' +
+              '\n\n單字清單文字：' + (txt || '（請直接辨識圖片中的單字表）');
+            const raw = await callGemini(prompt, imgs);
+            const m = raw.match(/\[[\s\S]*\]/);
+            if (!m) throw new Error('單字解析格式錯誤，請再試一次');
+            const arr = JSON.parse(m[0]);
+            const seen = new Set(state.vocabList.map(v => v.word.toLowerCase()));
+            const today = getTodayStr();
+            let added = 0;
+            arr.reverse().forEach(v => {
+              if (v && v.word && !seen.has(String(v.word).toLowerCase())) {
+                seen.add(String(v.word).toLowerCase());
+                v.srsStage = 0;
+                v.nextReviewDate = today;
+                v.addedDate = today;
+                state.vocabList.unshift(v);
+                added++;
+              }
+            });
+            subjectAlbums.vocabUpload = [];
+            await saveMediaAsset('albums_map', subjectAlbums);
+            document.getElementById('vocab-batch-text').value = '';
+            persistState();
+            renderSubjectAlbums();
+            renderVocabAndKennel();
+            renderVocabLibrary();
+            stEl.textContent = '成功匯入 ' + added + ' 個完整解析單字並排入 1/3/7/14 天記憶曲線！';
+            showToast('成功匯入 ' + added + ' 個單字！');
+          } catch (err) {
+            stEl.textContent = '辨識失敗：' + err.message;
+          }
+        }
+
+        else if (action === 'offline-import-vocab-batch') {
+          const txt = document.getElementById('vocab-batch-text').value.trim();
+          if (!txt) return showToast('請先輸入或貼上單字清單');
+          const lines = txt.split(/[\n,;]+/).map(x => x.trim()).filter(Boolean);
+          const seen = new Set(state.vocabList.map(v => v.word.toLowerCase()));
+          const today = getTodayStr();
+          let added = 0;
+          lines.forEach(line => {
+            const parts = line.split(/\s*[-:：\t]\s*/);
+            const w = (parts[0] || '').trim();
+            const mean = parts.slice(1).join(' / ').trim() || '待補釋義（可點 AI 深度解析）';
+            if (w && /^[a-zA-Z\s'-]+$/.test(w) && !seen.has(w.toLowerCase())) {
+              seen.add(w.toLowerCase());
+              state.vocabList.unshift({
+                word: w, phonetic: '', pos: '詞彙', level: '自訂批次', polysemy: false,
+                meaning: mean, synonyms: '', example: '', exampleZh: '',
+                srsStage: 0, nextReviewDate: today, addedDate: today
+              });
+              added++;
+            }
+          });
+          document.getElementById('vocab-batch-text').value = '';
+          persistState();
+          renderVocabAndKennel();
+          renderVocabLibrary();
+          document.getElementById('vocab-upload-status').textContent = '離線匯入完成：共新增 ' + added + ' 字並排入今日記憶曲線！';
+          showToast('離線匯入 ' + added + ' 個單字！');
         }
 
         // 圖庫與系統設定
@@ -7583,12 +9459,17 @@
         }
 
         else if (action === 'export-backup') {
-          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          const payload = {
+            version: 'qingmo-v2',
+            exportedAt: new Date().toISOString(),
+            state: state
+          };
+          const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
           const a = document.createElement('a');
           a.href = URL.createObjectURL(blob);
-          a.download = 'qingmo-backup.json';
+          a.download = 'qingmo-backup-' + getTodayStr().replace(/-/g, '') + '.json';
           a.click();
-          showToast('進度備份檔已下載');
+          showToast('完整進度備份檔（含筆記、錯題、單字曲線與閱測紀錄）已下載！');
         }
 
         else if (action === 'save-gemini-key') {
@@ -7720,6 +9601,9 @@
           const lbl = document.getElementById('blurt-stat-label');
           if (lbl) lbl.textContent = '默寫字數：' + len + ' 字';
         }
+        if (e.target.id === 'note-search-input') {
+          renderSmartNotes();
+        }
       });
 
       document.addEventListener('change', (e) => {
@@ -7794,77 +9678,119 @@
           reader.readAsDataURL(e.target.files[0]);
         }
 
-        if (e.target.classList.contains('subj-album-input') && e.target.files && e.target.files[0]) {
+        if (e.target.id === 'note-filter-subj') {
+          renderSmartNotes();
+        }
+
+        // 多選相簿上傳（戰情 / 閱讀 / 單字）
+        if (e.target.classList.contains('subj-album-input') && e.target.files && e.target.files.length) {
           const alb = e.target.dataset.album;
-          const reader = new FileReader();
-          reader.onload = async () => {
-            subjectAlbums[alb] = subjectAlbums[alb] || [];
-            subjectAlbums[alb].unshift(reader.result);
-            if (subjectAlbums[alb].length > 6) subjectAlbums[alb].pop();
+          readFilesAsDataURLs(e.target.files, 1400).then(async (urls) => {
+            if (!urls.length) return;
+            subjectAlbums[alb] = urls.concat(subjectAlbums[alb] || []).slice(0, 12);
             await saveMediaAsset('albums_map', subjectAlbums);
             renderSubjectAlbums();
-            showToast('已加入相簿附件縮圖！');
-          };
-          reader.readAsDataURL(e.target.files[0]);
+            showToast('已批次加入 ' + urls.length + ' 張相簿圖片！');
+          });
+          e.target.value = '';
         }
 
-        if (e.target.id === 'ai-vision-file' && e.target.files && e.target.files[0]) {
-          const reader = new FileReader();
-          reader.onload = async () => {
-            subjectAlbums.ai = [reader.result];
+        // 多選上傳：筆記工坊 / 考卷分析 / 單字表圖片
+        if ((e.target.id === 'note-images-file' || e.target.id === 'exam-images-file' || e.target.id === 'vocab-upload-images-file') && e.target.files && e.target.files.length) {
+          const mapKey = e.target.id === 'note-images-file' ? 'notes' : (e.target.id === 'exam-images-file' ? 'exam' : 'vocabUpload');
+          readFilesAsDataURLs(e.target.files, 1400).then(async (urls) => {
+            if (!urls.length) return;
+            subjectAlbums[mapKey] = urls.concat(subjectAlbums[mapKey] || []).slice(0, 12);
             await saveMediaAsset('albums_map', subjectAlbums);
             renderSubjectAlbums();
-            showToast('題目圖已附加，請按「發問」或補充說明！');
-          };
-          reader.readAsDataURL(e.target.files[0]);
+            showToast('已批次預覽 ' + urls.length + ' 張圖片！');
+          });
+          e.target.value = '';
         }
 
-        if (e.target.id === 'import-backup-file' && e.target.files && e.target.files[0]) {
+        // 全科 AI 多選上傳題目圖片
+        if (e.target.id === 'ai-vision-file' && e.target.files && e.target.files.length) {
+          readFilesAsDataURLs(e.target.files, 1400).then(async (urls) => {
+            if (!urls.length) return;
+            subjectAlbums.ai = urls.concat(subjectAlbums.ai || []).slice(0, 8);
+            await saveMediaAsset('albums_map', subjectAlbums);
+            renderSubjectAlbums();
+            showToast('已附加 ' + urls.length + ' 張題目圖（共 ' + subjectAlbums.ai.length + ' 張），請按「發問」！');
+          });
+          e.target.value = '';
+        }
+
+        // 完整覆蓋還原 & 智慧合併還原 JSON 備份（需求 5）
+        if ((e.target.id === 'import-backup-file' || e.target.id === 'import-backup-merge-file') && e.target.files && e.target.files[0]) {
+          const isMerge = e.target.id === 'import-backup-merge-file';
           const reader = new FileReader();
           reader.onload = () => {
             try {
-              const obj = JSON.parse(reader.result);
-              state = Object.assign(state, obj);
+              const rawObj = JSON.parse(reader.result);
+              const incoming = (rawObj && rawObj.state && typeof rawObj.state === 'object') ? rawObj.state : rawObj;
+              if (!incoming || typeof incoming !== 'object') throw new Error('invalid');
+              if (isMerge) {
+                const mergeArr = (cur, inc, keyFn) => {
+                  const map = new Map();
+                  (Array.isArray(cur) ? cur : []).forEach(x => map.set(keyFn(x), x));
+                  (Array.isArray(inc) ? inc : []).forEach(x => { const k = keyFn(x); if (!map.has(k)) map.set(k, x); });
+                  return Array.from(map.values());
+                };
+                state.mistakes = mergeArr(state.mistakes, incoming.mistakes, x => String(x.id || x.q));
+                state.smartNotes = mergeArr(state.smartNotes, incoming.smartNotes, x => String(x.id || x.title));
+                state.vocabList = mergeArr(state.vocabList, incoming.vocabList, x => String((x.word || '').toLowerCase()));
+                state.readingHistory = mergeArr(state.readingHistory, incoming.readingHistory, x => String(x.id || (x.passageId + x.date)));
+                state.examRecords = mergeArr(state.examRecords, incoming.examRecords, x => String(x.id || (x.title + x.date)));
+                state.customPassages = mergeArr(state.customPassages, incoming.customPassages, x => String(x.id || x.title));
+                state.essayHistory = mergeArr(state.essayHistory, incoming.essayHistory, x => String(x.date + x.prompt));
+                state.readingSRS = Object.assign({}, incoming.readingSRS || {}, state.readingSRS || {});
+              } else {
+                state = Object.assign(state, incoming);
+              }
               persistState();
               applyBackground();
               renderDashboard();
               renderMistakes();
+              renderSmartNotes();
               renderReading();
+              renderReadingReviewAndHistory();
+              renderExamAnalysis();
               renderVocabAndKennel();
-              showToast('進度備份已成功匯入！');
+              renderVocabLibrary();
+              renderBackupSummary();
+              showToast(isMerge ? '已智慧合併還原所有筆記、錯題、單字與閱測紀錄！' : '完整備份檔已成功還原！');
             } catch (err) {
-              showToast('備份檔格式錯誤');
+              showToast('備份檔格式錯誤，請確認為晴墨書齋匯出的 JSON 檔');
             }
           };
           reader.readAsText(e.target.files[0]);
+          e.target.value = '';
         }
 
-        if ((e.target.id === 'mistake-ocr-file' || e.target.id === 'essay-ocr-file') && e.target.files && e.target.files[0]) {
+        // 錯題本與手寫稿多選批次 OCR（需求 2）
+        if ((e.target.id === 'mistake-ocr-file' || e.target.id === 'essay-ocr-file') && e.target.files && e.target.files.length) {
           const isEssay = e.target.id === 'essay-ocr-file';
           const targetBox = document.getElementById(isEssay ? 'essay-editor' : 'mistake-q-input');
           const albKey = isEssay ? 'essay' : 'mistakes';
-          const file = e.target.files[0];
-          const reader = new FileReader();
-          reader.onload = async () => {
-            subjectAlbums[albKey] = subjectAlbums[albKey] || [];
-            subjectAlbums[albKey].unshift(reader.result);
-            if (subjectAlbums[albKey].length > 4) subjectAlbums[albKey].pop();
+          readFilesAsDataURLs(e.target.files, 1400).then(async (urls) => {
+            if (!urls.length) return;
+            subjectAlbums[albKey] = urls.concat(subjectAlbums[albKey] || []).slice(0, 10);
             await saveMediaAsset('albums_map', subjectAlbums);
             renderSubjectAlbums();
 
             const apiKey = (safeStorageGet('qingmo_gemini_key') || '').trim();
-            if (!apiKey) return showToast('已保存相簿縮圖！若需自動轉文字請設定 Gemini Key');
-            showToast('正在辨識相簿圖片文字...');
+            if (!apiKey) return showToast('已批次保存 ' + urls.length + ' 張相簿縮圖！若需自動 OCR 請設定 Gemini Key');
+            showToast('正在批次辨識 ' + urls.length + ' 張圖片文字...');
             try {
-              const txt = await callGemini('請精準轉錄圖片中的所有文字，保留換行與標點，不要多餘說明：', reader.result);
+              const txt = await callGemini('請依序精準轉錄這 ' + urls.length + ' 張圖片中的所有文字與數學算式（數學式用 $...$），保留換行與標點，不要多餘說明：', urls);
               targetBox.value = (targetBox.value ? targetBox.value + '\n' : '') + txt.trim();
               targetBox.dispatchEvent(new Event('input'));
-              showToast('圖片 OCR 轉錄完成！');
+              showToast('批次圖片 OCR 轉錄完成！');
             } catch (err) {
               showToast('OCR 辨識失敗：' + err.message);
             }
-          };
-          reader.readAsDataURL(file);
+          });
+          e.target.value = '';
         }
       });
 
@@ -8239,12 +10165,16 @@
         safeCall(() => updateCountdown(), 'updateCountdown');
         safeCall(() => renderDashboard(), 'renderDashboard');
         safeCall(() => renderMistakes(), 'renderMistakes');
+        safeCall(() => renderSmartNotes(), 'renderSmartNotes');
         safeCall(() => renderFormulas(), 'renderFormulas');
         safeCall(() => renderSymPad(), 'renderSymPad');
         safeCall(() => renderAiChat(), 'renderAiChat');
         safeCall(() => renderReading(), 'renderReading');
+        safeCall(() => renderReadingReviewAndHistory(), 'renderReadingReviewAndHistory');
+        safeCall(() => renderExamAnalysis(), 'renderExamAnalysis');
         safeCall(() => renderVocabAndKennel(), 'renderVocabAndKennel');
         safeCall(() => renderVocabLibrary(), 'renderVocabLibrary');
+        safeCall(() => renderVocabQuiz(), 'renderVocabQuiz');
         safeCall(() => renderSubjectAlbums(), 'renderSubjectAlbums');
         safeCall(() => renderAdaptiveQuiz(false), 'renderAdaptiveQuiz');
         safeCall(() => renderMilestones(), 'renderMilestones');
@@ -8256,12 +10186,26 @@
         // 2. 背景載入本機相簿與圖片快取，載入完畢後無縫刷新畫面
         try {
           runtimeAssets = await loadAllMediaAssets();
+          if (!safeStorageGet('qingmo_state_v6') && runtimeAssets && typeof runtimeAssets.state_mirror_v6 === 'string') {
+            try {
+              const recovered = JSON.parse(runtimeAssets.state_mirror_v6);
+              if (recovered && typeof recovered === 'object') {
+                state = Object.assign(state, recovered);
+                safeStorageSet('qingmo_state_v6', runtimeAssets.state_mirror_v6);
+                showToast('已自動從 IndexedDB 恢復你的學習資料！');
+              }
+            } catch (e) {}
+          }
           if (runtimeAssets && runtimeAssets.albums_map && typeof runtimeAssets.albums_map === 'object') {
             subjectAlbums = Object.assign(subjectAlbums, runtimeAssets.albums_map);
           }
           safeCall(() => applyBackground(), 'applyBackground:idb');
           safeCall(() => renderDashboard(), 'renderDashboard:idb');
+          safeCall(() => renderSmartNotes(), 'renderSmartNotes:idb');
+          safeCall(() => renderReadingReviewAndHistory(), 'renderReadingReviewAndHistory:idb');
+          safeCall(() => renderExamAnalysis(), 'renderExamAnalysis:idb');
           safeCall(() => renderVocabAndKennel(), 'renderVocabAndKennel:idb');
+          safeCall(() => renderVocabLibrary(), 'renderVocabLibrary:idb');
           safeCall(() => renderSubjectAlbums(), 'renderSubjectAlbums:idb');
         } catch (e) {}
 
@@ -8283,6 +10227,14 @@
         setTimeout(() => runThreeLayerImageDetection(true), 250);
       }
 
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          typesetMath(document.getElementById('ai-chat-history'));
+          typesetMath(document.getElementById('formula-list'));
+          typesetMath(document.getElementById('mistake-list'));
+          typesetMath(document.getElementById('smart-notes-list'));
+        }, 200);
+      });
       boot();
     })();
   </script>
