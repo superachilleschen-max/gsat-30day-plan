@@ -2309,6 +2309,91 @@
       border-radius: 10px;
       padding: 6px 10px;
     }
+
+    /* ==================== 17. AI 狀態列、主題偏好與按鈕防連點鎖定樣式 ==================== */
+    .ai-status-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.55;
+      background: rgba(18, 28, 38, 0.62);
+      border: 1px solid rgba(240, 214, 158, 0.36);
+      color: #fcf7ee;
+    }
+    .ai-status-banner.is-busy {
+      border-color: rgba(134, 206, 185, 0.68);
+      background: linear-gradient(135deg, rgba(24, 48, 52, 0.68), rgba(16, 28, 36, 0.62));
+    }
+    .ai-status-banner.is-ok {
+      border-color: rgba(85, 228, 159, 0.68);
+      background: rgba(24, 62, 46, 0.56);
+    }
+    .ai-status-banner.is-err {
+      border-color: rgba(235, 118, 104, 0.78);
+      background: rgba(82, 28, 24, 0.62);
+      color: #ffeae7;
+    }
+    .ai-spinner {
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      border: 2px solid rgba(240, 214, 158, 0.30);
+      border-top-color: #f0d69e;
+      animation: aiSpin 0.8s linear infinite;
+      margin-right: 6px;
+      vertical-align: -2px;
+      flex-shrink: 0;
+    }
+    @keyframes aiSpin {
+      to { transform: rotate(360deg); }
+    }
+    .reading-topic-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+      font-size: 12px;
+      color: var(--text-sub);
+    }
+    .reading-topic-bar select {
+      width: auto;
+      min-width: 220px;
+      padding: 5px 10px;
+      font-size: 12px;
+      min-height: 30px;
+    }
+    button.btn-busy,
+    button:disabled {
+      opacity: 0.62 !important;
+      cursor: not-allowed !important;
+      transform: none !important;
+    }
+    .ai-model-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      margin: 3px 4px 0 0;
+      border-radius: 999px;
+      border: 1px solid rgba(134, 206, 185, 0.45);
+      background: rgba(134, 206, 185, 0.14);
+      color: #c2f5e5;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .ai-model-chip:hover {
+      border-color: #f0d69e;
+      background: rgba(240, 214, 158, 0.22);
+      color: #fffdf7;
+    }
   </style>
 </head>
 <body>
@@ -3017,8 +3102,8 @@
           <div class="pill-group">
             <button type="button" class="pill-btn" data-action="toggle-vocab-table">逐句精讀</button>
             <button type="button" class="pill-btn" data-action="reveal-all-reading-exp">全題詳解</button>
-            <button type="button" class="pill-btn highlight-ring" data-action="generate-ai-passage">AI 換新本篇</button>
-            <button type="button" class="pill-btn" data-action="generate-ai-daily-trio">AI 刷新今日三篇</button>
+            <button type="button" class="pill-btn highlight-ring" id="btn-ai-gen-passage" data-action="generate-ai-passage">AI 換新本篇</button>
+            <button type="button" class="pill-btn" id="btn-ai-gen-trio" data-action="generate-ai-daily-trio">AI 刷新今日三篇</button>
           </div>
         </div>
 
@@ -3037,6 +3122,25 @@
             <button type="button" class="btn-ghost" data-action="toggle-reading-archive" id="btn-toggle-archive" style="padding:3px 10px;font-size:11.5px;min-height:28px;">展開全部題庫</button>
           </div>
         </div>
+
+        <!-- 主題偏好與多元抽籤控制 -->
+        <div class="reading-topic-bar">
+          <label style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <span>AI 命題領域：</span>
+            <select id="reading-topic-pref" class="field-select">
+              <option value="random">隨機多元（避開重複與 AI）</option>
+              <option value="humanities">人文歷史・考古・藝術・文學</option>
+              <option value="science">自然科學・地球・生態・醫療</option>
+              <option value="society">社會制度・法律・經濟・都市</option>
+              <option value="business">商務物流・能源・政策・多益實務</option>
+              <option value="tech">科技工程・資訊（含 AI 題材）</option>
+            </select>
+          </label>
+          <span style="font-size:11.5px;opacity:0.86;" id="reading-topic-hint">內建 64 個領域主題輪抽，自動避開近期標題</span>
+        </div>
+
+        <!-- 常駐即時刷新狀態列（自動／手動進度與錯誤提示） -->
+        <div id="reading-refresh-status" class="ai-status-banner" style="display:none;"></div>
 
         <!-- 今日三篇專屬切換格：白話國文 / 古文 / 英文 -->
         <div class="daily-trio-grid" id="daily-trio-bar"></div>
@@ -3483,7 +3587,7 @@
           <div><strong style="color:var(--gold-accent);">每日單字更新</strong> · <span id="vocab-daily-label">載入中...</span></div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button type="button" class="btn-ghost" data-action="refresh-daily-vocab" style="padding:3px 10px;font-size:11.5px;min-height:28px;">換一批今日5字</button>
-            <button type="button" class="btn-cinnabar" data-action="ai-daily-vocab" style="padding:3px 10px;font-size:11.5px;min-height:28px;">AI 生成今日5新字</button>
+            <button type="button" class="btn-cinnabar" id="btn-ai-daily-vocab" data-action="ai-daily-vocab" style="padding:3px 10px;font-size:11.5px;min-height:28px;">AI 生成今日5新字</button>
           </div>
         </div>
 
@@ -3706,14 +3810,19 @@
       </div>
       <p style="font-size:12.5px;color:var(--text-sub);margin-top:0;">金鑰僅安全保存於瀏覽器 <code>localStorage</code>，絕不會寫死在公開網頁程式碼中。</p>
       <input id="gemini-key-input" type="password" class="field-input" placeholder="貼上 AIzaSy 開頭的 Gemini API Key" style="margin-bottom:8px;" />
-      <select id="gemini-model-select" class="field-select" style="margin-bottom:10px;">
-        <option value="gemini-3.5-flash-lite">gemini-3.5-flash-lite（高速輕量推薦）</option>
-        <option value="gemini-3.8-flash">gemini-3.8-flash（高智慧深度推論）</option>
+      <select id="gemini-model-select" class="field-select" style="margin-bottom:8px;">
+        <option value="gemini-2.5-flash">gemini-2.5-flash（預設推薦・均衡穩定）</option>
+        <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite（極速輕量・省額度）</option>
+        <option value="gemini-2.5-pro">gemini-2.5-pro（深度推論・高難度長文）</option>
+        <option value="custom">自訂模型名稱（填於下方）</option>
       </select>
-      <div style="display:flex;gap:8px;">
-        <button type="button" class="btn-cinnabar" data-action="save-gemini-key" style="flex:1;">儲存金鑰</button>
+      <input id="gemini-custom-model-input" type="text" class="field-input" placeholder="選「自訂」時填寫（例如：gemini-2.0-flash）" style="margin-bottom:10px;display:none;" />
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="btn-cinnabar" data-action="save-gemini-key" style="flex:1;min-width:110px;">儲存設定</button>
         <button type="button" class="btn-ghost" data-action="test-gemini-key">連線測試</button>
+        <button type="button" class="btn-ghost" data-action="detect-gemini-models" id="btn-detect-models">偵測可用模型</button>
       </div>
+      <div id="ai-model-status-box" style="margin-top:10px;padding:8px 10px;border-radius:10px;background:rgba(12,20,28,0.56);border:1px solid rgba(240,214,158,0.26);font-size:12px;line-height:1.65;color:var(--text-sub);display:none;"></div>
     </div>
   </div>
 
@@ -4128,7 +4237,81 @@
 
       const SCENE_NAMES = { '緣側': '海濱緣側', '平交道': '墨韻平交道', '櫻橋': '雨落櫻橋' };
 
-      const APP_BUILD_VERSION = '20261216-v5';
+      const APP_BUILD_VERSION = '20261223-v6';
+
+      /* ==================== 5.1 多元閱讀命題主題池（64 領域，預設避開重複與 AI） ==================== */
+      const TOPIC_POOLS = {
+        'zh-modern': [
+          { d: 'humanities', t: '臺灣古蹟修復與木構建築大木作工藝', a: '從榫卯力學與「修舊如舊」的倫理爭議談文化保存的取捨' },
+          { d: 'humanities', t: '敦煌藏經洞與十九世紀考古倫理', a: '探討文物離散、保存責任與當代數位歸還的歷史張力' },
+          { d: 'humanities', t: '活字印刷與宋明書坊如何改寫知識權力', a: '從抄本壟斷到平價刻本，分析平民識字率與科舉評論文化的興起' },
+          { d: 'humanities', t: '漢字字體設計與街頭招牌的視覺記憶', a: '從楷書、明體到當代黑體，看文字排版如何塑造城市氣質與身分認同' },
+          { d: 'humanities', t: '音樂廳建築聲學與空間殘響美學', a: '比較鞋盒式與葡萄園式音樂廳，說明人耳對「溫度感」與清晰度的心理感知' },
+          { d: 'humanities', t: '臺灣飲食史：從辦桌總鋪師到冷凍即食', a: '剖析味覺記憶、地方物產季節性與人情互助網絡的消長' },
+          { d: 'humanities', t: '博物館策展中的「凝視」與敘事權力', a: '檢視展櫃燈光、動線與解說牌如何決定觀眾記得哪一段歷史' },
+          { d: 'science', t: '黑潮洋流與東亞氣候及漁業命脈', a: '以海氣交互作用解釋暖流路徑偏移對臺灣降雨與迴游魚類的連鎖影響' },
+          { d: 'science', t: '臺灣高山植物與冰河時期孑遺物種', a: '透過玉山圓柏與臺灣杉，探討暖化下高山生物「無處可退」的垂直遷徙困境' },
+          { d: 'science', t: '真菌菌絲網與森林地底的資源交換', a: '介紹菌根共生如何運作，同時以科學界反例破除過度擬人化的「樹語」迷思' },
+          { d: 'science', t: '抗生素濫用與超級細菌的演化軍備競賽', a: '從青黴素發現史談醫療奇蹟與畜牧業用藥失衡帶來的公衛危機' },
+          { d: 'science', t: '百年氣象觀測史與極端暴雨預報的極限', a: '從百葉箱手抄紀錄到都卜勒雷達，討論機率預報與民眾防災溝通的落差' },
+          { d: 'science', t: '古代天文曆法與農耕社會的時間秩序', a: '對照廿四節氣與置閏法則，說明觀象授時背後的數學精確度與政治正統性' },
+          { d: 'science', t: '人類睡眠節律與夜間人造光害', a: '探討褪黑激素、生理時鐘與現代輪班／都市照明對健康與生態的雙重衝擊' },
+          { d: 'society', t: '國民法官制度與庶民正義的思辨張力', a: '分析專業法理與生活經驗如何在法庭碰撞，以及媒體輿論對審判的考驗' },
+          { d: 'society', t: '十五分鐘城市與行人路權的空間轉型', a: '反思以汽車為本的都市規劃如何切斷鄰里互動，並檢視高齡者步行的真實阻礙' },
+          { d: 'society', t: '行為經濟學中的「預設選項」與助推（Nudge）', a: '舉器官捐贈與退休金提撥為例，辯證溫和政策引導與侵害個人自主權的界線' },
+          { d: 'society', t: '偏鄉小校廢併與地方社群的記憶崩解', a: '平衡財政效率、同儕刺激與社區文化凝聚力，呈現少子化教育政策的兩難' },
+          { d: 'society', t: '公共圖書館作為現代城市的「第三空間」', a: '探討無須消費即可停留的免費公共空間，如何修補階級隔閡與孤獨感' },
+          { d: 'business', t: '臺灣手搖飲與茶葉產業的產地轉型', a: '從外銷烏龍到精品單品茶，分析氣候變遷、缺工與品牌敘事的挑戰' },
+          { d: 'business', t: '快時尚浪潮與循環紡織的成本困境', a: '拆解混紡纖維回收的技術瓶頸，以及消費者低價偏好如何牽動全球供應鏈' },
+          { d: 'tech', t: '自動駕駛的倫理兩難與責任歸屬制度', a: '從電車難題回歸現實交通法規，探討工程安全標準與保險制度的重新設計' }
+        ],
+        'zh-classical': [
+          { d: 'humanities', t: '先秦諸子：莊子〈養生主〉或〈秋水〉寓言選讀', a: '聚焦「以無厚入有間」或「河伯見海若」的相對視角與破除我執' },
+          { d: 'humanities', t: '先秦諸子：孟子與告子／荀子之性善性惡與修身對讀', a: '採【甲】【乙】雙篇對讀，比較比喻手法（杞柳湍水 vs 揉木成輪）與教育觀' },
+          { d: 'humanities', t: '漢代史傳：《史記》廉頗藺相如或汲黯直諫片段', a: '透過簡練對話與神態刻畫，辨析公私分際與臣子風骨' },
+          { d: 'humanities', t: '漢代史傳：《漢書》蘇武或班超遠行立節選段', a: '探討異域困厄中的氣節堅守與史家敘事筆法' },
+          { d: 'humanities', t: '魏晉六朝：《世說新語》兩則關於識人與雅量的對讀', a: '比較魏晉名士對禮法、器度與率真本性的價值判準' },
+          { d: 'humanities', t: '魏晉六朝：陶淵明散文或書信〈與子儼等疏〉選讀', a: '細讀平淡語氣下的家風期許、貧富觀與生死達觀' },
+          { d: 'humanities', t: '唐代古文：韓愈〈雜說・馬說〉與〈獲麟解〉或〈送李愿歸盤谷序〉', a: '分析託物寓意與懷才不遇的激憤轉折' },
+          { d: 'humanities', t: '唐代古文：柳宗元永州山水遊記〈鈷鉧潭西小丘記〉選讀', a: '探討貶謫心境與清冷景物「借景抒懷、惜丘自喻」的對應' },
+          { d: 'humanities', t: '宋代古文：歐陽脩〈醉翁亭記〉或〈梅聖俞詩集序〉', a: '解析「詩窮而後工」或與民同樂背後的文人自持與寬厚' },
+          { d: 'humanities', t: '宋代古文：王安石〈遊褒禪山記〉或〈傷仲永〉對讀', a: '強調「志、力、物」三者並重與後天勤學之必要' },
+          { d: 'humanities', t: '宋代古文：蘇軾〈超然臺記〉或〈石鐘山記〉', a: '著重「事不目見耳聞，而臆斷其有無，可乎？」的實證求真精神' },
+          { d: 'humanities', t: '宋代古文：蘇轍〈黃州快哉亭記〉或沈括《夢溪筆談》科學觀察', a: '若選《夢溪筆談》則結合地質化石、磁偏角或活字印書的古代科學思辨' },
+          { d: 'science', t: '古代科技筆記：沈括《夢溪筆談》或徐霞客遊記地理考察', a: '呈現古人對雁蕩山侵蝕地形、石油或鐘乳石的實地驗證態度' },
+          { d: 'society', t: '明代小品：劉基《郁離子》寓言兩則（如〈狙公〉、〈濟川〉）', a: '剖析權力覺醒、識人用人與制度失靈的犀利諷諭' },
+          { d: 'society', t: '明清散文：歸有光日常家事小品或張岱《陶庵夢憶》', a: '品味白描細節中的盛衰之感與人間真情' },
+          { d: 'society', t: '明清散文：顧炎武〈廉恥〉或黃宗羲治政思辨選段', a: '檢視士大夫節操、公私之辨與歷史借鏡' },
+          { d: 'society', t: '清代筆記：紀昀《閱微草堂筆記》或袁枚論學書信', a: '拆解破除成見、反對拘泥教條的機智辯論' },
+          { d: 'humanities', t: '臺灣古典散文：郁永河《裨海紀遊》或藍鼎元、連橫選段', a: '從清代旅人視角看臺灣採硫、山海險阻與史志書寫意識' },
+          { d: 'society', t: '先秦治國：《晏子春秋》或《戰國策》諷諫名篇', a: '分析「橘化為枳」或委婉設喻的說服修辭與邏輯' },
+          { d: 'humanities', t: '宋代論學：朱熹〈觀書有感〉相關語錄或曾鞏〈墨池記〉', a: '討論治學須靠日積月累、不可僅憑天資的精微論證' }
+        ],
+        'en': [
+          { d: 'science', t: 'Ice-Core Paleoclimatology and Ancient Volcanic Winters', a: 'How trapped air bubbles in Antarctic ice cores reveal abrupt cooling events and crop failures' },
+          { d: 'science', t: 'Deep-Sea Hydrothermal Vents and Mining Moratorium Debates', a: 'Two-text integration: [Text 1] marine biology briefing on chemosynthesis + [Text 2] international seabed licensing notice' },
+          { d: 'science', t: 'Urban Heat Islands and Bio-Reflective Architecture', a: 'Evaluating cool roofs, permeable pavements, and unintended winter heating trade-offs' },
+          { d: 'science', t: 'Circadian Biology and Chronotherapy in Modern Medicine', a: 'Why the timing of medication delivery dramatically alters efficacy and side effects' },
+          { d: 'science', t: 'Mycorrhizal Networks and Scientific Skepticism', a: 'Distinguishing verified nutrient transfer from sensationalized "Wood Wide Web" metaphors' },
+          { d: 'science', t: 'Pollinator Decline and Wild-Bee Habitat Corridors', a: 'Comparing commercial honeybee hives against native solitary bees in agricultural resilience' },
+          { d: 'science', t: 'Tidal Barrages vs. Offshore Floating Wind Turbines', a: 'Engineering trade-offs, estuarine sediment impacts, and grid predictability' },
+          { d: 'humanities', t: 'Museum Restitution and Provenance Research Standards', a: 'Two-text integration: [Text 1] cultural policy essay + [Text 2] museum acquisition guidelines memo' },
+          { d: 'humanities', t: 'Endangered Languages and Acoustic Preservation Projects', a: 'How phonetic diversity encodes ecological knowledge and why revitalization needs youth domains' },
+          { d: 'humanities', t: 'The Acoustics of Ancient Amphitheaters like Epidaurus', a: 'How limestone tier geometry filters low-frequency crowd murmur while amplifying speech' },
+          { d: 'humanities', t: 'Pigment Chemistry in Renaissance Painting Conservation', a: 'Balancing reversible restoration with aging ultramarine and lead-tin yellow layers' },
+          { d: 'humanities', t: 'History of Metric Standardization and Global Trade', a: 'From local cubits to the 2019 SI redefinition using fundamental physical constants' },
+          { d: 'society', t: 'Congestion Pricing and Public Transit Equity', a: 'Two-text integration: [Text 1] urban economics study + [Text 2] municipal toll exemption schedule' },
+          { d: 'society', t: 'The Paradox of Thrift in Economic Downturns', a: 'Why individually prudent household saving can amplify collective recessionary contraction' },
+          { d: 'society', t: 'Behavioral Nudges and Consumer Subscription Traps', a: 'Contrasting beneficial default rules with manipulative "dark patterns" in cancellation flows' },
+          { d: 'society', t: 'Micro-Libraries and Civic Trust in Post-Industrial Towns', a: 'Measuring how free non-commercial gathering spaces reduce isolation without gentrification' },
+          { d: 'business', t: 'Parametric Crop Insurance for Smallholder Farmers', a: 'Replacing slow field-loss inspections with satellite rainfall triggers—and the challenge of basis risk' },
+          { d: 'business', t: 'Cold-Chain Logistics for Biologics and Perishable Produce', a: 'Two-text integration: [Text 1] freight efficiency report + [Text 2] warehouse temperature-compliance directive' },
+          { d: 'business', t: 'Right-to-Repair Legislation and Modular Electronics', a: 'Weighing warranty liability, counterfeit parts concerns, and e-waste reduction targets' },
+          { d: 'business', t: 'Coffee Rust Disease and Shade-Grown Agroforestry', a: 'How rising highland temperatures reshape global specialty coffee futures and farm yields' },
+          { d: 'business', t: 'Cross-Border Carbon Border Adjustments and Steel Exports', a: 'Two-text integration: [Text 1] industrial trade analysis + [Text 2] customs reporting compliance memo' },
+          { d: 'tech', t: 'Quantum-Resistant Cryptography and Harvest-Now-Decrypt-Later Risks', a: 'Why banks and hospitals must migrate encryption standards years before fault-tolerant quantum computers arrive' }
+        ]
+      };
 
       const DOG_ROSTER = [
         { id: 'border', pill: '邊牧', breed: '邊境牧羊犬', name: '墨影', specialty: '數理推演 × 閱讀抓關鍵轉折', trait: '最擅長一眼識破多選題陷阱與題幹隱藏條件，適合攻克數甲、英文 C1 與地科計算。', quote: '邏輯先拆題幹，再破選項陷阱！' },
@@ -5928,6 +6111,11 @@
         return custom.concat(LONG_PASSAGES);
       }
 
+      function getAllTransSets() {
+        const custom = Array.isArray(state.customTransSets) ? state.customTransSets : [];
+        return TRANS_SETS.concat(custom);
+      }
+
       function detectSubjectFromText(txt) {
         const s = String(txt || '');
         if (/判別式|拋物線|二次函數|切線|不等式|餘式|向量|圓心|坐標|斜率|f\(x\)|x²|x\^2|log|sin|cos/.test(s)) return '數學';
@@ -6104,7 +6292,13 @@
         kennelDiary: [],
         lastFortuneDate: '',
         lastFortuneObj: null,
-        appBuildVersion: ''
+        appBuildVersion: '',
+        recentTopics: { 'zh-modern': [], 'zh-classical': [], 'en': [] },
+        readingTopicPref: 'random',
+        passageSentenceAnalysisMap: {},
+        customTransSets: [],
+        dailyReadingManualOverride: {},
+        dailyReadingManualOverrideDate: ''
       };
 
       try {
@@ -6134,6 +6328,12 @@
           if (!Array.isArray(state.ownedAccessories)) state.ownedAccessories = ['none', 'scarf'];
           if (!state.equippedAccessory) state.equippedAccessory = 'none';
           if (!Array.isArray(state.kennelDiary)) state.kennelDiary = [];
+          if (!state.recentTopics || typeof state.recentTopics !== 'object') state.recentTopics = { 'zh-modern': [], 'zh-classical': [], 'en': [] };
+          if (!state.readingTopicPref) state.readingTopicPref = 'random';
+          if (!state.passageSentenceAnalysisMap || typeof state.passageSentenceAnalysisMap !== 'object') state.passageSentenceAnalysisMap = {};
+          if (!Array.isArray(state.customTransSets)) state.customTransSets = [];
+          if (!state.dailyReadingManualOverride || typeof state.dailyReadingManualOverride !== 'object') state.dailyReadingManualOverride = {};
+          if (!state.dailyReadingManualOverrideDate) state.dailyReadingManualOverrideDate = '';
           if (!state.subjects || typeof state.subjects !== 'object') state.subjects = { '國文': 74, '英文': 79, '數學': 78, '物理': 74, '化學': 85, '地科': 76, '地理': 56, '社會': 76 };
           if (!Array.isArray(state.todos)) state.todos = [];
           if (!Array.isArray(state.mistakes)) state.mistakes = [];
@@ -6781,9 +6981,19 @@
         const offsets = state.dailyReadingOffsets || { 'zh-modern': 0, 'zh-classical': 0, 'en': 0 };
         const result = {};
 
+        const overrideValid = state.dailyReadingManualOverrideDate === today && state.dailyReadingManualOverride && typeof state.dailyReadingManualOverride === 'object';
         DAILY_CATS.forEach((cat, cPos) => {
+          // 0. 若使用者今日手動「輪替換本類題庫」，優先反映手動指定篇目
+          if (overrideValid && state.dailyReadingManualOverride[cat.key]) {
+            const ovId = state.dailyReadingManualOverride[cat.key];
+            const ovIdx = all.findIndex(p => p && p.id === ovId);
+            if (ovIdx >= 0) {
+              result[cat.key] = { idx: ovIdx, passage: all[ovIdx], isAiToday: all[ovIdx].dailyDate === today, isRotated: true };
+              return;
+            }
+          }
           // 1. 優先選今天 AI 生成的該類最新一篇
-          const aiIdx = all.findIndex(p => p.dailyDate === today && inferPassageCategory(p) === cat.key);
+          const aiIdx = all.findIndex(p => p && p.dailyDate === today && inferPassageCategory(p) === cat.key);
           if (aiIdx >= 0) {
             result[cat.key] = { idx: aiIdx, passage: all[aiIdx], isAiToday: true };
             return;
@@ -6791,7 +7001,7 @@
           // 2. 否則依日期種子在該類題庫中挑出「今日專屬 1 篇」
           const pool = [];
           all.forEach((p, idx) => {
-            if (inferPassageCategory(p) === cat.key) pool.push({ idx, passage: p });
+            if (p && inferPassageCategory(p) === cat.key) pool.push({ idx, passage: p });
           });
           if (pool.length) {
             const pick = pool[Math.abs(seed + cPos + (Number(offsets[cat.key]) || 0)) % pool.length];
@@ -6849,7 +7059,7 @@
             const isSelected = entry && entry.idx === state.currentPassageIdx;
             const isDone = itemP && state.readingCompleted[itemP.id];
             const qCnt = (itemP && itemP.questions) ? itemP.questions.length : 0;
-            const srcTag = (entry && entry.isAiToday) ? 'AI今日新篇' : '今日精選';
+            const srcTag = (entry && entry.isAiToday) ? 'AI今日新篇' : (entry && entry.isRotated ? '已輪替篇' : '今日精選');
             return (
               '<button type="button" class="daily-trio-btn ' + (isSelected ? 'active' : '') + '" data-action="select-daily-cat" data-cat="' + cat.key + '">' +
                 '<div class="trio-top">' +
@@ -6912,7 +7122,12 @@
         const sentBox = document.getElementById('reading-deep-sentence');
         const allFlatSents = [];
         paraSents.forEach(arr => arr.forEach(x => allFlatSents.push(x)));
-        const saList = Array.isArray(p.sentenceAnalysis) ? p.sentenceAnalysis : [];
+        const savedSa = state.passageSentenceAnalysisMap && state.passageSentenceAnalysisMap[p.id];
+        const saList = (Array.isArray(savedSa) && savedSa.length) ? savedSa : (Array.isArray(p.sentenceAnalysis) ? p.sentenceAnalysis : []);
+        const topicSel = document.getElementById('reading-topic-pref');
+        if (topicSel && topicSel.value !== (state.readingTopicPref || 'random')) {
+          topicSel.value = state.readingTopicPref || 'random';
+        }
 
         if (sentBox) {
           if (saList.length) {
@@ -7808,11 +8023,13 @@
         const chipsEl = document.getElementById('trans-set-chips');
         const dispEl = document.getElementById('trans-prompt-display');
         if (!chipsEl || !dispEl) return;
-        chipsEl.innerHTML = TRANS_SETS.map((t, i) =>
+        const allSets = getAllTransSets();
+        if (state.transIdx < 0 || state.transIdx >= allSets.length) state.transIdx = 0;
+        chipsEl.innerHTML = allSets.map((t, i) =>
           '<button type="button" class="chip ' + (i === state.transIdx ? 'active' : '') + '" data-action="select-trans-set" data-idx="' + i + '">' +
           escapeHtml(t.tag) + '</button>'
         ).join('');
-        const cur = TRANS_SETS[state.transIdx] || TRANS_SETS[0];
+        const cur = allSets[state.transIdx] || allSets[0];
         dispEl.innerHTML =
           '<div style="margin-bottom:6px;"><span class="badge-tag" style="margin-right:6px;">句 1</span>' + escapeHtml(cur.zh1) + '</div>' +
           '<div><span class="badge-tag" style="margin-right:6px;">句 2</span>' + escapeHtml(cur.zh2) + '</div>';
@@ -7971,190 +8188,715 @@
         ).join('');
       }
 
-      /* ==================== 10. Gemini API 呼叫（自動遷移舊 2.5 模型） ==================== */
+      /* ==================== 10. Gemini API 穩健呼叫引擎（自動遷移失效模型＋逾時＋降級＋安全 JSON） ==================== */
+      const INVALID_LEGACY_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
+      const PRESET_GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.5-pro'];
+      const FALLBACK_GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+      let _lastUsedGeminiModel = '';
+      let _readingGenLock = false;
+      let _vocabGenLock = false;
+      let _lastAutoCheckTs = 0;
+      let _readingStatusFadeTimer = null;
+
       function getActiveGeminiModel() {
         let model = (safeStorageGet('qingmo_gemini_model') || '').trim();
-        if (!model || model === 'gemini-2.5-flash') {
-          model = 'gemini-3.5-flash-lite';
+        if (!model || INVALID_LEGACY_MODELS.includes(model)) {
+          model = 'gemini-2.5-flash';
           safeStorageSet('qingmo_gemini_model', model);
-        } else if (model === 'gemini-2.5-pro') {
-          model = 'gemini-3.8-flash';
-          safeStorageSet('qingmo_gemini_model', model);
+        }
+        if (model === 'custom') {
+          const custom = (safeStorageGet('qingmo_gemini_custom_model') || '').trim();
+          return (custom && !INVALID_LEGACY_MODELS.includes(custom)) ? custom : 'gemini-2.5-flash';
         }
         return model;
       }
 
-      async function callGemini(promptText, imageDataOrList) {
-        const apiKey = (safeStorageGet('qingmo_gemini_key') || '').trim();
-        const model = getActiveGeminiModel();
-        if (!apiKey) throw new Error('尚未設定 Gemini API Key，請點右上「AI模型」貼上金鑰。');
-        const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
-        const parts = [{ text: promptText }];
-        const imgs = Array.isArray(imageDataOrList) ? imageDataOrList : (imageDataOrList ? [imageDataOrList] : []);
-        imgs.slice(0, 30).forEach(dataUrl => {
-          if (typeof dataUrl === 'string' && dataUrl.includes(',')) {
-            const mime = dataUrl.split(';')[0].replace('data:', '') || 'image/jpeg';
-            const b64 = dataUrl.split(',')[1];
-            parts.push({ inline_data: { mime_type: mime, data: b64 } });
-          }
-        });
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ contents: [{ parts: parts }] })
-        });
-        if (!res.ok) {
-          const errObj = await res.json().catch(() => ({}));
-          throw new Error((errObj.error && errObj.error.message) || ('API 錯誤 (' + res.status + ')'));
+      async function listAvailableGeminiModels(apiKey) {
+        const key = (apiKey || safeStorageGet('qingmo_gemini_key') || '').trim();
+        if (!key) return [];
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 15000) : null;
+        try {
+          const url = 'https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(key);
+          const res = await fetch(url, { method: 'GET', signal: ctrl ? ctrl.signal : undefined });
+          if (!res.ok) return [];
+          const data = await res.json();
+          const list = Array.isArray(data.models) ? data.models : [];
+          return list
+            .filter(m => m && m.name && /gemini/i.test(m.name) && Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+            .map(m => String(m.name).replace(/^models\//, ''))
+            .filter(name => !/embedding|aqa|imagen|veo|tts|audio|live|bisheng/i.test(name));
+        } catch (e) {
+          return [];
+        } finally {
+          if (timer) clearTimeout(timer);
         }
-        const data = await res.json();
-        return (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts[0].text) || '（無回傳內容）';
       }
 
-      /* ==================== 10.5 每日自動更新引擎（閱測文章＋每日單字） ==================== */
-      async function generateDailyAiPassage(isAuto, forceCat, keepSelection) {
+      function repairJsonString(str) {
+        let s = String(str || '').trim();
+        if (s.charCodeAt(0) === 0xFEFF) s = s.slice(1);
+        // 1. 修復字串內未跳脫的控制字元（換行／歸位／Tab）
+        let fixed = '';
+        let inStr = false;
+        let escaped = false;
+        for (let i = 0; i < s.length; i++) {
+          const ch = s[i];
+          if (inStr) {
+            if (escaped) {
+              fixed += ch;
+              escaped = false;
+            } else if (ch === '\\') {
+              fixed += ch;
+              escaped = true;
+            } else if (ch === '"') {
+              fixed += ch;
+              inStr = false;
+            } else if (ch === '\n') {
+              fixed += '\\n';
+            } else if (ch === '\r') {
+              fixed += '\\r';
+            } else if (ch === '\t') {
+              fixed += '\\t';
+            } else {
+              fixed += ch;
+            }
+          } else {
+            if (ch === '"') inStr = true;
+            fixed += ch;
+          }
+        }
+        // 2. 修復 LaTeX 單反斜線（先處理非 JSON 合法跳脫，再處理與 \f \t \r \b \n 撞名的常見 LaTeX 指令）
+        fixed = fixed.replace(/\\(?!["\\/bfnrtu])/g, '\\\\');
+        fixed = fixed.replace(/(^|[^\\])\\(?=(?:frac|text|times|theta|to|triangle|tau|right|rightarrow|Rightarrow|rightleftharpoons|beta|bar|binom|nu|neq|ne|nabla|newline|notin)\b)/g, '$1\\\\');
+        // 3. 移除尾隨逗號
+        fixed = fixed.replace(/,\s*([}\]])/g, '$1');
+        return fixed;
+      }
+
+      function safeParseAiJson(raw, expectArray) {
+        let txt = String(raw || '').trim();
+        if (!txt) throw new Error('AI 回傳內容為空，請再試一次。');
+        txt = txt.replace(/^```(?:json)?\s*/i, '').replace(/\s*```\s*$/i, '').trim();
+        const fenceMatch = txt.match(/```(?:json)?\s*([\s\S]*?)```/i);
+        if (fenceMatch && fenceMatch[1]) txt = fenceMatch[1].trim();
+
+        const openCh = expectArray ? '[' : '{';
+        const closeCh = expectArray ? ']' : '}';
+        const start = txt.indexOf(openCh);
+        const end = txt.lastIndexOf(closeCh);
+        if (start === -1 || end === -1 || end <= start) {
+          throw new Error('AI 回傳格式非預期 JSON，請再試一次。');
+        }
+        const slice = txt.slice(start, end + 1);
+
+        try {
+          return JSON.parse(slice);
+        } catch (e1) {
+          try {
+            return JSON.parse(repairJsonString(slice));
+          } catch (e2) {
+            throw new Error('AI 回傳 JSON 解析失敗（可能因輸出過長截斷或含特殊符號），請再試一次。');
+          }
+        }
+      }
+
+      function prepareImageParts(imageDataOrList) {
+        const imgs = Array.isArray(imageDataOrList) ? imageDataOrList : (imageDataOrList ? [imageDataOrList] : []);
+        const maxCount = 20;
+        const maxTotalChars = 14 * 1024 * 1024;
+        const parts = [];
+        let totalChars = 0;
+        let dropped = 0;
+        for (let i = 0; i < imgs.length; i++) {
+          const dataUrl = imgs[i];
+          if (typeof dataUrl !== 'string' || !dataUrl.includes(',')) continue;
+          if (parts.length >= maxCount || totalChars + dataUrl.length > maxTotalChars) {
+            dropped++;
+            continue;
+          }
+          const mime = dataUrl.split(';')[0].replace('data:', '') || 'image/jpeg';
+          const b64 = dataUrl.split(',')[1];
+          if (!b64) continue;
+          parts.push({ inline_data: { mime_type: mime, data: b64 } });
+          totalChars += dataUrl.length;
+        }
+        if (dropped > 0) {
+          showToast('圖片總容量偏大，已自動保留前 ' + parts.length + ' 張送出分析。');
+        }
+        return parts;
+      }
+
+      async function fetchGeminiSingle(model, apiKey, bodyObj, timeoutMs) {
+        const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
+        const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs || 45000) : null;
+        let res;
+        try {
+          res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(bodyObj),
+            signal: ctrl ? ctrl.signal : undefined
+          });
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            const te = new Error('AI 回應逾時（超過 ' + Math.round((timeoutMs || 45000) / 1000) + ' 秒），請稍後重試。');
+            te.status = 408;
+            throw te;
+          }
+          const ne = new Error('網路連線異常，無法連上 Gemini API（請檢查網路狀態）。');
+          ne.status = 0;
+          throw ne;
+        } finally {
+          if (timer) clearTimeout(timer);
+        }
+
+        if (!res.ok) {
+          const errObj = await res.json().catch(() => ({}));
+          const rawMsg = (errObj && errObj.error && errObj.error.message) || ('API 錯誤 (' + res.status + ')');
+          const e = new Error(rawMsg);
+          e.status = res.status;
+          throw e;
+        }
+
+        const data = await res.json();
+        if (data && data.promptFeedback && data.promptFeedback.blockReason) {
+          const be = new Error('請求被模型安全機制攔截（' + data.promptFeedback.blockReason + '），請微調內容後重試。');
+          be.status = 422;
+          throw be;
+        }
+        const cand = data && data.candidates && data.candidates[0];
+        if (!cand) {
+          const ce = new Error('模型未回傳有效候選內容，請稍後重試。');
+          ce.status = 502;
+          throw ce;
+        }
+        const cParts = (cand.content && Array.isArray(cand.content.parts)) ? cand.content.parts : [];
+        // 過濾 Gemini 2.5 思考型模型的內部 thought 草稿，只取最終回答
+        const finalTexts = cParts.filter(p => p && typeof p.text === 'string' && !p.thought).map(p => p.text);
+        const allTexts = cParts.filter(p => p && typeof p.text === 'string').map(p => p.text);
+        const text = (finalTexts.length ? finalTexts : allTexts).join('\n').trim();
+        if (!text) {
+          const reason = cand.finishReason ? ('（原因：' + cand.finishReason + '）') : '';
+          const ee = new Error('模型回傳空白內容' + reason + '，請再試一次。');
+          ee.status = 502;
+          throw ee;
+        }
+        return text;
+      }
+
+      async function callGemini(promptText, imageDataOrList, options) {
+        const opts = options || {};
+        const apiKey = (safeStorageGet('qingmo_gemini_key') || '').trim();
+        if (!apiKey) {
+          const ke = new Error('尚未設定 Gemini API Key，請點右上「AI模型」貼上金鑰。');
+          ke.code = 'NO_KEY';
+          throw ke;
+        }
+
+        const primaryModel = (opts.model || getActiveGeminiModel()).trim();
+        const parts = [{ text: String(promptText || '') }].concat(prepareImageParts(imageDataOrList));
+        const genCfg = { maxOutputTokens: opts.maxOutputTokens || (opts.json ? 8192 : 4096) };
+        if (typeof opts.temperature === 'number') genCfg.temperature = opts.temperature;
+        if (opts.json) genCfg.responseMimeType = 'application/json';
+        const bodyObj = { contents: [{ parts: parts }], generationConfig: genCfg };
+        const timeoutMs = opts.timeoutMs || (opts.json ? 60000 : 45000);
+
+        const queue = [primaryModel];
+        if (opts.allowFallback !== false) {
+          FALLBACK_GEMINI_MODELS.forEach(m => { if (!queue.includes(m)) queue.push(m); });
+        }
+
+        let lastErr = null;
+        let sawNotFound = false;
+        const tried = new Set();
+
+        for (let i = 0; i < queue.length; i++) {
+          const m = queue[i];
+          if (tried.has(m)) continue;
+          tried.add(m);
+          try {
+            const text = await fetchGeminiSingle(m, apiKey, bodyObj, timeoutMs);
+            _lastUsedGeminiModel = m;
+            return text;
+          } catch (err) {
+            lastErr = err;
+            const st = err && err.status;
+            if (st === 401 || st === 403 || st === 422) break;
+            if (st === 400 && /api key|invalid/i.test(err.message || '')) break;
+            if (st === 400 && opts.json && bodyObj.generationConfig.responseMimeType) {
+              try {
+                const bodyNoMime = { contents: bodyObj.contents, generationConfig: Object.assign({}, genCfg) };
+                delete bodyNoMime.generationConfig.responseMimeType;
+                const text2 = await fetchGeminiSingle(m, apiKey, bodyNoMime, timeoutMs);
+                _lastUsedGeminiModel = m;
+                return text2;
+              } catch (e2) {
+                lastErr = e2;
+              }
+            }
+            if (st === 404) sawNotFound = true;
+            if (opts.allowFallback === false) break;
+          }
+        }
+
+        if (sawNotFound && opts.allowFallback !== false) {
+          const avail = await listAvailableGeminiModels(apiKey);
+          const pick = avail.find(n => /flash/i.test(n) && !tried.has(n)) || avail.find(n => !tried.has(n));
+          if (pick) {
+            try {
+              const text = await fetchGeminiSingle(pick, apiKey, bodyObj, timeoutMs);
+              _lastUsedGeminiModel = pick;
+              safeStorageSet('qingmo_gemini_model', PRESET_GEMINI_MODELS.includes(pick) ? pick : 'custom');
+              if (!PRESET_GEMINI_MODELS.includes(pick)) safeStorageSet('qingmo_gemini_custom_model', pick);
+              return text;
+            } catch (e3) {
+              lastErr = e3;
+            }
+          }
+        }
+
+        const msg = (lastErr && lastErr.message) || 'AI 呼叫失敗';
+        if ((lastErr && (lastErr.status === 401 || lastErr.status === 403)) || /API key not valid/i.test(msg)) {
+          const e = new Error('Gemini API Key 無效或無權限，請點右上「AI模型」重新檢查。');
+          e.code = 'BAD_KEY';
+          throw e;
+        }
+        if (lastErr && lastErr.status === 429) {
+          throw new Error('API 額度已達上限或請求過於頻繁（429），請稍候幾十秒再試。');
+        }
+        if (lastErr && lastErr.status === 404) {
+          throw new Error('目前選擇的模型（' + primaryModel + '）不可用，請到「AI模型」點「偵測可用模型」切換。');
+        }
+        throw new Error(msg);
+      }
+
+      async function withButtonBusy(btnOrId, busyLabel, fn) {
+        const btn = typeof btnOrId === 'string' ? document.getElementById(btnOrId) : btnOrId;
+        if (btn && btn.dataset && btn.dataset.busy === '1') return;
+        const origText = btn ? btn.textContent : '';
+        if (btn) {
+          btn.dataset.busy = '1';
+          btn.disabled = true;
+          btn.classList.add('btn-busy');
+          if (busyLabel) btn.textContent = busyLabel;
+        }
+        try {
+          return await fn();
+        } finally {
+          if (btn) {
+            delete btn.dataset.busy;
+            btn.disabled = false;
+            btn.classList.remove('btn-busy');
+            if (busyLabel) btn.textContent = origText;
+          }
+        }
+      }
+
+      function renderAiErrorBanner(err, el) {
+        const msg = (err && err.message) ? err.message : String(err || '發生未知錯誤');
+        const needKey = err && (err.code === 'NO_KEY' || err.code === 'BAD_KEY');
+        if (el) {
+          el.style.display = 'block';
+          el.innerHTML =
+            '<div class="ai-status-banner is-err" style="margin:0;">' +
+              '<span>⚠️ ' + escapeHtml(msg) + '</span>' +
+              (needKey ? '<button type="button" class="btn-ghost" data-action="open-modal" data-modal="modal-ai" style="padding:3px 10px;font-size:11.5px;min-height:26px;">前往設定 AI 模型</button>' : '') +
+            '</div>';
+        }
+        showToast(msg);
+      }
+
+      /* ==================== 10.5 每日自動更新引擎（多元主題抽籤＋常駐進度列＋防重入） ==================== */
+      function setReadingRefreshStatus(mode, msg, opts) {
+        const box = document.getElementById('reading-refresh-status');
+        const o = opts || {};
+        if (_readingStatusFadeTimer) { clearTimeout(_readingStatusFadeTimer); _readingStatusFadeTimer = null; }
+        if (!box) return;
+        if (mode === 'hide' || !msg) {
+          box.style.display = 'none';
+          box.innerHTML = '';
+          return;
+        }
+        box.style.display = 'flex';
+        box.className = 'ai-status-banner' + (mode === 'busy' ? ' is-busy' : mode === 'ok' ? ' is-ok' : mode === 'err' ? ' is-err' : '');
+        const icon = mode === 'busy' ? '<span class="ai-spinner"></span>' : mode === 'ok' ? '✅ ' : mode === 'err' ? '⚠️ ' : 'ℹ️ ';
+        let btns = '';
+        if (o.retry) btns += '<button type="button" class="btn-ghost" data-action="generate-ai-daily-trio" style="padding:3px 10px;font-size:11.5px;min-height:26px;">重新嘗試</button>';
+        if (o.keyBtn) btns += '<button type="button" class="btn-ghost" data-action="open-modal" data-modal="modal-ai" style="padding:3px 10px;font-size:11.5px;min-height:26px;">設定 AI 模型</button>';
+        if (mode !== 'busy') btns += '<button type="button" class="btn-ghost" data-action="dismiss-reading-status" style="padding:2px 8px;font-size:11px;min-height:24px;">✕</button>';
+        box.innerHTML = '<div style="flex:1;min-width:180px;">' + icon + escapeHtml(msg) + '</div>' + (btns ? '<div style="display:flex;gap:5px;flex-wrap:wrap;">' + btns + '</div>' : '');
+        if (o.autoHideMs) {
+          _readingStatusFadeTimer = setTimeout(() => {
+            if (box.classList.contains('is-ok')) box.style.display = 'none';
+          }, o.autoHideMs);
+        }
+      }
+
+      function setReadingGenButtonsBusy(isBusy, singleLabel, trioLabel) {
+        const b1 = document.getElementById('btn-ai-gen-passage');
+        const b2 = document.getElementById('btn-ai-gen-trio');
+        if (b1) {
+          b1.disabled = isBusy;
+          b1.classList.toggle('btn-busy', isBusy);
+          b1.textContent = isBusy ? (singleLabel || '生成中...') : 'AI 換新本篇';
+        }
+        if (b2) {
+          b2.disabled = isBusy;
+          b2.classList.toggle('btn-busy', isBusy);
+          b2.textContent = isBusy ? (trioLabel || '刷新中...') : 'AI 刷新今日三篇';
+        }
+      }
+
+      function pickFreshTopic(cat) {
+        const pool = TOPIC_POOLS[cat] || TOPIC_POOLS['zh-modern'];
+        const pref = state.readingTopicPref || 'random';
+        state.recentTopics = state.recentTopics || { 'zh-modern': [], 'zh-classical': [], 'en': [] };
+        let recent = Array.isArray(state.recentTopics[cat]) ? state.recentTopics[cat] : [];
+
+        let candidates;
+        if (pref === 'random') {
+          candidates = pool.filter(x => x.d !== 'tech');
+        } else {
+          candidates = pool.filter(x => x.d === pref);
+          if (!candidates.length) candidates = pool.filter(x => x.d !== 'tech');
+        }
+        if (!candidates.length) candidates = pool.slice();
+
+        let fresh = candidates.filter(x => !recent.includes(x.t));
+        if (!fresh.length) {
+          recent = [];
+          fresh = candidates.slice();
+        }
+        const pick = fresh[Math.floor(Math.random() * fresh.length)];
+        recent.unshift(pick.t);
+        if (recent.length > 14) recent = recent.slice(0, 14);
+        state.recentTopics[cat] = recent;
+        return { topic: pick.t, angle: pick.a, domain: pick.d, avoidAi: pref !== 'tech' };
+      }
+
+      function getRecentPassageTitles(cat) {
+        const all = getAllPassages();
+        return all
+          .filter(p => p && inferPassageCategory(p) === cat && p.title)
+          .slice(0, 12)
+          .map(p => p.title);
+      }
+
+      function buildPassagePrompt(cat, picked, bannedTitles) {
+        const banLine = bannedTitles.length ? ('【嚴禁重複主題或標題】不可與以下近期文章雷同：' + bannedTitles.join(' / ') + '。') : '';
+        const aiBanLine = picked.avoidAi
+          ? '【嚴禁出現題材】本篇絕對不可撰寫人工智慧（AI）、大型語言模型、演算法推薦、社群媒體或生成式科技相關內容，請 100% 聚焦於上方指定主題！'
+          : '';
+        const topicDirective = '【本次強制指定主題】' + picked.topic + '（切入視角：' + picked.angle + '）。' + aiBanLine + banLine;
+
+        if (cat === 'en') {
+          const useDual = Math.random() < 0.45;
+          const formatNote = useDual
+            ? '請採用「雙文整合格式」：[Text 1] 為產業／科學報告或評論，[Text 2] 為對應之政策備忘錄、法規指令或研究摘要（兩文之間以 \\n\\n 分隔，總字數 420～520 words）。'
+            : '請採用「四段深度學術評論或科普長文格式」（段間用 \\n\\n，總字數 420～500 words）。';
+          return (
+            '請參考「臺灣大學入學分科測驗英文科頂標、學測英文 15 級分、以及新制多益 TOEIC 950+」的難度標準，撰寫一篇高鑑別度英文閱讀測驗。\n' +
+            topicDirective + '\n' + formatNote + '\n' +
+            '句構須自然融入分詞構句、倒裝、同位語與條件但書（如 unless / provided that）。並設計「恰好 5 題高鑑別度測驗題」（絕不可直接抄句作答，選項須具備高誘答力與條件陷阱，涵蓋：① Main Idea 主旨統合題 ② Cross-Paragraph/Cross-Text Reasoning 跨段或跨文推論題 ③ Vocabulary in Context 高階字義／熟詞僻義題 ④ Tone/Attitude 作者語氣態度題 ⑤ Condition/Exception 細節與例外辨偽題），每題四選項皆附詳盡逐項解析。\n' +
+            '【最高強制規則】所有中文翻譯、文法拆解與選項解析必須 100% 使用「臺灣正體中文（繁體字）」，嚴禁簡體字！只回傳合法純 JSON 物件（不要任何 markdown 標記）：\n' +
+            '{"tag":"英文頂標・5題（2-4字主題）","title":"英文標題","text":"完整英文長文（段間用\\n\\n）","vocabDetails":[{"term":"單字或片語","pos":"詞性","usage":"核心義、熟詞僻義與搭配詞（繁體）","example":"英文例句"}],"grammarPoints":[{"pattern":"關鍵長難句型","note":"文法拆解（繁體）"}],"sentenceAnalysis":[{"s":"原文重要句子","trans":"精準繁體翻譯","grammar":"文法結構拆解","focus":"考點提示"}],"questions":[{"qType":"Main Idea 主旨題","q":"1. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":0,"optDetails":["✅ (A) ...","❌ (B) ...","❌ (C) ...","❌ (D) ..."]}]}'
+          );
+        }
+        if (cat === 'zh-classical') {
+          return (
+            '請為臺灣學測衝 15 級分的高中生編寫一篇「高鑑別度古文（文言文）閱讀測驗」。\n' +
+            topicDirective + '\n' +
+            '正文請選取或嚴謹編纂經典古文（可為單篇或【甲】【乙】雙篇對讀，正文約 320～460 字），並設計「恰好 5 題學測頂標古文題」（涵蓋：① 核心旨趣題 ② 實詞虛詞辨析題 ③ 跨段／雙篇比較推論題 ④ 寫作與論證手法題 ⑤ 作者思想立場或現代遷移辨偽題），每題四選項皆附詳盡逐項解析。\n' +
+            '【最高強制規則】全文正文、語譯、詞義與解析必須 100% 使用「臺灣正體中文（繁體字）」，嚴禁簡體字！只回傳合法純 JSON 物件（不要任何 markdown 標記）：\n' +
+            '{"tag":"古文精讀・5題（2-4字主題）","title":"古文標題（繁體）","text":"完整文言文正文（段間用\\n\\n，全繁體）","vocabDetails":[{"term":"文言實詞或成語","pos":"詞性","usage":"精準古義與辨析（繁體）","example":"原文例句與考點"}],"grammarPoints":[{"pattern":"古文句式或論證結構","note":"深度分析（繁體）"}],"sentenceAnalysis":[{"s":"關鍵古文原句","trans":"精準白話語譯（繁體）","grammar":"實虛詞與特殊句法","focus":"命題考點"}],"questions":[{"qType":"核心旨趣題","q":"1. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":0,"optDetails":["✅ (A) ...","❌ (B) ...","❌ (C) ...","❌ (D) ..."]}]}'
+          );
+        }
+        return (
+          '請為臺灣學測衝 15 級分的高中生撰寫一篇「高難度長篇國文白話閱讀測驗」（難度對齊臺灣學測國綜頂標與分科測驗水準，絕不可過短或流於淺白）。\n' +
+          topicDirective + '\n' +
+          '正文篇幅必須達到「900～1,150 字（4～5 個完整深入段落）」，論證須具層次轉折、具體史實或案例與反例辯證。請設計「恰好 5 題高鑑別度測驗題」（涵蓋：① 主旨統整題 ② 跨段文意推論題 ③ 語境詞義辨析題 ④ 論證策略與寫作手法題 ⑤ 作者立場與態度辨偽題），選項具高度誘答力，每題附四選項逐項解析。\n' +
+          '【最高強制規則】全篇正文、標題、註解與詳解必須 100% 使用「臺灣正體中文（繁體字）與臺灣慣用語」，嚴禁簡體字！只回傳合法純 JSON 物件（不要任何 markdown 標記）：\n' +
+          '{"tag":"國文白話・（2-4字主題）","title":"長文標題（繁體）","text":"四至五段共900至1150字繁體白話長文（段間用\\n\\n）","vocabDetails":[{"term":"核心概念詞","pos":"詞性","usage":"文脈定義與精準用法（繁體）","example":"考點例句"}],"grammarPoints":[{"pattern":"論證結構或修辭手法","note":"深度拆解（繁體）"}],"sentenceAnalysis":[{"s":"關鍵原句","trans":"核心意涵詮釋（繁體）","grammar":"修辭或句法結構","focus":"閱讀命題考點"}],"questions":[{"qType":"主旨統整題","q":"1. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":0,"optDetails":["✅ (A) ...","❌ (B) ...","❌ (C) ...","❌ (D) ..."]}]}'
+        );
+      }
+
+      function normalizeGeneratedQuestions(qs) {
+        if (!Array.isArray(qs)) return [];
+        return qs
+          .filter(q => q && q.q && Array.isArray(q.opts) && q.opts.length >= 2)
+          .map(q => {
+            const opts = q.opts.map(o => String(o || ''));
+            let ans = Number(q.ans);
+            if (isNaN(ans) || ans < 0 || ans >= opts.length) ans = 0;
+            const optDetails = Array.isArray(q.optDetails) ? q.optDetails.map(d => String(d || '')) : [];
+            return {
+              qType: q.qType ? String(q.qType) : '',
+              q: String(q.q),
+              opts: opts,
+              ans: ans,
+              optDetails: optDetails
+            };
+          });
+      }
+
+      async function generateDailyAiPassage(isAuto, forceCat, keepSelection, skipLock) {
         const today = getTodayStr();
         const cat = (forceCat === 'zh-modern' || forceCat === 'zh-classical' || forceCat === 'en')
           ? forceCat
           : (state.dailyReadingCat || 'zh-modern');
-        const catNameMap = {
-          'zh-modern': '國文白話長文（約 950 字・5 題頂標・全繁體）',
-          'zh-classical': '古文精讀（文言文・5 題頂標・全繁體）',
-          'en': '英文 CEFR C1 長文（5 題高鑑別度）'
-        };
-        if (!isAuto) showToast('正在為你撰寫今日全新 ' + catNameMap[cat] + '...');
+        const catShort = { 'zh-modern': '國文白話長文', 'zh-classical': '古文精讀', 'en': '英文頂標長文' }[cat];
 
-        let prompt = '';
-        if (cat === 'en') {
-          prompt =
-            '請參考「臺灣大學入學分科測驗英文科頂標、學測英文 15 級分、以及新制多益 TOEIC 950+ 雙篇整合閱讀」的最高難度標準，撰寫一篇約 400～480 字的進階英文長文（可為四段深度學術評論，或 `[Text 1]` 產業／科學報告 ＋ `[Text 2]` 政策／法規／研究備忘錄之雙文整合，主題涵蓋認知科學、地緣供應鏈、環境法規、行為經濟或演化生態；句構須包含分詞構句、倒裝、同位語與條件但書）。並設計「恰好 5 題高鑑別度測驗題」（絕不可直接抄句作答，選項須具備高誘答力與條件陷阱，必須涵蓋：① Main Idea 主旨統合題 ② Cross-Paragraph / Cross-Text Reasoning 跨段或跨文深度推論題 ③ Vocabulary in Context 高階字義／熟詞僻義猜測題 ④ Tone / Attitude 作者語氣態度題 ⑤ Condition / Exception 細節與例外辨偽題），每題四選項皆附詳盡逐項解析。【最高強制規則】所有中文翻譯、文法拆解與選項解析必須 100% 使用「臺灣正體中文（繁體字）」，嚴禁出現任何簡體字！嚴格只回傳純 JSON（不可有 markdown 標記）：' +
-            '{"tag":"英文C1・5題精讀","title":"英文標題","text":"三至四段英文長文（段間用\\n\\n）","vocabDetails":[{"term":"單字或片語","pos":"詞性","usage":"核心義、熟詞僻義與搭配詞（繁體中文）","example":"例句"}],"grammarPoints":[{"pattern":"關鍵長難句型","note":"文法拆解（繁體中文）"}],"sentenceAnalysis":[{"s":"原文重要句子","trans":"精準繁體中文翻譯","grammar":"文法結構拆解","focus":"考點提示"}],"questions":[{"qType":"Main Idea 主旨題","q":"1. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":0,"optDetails":["✅ (A) ...","❌ (B) ...","❌ (C) ...","❌ (D) ..."]},{"qType":"Inference 推論題","q":"2. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":1,"optDetails":["❌ (A) ...","✅ (B) ...","❌ (C) ...","❌ (D) ..."]},{"qType":"Tone / Attitude 語氣態度題","q":"3. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":2,"optDetails":["❌ (A) ...","❌ (B) ...","✅ (C) ...","❌ (D) ..."]},{"qType":"Vocabulary in Context 字義猜測題","q":"4. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":0,"optDetails":["✅ (A) ...","❌ (B) ...","❌ (C) ...","❌ (D) ..."]},{"qType":"Reasoning 深度推論題","q":"5. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":3,"optDetails":["❌ (A) ...","❌ (B) ...","❌ (C) ...","✅ (D) ..."]}]}';
-        } else if (cat === 'zh-classical') {
-          prompt =
-            '請為臺灣學測衝 15 級分的高中生編寫一篇「高鑑別度古文（文言文）閱讀測驗」（可選先秦諸子、史傳散文、唐宋古文或兩則【甲】【乙】短古文對讀，正文約 300～420 字），並設計「恰好 5 題學測頂標古文題」（必須涵蓋：① 核心旨趣題 ② 實詞虛詞辨析題 ③ 跨段／雙篇比較推論題 ④ 寫作與論證手法題 ⑤ 作者思想立場或現代遷移辨偽題），每題四選項皆附詳盡逐項解析。【最高強制規則】全文正文、語譯、詞義與解析必須 100% 使用「臺灣正體中文（繁體字）」，絕對不可出現任何簡體字！嚴格只回傳純 JSON（不可有 markdown 標記）：' +
-            '{"tag":"古文精讀・5題頂標","title":"古文標題（繁體）","text":"完整文言文正文（段間用\\n\\n，全繁體）","vocabDetails":[{"term":"文言實詞或成語","pos":"詞性","usage":"精準古義與辨析（繁體）","example":"原文例句與考點"}],"grammarPoints":[{"pattern":"古文句式或論證結構","note":"深度分析（繁體）"}],"sentenceAnalysis":[{"s":"關鍵古文原句","trans":"精準白話語譯（繁體）","grammar":"實虛詞與特殊句法（如倒裝、轉品）","focus":"命題考點"}],"questions":[{"qType":"核心旨趣題","q":"1. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":0,"optDetails":["✅ (A) ...","❌ (B) ...","❌ (C) ...","❌ (D) ..."]},{"qType":"實詞虛詞辨析題","q":"2. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":1,"optDetails":["❌ (A) ...","✅ (B) ...","❌ (C) ...","❌ (D) ..."]},{"qType":"文意推論題","q":"3. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":2,"optDetails":["❌ (A) ...","❌ (B) ...","✅ (C) ...","❌ (D) ..."]},{"qType":"寫作手法題","q":"4. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":0,"optDetails":["✅ (A) ...","❌ (B) ...","❌ (C) ...","❌ (D) ..."]},{"qType":"思想態度辨偽題","q":"5. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":3,"optDetails":["❌ (A) ...","❌ (B) ...","❌ (C) ...","✅ (D) ..."]}]}';
-        } else {
-          prompt =
-            '請為臺灣學測衝 15 級分的高中生撰寫一篇「高難度長篇國文白話閱讀測驗」（難度必須對齊 CEFR C1 英文閱測與臺灣學測國綜頂標，絕不可過短或流於淺白！），正文篇幅必須達到「850～1,100 字（4～5 個完整深入段落）」，主題可選人文地理、科學史、美學文化、媒體思辨、社會制度或認知哲學，論證須有層次轉折與反例辯證。請設計「恰好 5 題高鑑別度測驗題」（必須涵蓋：① 主旨統整題 ② 跨段文意推論題 ③ 語境詞義辨析題 ④ 論證策略與寫作手法題 ⑤ 作者立場與態度辨偽題），選項具高度誘答力，每題附四選項逐項解析。【最高強制規則】全篇正文、標題、註解與詳解必須 100% 使用「臺灣正體中文（繁體字）與臺灣慣用語」，嚴禁出現任何簡體字！嚴格只回傳純 JSON（不可有 markdown 標記）：' +
-            '{"tag":"國文白話・千字頂標","title":"長文標題（繁體）","text":"四至五段共850至1100字繁體白話長文（段間用\\n\\n）","vocabDetails":[{"term":"核心概念詞","pos":"詞性","usage":"文脈定義與精準用法（繁體）","example":"考點例句"}],"grammarPoints":[{"pattern":"論證結構或修辭手法","note":"深度拆解（繁體）"}],"sentenceAnalysis":[{"s":"關鍵原句","trans":"核心意涵詮釋（繁體）","grammar":"修辭或句法結構","focus":"閱讀命題考點"}],"questions":[{"qType":"主旨統整題","q":"1. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":0,"optDetails":["✅ (A) ...","❌ (B) ...","❌ (C) ...","❌ (D) ..."]},{"qType":"跨段文意推論題","q":"2. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":1,"optDetails":["❌ (A) ...","✅ (B) ...","❌ (C) ...","❌ (D) ..."]},{"qType":"語境詞義辨析題","q":"3. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":2,"optDetails":["❌ (A) ...","❌ (B) ...","✅ (C) ...","❌ (D) ..."]},{"qType":"論證手法題","q":"4. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":0,"optDetails":["✅ (A) ...","❌ (B) ...","❌ (C) ...","❌ (D) ..."]},{"qType":"作者態度辨偽題","q":"5. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":3,"optDetails":["❌ (A) ...","❌ (B) ...","❌ (C) ...","✅ (D) ..."]}]}';
+        if (!skipLock) {
+          if (_readingGenLock) {
+            if (!isAuto) showToast('正在生成閱測中，請稍候...');
+            return null;
+          }
+          _readingGenLock = true;
+          setReadingGenButtonsBusy(true, '生成中...', '請稍候...');
         }
 
-        const raw = await callGemini(prompt);
-        const jsonMatch = raw.match(/\{[\s\S]*\}/);
-        if (!jsonMatch) throw new Error('回傳格式解析失敗，請再試一次');
-        const parsed = JSON.parse(jsonMatch[0]);
-        if (!parsed || !parsed.text) throw new Error('生成的文章內容不完整');
-        const newPassage = {
-          id: 'daily-' + cat + '-' + today + '-' + Date.now(),
-          category: cat,
-          dailyDate: today,
-          tag: parsed.tag || (cat === 'en' ? '英文C1・5題' : cat === 'zh-classical' ? '古文精讀・5題' : '國文白話・長文'),
-          title: parsed.title || ('今日精選閱測 (' + today + ')'),
-          text: String(parsed.text).replace(/\\n/g, '\n'),
-          vocabDetails: Array.isArray(parsed.vocabDetails) ? parsed.vocabDetails : [],
-          grammarPoints: Array.isArray(parsed.grammarPoints) ? parsed.grammarPoints : [],
-          sentenceAnalysis: Array.isArray(parsed.sentenceAnalysis) ? parsed.sentenceAnalysis : [],
-          questions: Array.isArray(parsed.questions) ? parsed.questions : []
-        };
-        state.customPassages = Array.isArray(state.customPassages) ? state.customPassages : [];
-        // 同一天同一類別只保留最新一篇（確保每日精準各一篇，不重複堆疊）
-        state.customPassages = state.customPassages.filter(p => !(p.dailyDate === today && inferPassageCategory(p) === cat));
-        state.customPassages.unshift(newPassage);
-        if (state.customPassages.length > 30) state.customPassages = state.customPassages.slice(0, 30);
-        state.lastDailyReadingDate = today;
-        if (!keepSelection) {
-          state.dailyReadingCat = cat;
-          state.currentPassageIdx = 0;
+        const allBefore = getAllPassages();
+        const activeBeforeId = (allBefore[state.currentPassageIdx] && allBefore[state.currentPassageIdx].id) || '';
+
+        try {
+          const picked = pickFreshTopic(cat);
+          const bannedTitles = getRecentPassageTitles(cat);
+          if (!isAuto) {
+            setReadingRefreshStatus('busy', '正在撰寫全新「' + catShort + '」· 主題：' + picked.topic + '...');
+          }
+          const prompt = buildPassagePrompt(cat, picked, bannedTitles);
+
+          let parsed = null;
+          let lastErr = null;
+          for (let attempt = 0; attempt < 2; attempt++) {
+            try {
+              const raw = await callGemini(
+                attempt === 0 ? prompt : (prompt + '\n\n【注意】請務必只回傳完整且合法的單一 JSON 物件，勿加入任何多餘說明文字或未跳脫的雙引號。'),
+                null,
+                { json: true, temperature: 0.95, maxOutputTokens: 8192, timeoutMs: 65000 }
+              );
+              parsed = safeParseAiJson(raw, false);
+              if (!parsed || !parsed.text || String(parsed.text).trim().length < 80) {
+                throw new Error('生成的文章正文過短或不完整');
+              }
+              break;
+            } catch (e) {
+              lastErr = e;
+              if (e && (e.code === 'NO_KEY' || e.code === 'BAD_KEY')) throw e;
+              if (attempt === 0) {
+                await new Promise(r => setTimeout(r, 600));
+              }
+            }
+          }
+          if (!parsed) throw lastErr || new Error('文章生成失敗');
+
+          const newPassage = {
+            id: 'daily-' + cat + '-' + today + '-' + Date.now(),
+            category: cat,
+            dailyDate: today,
+            tag: parsed.tag || (cat === 'en' ? '英文頂標・5題' : cat === 'zh-classical' ? '古文精讀・5題' : '國文白話・長文'),
+            title: parsed.title || (picked.topic + ' (' + today + ')'),
+            text: String(parsed.text).replace(/\\n/g, '\n').trim(),
+            vocabDetails: Array.isArray(parsed.vocabDetails) ? parsed.vocabDetails : [],
+            grammarPoints: Array.isArray(parsed.grammarPoints) ? parsed.grammarPoints : [],
+            sentenceAnalysis: Array.isArray(parsed.sentenceAnalysis) ? parsed.sentenceAnalysis : [],
+            questions: normalizeGeneratedQuestions(parsed.questions)
+          };
+
+          state.customPassages = Array.isArray(state.customPassages) ? state.customPassages : [];
+          state.customPassages = state.customPassages.filter(p => p && !(p.dailyDate === today && inferPassageCategory(p) === cat));
+          state.customPassages.unshift(newPassage);
+          if (state.customPassages.length > 36) state.customPassages = state.customPassages.slice(0, 36);
+
+          if (state.dailyReadingManualOverride) delete state.dailyReadingManualOverride[cat];
+
+          const allAfter = getAllPassages();
+          if (!keepSelection) {
+            state.dailyReadingCat = cat;
+            state.currentPassageIdx = 0;
+            state.readingSeconds = 0;
+            const deepOut = document.getElementById('reading-ai-deep-out');
+            if (deepOut) deepOut.textContent = '點擊上方按鈕，讓書童針對本篇長文做逐句解析、文法結構與高分考點拆解。';
+          } else if (activeBeforeId) {
+            const stayedIdx = allAfter.findIndex(p => p && p.id === activeBeforeId);
+            state.currentPassageIdx = stayedIdx >= 0 ? stayedIdx : getDailyPassageIndex(state.dailyReadingCat || cat);
+          }
+
+          persistState();
+          renderReading();
+          if (!isAuto) {
+            setReadingRefreshStatus('ok', '已上架全新《' + newPassage.title + '》（' + newPassage.questions.length + ' 題 · 模型：' + (_lastUsedGeminiModel || getActiveGeminiModel()) + '）', { autoHideMs: 7000 });
+            showToast('全新《' + newPassage.title.slice(0, 14) + '》已上架！');
+          }
+          return newPassage;
+        } catch (err) {
+          if (!isAuto) {
+            setReadingRefreshStatus('err', '生成「' + catShort + '」失敗：' + err.message, {
+              retry: false,
+              keyBtn: err && (err.code === 'NO_KEY' || err.code === 'BAD_KEY')
+            });
+          }
+          throw err;
+        } finally {
+          if (!skipLock) {
+            _readingGenLock = false;
+            setReadingGenButtonsBusy(false);
+          }
         }
-        persistState();
-        renderReading();
-        if (!isAuto) showToast('今日全新《' + newPassage.title.slice(0, 14) + '》已上架！');
       }
 
       async function generateDailyAiTrio(isAuto) {
+        if (_readingGenLock) {
+          if (!isAuto) showToast('正在刷新閱測中，請稍候...');
+          return;
+        }
         const today = getTodayStr();
         const cats = ['zh-modern', 'zh-classical', 'en'];
-        let created = 0;
-        if (!isAuto) showToast('正在依序生成今日三篇新閱測（白話長文・古文・英文 C1）...');
-        for (const cat of cats) {
-          if (isAuto) {
-            const existsToday = (state.customPassages || []).some(p => p.dailyDate === today && inferPassageCategory(p) === cat);
-            if (existsToday) continue;
-          }
-          try {
-            await generateDailyAiPassage(true, cat, isAuto && created > 0);
-            created++;
-          } catch (e) {
-            if (!isAuto) showToast('生成「' + cat + '」時發生錯誤：' + e.message);
-          }
+        const catNames = { 'zh-modern': '國文白話長文', 'zh-classical': '古文精讀', 'en': '英文頂標長文' };
+        const targets = isAuto
+          ? cats.filter(cat => !(state.customPassages || []).some(p => p && p.dailyDate === today && inferPassageCategory(p) === cat))
+          : cats.slice();
+
+        if (!targets.length) {
+          state.lastDailyReadingDate = today;
+          persistState();
+          return;
         }
-        state.lastDailyReadingDate = today;
-        state.currentPassageIdx = getDailyPassageIndex(state.dailyReadingCat || 'zh-modern');
-        persistState();
-        renderReading();
-        if (created > 0) {
-          showToast('今日三篇新閱測（白話長文・古文・英文 C1）已就緒！');
+
+        const prevCat = state.dailyReadingCat || 'zh-modern';
+        _readingGenLock = true;
+        setReadingGenButtonsBusy(true, '請稍候...', '刷新 0/' + targets.length);
+
+        let created = 0;
+        const failed = [];
+        let abortedNoKey = false;
+
+        try {
+          for (let i = 0; i < targets.length; i++) {
+            const cat = targets[i];
+            setReadingGenButtonsBusy(true, '請稍候...', '刷新 ' + (i + 1) + '/' + targets.length);
+            setReadingRefreshStatus('busy', (isAuto ? '每日自動更新中：' : '正在生成：') + catNames[cat] + '（第 ' + (i + 1) + ' / ' + targets.length + ' 篇）...');
+            try {
+              await generateDailyAiPassage(true, cat, true, true);
+              created++;
+            } catch (e) {
+              failed.push(catNames[cat] + '：' + (e.message || '失敗'));
+              if (e && (e.code === 'NO_KEY' || e.code === 'BAD_KEY')) {
+                abortedNoKey = true;
+                break;
+              }
+            }
+            if (i < targets.length - 1) {
+              await new Promise(r => setTimeout(r, 450));
+            }
+          }
+
+          const allReadyToday = cats.every(cat => (state.customPassages || []).some(p => p && p.dailyDate === today && inferPassageCategory(p) === cat));
+          if (allReadyToday || created > 0) {
+            if (allReadyToday) state.lastDailyReadingDate = today;
+            state.dailyReadingManualOverride = {};
+          }
+          state.dailyReadingCat = prevCat;
+          state.currentPassageIdx = getDailyPassageIndex(prevCat);
+          persistState();
+          renderReading();
+
+          if (abortedNoKey) {
+            setReadingRefreshStatus('err', '尚未設定或 Gemini API Key 無效，目前顯示離線精選題庫。', { keyBtn: true });
+          } else if (failed.length === 0 && created > 0) {
+            setReadingRefreshStatus('ok', '今日 ' + created + ' 篇全新多元閱測已就緒（模型：' + (_lastUsedGeminiModel || getActiveGeminiModel()) + '）！', { autoHideMs: 8000 });
+            showToast('今日三篇新閱測（白話・古文・英文）已就緒！');
+          } else if (created > 0 && failed.length > 0) {
+            setReadingRefreshStatus('err', '已更新 ' + created + ' 篇，另有失敗：' + failed.join(' ｜ '), { retry: true });
+          } else if (failed.length > 0) {
+            setReadingRefreshStatus('err', (isAuto ? '自動刷新失敗：' : '刷新失敗：') + failed[0], { retry: true });
+          }
+        } finally {
+          _readingGenLock = false;
+          setReadingGenButtonsBusy(false);
         }
       }
 
       async function generateDailyAiVocab(isAuto) {
-        const today = getTodayStr();
-        const existingWords = state.vocabList.slice(0, 40).map(v => v.word).join(', ');
-        if (!isAuto) showToast('正在為你挑選今日 5 個全新學測／CEFR C1 深度單字...');
-        const prompt =
-          '請為台灣學測衝 15 級分的高中生挑選 5 個高頻進階英文單字（至少包含 2 個熟詞僻義陷阱字），不可與以下單字重複：' + existingWords +
-          '。嚴格只回傳純 JSON 陣列（不要 markdown）：' +
-          '[{"word":"單字","phonetic":"/音標/","pos":"詞性","level":"C1","polysemy":true,"meaning":"中文核心義與熟詞僻義","etymology":"詞根詞綴聯想","collocations":["搭配詞1（中譯）","搭配詞2（中譯）"],"synonyms":"同反義與易混辨析","trap":"學測提分提醒","example":"英文例句","exampleZh":"中文翻譯"}]';
-        const raw = await callGemini(prompt);
-        const arrMatch = raw.match(/\[[\s\S]*\]/);
-        if (!arrMatch) throw new Error('單字格式解析失敗，請再試一次');
-        const list = JSON.parse(arrMatch[0]);
-        if (!Array.isArray(list) || !list.length) throw new Error('未取得新單字');
-        const seen = new Set(state.vocabList.map(v => v.word.toLowerCase()));
-        let added = 0;
-        list.reverse().forEach(v => {
-          if (v && v.word && !seen.has(String(v.word).toLowerCase())) {
-            seen.add(String(v.word).toLowerCase());
-            v.addedDate = today;
-            state.vocabList.unshift(v);
-            added++;
-          }
-        });
-        state.lastDailyVocabDate = today;
-        state.vocabMode = 'daily';
-        state.vocabIdx = 0;
-        persistState();
-        renderVocabAndKennel();
-        renderVocabLibrary();
-        showToast('今日已新增 ' + added + ' 個全新深度解析單字！');
+        if (_vocabGenLock) {
+          if (!isAuto) showToast('正在生成今日單字中，請稍候...');
+          return;
+        }
+        _vocabGenLock = true;
+        const btn = document.getElementById('btn-ai-daily-vocab');
+        const origLabel = btn ? btn.textContent : '';
+        if (btn) { btn.disabled = true; btn.classList.add('btn-busy'); btn.textContent = '生成中...'; }
+
+        try {
+          const today = getTodayStr();
+          const existingWords = state.vocabList.slice(0, 60).map(v => v.word).join(', ');
+          if (!isAuto) showToast('正在為你挑選今日 5 個全新學測／多益高階單字...');
+          const prompt =
+            '請為臺灣學測衝 15 級分與多益 950+ 的高中生挑選 5 個高頻進階英文單字（主題多元涵蓋自然、經濟、法律、歷史、日常商務，至少包含 2 個熟詞僻義陷阱字，不可重複科技/AI 詞彙），且不可與以下單字重複：' + existingWords +
+            '。所有中文須用臺灣繁體字。只回傳合法純 JSON 陣列（不要 markdown）：' +
+            '[{"word":"單字","phonetic":"/音標/","pos":"詞性","level":"C1","polysemy":true,"meaning":"中文核心義與熟詞僻義","etymology":"詞根詞綴聯想","collocations":["搭配詞1（中譯）","搭配詞2（中譯）"],"synonyms":"同反義與易混辨析","trap":"學測提分提醒","example":"英文例句","exampleZh":"中文翻譯"}]';
+          const raw = await callGemini(prompt, null, { json: true, expectArray: true, temperature: 0.9, maxOutputTokens: 4096 });
+          const list = safeParseAiJson(raw, true);
+          if (!Array.isArray(list) || !list.length) throw new Error('未取得新單字');
+          const seen = new Set(state.vocabList.map(v => v.word.toLowerCase()));
+          let added = 0;
+          list.reverse().forEach(v => {
+            if (v && v.word && !seen.has(String(v.word).toLowerCase())) {
+              seen.add(String(v.word).toLowerCase());
+              v.addedDate = today;
+              v.srsStage = 0;
+              v.nextReviewDate = today;
+              state.vocabList.unshift(v);
+              added++;
+            }
+          });
+          if (added > 0) state.lastDailyVocabDate = today;
+          state.vocabMode = 'daily';
+          state.vocabIdx = 0;
+          persistState();
+          renderVocabAndKennel();
+          renderVocabLibrary();
+          showToast('今日已新增 ' + added + ' 個全新深度解析單字！');
+        } finally {
+          _vocabGenLock = false;
+          if (btn) { btn.disabled = false; btn.classList.remove('btn-busy'); btn.textContent = origLabel; }
+        }
       }
 
-      async function checkDailyUpdates() {
+      async function checkDailyUpdates(source) {
+        const now = Date.now();
+        if (source === 'visibility' && now - _lastAutoCheckTs < 15000) return;
+        _lastAutoCheckTs = now;
+
         const today = getTodayStr();
         const hasKey = !!(safeStorageGet('qingmo_gemini_key') || '').trim();
 
-        // 1. 每日自動更新「今日三篇（白話國文・古文・英文各一篇）」
+        if (state.dailyReadingManualOverrideDate && state.dailyReadingManualOverrideDate !== today) {
+          state.dailyReadingManualOverride = {};
+          state.dailyReadingManualOverrideDate = '';
+          persistState();
+        }
+
         const missingTodayCat = ['zh-modern', 'zh-classical', 'en'].some(cat =>
-          !(state.customPassages || []).some(p => p.dailyDate === today && inferPassageCategory(p) === cat)
+          !(state.customPassages || []).some(p => p && p.dailyDate === today && inferPassageCategory(p) === cat)
         );
         if (state.lastDailyReadingDate !== today || (hasKey && missingTodayCat)) {
           state.currentPassageIdx = getDailyPassageIndex(state.dailyReadingCat || 'zh-modern');
-          if (hasKey) {
-            generateDailyAiTrio(true).catch(() => {});
-          } else {
-            state.lastDailyReadingDate = today;
-            persistState();
-          }
           renderReading();
+          if (hasKey && !_readingGenLock) {
+            generateDailyAiTrio(true).catch(err => {
+              setReadingRefreshStatus('err', '每日自動刷新失敗：' + (err && err.message ? err.message : '未知錯誤'), { retry: true });
+            });
+          } else if (!hasKey && source === 'tab-reading') {
+            setReadingRefreshStatus('info', '目前使用離線精選題庫（每日依日期自動輪替）；設定 Gemini API Key 即可每日自動生成全新多元三篇。', { keyBtn: true });
+          }
         }
 
-        // 2. 每日自動輪替／更新今日單字
         if (state.lastDailyVocabDate !== today) {
-          if (hasKey) {
+          if (hasKey && !_vocabGenLock) {
             generateDailyAiVocab(true).catch(() => {});
-          } else {
-            state.lastDailyVocabDate = today;
-            persistState();
           }
           renderVocabAndKennel();
         }
@@ -8559,6 +9301,7 @@
           if (tab === 'reading') {
             document.getElementById('reading-nav-dot').style.display = 'none';
             renderReading();
+            checkDailyUpdates('tab-reading').catch(() => {});
           }
           if (tab === 'mistakes') { renderMistakes(); renderSmartNotes(); }
           if (tab === 'ai') { renderFormulas(); renderSymPad(); renderAiChat(); }
@@ -8578,7 +9321,19 @@
           }
           if (mId === 'modal-ai') {
             document.getElementById('gemini-key-input').value = safeStorageGet('qingmo_gemini_key') || '';
-            document.getElementById('gemini-model-select').value = getActiveGeminiModel();
+            const savedRawModel = (safeStorageGet('qingmo_gemini_model') || '').trim();
+            const selEl = document.getElementById('gemini-model-select');
+            const custEl = document.getElementById('gemini-custom-model-input');
+            const stBox = document.getElementById('ai-model-status-box');
+            const activeM = getActiveGeminiModel();
+            if (savedRawModel === 'custom' || !PRESET_GEMINI_MODELS.includes(activeM)) {
+              selEl.value = 'custom';
+              if (custEl) { custEl.style.display = 'block'; custEl.value = safeStorageGet('qingmo_gemini_custom_model') || activeM; }
+            } else {
+              selEl.value = activeM;
+              if (custEl) custEl.style.display = 'none';
+            }
+            if (stBox) stBox.style.display = 'none';
           }
         }
 
@@ -8738,18 +9493,20 @@
           const q = document.getElementById('mistake-q-input').value.trim();
           const attImgs = (subjectAlbums.mistakes && subjectAlbums.mistakes.length) ? subjectAlbums.mistakes : [];
           if (!q && !attImgs.length) return showToast('請先輸入題目或上傳題目圖片');
-          const out = document.getElementById('mistake-ai-output');
-          out.textContent = '書童推演中...';
-          try {
-            const reply = await callGemini(
-              '你是台灣學測頂標名師，請針對這題「' + state.mistakeSubj + '」題目提供結構化解析，所有數學與化學公式請使用標準 LaTeX（行內用 $...$，獨立公式用 $$...$$），並依下列標題輸出：\n### 核心觀念\n### 分步詳解\n### 考場易錯陷阱\n### 同觀念變式題（附簡答）\n\n題目：' + q,
-              attImgs
-            );
-            out.innerHTML = renderRichAiHtml(reply);
-            typesetMath(out);
-          } catch (err) {
-            out.textContent = err.message;
-          }
+          await withButtonBusy(target, '推演中...', async () => {
+            const out = document.getElementById('mistake-ai-output');
+            out.innerHTML = '<div style="color:var(--jade);font-size:13px;"><span class="ai-spinner"></span>書童推演中...</div>';
+            try {
+              const reply = await callGemini(
+                '你是臺灣學測頂標名師，請使用臺灣繁體中文針對這題「' + state.mistakeSubj + '」題目提供結構化解析，所有數學與化學公式請使用標準 LaTeX（行內用 $...$，獨立公式用 $$...$$），並依下列標題輸出：\n### 核心觀念\n### 分步詳解\n### 考場易錯陷阱\n### 同觀念變式題（附簡答）\n\n題目：' + q,
+                attImgs
+              );
+              out.innerHTML = renderRichAiHtml(reply);
+              typesetMath(out);
+            } catch (err) {
+              renderAiErrorBanner(err, out);
+            }
+          });
         }
 
         // 全科 AI
@@ -8805,22 +9562,29 @@
           const sys = state.socraticMode
             ? '請採用蘇格拉底引導法，不要直接給最終答案，請用 ### 核心線索 與 ### 思考引導 兩段輸出，所有數學公式請使用標準 LaTeX（行內用 $...$，獨立公式用 $$...$$）：'
             : '你是台灣學測全科名師，請務必結構清晰、易於閱讀地解答。所有數學公式、分數、根號、次方務必使用標準 LaTeX（行內 $...$，重要公式 $$...$$），並嚴格分成以下小節輸出：\n### 核心觀念\n### 分步詳解\n### 易錯陷阱\n### 關鍵口訣\n';
-          try {
-            const ans = await callGemini(sys + '\n' + (msg || '請綜合解析這 ' + attImgs.length + ' 張圖片中的所有題目，並先簡短重述題幹'), attImgs);
-            state.aiChatLog.push({
-              role: 'ai',
-              q: qText,
-              text: ans,
-              subj: detectSubjectFromText(qText + ' ' + ans),
-              savedToMistake: false
-            });
-            if (state.aiChatLog.length > 30) state.aiChatLog = state.aiChatLog.slice(-30);
-            persistState();
-            renderAiChat();
-          } catch (err) {
-            loadingDiv.style.color = '#eb9b8e';
-            loadingDiv.textContent = err.message;
-          }
+          await withButtonBusy(target, '回覆中...', async () => {
+            try {
+              const ans = await callGemini(sys + '\n（請一律使用臺灣繁體中文回覆）\n' + (msg || '請綜合解析這 ' + attImgs.length + ' 張圖片中的所有題目，並先簡短重述題幹'), attImgs);
+              state.aiChatLog.push({
+                role: 'ai',
+                q: qText,
+                text: ans,
+                subj: detectSubjectFromText(qText + ' ' + ans),
+                savedToMistake: false
+              });
+              if (state.aiChatLog.length > 30) state.aiChatLog = state.aiChatLog.slice(-30);
+              // 送出成功後自動清空已附題目照，避免下一則純文字問題重複傳送舊圖
+              if (attImgs.length) {
+                subjectAlbums.ai = [];
+                saveMediaAsset('albums_map', subjectAlbums).catch(() => {});
+                renderSubjectAlbums();
+              }
+              persistState();
+              renderAiChat();
+            } catch (err) {
+              renderAiErrorBanner(err, loadingDiv);
+            }
+          });
         }
 
         else if (action === 'ai-msg-to-mistake') {
@@ -8864,20 +9628,33 @@
           state.aiChatLog = Array.isArray(state.aiChatLog) ? state.aiChatLog : [];
           state.aiChatLog.push({ role: 'user', text: qPrompt });
           renderAiChat();
-          try {
-            const ans = await callGemini('請根據高中' + item.subj + '「' + item.title + '」（' + item.body + '）出一題學測難度四選一單選題，並附詳解（使用清晰符號如 x²、√、≤、≥）。');
-            state.aiChatLog.push({ role: 'ai', q: qPrompt, text: ans, subj: item.subj, savedToMistake: false });
-            persistState();
-            renderAiChat();
-          } catch (err) {
-            showToast(err.message);
-          }
+          await withButtonBusy(target, '出題中...', async () => {
+            const box = document.getElementById('ai-chat-history');
+            const ld = document.createElement('div');
+            ld.style.cssText = 'margin-top:10px;color:var(--jade);font-size:13px;';
+            ld.innerHTML = '<span class="ai-spinner"></span>正在依公式出題...';
+            if (box) { box.appendChild(ld); box.scrollTop = box.scrollHeight; }
+            try {
+              const ans = await callGemini('請用臺灣繁體中文，根據高中' + item.subj + '「' + item.title + '」（' + item.body + '）出一題學測／分科頂標難度四選一單選題，並附詳解（數學與化學公式請用標準 LaTeX $...$）。');
+              state.aiChatLog.push({ role: 'ai', q: qPrompt, text: ans, subj: item.subj, savedToMistake: false });
+              persistState();
+              renderAiChat();
+            } catch (err) {
+              renderAiErrorBanner(err, ld);
+            }
+          });
         }
 
         // 閱讀筆記（每日自動更新＋三色雙模螢光筆＋逐句精讀）
+        else if (action === 'dismiss-reading-status') {
+          setReadingRefreshStatus('hide');
+        }
+
         else if (action === 'select-passage') {
           state.currentPassageIdx = Number(target.dataset.idx);
           state.readingSeconds = 0;
+          const deepOut = document.getElementById('reading-ai-deep-out');
+          if (deepOut) deepOut.textContent = '點擊上方按鈕，讓書童針對本篇長文做逐句解析、文法結構與高分考點拆解。';
           persistState();
           renderReading();
         }
@@ -8887,6 +9664,8 @@
           state.dailyReadingCat = cat;
           state.currentPassageIdx = getDailyPassageIndex(cat);
           state.readingSeconds = 0;
+          const deepOut = document.getElementById('reading-ai-deep-out');
+          if (deepOut) deepOut.textContent = '點擊上方按鈕，讓書童針對本篇長文做逐句解析、文法結構與高分考點拆解。';
           persistState();
           renderReading();
         }
@@ -8898,22 +9677,28 @@
 
         else if (action === 'refresh-daily-reading') {
           const cat = state.dailyReadingCat || 'zh-modern';
+          const today = getTodayStr();
           state.dailyReadingOffsets = state.dailyReadingOffsets || { 'zh-modern': 0, 'zh-classical': 0, 'en': 0 };
-          // 若今天剛有 AI 生成的該類文章，切換輪替離線題庫時先移開今日標籤或依題庫輪替
+          state.dailyReadingManualOverride = state.dailyReadingManualOverride || {};
           const all = getAllPassages();
           const pool = [];
-          all.forEach((p, idx) => { if (inferPassageCategory(p) === cat) pool.push(idx); });
+          all.forEach((p, idx) => { if (p && inferPassageCategory(p) === cat) pool.push(idx); });
           if (pool.length > 1) {
             const curPos = pool.indexOf(state.currentPassageIdx);
-            state.currentPassageIdx = pool[(curPos + 1) % pool.length];
+            const nextIdx = pool[(curPos >= 0 ? curPos + 1 : 0) % pool.length];
+            state.currentPassageIdx = nextIdx;
             state.dailyReadingOffsets[cat] = (Number(state.dailyReadingOffsets[cat]) || 0) + 1;
+            state.dailyReadingManualOverride[cat] = all[nextIdx].id;
+            state.dailyReadingManualOverrideDate = today;
+            const deepOut = document.getElementById('reading-ai-deep-out');
+            if (deepOut) deepOut.textContent = '點擊上方按鈕，讓書童針對本篇長文做逐句解析、文法結構與高分考點拆解。';
+            state.readingSeconds = 0;
+            persistState();
+            renderReading();
+            showToast('已切換：《' + all[nextIdx].title.slice(0, 14) + '》');
           } else {
-            state.currentPassageIdx = getDailyPassageIndex(cat);
+            showToast('目前此類題庫只有 1 篇，可點「AI 換新本篇」生成新文章！');
           }
-          state.readingSeconds = 0;
-          persistState();
-          renderReading();
-          showToast('已切換本類另一篇高難度題庫文章！');
         }
 
         else if (action === 'toggle-tap-hl') {
@@ -8998,43 +9783,49 @@
           const kind = target.dataset.kind;
           const all = getAllPassages();
           const p = all[state.currentPassageIdx] || all[0];
+          if (!p) return;
           if (kind === 'sentence') {
-            showToast('書童正在生成全篇逐句精讀分析...');
-            try {
-              const raw = await callGemini(
-                '請針對以下閱讀文章挑選 5～7 句最重要句子（涵蓋每段主旨與難句），進行逐句精讀分析。嚴格只回傳純 JSON 陣列（不要 markdown）：' +
-                '[{"s":"原文句子","trans":"精準中文翻譯或白話語譯","grammar":"文法句構或修辭手法拆解","focus":"學測命題考點提示"}]\n\n文章：\n' + p.text
-              );
-              const m = raw.match(/\[[\s\S]*\]/);
-              if (m) {
-                const parsed = JSON.parse(m[0]);
-                if (Array.isArray(parsed) && parsed.length) {
-                  p.sentenceAnalysis = parsed;
-                  state.readingDeepTab = 'sentence';
-                  persistState();
-                  renderReading();
-                  showToast('已補齊 ' + parsed.length + ' 句逐句精讀分析！');
-                  return;
-                }
+            await withButtonBusy(target, '分析中...', async () => {
+              setReadingRefreshStatus('busy', '正在生成本篇逐句精讀分析...');
+              try {
+                const raw = await callGemini(
+                  '請用臺灣繁體中文，針對以下閱讀文章挑選 6～8 句最重要句子（涵蓋每段主旨與難句），進行逐句精讀分析。只回傳合法純 JSON 陣列（不要 markdown）：' +
+                  '[{"s":"原文句子","trans":"精準繁體中文翻譯或白話語譯","grammar":"文法句構或修辭手法拆解","focus":"學測命題考點提示"}]\n\n文章：\n' + p.text,
+                  null,
+                  { json: true, expectArray: true, maxOutputTokens: 6144 }
+                );
+                const parsed = safeParseAiJson(raw, true);
+                if (!Array.isArray(parsed) || !parsed.length) throw new Error('未取得有效逐句資料');
+                state.passageSentenceAnalysisMap = state.passageSentenceAnalysisMap || {};
+                state.passageSentenceAnalysisMap[p.id] = parsed;
+                state.readingDeepTab = 'sentence';
+                persistState();
+                renderReading();
+                setReadingRefreshStatus('ok', '已永久保存 ' + parsed.length + ' 句逐句精讀分析！', { autoHideMs: 5000 });
+                showToast('已補齊 ' + parsed.length + ' 句逐句精讀分析！');
+              } catch (err) {
+                setReadingRefreshStatus('hide');
+                state.readingDeepTab = 'ai';
+                renderReading();
+                renderAiErrorBanner(err, document.getElementById('reading-ai-deep-out'));
               }
-              throw new Error('逐句 JSON 解析失敗，已顯示於 AI 精講區');
-            } catch (err) {
-              state.readingDeepTab = 'ai';
-              renderReading();
-              document.getElementById('reading-ai-deep-out').textContent = err.message;
-            }
+            });
             return;
           }
-          const out = document.getElementById('reading-ai-deep-out');
-          out.textContent = '書童正在逐句拆解本篇重點...';
-          const ask = kind === 'vocab'
-            ? '請針對以下文章整理 6 個最高頻必背單字／詞語，包含詞性、搭配詞、同反義詞與實戰造句：\n\n' + p.text
-            : '請針對以下文章挑出 3 句最核心的長難句或文言轉折句，逐句拆解文法結構、修辭手法與閱讀考點：\n\n' + p.text;
-          try {
-            out.innerHTML = '<div class="math-formatted">' + formatMathText(await callGemini(ask)) + '</div>';
-          } catch (err) {
-            out.textContent = err.message;
-          }
+          await withButtonBusy(target, '解析中...', async () => {
+            const out = document.getElementById('reading-ai-deep-out');
+            out.innerHTML = '<div style="color:var(--jade);font-size:12.5px;"><span class="ai-spinner"></span>書童正在逐句拆解本篇重點...</div>';
+            const ask = kind === 'vocab'
+              ? '請用臺灣繁體中文，針對以下文章整理 6 個最高頻必背單字／詞語（含詞性、搭配詞、同反義詞與實戰造句），請用 ### 分節輸出：\n\n' + p.text
+              : '請用臺灣繁體中文，針對以下文章挑出 4 句最核心的長難句或文言轉折句，逐句拆解文法結構、修辭手法與閱讀考點，請用 ### 分節輸出：\n\n' + p.text;
+            try {
+              const reply = await callGemini(ask);
+              out.innerHTML = renderRichAiHtml(reply);
+              typesetMath(out);
+            } catch (err) {
+              renderAiErrorBanner(err, out);
+            }
+          });
         }
 
         else if (action === 'highlight-selection') {
@@ -9151,17 +9942,21 @@
           const txt = document.getElementById('feynman-input').value.trim();
           const fItem = FEYNMAN_TOPICS[state.feynmanSubj];
           if (!txt) return showToast('請先試著用白話寫出你的解釋再請教授拷問！');
-          const box = document.getElementById('feynman-ai-box');
-          box.style.display = 'block';
-          box.textContent = '費曼教授正在檢驗你的邏輯漏洞並準備追問...';
-          try {
-            box.textContent = await callGemini(
-              '請扮演費曼教授（Feynman Technique），針對高中「' + state.feynmanSubj + '」命題「' + fItem.title + '」檢核學生的白話輸出：\n' +
-              '1. 給出理解度評分（0~100%）與講對的亮點\n2. 指出 1~2 個邏輯跳躍、概念模糊或遺漏的關鍵條件\n3. 提出一個直擊核心的「費曼追問」逼學生想透。\n\n學生輸出：\n' + txt
-            );
-          } catch (err) {
-            box.textContent = err.message;
-          }
+          await withButtonBusy(target, '拷問中...', async () => {
+            const box = document.getElementById('feynman-ai-box');
+            box.style.display = 'block';
+            box.innerHTML = '<div style="color:var(--jade);"><span class="ai-spinner"></span>費曼教授正在檢驗你的邏輯漏洞並準備追問...</div>';
+            try {
+              const reply = await callGemini(
+                '請用臺灣繁體中文扮演費曼教授（Feynman Technique），針對高中「' + state.feynmanSubj + '」命題「' + fItem.title + '」檢核學生的白話輸出（數學式用 $...$），請用 ### 標題分成三段：\n' +
+                '### 理解度評分與亮點\n### 邏輯跳躍與遺漏條件\n### 費曼追問\n\n學生輸出：\n' + txt
+              );
+              box.innerHTML = renderRichAiHtml(reply);
+              typesetMath(box);
+            } catch (err) {
+              renderAiErrorBanner(err, box);
+            }
+          });
         }
 
         else if (action === 'feynman-mark-done') {
@@ -9209,14 +10004,18 @@
           const unit = document.getElementById('blurt-unit-input').value.trim() || '本單元';
           const txt = document.getElementById('blurt-editor').value.trim();
           if (!txt) return showToast('請先在白紙默寫區輸入你記得的內容');
-          const out = document.getElementById('blurt-ai-out');
-          out.style.display = 'block';
-          out.textContent = '書童比對課綱考點並抓出遺漏空白處...';
-          try {
-            out.textContent = await callGemini('這是台灣高中生剛讀完「' + subj + ' - ' + unit + '」後合書進行 5 分鐘主動提取的默寫內容。請：\n1. 指出已經記熟的核心點\n2. 列出 3 個最容易考但學生剛才漏寫的關鍵考點或易混邊界\n3. 給一句下次複習的精準提點。\n\n學生默寫：\n' + txt);
-          } catch (err) {
-            out.textContent = err.message;
-          }
+          await withButtonBusy(target, '比對中...', async () => {
+            const out = document.getElementById('blurt-ai-out');
+            out.style.display = 'block';
+            out.innerHTML = '<div style="color:var(--jade);"><span class="ai-spinner"></span>書童比對課綱考點並抓出遺漏空白處...</div>';
+            try {
+              const reply = await callGemini('這是臺灣高中生剛讀完「' + subj + ' - ' + unit + '」後合書進行 5 分鐘主動提取的默寫內容。請用臺灣繁體中文（數學式用 $...$）以 ### 分節輸出：\n### 已記熟的核心點\n### 遺漏的關鍵考點與易混邊界\n### 下次複習提點\n\n學生默寫：\n' + txt);
+              out.innerHTML = renderRichAiHtml(reply);
+              typesetMath(out);
+            } catch (err) {
+              renderAiErrorBanner(err, out);
+            }
+          });
         }
 
         else if (action === 'blurt-save-log') {
@@ -9467,26 +10266,35 @@
             3: 'Lv.3 學測頂標 15 級分跨單元推論題',
             4: 'Lv.4 大學入學分科測驗／師大附中段考魔王級（英文科對標多益 950+／分科頂標長難句與熟詞僻義；數理化地科須含多步驟計算或條件陷阱，公式用標準 LaTeX $...$）'
           }[lv] || 'Lv.3 學測頂標題';
-          showToast('AI 正在生成 ' + subj + ' ' + levelDesc + '...');
-          try {
-            const raw = await callGemini(
-              '請參考臺灣大學入學分科測驗、學測 15 級分頂標與師大附中段考水準，出一題「' + subj + '」科、難度為【' + levelDesc + '】的高鑑別度四選一單選題（題幹須具完整情境或推導條件，選項須有高誘答力；所有中文一律使用臺灣繁體字，數學與化學式請使用標準 LaTeX $...$）。嚴格只回傳純 JSON（不要 markdown 標記）：{"q":"完整題幹","opts":["(A) ...","(B) ...","(C) ...","(D) ..."],"ans":0,"exp":"逐項分析為何正確與其他選項錯誤之處"}'
-            );
-            const jsonMatch = raw.match(/\{[\s\S]*\}/);
-            if (!jsonMatch) throw new Error('JSON 解析失敗');
-            const parsed = JSON.parse(jsonMatch[0]);
-            if (parsed && parsed.q && Array.isArray(parsed.opts)) {
-              const newItem = { lv: lv, q: parsed.q, opts: parsed.opts, ans: Number(parsed.ans) || 0, exp: parsed.exp || '' };
-              ADAPTIVE_BANK[subj].push(newItem);
-              currentAdaptiveQ = Object.assign({ subj: subj }, newItem);
-              currentAdaptiveAnswered = false;
-              renderAdaptiveQuiz(true);
-              typesetMath(document.getElementById('adaptive-question-box'));
-              showToast('AI ' + subj + ' Lv.' + lv + ' 高難度新題已就緒！');
+          await withButtonBusy(target, '出題中...', async () => {
+            showToast('AI 正在生成 ' + subj + ' Lv.' + lv + ' 高鑑別度新題...');
+            const recentQs = (ADAPTIVE_BANK[subj] || []).slice(-6).map(x => String(x.q || '').slice(0, 26)).join(' / ');
+            const enDiversity = subj === '英文' ? '（題目題材請選自然科學、歷史、經濟、法律、商務或文化，避免再寫 AI）' : '';
+            try {
+              const raw = await callGemini(
+                '請參考臺灣大學入學分科測驗、學測 15 級分頂標與師大附中段考水準，出一題「' + subj + '」科、難度為【' + levelDesc + '】的高鑑別度四選一單選題' + enDiversity + '（題幹須具完整情境或推導條件，選項須有高誘答力；不可與近期題目重複：' + recentQs + '；所有中文一律使用臺灣繁體字，數學與化學式請使用標準 LaTeX $...$，JSON 內反斜線請正確雙重跳脫如 \\\\frac）。只回傳合法純 JSON（不要 markdown）：{"q":"完整題幹","opts":["(A) ...","(B) ...","(C) ...","(D) ..."],"ans":0,"exp":"逐項分析為何正確與其他選項錯誤之處"}',
+                null,
+                { json: true, temperature: 0.85, maxOutputTokens: 3072 }
+              );
+              const parsed = safeParseAiJson(raw, false);
+              if (parsed && parsed.q && Array.isArray(parsed.opts) && parsed.opts.length >= 2) {
+                let ansIdx = Number(parsed.ans);
+                if (isNaN(ansIdx) || ansIdx < 0 || ansIdx >= parsed.opts.length) ansIdx = 0;
+                const newItem = { lv: lv, q: String(parsed.q), opts: parsed.opts.map(String), ans: ansIdx, exp: String(parsed.exp || '') };
+                ADAPTIVE_BANK[subj] = ADAPTIVE_BANK[subj] || [];
+                ADAPTIVE_BANK[subj].push(newItem);
+                currentAdaptiveQ = Object.assign({ subj: subj }, newItem);
+                currentAdaptiveAnswered = false;
+                renderAdaptiveQuiz(true);
+                typesetMath(document.getElementById('adaptive-question-box'));
+                showToast('AI ' + subj + ' Lv.' + lv + ' 新題已就緒！');
+              } else {
+                throw new Error('回傳題目格式不完整');
+              }
+            } catch (err) {
+              showToast('AI 出題失敗：' + err.message);
             }
-          } catch (err) {
-            showToast('AI 出題失敗：' + err.message);
-          }
+          });
         }
 
         else if (action === 'test-progress-reminder') {
@@ -9590,11 +10398,16 @@
             4: '針對【第4階終稿對照】預估等第分數、肯定進步處並給最後 2 處微調建議。'
           };
           const prevRef = (step === 4 && state.stepDrafts && state.stepDrafts[1]) ? ('\n【第1階原構想】\n' + state.stepDrafts[1]) : '';
-          try {
-            fb.textContent = await callGemini('你是台灣學測作文頂標教練，科目「' + mode + '」，題目「' + topic + '」。\n' + prompts[step] + prevRef + '\n\n【學生本階草稿】\n' + txt);
-          } catch (err) {
-            fb.textContent = err.message;
-          }
+          await withButtonBusy(target, '診斷中...', async () => {
+            fb.innerHTML = '<div style="color:var(--jade);"><span class="ai-spinner"></span>寫作教練正在針對第 ' + step + ' 階診斷升格...</div>';
+            try {
+              const reply = await callGemini('你是臺灣學測作文頂標教練，請用臺灣繁體中文回覆，並以 ### 分節輸出。科目「' + mode + '」，題目「' + topic + '」。\n' + prompts[step] + prevRef + '\n\n【學生本階草稿】\n' + txt);
+              fb.innerHTML = renderRichAiHtml(reply);
+              typesetMath(fb);
+            } catch (err) {
+              renderAiErrorBanner(err, fb);
+            }
+          });
         }
 
         else if (action === 'select-trans-set') {
@@ -9636,53 +10449,71 @@
         }
 
         else if (action === 'ai-grade-trans') {
-          const cur = TRANS_SETS[state.transIdx] || TRANS_SETS[0];
+          const allSets = getAllTransSets();
+          const cur = allSets[state.transIdx] || allSets[0];
           const s1 = document.getElementById('trans-in-1').value.trim();
           const s2 = document.getElementById('trans-in-2').value.trim();
           if (!s1 && !s2) return showToast('請先輸入英文翻譯');
-          const fb = document.getElementById('trans-feedback-box');
-          fb.style.display = 'block';
-          fb.textContent = '依台灣學測 8 分制逐錯批改中...';
-          try {
-            fb.textContent = await callGemini(
-              '你是台灣學測英文翻譯嚴格閱卷教授（共 8 分，每錯 0.5 分）。\n題目：\n1. ' + cur.zh1 + '\n2. ' + cur.zh2 +
-              '\n學生譯文：\n1. ' + (s1 || '(未答)') + '\n2. ' + (s2 || '(未答)') +
-              '\n請給出：1. 預估得分（X/8分） 2. 逐句扣分明細 3. C1 滿分範譯與 3 個高頻搭配詞。'
-            );
-            state.coins += 8;
-            persistState();
-            renderDashboard();
-          } catch (err) {
-            fb.textContent = err.message;
-          }
+          await withButtonBusy(target, '批改中...', async () => {
+            const fb = document.getElementById('trans-feedback-box');
+            fb.style.display = 'block';
+            fb.innerHTML = '<div style="color:var(--jade);"><span class="ai-spinner"></span>依臺灣學測 8 分制逐錯批改中...</div>';
+            try {
+              const reply = await callGemini(
+                '你是臺灣學測英文翻譯嚴格閱卷教授（共 8 分，每錯 0.5 分）。請用臺灣繁體中文以 ### 分節輸出。\n題目：\n1. ' + cur.zh1 + '\n2. ' + cur.zh2 +
+                '\n學生譯文：\n1. ' + (s1 || '(未答)') + '\n2. ' + (s2 || '(未答)') +
+                '\n### 預估得分\n### 逐句扣分明細\n### C1 滿分範譯與高頻搭配詞'
+              );
+              fb.innerHTML = renderRichAiHtml(reply);
+              state.coins += 8;
+              persistState();
+              renderDashboard();
+            } catch (err) {
+              renderAiErrorBanner(err, fb);
+            }
+          });
         }
 
         else if (action === 'ai-gen-trans') {
-          showToast('正在生成全新學測中翻英題組...');
-          try {
-            const raw = await callGemini('請出 1 組台灣學測兩句連貫中翻英，嚴格格式：\nZH1: 第一句\nZH2: 第二句\nHINTS: 搭配詞提示\nREF: 滿分範譯');
-            const m1 = raw.match(/ZH1:\s*(.+)/);
-            const m2 = raw.match(/ZH2:\s*(.+)/);
-            const mh = raw.match(/HINTS:\s*([\s\S]*?)(?=REF:|$)/);
-            const mr = raw.match(/REF:\s*([\s\S]*)/);
-            TRANS_SETS.push({
-              id: 'tr-ai-' + Date.now(),
-              tag: (TRANS_SETS.length + 1) + '. AI 新題',
-              zh1: m1 ? m1[1].trim() : raw.slice(0, 80),
-              zh2: m2 ? m2[1].trim() : '請依前句脈絡翻譯。',
-              hints: mh ? mh[1].trim() : '• 善用分詞構句與搭配詞。',
-              ref: mr ? mr[1].trim() : raw
-            });
-            state.transIdx = TRANS_SETS.length - 1;
-            renderTransSub();
-            showToast('全新學測翻譯題組已生成！');
-          } catch (err) {
-            showToast(err.message);
-          }
+          await withButtonBusy(target, '出題中...', async () => {
+            const transThemes = ['古蹟保存與文化觀光', '海洋塑膠與減塑政策', '高齡照護與社區互助', '在地農業與食農教育', '運動心理與團隊合作', '公共運輸與行人安全', '節能建築與綠屋頂', '傳統工藝與青年傳承', '睡眠衛生與專注力', '野生動物棲地廊道'];
+            const pickedTheme = transThemes[Math.floor(Math.random() * transThemes.length)];
+            showToast('正在生成全新中翻英（主題：' + pickedTheme + '）...');
+            try {
+              const raw = await callGemini(
+                '請用臺灣繁體中文出 1 組臺灣學測兩句連貫中翻英，指定主題：「' + pickedTheme + '」（不可寫 AI 或人工智慧），句型具備學測高鑑別度（如分詞構句、倒裝、假設或讓步）。只回傳合法純 JSON（不要 markdown）：' +
+                '{"topic":"4-6字主題","zh1":"第一句中文","zh2":"第二句中文","hints":"• 核心詞彙與高分句型提示","ref":"1. 第一句滿分範譯\\n2. 第二句滿分範譯"}',
+                null,
+                { json: true, temperature: 0.9, maxOutputTokens: 2048 }
+              );
+              const parsed = safeParseAiJson(raw, false);
+              if (!parsed || !parsed.zh1 || !parsed.zh2) throw new Error('翻譯題組格式不完整');
+              state.customTransSets = Array.isArray(state.customTransSets) ? state.customTransSets : [];
+              const totalNow = TRANS_SETS.length + state.customTransSets.length + 1;
+              state.customTransSets.push({
+                id: 'tr-ai-' + Date.now(),
+                tag: totalNow + '. ' + (parsed.topic || pickedTheme.slice(0, 6)),
+                zh1: String(parsed.zh1).trim(),
+                zh2: String(parsed.zh2).trim(),
+                hints: String(parsed.hints || '• 善用分詞構句與搭配詞。').replace(/\\n/g, '\n'),
+                ref: String(parsed.ref || '').replace(/\\n/g, '\n')
+              });
+              state.transIdx = getAllTransSets().length - 1;
+              document.getElementById('trans-in-1').value = '';
+              document.getElementById('trans-in-2').value = '';
+              document.getElementById('trans-feedback-box').style.display = 'none';
+              persistState();
+              renderTransSub();
+              showToast('全新學測翻譯題組已生成並保存！');
+            } catch (err) {
+              showToast('翻譯出題失敗：' + err.message);
+            }
+          });
         }
 
         else if (action === 'save-trans-history') {
-          const cur = TRANS_SETS[state.transIdx] || TRANS_SETS[0];
+          const allSets = getAllTransSets();
+          const cur = allSets[state.transIdx] || allSets[0];
           const s1 = document.getElementById('trans-in-1').value.trim();
           const s2 = document.getElementById('trans-in-2').value.trim();
           if (!s1 && !s2) return showToast('請先輸入翻譯內容');
@@ -9699,7 +10530,7 @@
 
         else if (action === 'generate-ai-passage') {
           try {
-            await generateDailyAiPassage(false, state.dailyReadingCat || 'zh-modern', false);
+            await generateDailyAiPassage(false, state.dailyReadingCat || 'zh-modern', false, false);
           } catch (err) {
             showToast(err.message);
           }
@@ -9759,12 +10590,16 @@
           const fb = document.getElementById('essay-feedback-box');
           fb.style.display = 'block';
           fb.textContent = '閱卷教授批改與意象升格中...';
-          try {
-            const reply = await callGemini('你是台灣大考中心學測國寫／英文作文嚴格閱卷教授，請針對題目「' + promptTitle + '」批改：\n1. 模擬等第與分數\n2. 結構與論證扣分點\n3. 挑選 2 句改寫為 A+ 滿級分升格句\n\n學生文章：\n' + text);
-            fb.textContent = reply;
-          } catch (err) {
-            fb.textContent = err.message;
-          }
+          await withButtonBusy(target, '批改中...', async () => {
+            fb.innerHTML = '<div style="color:var(--jade);"><span class="ai-spinner"></span>閱卷教授批改與意象升格中...</div>';
+            try {
+              const reply = await callGemini('你是臺灣大考中心學測國寫／英文作文嚴格閱卷教授，請用臺灣繁體中文以 ### 分節針對題目「' + promptTitle + '」批改：\n### 模擬等第與分數\n### 結構與論證扣分點\n### 挑選 2～3 句改寫為 A+ 滿級分升格句\n### 下次精進方向\n\n學生文章：\n' + text);
+              fb.innerHTML = renderRichAiHtml(reply);
+              typesetMath(fb);
+            } catch (err) {
+              renderAiErrorBanner(err, fb);
+            }
+          });
         }
 
         else if (action === 'save-essay-history') {
@@ -10101,18 +10936,22 @@
           const out = document.getElementById('vocab-ai-deep-out');
           out.style.display = 'block';
           out.textContent = '書童正在深度剖析「' + curW + '」的詞根、熟詞僻義與搭配詞...';
-          try {
-            out.textContent = await callGemini(
-              '請為台灣學測衝 15 級分高中生深度解析英文單字「' + curW + '」：\n' +
-              '1. 詞性、核心義與熟詞僻義（若有）\n' +
-              '2. 詞根詞綴聯想記憶法\n' +
-              '3. 3 組最高頻搭配詞（Collocations）\n' +
-              '4. 易混淆同／反義詞辨析\n' +
-              '5. 1 句 CEFR C1 實戰例句＋中譯'
-            );
-          } catch (err) {
-            out.textContent = err.message;
-          }
+          await withButtonBusy(target, '剖析中...', async () => {
+            out.innerHTML = '<div style="color:var(--jade);"><span class="ai-spinner"></span>書童正在深度剖析「' + escapeHtml(curW) + '」...</div>';
+            try {
+              const reply = await callGemini(
+                '請用臺灣繁體中文，為臺灣學測衝 15 級分高中生深度解析英文單字「' + curW + '」，以 ### 分節輸出：\n' +
+                '### 詞性、核心義與熟詞僻義\n' +
+                '### 詞根詞綴聯想記憶法\n' +
+                '### 3 組最高頻搭配詞（Collocations）\n' +
+                '### 易混淆同／反義詞辨析\n' +
+                '### CEFR C1 實戰例句與中譯'
+              );
+              out.innerHTML = renderRichAiHtml(reply);
+            } catch (err) {
+              renderAiErrorBanner(err, out);
+            }
+          });
         }
 
         else if (action === 'flip-card') {
@@ -10253,39 +11092,39 @@
           const rawTxt = document.getElementById('note-raw-input').value.trim();
           const imgs = (subjectAlbums.notes && subjectAlbums.notes.length) ? subjectAlbums.notes.slice() : [];
           if (!rawTxt && !imgs.length) return showToast('請先輸入筆記文字或上傳講義／板書照片！');
-          const stage = document.getElementById('note-preview-stage');
-          stage.innerHTML = '<div style="font-size:13px;color:var(--jade);padding:10px;">✨ AI 正在分析這 ' + imgs.length + ' 張圖片與文字，為你生成市面質感重點筆記...</div>';
-          try {
-            const stylePrompt = styleVal === 'cornell' ? '康奈爾筆記法（左側提問線索 cues + 右側核心詳解 detail）' : styleVal === 'compare' ? '易混淆觀念雙欄對照（cues 放對照主題，detail 放精準差異）' : '條列式結構重點（bullets 分層展開）';
-            const prompt =
-              '你是台灣頂尖學測筆記排版專家。請綜合分析我提供的所有圖片與文字，採用「' + stylePrompt + '」整理成精美高品質的「' + state.noteSubj + '」學習筆記。數學與科學公式請一律使用標準 LaTeX（$...$）。' +
-              '嚴格只回傳純 JSON（不可有 markdown 標記）：' +
-              '{"title":"精準單元標題","summary":"2~3句核心觀念總結","keywords":["關鍵詞1","關鍵詞2","關鍵詞3","關鍵詞4"],"cues":[{"cue":"康奈爾左側線索或核心問題","detail":"右側詳解重點（可含$公式$）"}],"bullets":[{"heading":"重點主題一","points":["條列重點1","條列重點2"]}],"formulas":["重要公式或口訣（可含$LaTeX$）"],"reviewQuestions":["考前自檢題1","考前自檢題2"]}' +
-              '\n\n使用者標題：' + (titleIn || '自動命名') + '\n使用者文字內容：' + (rawTxt || '（請完整提取圖片內所有重點）');
-            const raw = await callGemini(prompt, imgs);
-            const m = raw.match(/\{[\s\S]*\}/);
-            if (!m) throw new Error('AI 筆記格式解析失敗，請重試');
-            const parsed = JSON.parse(m[0]);
-            draftOrganizedNote = {
-              id: Date.now(),
-              title: titleIn || parsed.title || (state.noteSubj + ' 重點整理'),
-              subject: state.noteSubj,
-              style: styleVal,
-              date: getTodayStr(),
-              summary: parsed.summary || '',
-              keywords: Array.isArray(parsed.keywords) ? parsed.keywords : [],
-              cues: Array.isArray(parsed.cues) ? parsed.cues : [],
-              bullets: Array.isArray(parsed.bullets) ? parsed.bullets : [],
-              formulas: Array.isArray(parsed.formulas) ? parsed.formulas : [],
-              reviewQuestions: Array.isArray(parsed.reviewQuestions) ? parsed.reviewQuestions : [],
-              images: imgs
-            };
-            if (!titleIn && draftOrganizedNote.title) document.getElementById('note-title-input').value = draftOrganizedNote.title;
-            renderSmartNotes();
-            showToast('AI 精美筆記已生成！確認預覽後點「儲存進筆記庫」');
-          } catch (err) {
-            stage.innerHTML = '<div style="color:#eb9b8e;font-size:13px;">' + escapeHtml(err.message) + '</div>';
-          }
+          await withButtonBusy(target, '整理排版中...', async () => {
+            const stage = document.getElementById('note-preview-stage');
+            stage.innerHTML = '<div style="font-size:13px;color:var(--jade);padding:10px;"><span class="ai-spinner"></span>AI 正在分析這 ' + imgs.length + ' 張圖片與文字，為你生成重點筆記...</div>';
+            try {
+              const stylePrompt = styleVal === 'cornell' ? '康奈爾筆記法（左側提問線索 cues + 右側核心詳解 detail）' : styleVal === 'compare' ? '易混淆觀念雙欄對照（cues 放對照主題，detail 放精準差異）' : '條列式結構重點（bullets 分層展開）';
+              const prompt =
+                '你是臺灣頂尖學測筆記排版專家。請用臺灣繁體中文綜合分析我提供的所有圖片與文字，採用「' + stylePrompt + '」整理成精美高品質的「' + state.noteSubj + '」學習筆記。數學與科學公式請一律使用標準 LaTeX（$...$），JSON 內反斜線請正確雙重跳脫。' +
+                '只回傳合法純 JSON（不可有 markdown 標記）：' +
+                '{"title":"精準單元標題","summary":"2~3句核心觀念總結","keywords":["關鍵詞1","關鍵詞2","關鍵詞3","關鍵詞4"],"cues":[{"cue":"康奈爾左側線索或核心問題","detail":"右側詳解重點（可含$公式$）"}],"bullets":[{"heading":"重點主題一","points":["條列重點1","條列重點2"]}],"formulas":["重要公式或口訣（可含$LaTeX$）"],"reviewQuestions":["考前自檢題1","考前自檢題2"]}' +
+                '\n\n使用者標題：' + (titleIn || '自動命名') + '\n使用者文字內容：' + (rawTxt || '（請完整提取圖片內所有重點）');
+              const raw = await callGemini(prompt, imgs, { json: true, maxOutputTokens: 8192, timeoutMs: 65000 });
+              const parsed = safeParseAiJson(raw, false);
+              draftOrganizedNote = {
+                id: Date.now(),
+                title: titleIn || parsed.title || (state.noteSubj + ' 重點整理'),
+                subject: state.noteSubj,
+                style: styleVal,
+                date: getTodayStr(),
+                summary: parsed.summary || '',
+                keywords: Array.isArray(parsed.keywords) ? parsed.keywords : [],
+                cues: Array.isArray(parsed.cues) ? parsed.cues : [],
+                bullets: Array.isArray(parsed.bullets) ? parsed.bullets : [],
+                formulas: Array.isArray(parsed.formulas) ? parsed.formulas : [],
+                reviewQuestions: Array.isArray(parsed.reviewQuestions) ? parsed.reviewQuestions : [],
+                images: imgs
+              };
+              if (!titleIn && draftOrganizedNote.title) document.getElementById('note-title-input').value = draftOrganizedNote.title;
+              renderSmartNotes();
+              showToast('AI 精美筆記已生成！確認預覽後點「儲存進筆記庫」');
+            } catch (err) {
+              renderAiErrorBanner(err, stage);
+            }
+          });
         }
 
         else if (action === 'offline-organize-note') {
@@ -10626,22 +11465,27 @@
           let analysisText = '';
           const resBox = document.getElementById('exam-ai-result');
           if (action === 'ai-analyze-exam') {
-            resBox.style.display = 'block';
-            resBox.innerHTML = '<div style="color:var(--jade);font-size:13px;">正在深度分析成績單、考卷照片（共 ' + imgs.length + ' 張）與歷次趨勢...</div>';
-            try {
-              const pastSummary = (state.examRecords || []).slice(0, 4).map(r => r.date + ' ' + r.title + '(均' + r.avg + '): ' + JSON.stringify(r.scores)).join('\n');
-              const prompt =
-                '你是台灣附中／學測頂尖升學診斷顧問。請根據學生本次成績數據、補充的錯題分佈、歷次成績趨勢，以及附加的成績單／考卷照片，進行深度診斷。數學符號請使用標準 LaTeX（$...$），並嚴格分成四個標題輸出：\n' +
-                '### 成績趨勢與強弱科判讀\n### 具體弱點單元與失分歸因（條列高風險單元）\n### 未來 7 天精準讀書計畫建議\n### 考場防呆與立即提分口訣\n\n' +
-                '本次考試：' + title + '（' + dateVal + '）\n各科成績：' + JSON.stringify(scores) + '（平均 ' + avg + '）\n考卷錯題與備註：' + (notes || '請直接判讀圖片中的考卷錯題與成績單') +
-                (pastSummary ? ('\n\n歷次考試紀錄：\n' + pastSummary) : '');
-              analysisText = await callGemini(prompt, imgs);
-              resBox.innerHTML = '<div class="ai-msg-card is-ai">' + renderRichAiHtml(analysisText) + '</div>';
-              typesetMath(resBox);
-            } catch (err) {
-              resBox.innerHTML = '<div style="color:#eb9b8e;font-size:13px;">' + escapeHtml(err.message) + '</div>';
-              return;
-            }
+            if (target.dataset.busy === '1') return;
+            let examOk = false;
+            await withButtonBusy(target, '深度診斷中...', async () => {
+              resBox.style.display = 'block';
+              resBox.innerHTML = '<div style="color:var(--jade);font-size:13px;"><span class="ai-spinner"></span>正在深度分析成績單、考卷照片（共 ' + imgs.length + ' 張）與歷次趨勢...</div>';
+              try {
+                const pastSummary = (state.examRecords || []).slice(0, 4).map(r => r.date + ' ' + r.title + '(均' + r.avg + '): ' + JSON.stringify(r.scores)).join('\n');
+                const prompt =
+                  '你是臺灣附中／學測頂尖升學診斷顧問。請用臺灣繁體中文，根據學生本次成績數據、補充的錯題分佈、歷次成績趨勢，以及附加的成績單／考卷照片，進行深度診斷。數學符號請使用標準 LaTeX（$...$），並嚴格分成四個標題輸出：\n' +
+                  '### 成績趨勢與強弱科判讀\n### 具體弱點單元與失分歸因（條列高風險單元）\n### 未來 7 天精準讀書計畫建議\n### 考場防呆與立即提分口訣\n\n' +
+                  '本次考試：' + title + '（' + dateVal + '）\n各科成績：' + JSON.stringify(scores) + '（平均 ' + avg + '）\n考卷錯題與備註：' + (notes || '請直接判讀圖片中的考卷錯題與成績單') +
+                  (pastSummary ? ('\n\n歷次考試紀錄：\n' + pastSummary) : '');
+                analysisText = await callGemini(prompt, imgs, { maxOutputTokens: 8192, timeoutMs: 70000 });
+                resBox.innerHTML = '<div class="ai-msg-card is-ai">' + renderRichAiHtml(analysisText) + '</div>';
+                typesetMath(resBox);
+                examOk = true;
+              } catch (err) {
+                renderAiErrorBanner(err, resBox);
+              }
+            });
+            if (!examOk) return;
           }
 
           state.examRecords = Array.isArray(state.examRecords) ? state.examRecords : [];
@@ -10713,43 +11557,44 @@
           const txt = document.getElementById('vocab-batch-text').value.trim();
           const imgs = (subjectAlbums.vocabUpload && subjectAlbums.vocabUpload.length) ? subjectAlbums.vocabUpload.slice() : [];
           if (!txt && !imgs.length) return showToast('請先貼上單字清單或上傳單字表照片！');
-          const stEl = document.getElementById('vocab-upload-status');
-          stEl.textContent = '正在辨識單字表（文字＋' + imgs.length + ' 張圖）並自動補全詞性、音標、例句與同義字...';
-          try {
-            const prompt =
-              '請從我提供的文字清單或單字表圖片中，提取所有英文核心單字（最多 15 個），並為每個單字整理完整的詞性、KK/IPA音標、精準中文釋義（含熟詞僻義標註）、詞根聯想、搭配詞、同反義字與 1 句實用英文例句及中譯。' +
-              '嚴格只回傳純 JSON 陣列（不要 markdown）：' +
-              '[{"word":"單字","phonetic":"/音標/","pos":"v./adj./n.","level":"上傳字庫","polysemy":false,"meaning":"中文釋義","etymology":"詞根詞綴","collocations":["搭配詞1","搭配詞2"],"synonyms":"同：... ｜ 反：...","trap":"記憶提醒","example":"英文例句","exampleZh":"中譯"}]' +
-              '\n\n單字清單文字：' + (txt || '（請直接辨識圖片中的單字表）');
-            const raw = await callGemini(prompt, imgs);
-            const m = raw.match(/\[[\s\S]*\]/);
-            if (!m) throw new Error('單字解析格式錯誤，請再試一次');
-            const arr = JSON.parse(m[0]);
-            const seen = new Set(state.vocabList.map(v => v.word.toLowerCase()));
-            const today = getTodayStr();
-            let added = 0;
-            arr.reverse().forEach(v => {
-              if (v && v.word && !seen.has(String(v.word).toLowerCase())) {
-                seen.add(String(v.word).toLowerCase());
-                v.srsStage = 0;
-                v.nextReviewDate = today;
-                v.addedDate = today;
-                state.vocabList.unshift(v);
-                added++;
-              }
-            });
-            subjectAlbums.vocabUpload = [];
-            await saveMediaAsset('albums_map', subjectAlbums);
-            document.getElementById('vocab-batch-text').value = '';
-            persistState();
-            renderSubjectAlbums();
-            renderVocabAndKennel();
-            renderVocabLibrary();
-            stEl.textContent = '成功匯入 ' + added + ' 個完整解析單字並排入 1/3/7/14 天記憶曲線！';
-            showToast('成功匯入 ' + added + ' 個單字！');
-          } catch (err) {
-            stEl.textContent = '辨識失敗：' + err.message;
-          }
+          await withButtonBusy(target, '辨識整理中...', async () => {
+            const stEl = document.getElementById('vocab-upload-status');
+            stEl.innerHTML = '<span class="ai-spinner"></span>正在辨識單字表（文字＋' + imgs.length + ' 張圖）並自動補全詞性、音標、例句與同義字...';
+            try {
+              const prompt =
+                '請用臺灣繁體中文，從我提供的文字清單或單字表圖片中，提取所有英文核心單字（最多 15 個），並為每個單字整理完整的詞性、KK/IPA音標、精準中文釋義（含熟詞僻義標註）、詞根聯想、搭配詞、同反義字與 1 句實用英文例句及中譯。' +
+                '只回傳合法純 JSON 陣列（不要 markdown）：' +
+                '[{"word":"單字","phonetic":"/音標/","pos":"v./adj./n.","level":"上傳字庫","polysemy":false,"meaning":"中文釋義","etymology":"詞根詞綴","collocations":["搭配詞1","搭配詞2"],"synonyms":"同：... ｜ 反：...","trap":"記憶提醒","example":"英文例句","exampleZh":"中譯"}]' +
+                '\n\n單字清單文字：' + (txt || '（請直接辨識圖片中的單字表）');
+              const raw = await callGemini(prompt, imgs, { json: true, expectArray: true, maxOutputTokens: 8192, timeoutMs: 65000 });
+              const arr = safeParseAiJson(raw, true);
+              if (!Array.isArray(arr)) throw new Error('單字格式非陣列');
+              const seen = new Set(state.vocabList.map(v => v.word.toLowerCase()));
+              const today = getTodayStr();
+              let added = 0;
+              arr.reverse().forEach(v => {
+                if (v && v.word && !seen.has(String(v.word).toLowerCase())) {
+                  seen.add(String(v.word).toLowerCase());
+                  v.srsStage = 0;
+                  v.nextReviewDate = today;
+                  v.addedDate = today;
+                  state.vocabList.unshift(v);
+                  added++;
+                }
+              });
+              subjectAlbums.vocabUpload = [];
+              await saveMediaAsset('albums_map', subjectAlbums);
+              document.getElementById('vocab-batch-text').value = '';
+              persistState();
+              renderSubjectAlbums();
+              renderVocabAndKennel();
+              renderVocabLibrary();
+              stEl.textContent = '✅ 成功匯入 ' + added + ' 個完整解析單字並排入 1/3/7/14 天記憶曲線！';
+              showToast('成功匯入 ' + added + ' 個單字！');
+            } catch (err) {
+              renderAiErrorBanner(err, stEl);
+            }
+          });
         }
 
         else if (action === 'offline-import-vocab-batch') {
@@ -10862,18 +11707,97 @@
         }
 
         else if (action === 'save-gemini-key') {
-          safeStorageSet('qingmo_gemini_key', document.getElementById('gemini-key-input').value.trim());
-          safeStorageSet('qingmo_gemini_model', document.getElementById('gemini-model-select').value);
-          showToast('Gemini AI 金鑰已保存');
+          const keyVal = document.getElementById('gemini-key-input').value.trim();
+          const selModel = document.getElementById('gemini-model-select').value;
+          const custInput = document.getElementById('gemini-custom-model-input');
+          const custVal = custInput ? custInput.value.trim() : '';
+          safeStorageSet('qingmo_gemini_key', keyVal);
+          if (selModel === 'custom') {
+            if (!custVal) return showToast('請在下方輸入自訂模型名稱（例如 gemini-2.0-flash）');
+            safeStorageSet('qingmo_gemini_model', 'custom');
+            safeStorageSet('qingmo_gemini_custom_model', custVal);
+          } else {
+            safeStorageSet('qingmo_gemini_model', selModel);
+          }
+          const active = getActiveGeminiModel();
+          const stBox = document.getElementById('ai-model-status-box');
+          if (stBox) {
+            stBox.style.display = 'block';
+            stBox.innerHTML = '✅ 已儲存設定！目前啟用模型：<strong style="color:var(--gold-accent);">' + escapeHtml(active) + '</strong>';
+          }
+          showToast('已儲存 AI 設定（' + active + '）');
+          if (keyVal) {
+            setTimeout(() => checkDailyUpdates('key-saved').catch(() => {}), 300);
+          }
         }
 
         else if (action === 'test-gemini-key') {
-          try {
-            const reply = await callGemini('請回覆四個繁體中文字：晴墨連線');
-            showToast('測試成功：' + reply.slice(0, 14));
-          } catch (err) {
-            showToast(err.message);
+          await withButtonBusy(target, '測試中...', async () => {
+            const stBox = document.getElementById('ai-model-status-box');
+            if (stBox) {
+              stBox.style.display = 'block';
+              stBox.innerHTML = '<span class="ai-spinner"></span>正在測試與 Gemini API 的連線...';
+            }
+            const keyIn = document.getElementById('gemini-key-input').value.trim();
+            if (keyIn) safeStorageSet('qingmo_gemini_key', keyIn);
+            const selM = document.getElementById('gemini-model-select').value;
+            if (selM === 'custom') {
+              const cv = (document.getElementById('gemini-custom-model-input').value || '').trim();
+              if (cv) { safeStorageSet('qingmo_gemini_model', 'custom'); safeStorageSet('qingmo_gemini_custom_model', cv); }
+            } else {
+              safeStorageSet('qingmo_gemini_model', selM);
+            }
+            try {
+              const reply = await callGemini('請只回覆四個繁體中文字：晴墨連線');
+              const usedM = _lastUsedGeminiModel || getActiveGeminiModel();
+              const msg = '連線成功！模型 ' + usedM + ' 回覆：' + reply.slice(0, 20);
+              if (stBox) stBox.innerHTML = '✅ ' + escapeHtml(msg);
+              showToast('測試成功（' + usedM + '）');
+            } catch (err) {
+              if (stBox) stBox.innerHTML = '<span style="color:#f6b2a6;">⚠️ 連線失敗：' + escapeHtml(err.message) + '</span>';
+              showToast(err.message);
+            }
+          });
+        }
+
+        else if (action === 'detect-gemini-models') {
+          const keyIn = (document.getElementById('gemini-key-input').value || safeStorageGet('qingmo_gemini_key') || '').trim();
+          const stBox = document.getElementById('ai-model-status-box');
+          if (!keyIn) {
+            if (stBox) { stBox.style.display = 'block'; stBox.innerHTML = '<span style="color:#f6b2a6;">⚠️ 請先貼上 Gemini API Key 再偵測。</span>'; }
+            return showToast('請先貼上 Gemini API Key');
           }
+          await withButtonBusy(target, '偵測中...', async () => {
+            if (stBox) { stBox.style.display = 'block'; stBox.innerHTML = '<span class="ai-spinner"></span>正在查詢此金鑰可用的 Gemini 模型...'; }
+            const models = await listAvailableGeminiModels(keyIn);
+            if (!models.length) {
+              if (stBox) stBox.innerHTML = '<span style="color:#f6b2a6;">⚠️ 查無可用模型（請確認 API Key 是否正確或網路是否正常）。</span>';
+              return;
+            }
+            const chips = models.slice(0, 12).map(m =>
+              '<button type="button" class="ai-model-chip" data-action="pick-detected-model" data-model="' + escapeHtml(m) + '">' + escapeHtml(m) + '</button>'
+            ).join('');
+            if (stBox) {
+              stBox.innerHTML = '<div style="margin-bottom:4px;color:var(--jade);">偵測到 ' + models.length + ' 個可用模型（點擊即可套用）：</div><div>' + chips + '</div>';
+            }
+          });
+        }
+
+        else if (action === 'pick-detected-model') {
+          const m = target.dataset.model || 'gemini-2.5-flash';
+          const selEl = document.getElementById('gemini-model-select');
+          const custEl = document.getElementById('gemini-custom-model-input');
+          if (PRESET_GEMINI_MODELS.includes(m)) {
+            selEl.value = m;
+            if (custEl) custEl.style.display = 'none';
+            safeStorageSet('qingmo_gemini_model', m);
+          } else {
+            selEl.value = 'custom';
+            if (custEl) { custEl.style.display = 'block'; custEl.value = m; }
+            safeStorageSet('qingmo_gemini_model', 'custom');
+            safeStorageSet('qingmo_gemini_custom_model', m);
+          }
+          showToast('已選取模型：' + m);
         }
 
         // 硯台磨墨計時器
@@ -10996,6 +11920,18 @@
       });
 
       document.addEventListener('change', (e) => {
+        if (e.target.id === 'reading-topic-pref') {
+          state.readingTopicPref = e.target.value || 'random';
+          persistState();
+          const label = e.target.options[e.target.selectedIndex] ? e.target.options[e.target.selectedIndex].text : '';
+          showToast('已更新命題偏好：' + label + '（下次換新篇生效）');
+          return;
+        }
+        if (e.target.id === 'gemini-model-select') {
+          const custEl = document.getElementById('gemini-custom-model-input');
+          if (custEl) custEl.style.display = e.target.value === 'custom' ? 'block' : 'none';
+          return;
+        }
         if (e.target.classList && e.target.classList.contains('todo-chk-input')) {
           const id = Number(e.target.dataset.id);
           const t = state.todos.find(x => x.id === id);
@@ -11549,12 +12485,18 @@
         const repoIn = document.getElementById('repo-owner-input');
         if (repoIn) repoIn.value = detectCurrentRepo();
 
-        // 0. 自動版本遷移與舊快取清理（保留所有錯題、筆記、單字與歷史，只自動刷新今天舊規則生成的文章）
+        // 0. 自動版本遷移與舊快取清理（保留所有錯題、筆記、單字與歷史）
+        const curSavedModel = (safeStorageGet('qingmo_gemini_model') || '').trim();
+        if (INVALID_LEGACY_MODELS.includes(curSavedModel)) {
+          safeStorageSet('qingmo_gemini_model', 'gemini-2.5-flash');
+        }
         if (state.appBuildVersion !== APP_BUILD_VERSION) {
           const today = getTodayStr();
           if (Array.isArray(state.customPassages)) {
             state.customPassages = state.customPassages.filter(p => p && p.dailyDate !== today);
           }
+          state.dailyReadingManualOverride = {};
+          state.dailyReadingManualOverrideDate = '';
           state.lastDailyReadingDate = '';
           state.currentPassageIdx = getDailyPassageIndex(state.dailyReadingCat || 'zh-modern');
           state.appBuildVersion = APP_BUILD_VERSION;
@@ -11564,7 +12506,7 @@
               caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
             }
           } catch (e) {}
-          setTimeout(() => showToast('✨ 晴墨書齋已自動更新至最新版（分科×學測×多益出題＋水墨庭園犬舍）！'), 450);
+          setTimeout(() => showToast('✨ 已更新至 v6：全站 AI 修復＋多元 64 主題池＋自動刷新上線！'), 450);
         }
 
         // 1. 零阻塞立即渲染所有分頁與工具列（絕不等 IndexedDB 卡死按鈕）
@@ -11598,7 +12540,8 @@
               const recovered = JSON.parse(runtimeAssets.state_mirror_v6);
               if (recovered && typeof recovered === 'object') {
                 state = Object.assign(state, recovered);
-                safeStorageSet('qingmo_state_v6', runtimeAssets.state_mirror_v6);
+                state.appBuildVersion = APP_BUILD_VERSION;
+                persistState();
                 showToast('已自動從 IndexedDB 恢復你的學習資料！');
               }
             } catch (e) {}
@@ -11629,9 +12572,19 @@
           }
         }, 60000);
 
-        // 4. 啟動每日自動更新（閱測文章＋每日單字）與三層倉庫圖庫偵測
-        setTimeout(() => checkDailyUpdates().catch(() => {}), 350);
+        // 4. 啟動每日自動更新（閱測文章＋每日單字）與三層倉庫圖庫偵測（等 IDB 載入後執行）
+        setTimeout(() => checkDailyUpdates('boot').catch(() => {}), 350);
         setTimeout(() => runThreeLayerImageDetection(true), 250);
+
+        // 5. 切回分頁與每 10 分鐘自動檢查跨日更新
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden) {
+            checkDailyUpdates('visibility').catch(() => {});
+          }
+        });
+        setInterval(() => {
+          checkDailyUpdates('interval').catch(() => {});
+        }, 600000);
       }
 
       window.addEventListener('load', () => {
