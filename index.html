@@ -3811,11 +3811,12 @@
       <p style="font-size:12.5px;color:var(--text-sub);margin-top:0;">金鑰僅安全保存於瀏覽器 <code>localStorage</code>，絕不會寫死在公開網頁程式碼中。</p>
       <input id="gemini-key-input" type="password" class="field-input" placeholder="貼上 AIzaSy 開頭的 Gemini API Key" style="margin-bottom:8px;" />
       <select id="gemini-model-select" class="field-select" style="margin-bottom:8px;">
-        <option value="gemini-2.5-flash">gemini-2.5-flash（預設推薦・均衡穩定）</option>
-        <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite（極速輕量・省額度）</option>
-        <option value="gemini-2.5-pro">gemini-2.5-pro（深度推論・高難度長文）</option>
+        <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite（極速輕量・最不容易塞車）</option>
+        <option value="gemini-2.5-flash">gemini-2.5-flash（均衡穩定・尖峰偶爾忙碌）</option>
+        <option value="gemini-2.5-pro">gemini-2.5-pro（深度推論・速度較慢）</option>
         <option value="custom">自訂模型名稱（填於下方）</option>
       </select>
+      <p style="font-size:11.5px;color:var(--text-sub);margin:0 0 8px;opacity:0.86;">每日自動刷新會優先使用輕量模型並行補齊（單篇逾時 22 秒、最多降級 1 次），遇塞車先保留今日精選題庫，不卡死畫面。</p>
       <input id="gemini-custom-model-input" type="text" class="field-input" placeholder="選「自訂」時填寫（例如：gemini-2.0-flash）" style="margin-bottom:10px;display:none;" />
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button type="button" class="btn-cinnabar" data-action="save-gemini-key" style="flex:1;min-width:110px;">儲存設定</button>
@@ -4237,7 +4238,7 @@
 
       const SCENE_NAMES = { '緣側': '海濱緣側', '平交道': '墨韻平交道', '櫻橋': '雨落櫻橋' };
 
-      const APP_BUILD_VERSION = '20261223-v6';
+      const APP_BUILD_VERSION = '20261223-v7';
 
       /* ==================== 5.1 多元閱讀命題主題池（64 領域，預設避開重複與 AI） ==================== */
       const TOPIC_POOLS = {
@@ -6296,9 +6297,12 @@
         recentTopics: { 'zh-modern': [], 'zh-classical': [], 'en': [] },
         readingTopicPref: 'random',
         passageSentenceAnalysisMap: {},
+        passageVocabMap: {},
+        passageGrammarMap: {},
         customTransSets: [],
         dailyReadingManualOverride: {},
-        dailyReadingManualOverrideDate: ''
+        dailyReadingManualOverrideDate: '',
+        lastFallbackReadingDate: ''
       };
 
       try {
@@ -6331,6 +6335,8 @@
           if (!state.recentTopics || typeof state.recentTopics !== 'object') state.recentTopics = { 'zh-modern': [], 'zh-classical': [], 'en': [] };
           if (!state.readingTopicPref) state.readingTopicPref = 'random';
           if (!state.passageSentenceAnalysisMap || typeof state.passageSentenceAnalysisMap !== 'object') state.passageSentenceAnalysisMap = {};
+          if (!state.passageVocabMap || typeof state.passageVocabMap !== 'object') state.passageVocabMap = {};
+          if (!state.passageGrammarMap || typeof state.passageGrammarMap !== 'object') state.passageGrammarMap = {};
           if (!Array.isArray(state.customTransSets)) state.customTransSets = [];
           if (!state.dailyReadingManualOverride || typeof state.dailyReadingManualOverride !== 'object') state.dailyReadingManualOverride = {};
           if (!state.dailyReadingManualOverrideDate) state.dailyReadingManualOverrideDate = '';
@@ -7169,32 +7175,46 @@
           }
         }
 
-        // 2. 單字搭配詞與文法結構分頁
+        // 2. 單字搭配詞與文法結構分頁（支援按需生成並永久保存）
         const vocabEl = document.getElementById('reading-deep-vocab');
         const gramEl = document.getElementById('reading-deep-grammar');
-        const vList = p.vocabDetails || [];
+        const vList = getPassageVocab(p);
         vocabEl.innerHTML = vList.length
-          ? vList.map(v =>
+          ? '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">' +
+              '<span style="font-size:12px;color:var(--text-sub);">共 ' + vList.length + ' 組核心詞彙</span>' +
+              '<button type="button" class="btn-ghost" data-action="ai-fetch-passage-vocab" style="padding:3px 9px;font-size:11.5px;min-height:28px;">AI 重新整理單字</button>' +
+            '</div>' +
+            vList.map(v =>
               '<div class="vocab-pill-card">' +
                 '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">' +
                   '<strong style="color:var(--gold-accent);font-size:13.5px;">' + escapeHtml(v.term) + '</strong>' +
-                  '<span class="badge-tag">' + escapeHtml(v.pos) + '</span>' +
+                  '<span class="badge-tag">' + escapeHtml(v.pos || '詞彙') + '</span>' +
                 '</div>' +
-                '<div style="color:#faf6ee;">用法：' + escapeHtml(v.usage) + '</div>' +
-                '<div style="color:var(--jade);margin-top:2px;">例句／考點：' + escapeHtml(v.example) + '</div>' +
+                '<div style="color:#faf6ee;">用法：' + escapeHtml(v.usage || '') + '</div>' +
+                '<div style="color:var(--jade);margin-top:2px;">例句／考點：' + escapeHtml(v.example || '') + '</div>' +
               '</div>'
             ).join('')
-          : '<div style="font-size:12.5px;color:var(--text-sub);">本篇為即時生成文章，請切換至「AI 深度精講」一鍵整理單字與文法。</div>';
+          : '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:6px 2px;">' +
+              '<span style="font-size:12.5px;color:var(--text-sub);">為加快生成速度，核心單字改為點開時按需載入。</span>' +
+              '<button type="button" class="btn-cinnabar" data-action="ai-fetch-passage-vocab" style="padding:5px 12px;font-size:12px;">AI 生成本篇核心單字</button>' +
+            '</div>';
 
-        const gList = p.grammarPoints || [];
+        const gList = getPassageGrammar(p);
         gramEl.innerHTML = gList.length
-          ? gList.map(g =>
+          ? '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;flex-wrap:wrap;gap:6px;">' +
+              '<span style="font-size:12px;color:var(--text-sub);">共 ' + gList.length + ' 組關鍵句構</span>' +
+              '<button type="button" class="btn-ghost" data-action="ai-fetch-passage-grammar" style="padding:3px 9px;font-size:11.5px;min-height:28px;">AI 重新整理文法</button>' +
+            '</div>' +
+            gList.map(g =>
               '<div class="vocab-pill-card">' +
                 '<strong style="color:var(--gold-accent);display:block;margin-bottom:3px;">' + escapeHtml(g.pattern) + '</strong>' +
-                '<div style="color:var(--text-sub);">' + escapeHtml(g.note) + '</div>' +
+                '<div style="color:var(--text-sub);">' + escapeHtml(g.note || '') + '</div>' +
               '</div>'
             ).join('')
-          : '<div style="font-size:12.5px;color:var(--text-sub);">請切換至「AI 深度精講」取得本篇完整句型結構分析。</div>';
+          : '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding:6px 2px;">' +
+              '<span style="font-size:12.5px;color:var(--text-sub);">為加快生成速度，句型與修辭拆解改為點開時按需載入。</span>' +
+              '<button type="button" class="btn-cinnabar" data-action="ai-fetch-passage-grammar" style="padding:5px 12px;font-size:12px;">AI 生成本篇文法／結構</button>' +
+            '</div>';
 
         // 套用目前選中的精讀子分頁
         const curDeep = state.readingDeepTab || 'sentence';
@@ -7209,8 +7229,10 @@
         document.getElementById('passage-questions').innerHTML = (p.questions || []).map((item, qIdx) => {
           const picked = savedAnsMap[qIdx];
           const hasPicked = typeof picked === 'number';
-          const detailHtml = (item.optDetails || [item.explain || '']).map((line, i) => {
-            const cls = (item.optDetails && i === item.ans) ? 'is-right' : 'is-wrong';
+          const hasOptDetails = Array.isArray(item.optDetails) && item.optDetails.length > 0;
+          const detailLines = hasOptDetails ? item.optDetails : (item.explain ? [item.explain] : ['（請對照題幹與正確選項）']);
+          const detailHtml = detailLines.map((line, i) => {
+            const cls = (hasOptDetails && i === item.ans) ? 'is-right' : (hasOptDetails ? 'is-wrong' : 'is-right');
             return '<div class="opt-detail-row ' + cls + '">' + escapeHtml(line) + '</div>';
           }).join('');
           const qBadge = item.qType ? '<span class="qtype-badge">' + escapeHtml(item.qType) + '</span>' : '';
@@ -8188,44 +8210,69 @@
         ).join('');
       }
 
-      /* ==================== 10. Gemini API 穩健呼叫引擎（自動遷移失效模型＋逾時＋降級＋安全 JSON） ==================== */
+      function getPassageVocab(p) {
+        if (!p) return [];
+        const saved = state.passageVocabMap && state.passageVocabMap[p.id];
+        if (Array.isArray(saved) && saved.length) return saved;
+        return Array.isArray(p.vocabDetails) ? p.vocabDetails : [];
+      }
+
+      function getPassageGrammar(p) {
+        if (!p) return [];
+        const saved = state.passageGrammarMap && state.passageGrammarMap[p.id];
+        if (Array.isArray(saved) && saved.length) return saved;
+        return Array.isArray(p.grammarPoints) ? p.grammarPoints : [];
+      }
+
+      /* ==================== 10. Gemini API 穩健呼叫引擎（自動遷移＋快速降級＋逾時＋安全 JSON） ==================== */
       const INVALID_LEGACY_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
-      const PRESET_GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.5-pro'];
-      const FALLBACK_GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash'];
+      const PRESET_GEMINI_MODELS = ['gemini-2.5-flash-lite', 'gemini-2.5-flash', 'gemini-2.5-pro'];
+      const FALLBACK_GEMINI_MODELS = ['gemini-2.5-flash-lite', 'gemini-2.0-flash', 'gemini-2.5-flash'];
       let _lastUsedGeminiModel = '';
       let _readingGenLock = false;
       let _vocabGenLock = false;
       let _lastAutoCheckTs = 0;
+      let _autoRefreshCooldownUntil = 0;
       let _readingStatusFadeTimer = null;
+      let _cachedModelsList = null;
+      let _cachedModelsTs = 0;
+      const _deepFetchLocks = new Set();
+      const _deepAutoAttempted = new Set();
 
       function getActiveGeminiModel() {
         let model = (safeStorageGet('qingmo_gemini_model') || '').trim();
         if (!model || INVALID_LEGACY_MODELS.includes(model)) {
-          model = 'gemini-2.5-flash';
+          model = 'gemini-2.5-flash-lite';
           safeStorageSet('qingmo_gemini_model', model);
         }
         if (model === 'custom') {
           const custom = (safeStorageGet('qingmo_gemini_custom_model') || '').trim();
-          return (custom && !INVALID_LEGACY_MODELS.includes(custom)) ? custom : 'gemini-2.5-flash';
+          return (custom && !INVALID_LEGACY_MODELS.includes(custom)) ? custom : 'gemini-2.5-flash-lite';
         }
         return model;
       }
 
-      async function listAvailableGeminiModels(apiKey) {
+      async function listAvailableGeminiModels(apiKey, forceRefresh) {
         const key = (apiKey || safeStorageGet('qingmo_gemini_key') || '').trim();
         if (!key) return [];
+        if (!forceRefresh && _cachedModelsList && (Date.now() - _cachedModelsTs) < 300000) {
+          return _cachedModelsList;
+        }
         const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer = ctrl ? setTimeout(() => ctrl.abort(), 15000) : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), 12000) : null;
         try {
           const url = 'https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(key);
           const res = await fetch(url, { method: 'GET', signal: ctrl ? ctrl.signal : undefined });
           if (!res.ok) return [];
           const data = await res.json();
           const list = Array.isArray(data.models) ? data.models : [];
-          return list
+          const out = list
             .filter(m => m && m.name && /gemini/i.test(m.name) && Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
             .map(m => String(m.name).replace(/^models\//, ''))
             .filter(name => !/embedding|aqa|imagen|veo|tts|audio|live|bisheng/i.test(name));
+          _cachedModelsList = out;
+          _cachedModelsTs = Date.now();
+          return out;
         } catch (e) {
           return [];
         } finally {
@@ -8236,7 +8283,6 @@
       function repairJsonString(str) {
         let s = String(str || '').trim();
         if (s.charCodeAt(0) === 0xFEFF) s = s.slice(1);
-        // 1. 修復字串內未跳脫的控制字元（換行／歸位／Tab）
         let fixed = '';
         let inStr = false;
         let escaped = false;
@@ -8266,17 +8312,19 @@
             fixed += ch;
           }
         }
-        // 2. 修復 LaTeX 單反斜線（先處理非 JSON 合法跳脫，再處理與 \f \t \r \b \n 撞名的常見 LaTeX 指令）
         fixed = fixed.replace(/\\(?!["\\/bfnrtu])/g, '\\\\');
         fixed = fixed.replace(/(^|[^\\])\\(?=(?:frac|text|times|theta|to|triangle|tau|right|rightarrow|Rightarrow|rightleftharpoons|beta|bar|binom|nu|neq|ne|nabla|newline|notin)\b)/g, '$1\\\\');
-        // 3. 移除尾隨逗號
         fixed = fixed.replace(/,\s*([}\]])/g, '$1');
         return fixed;
       }
 
       function safeParseAiJson(raw, expectArray) {
         let txt = String(raw || '').trim();
-        if (!txt) throw new Error('AI 回傳內容為空，請再試一次。');
+        if (!txt) {
+          const e = new Error('AI 回傳內容為空，請再試一次。');
+          e.code = 'JSON_EMPTY';
+          throw e;
+        }
         txt = txt.replace(/^```(?:json)?\s*/i, '').replace(/\s*```\s*$/i, '').trim();
         const fenceMatch = txt.match(/```(?:json)?\s*([\s\S]*?)```/i);
         if (fenceMatch && fenceMatch[1]) txt = fenceMatch[1].trim();
@@ -8286,7 +8334,9 @@
         const start = txt.indexOf(openCh);
         const end = txt.lastIndexOf(closeCh);
         if (start === -1 || end === -1 || end <= start) {
-          throw new Error('AI 回傳格式非預期 JSON，請再試一次。');
+          const e = new Error('AI 回傳格式非預期 JSON，請再試一次。');
+          e.code = 'JSON_PARSE';
+          throw e;
         }
         const slice = txt.slice(start, end + 1);
 
@@ -8296,7 +8346,9 @@
           try {
             return JSON.parse(repairJsonString(slice));
           } catch (e2) {
-            throw new Error('AI 回傳 JSON 解析失敗（可能因輸出過長截斷或含特殊符號），請再試一次。');
+            const e = new Error('AI 回傳 JSON 解析失敗（可能因輸出截斷或含特殊符號），請再試一次。');
+            e.code = 'JSON_PARSE';
+            throw e;
           }
         }
       }
@@ -8330,7 +8382,7 @@
       async function fetchGeminiSingle(model, apiKey, bodyObj, timeoutMs) {
         const url = 'https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(apiKey);
         const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs || 45000) : null;
+        const timer = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs || 35000) : null;
         let res;
         try {
           res = await fetch(url, {
@@ -8341,8 +8393,9 @@
           });
         } catch (err) {
           if (err && err.name === 'AbortError') {
-            const te = new Error('AI 回應逾時（超過 ' + Math.round((timeoutMs || 45000) / 1000) + ' 秒），請稍後重試。');
+            const te = new Error('AI 回應逾時（超過 ' + Math.round((timeoutMs || 35000) / 1000) + ' 秒），請稍後重試。');
             te.status = 408;
+            te.code = 'TIMEOUT';
             throw te;
           }
           const ne = new Error('網路連線異常，無法連上 Gemini API（請檢查網路狀態）。');
@@ -8357,6 +8410,11 @@
           const rawMsg = (errObj && errObj.error && errObj.error.message) || ('API 錯誤 (' + res.status + ')');
           const e = new Error(rawMsg);
           e.status = res.status;
+          if (res.status === 503 || /high demand|overloaded|unavailable/i.test(rawMsg)) {
+            e.code = 'OVERLOADED';
+          } else if (res.status === 429) {
+            e.code = 'RATE_LIMIT';
+          }
           throw e;
         }
 
@@ -8373,7 +8431,6 @@
           throw ce;
         }
         const cParts = (cand.content && Array.isArray(cand.content.parts)) ? cand.content.parts : [];
-        // 過濾 Gemini 2.5 思考型模型的內部 thought 草稿，只取最終回答
         const finalTexts = cParts.filter(p => p && typeof p.text === 'string' && !p.thought).map(p => p.text);
         const allTexts = cParts.filter(p => p && typeof p.text === 'string').map(p => p.text);
         const text = (finalTexts.length ? finalTexts : allTexts).join('\n').trim();
@@ -8395,17 +8452,29 @@
           throw ke;
         }
 
-        const primaryModel = (opts.model || getActiveGeminiModel()).trim();
+        const userModel = (opts.model || getActiveGeminiModel()).trim();
+        const isCustomModel = (safeStorageGet('qingmo_gemini_model') || '').trim() === 'custom';
+        // 自動刷新或標記 preferFast 時，若未指定自訂模型則優先走輕量極速模型避開塞車
+        const primaryModel = (opts.preferFast && !isCustomModel && userModel !== 'gemini-2.5-flash-lite')
+          ? 'gemini-2.5-flash-lite'
+          : userModel;
+
         const parts = [{ text: String(promptText || '') }].concat(prepareImageParts(imageDataOrList));
-        const genCfg = { maxOutputTokens: opts.maxOutputTokens || (opts.json ? 8192 : 4096) };
+        const genCfg = { maxOutputTokens: opts.maxOutputTokens || (opts.json ? 4096 : 4096) };
         if (typeof opts.temperature === 'number') genCfg.temperature = opts.temperature;
         if (opts.json) genCfg.responseMimeType = 'application/json';
         const bodyObj = { contents: [{ parts: parts }], generationConfig: genCfg };
-        const timeoutMs = opts.timeoutMs || (opts.json ? 60000 : 45000);
+        const timeoutMs = opts.timeoutMs || (opts.json ? 30000 : 40000);
 
         const queue = [primaryModel];
         if (opts.allowFallback !== false) {
-          FALLBACK_GEMINI_MODELS.forEach(m => { if (!queue.includes(m)) queue.push(m); });
+          const maxFb = typeof opts.maxFallbacks === 'number' ? opts.maxFallbacks : 2;
+          let added = 0;
+          const pool = [userModel].concat(FALLBACK_GEMINI_MODELS);
+          for (let i = 0; i < pool.length && added < maxFb; i++) {
+            const m = pool[i];
+            if (m && !queue.includes(m)) { queue.push(m); added++; }
+          }
         }
 
         let lastErr = null;
@@ -8423,7 +8492,7 @@
           } catch (err) {
             lastErr = err;
             const st = err && err.status;
-            if (st === 401 || st === 403 || st === 422) break;
+            if (st === 401 || st === 403 || st === 422 || st === 0) break;
             if (st === 400 && /api key|invalid/i.test(err.message || '')) break;
             if (st === 400 && opts.json && bodyObj.generationConfig.responseMimeType) {
               try {
@@ -8441,9 +8510,10 @@
           }
         }
 
-        if (sawNotFound && opts.allowFallback !== false) {
-          const avail = await listAvailableGeminiModels(apiKey);
-          const pick = avail.find(n => /flash/i.test(n) && !tried.has(n)) || avail.find(n => !tried.has(n));
+        // 僅在遇 404 時查一次 ListModels（具 5 分鐘快取），避免並發洗請求
+        if (sawNotFound && opts.allowFallback !== false && !opts.disableListModels) {
+          const avail = await listAvailableGeminiModels(apiKey, false);
+          const pick = avail.find(n => /flash-lite|flash/i.test(n) && !tried.has(n)) || avail.find(n => !tried.has(n));
           if (pick) {
             try {
               const text = await fetchGeminiSingle(pick, apiKey, bodyObj, timeoutMs);
@@ -8461,15 +8531,31 @@
         if ((lastErr && (lastErr.status === 401 || lastErr.status === 403)) || /API key not valid/i.test(msg)) {
           const e = new Error('Gemini API Key 無效或無權限，請點右上「AI模型」重新檢查。');
           e.code = 'BAD_KEY';
+          e.status = lastErr ? lastErr.status : 403;
           throw e;
         }
-        if (lastErr && lastErr.status === 429) {
-          throw new Error('API 額度已達上限或請求過於頻繁（429），請稍候幾十秒再試。');
+        if (lastErr && (lastErr.status === 503 || lastErr.code === 'OVERLOADED')) {
+          const e = new Error('Google 模型伺服器目前尖峰塞車（503），請稍候再試。');
+          e.code = 'OVERLOADED';
+          e.status = 503;
+          throw e;
+        }
+        if (lastErr && (lastErr.status === 429 || lastErr.code === 'RATE_LIMIT')) {
+          const e = new Error('API 額度已達上限或請求過於頻繁（429），請稍候幾十秒再試。');
+          e.code = 'RATE_LIMIT';
+          e.status = 429;
+          throw e;
         }
         if (lastErr && lastErr.status === 404) {
-          throw new Error('目前選擇的模型（' + primaryModel + '）不可用，請到「AI模型」點「偵測可用模型」切換。');
+          const e = new Error('目前選擇的模型（' + primaryModel + '）不可用，請到「AI模型」點「偵測可用模型」切換。');
+          e.code = 'NOT_FOUND';
+          e.status = 404;
+          throw e;
         }
-        throw new Error(msg);
+        const finalErr = new Error(msg);
+        if (lastErr && lastErr.code) finalErr.code = lastErr.code;
+        if (lastErr && typeof lastErr.status === 'number') finalErr.status = lastErr.status;
+        throw finalErr;
       }
 
       async function withButtonBusy(btnOrId, busyLabel, fn) {
@@ -8508,7 +8594,7 @@
         showToast(msg);
       }
 
-      /* ==================== 10.5 每日自動更新引擎（多元主題抽籤＋常駐進度列＋防重入） ==================== */
+      /* ==================== 10.5 每日自動更新引擎（保底輪替＋並行精簡 JSON＋按需詳解） ==================== */
       function setReadingRefreshStatus(mode, msg, opts) {
         const box = document.getElementById('reading-refresh-status');
         const o = opts || {};
@@ -8523,6 +8609,7 @@
         box.className = 'ai-status-banner' + (mode === 'busy' ? ' is-busy' : mode === 'ok' ? ' is-ok' : mode === 'err' ? ' is-err' : '');
         const icon = mode === 'busy' ? '<span class="ai-spinner"></span>' : mode === 'ok' ? '✅ ' : mode === 'err' ? '⚠️ ' : 'ℹ️ ';
         let btns = '';
+        if (o.retryMissing) btns += '<button type="button" class="btn-ghost" data-action="generate-ai-daily-missing" style="padding:3px 10px;font-size:11.5px;min-height:26px;">補齊未完成</button>';
         if (o.retry) btns += '<button type="button" class="btn-ghost" data-action="generate-ai-daily-trio" style="padding:3px 10px;font-size:11.5px;min-height:26px;">重新嘗試</button>';
         if (o.keyBtn) btns += '<button type="button" class="btn-ghost" data-action="open-modal" data-modal="modal-ai" style="padding:3px 10px;font-size:11.5px;min-height:26px;">設定 AI 模型</button>';
         if (mode !== 'busy') btns += '<button type="button" class="btn-ghost" data-action="dismiss-reading-status" style="padding:2px 8px;font-size:11px;min-height:24px;">✕</button>';
@@ -8580,45 +8667,47 @@
         const all = getAllPassages();
         return all
           .filter(p => p && inferPassageCategory(p) === cat && p.title)
-          .slice(0, 12)
+          .slice(0, 10)
           .map(p => p.title);
       }
 
+      // 精簡 JSON 提示詞：先產出正文＋5題＋精簡解析；單字、文法與逐句改由分頁按需載入，大幅降低 503 與截斷機率
       function buildPassagePrompt(cat, picked, bannedTitles) {
-        const banLine = bannedTitles.length ? ('【嚴禁重複主題或標題】不可與以下近期文章雷同：' + bannedTitles.join(' / ') + '。') : '';
+        const banLine = bannedTitles.length ? ('【嚴禁重複】不可雷同於：' + bannedTitles.join(' / ') + '。') : '';
         const aiBanLine = picked.avoidAi
-          ? '【嚴禁出現題材】本篇絕對不可撰寫人工智慧（AI）、大型語言模型、演算法推薦、社群媒體或生成式科技相關內容，請 100% 聚焦於上方指定主題！'
+          ? '【禁題】絕不可寫人工智慧（AI）、LLM、演算法或社群媒體，請 100% 聚焦指定主題。'
           : '';
-        const topicDirective = '【本次強制指定主題】' + picked.topic + '（切入視角：' + picked.angle + '）。' + aiBanLine + banLine;
+        const topicDirective = '【指定主題】' + picked.topic + '（切入：' + picked.angle + '）。' + aiBanLine + banLine;
+        const schemaLine = '{"tag":"類別・2-4字主題","title":"標題","text":"正文（段間用\\n\\n）","questions":[{"qType":"題型","q":"1. 題幹","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":0,"optDetails":["✅ (A) 簡短理由","❌ (B) 簡短理由","❌ (C) 簡短理由","❌ (D) 簡短理由"]}]}';
 
         if (cat === 'en') {
-          const useDual = Math.random() < 0.45;
+          const useDual = Math.random() < 0.4;
           const formatNote = useDual
-            ? '請採用「雙文整合格式」：[Text 1] 為產業／科學報告或評論，[Text 2] 為對應之政策備忘錄、法規指令或研究摘要（兩文之間以 \\n\\n 分隔，總字數 420～520 words）。'
-            : '請採用「四段深度學術評論或科普長文格式」（段間用 \\n\\n，總字數 420～500 words）。';
+            ? '採雙文整合：[Text 1] 報告/評論 + [Text 2] 法規/備忘錄（以 \\n\\n 分隔，總計 360～440 words）。'
+            : '採四段學術評論或科普長文（段間用 \\n\\n，總計 360～440 words）。';
           return (
-            '請參考「臺灣大學入學分科測驗英文科頂標、學測英文 15 級分、以及新制多益 TOEIC 950+」的難度標準，撰寫一篇高鑑別度英文閱讀測驗。\n' +
+            '請依臺灣分科測驗英文頂標、學測 15 級與多益 950+ 難度撰寫 1 篇英文閱讀測驗。\n' +
             topicDirective + '\n' + formatNote + '\n' +
-            '句構須自然融入分詞構句、倒裝、同位語與條件但書（如 unless / provided that）。並設計「恰好 5 題高鑑別度測驗題」（絕不可直接抄句作答，選項須具備高誘答力與條件陷阱，涵蓋：① Main Idea 主旨統合題 ② Cross-Paragraph/Cross-Text Reasoning 跨段或跨文推論題 ③ Vocabulary in Context 高階字義／熟詞僻義題 ④ Tone/Attitude 作者語氣態度題 ⑤ Condition/Exception 細節與例外辨偽題），每題四選項皆附詳盡逐項解析。\n' +
-            '【最高強制規則】所有中文翻譯、文法拆解與選項解析必須 100% 使用「臺灣正體中文（繁體字）」，嚴禁簡體字！只回傳合法純 JSON 物件（不要任何 markdown 標記）：\n' +
-            '{"tag":"英文頂標・5題（2-4字主題）","title":"英文標題","text":"完整英文長文（段間用\\n\\n）","vocabDetails":[{"term":"單字或片語","pos":"詞性","usage":"核心義、熟詞僻義與搭配詞（繁體）","example":"英文例句"}],"grammarPoints":[{"pattern":"關鍵長難句型","note":"文法拆解（繁體）"}],"sentenceAnalysis":[{"s":"原文重要句子","trans":"精準繁體翻譯","grammar":"文法結構拆解","focus":"考點提示"}],"questions":[{"qType":"Main Idea 主旨題","q":"1. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":0,"optDetails":["✅ (A) ...","❌ (B) ...","❌ (C) ...","❌ (D) ..."]}]}'
+            '自然融入分詞構句、倒裝或條件但書。設計恰好 5 題高鑑別度單選（Main Idea、Inference/Cross-Text、Vocabulary in Context、Tone/Attitude、Detail/Exception），每題 optDetails 四句各限 25 字內、精準點出對錯。\n' +
+            '【強制規則】中文解析一律用臺灣繁體字。只需輸出正文與 5 題，不要單字表與逐句分析。只回傳合法純 JSON（無 markdown）：\n' +
+            schemaLine
           );
         }
         if (cat === 'zh-classical') {
           return (
-            '請為臺灣學測衝 15 級分的高中生編寫一篇「高鑑別度古文（文言文）閱讀測驗」。\n' +
+            '請為臺灣學測 15 級分高中生編寫 1 篇高鑑別度古文（文言文）閱讀測驗。\n' +
             topicDirective + '\n' +
-            '正文請選取或嚴謹編纂經典古文（可為單篇或【甲】【乙】雙篇對讀，正文約 320～460 字），並設計「恰好 5 題學測頂標古文題」（涵蓋：① 核心旨趣題 ② 實詞虛詞辨析題 ③ 跨段／雙篇比較推論題 ④ 寫作與論證手法題 ⑤ 作者思想立場或現代遷移辨偽題），每題四選項皆附詳盡逐項解析。\n' +
-            '【最高強制規則】全文正文、語譯、詞義與解析必須 100% 使用「臺灣正體中文（繁體字）」，嚴禁簡體字！只回傳合法純 JSON 物件（不要任何 markdown 標記）：\n' +
-            '{"tag":"古文精讀・5題（2-4字主題）","title":"古文標題（繁體）","text":"完整文言文正文（段間用\\n\\n，全繁體）","vocabDetails":[{"term":"文言實詞或成語","pos":"詞性","usage":"精準古義與辨析（繁體）","example":"原文例句與考點"}],"grammarPoints":[{"pattern":"古文句式或論證結構","note":"深度分析（繁體）"}],"sentenceAnalysis":[{"s":"關鍵古文原句","trans":"精準白話語譯（繁體）","grammar":"實虛詞與特殊句法","focus":"命題考點"}],"questions":[{"qType":"核心旨趣題","q":"1. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":0,"optDetails":["✅ (A) ...","❌ (B) ...","❌ (C) ...","❌ (D) ..."]}]}'
+            '可為單篇或【甲】【乙】雙篇對讀，正文約 280～400 字。設計恰好 5 題單選（核心旨趣、實虛詞辨析、推論比較、寫作手法、思想態度辨偽），每題 optDetails 四句各限 25 字內、精準點出對錯。\n' +
+            '【強制規則】全文正文與解析 100% 使用臺灣繁體字。不要單字表與逐句分析。只回傳合法純 JSON（無 markdown）：\n' +
+            schemaLine
           );
         }
         return (
-          '請為臺灣學測衝 15 級分的高中生撰寫一篇「高難度長篇國文白話閱讀測驗」（難度對齊臺灣學測國綜頂標與分科測驗水準，絕不可過短或流於淺白）。\n' +
+          '請為臺灣學測國綜頂標高中生撰寫 1 篇國文白話長文閱讀測驗。\n' +
           topicDirective + '\n' +
-          '正文篇幅必須達到「900～1,150 字（4～5 個完整深入段落）」，論證須具層次轉折、具體史實或案例與反例辯證。請設計「恰好 5 題高鑑別度測驗題」（涵蓋：① 主旨統整題 ② 跨段文意推論題 ③ 語境詞義辨析題 ④ 論證策略與寫作手法題 ⑤ 作者立場與態度辨偽題），選項具高度誘答力，每題附四選項逐項解析。\n' +
-          '【最高強制規則】全篇正文、標題、註解與詳解必須 100% 使用「臺灣正體中文（繁體字）與臺灣慣用語」，嚴禁簡體字！只回傳合法純 JSON 物件（不要任何 markdown 標記）：\n' +
-          '{"tag":"國文白話・（2-4字主題）","title":"長文標題（繁體）","text":"四至五段共900至1150字繁體白話長文（段間用\\n\\n）","vocabDetails":[{"term":"核心概念詞","pos":"詞性","usage":"文脈定義與精準用法（繁體）","example":"考點例句"}],"grammarPoints":[{"pattern":"論證結構或修辭手法","note":"深度拆解（繁體）"}],"sentenceAnalysis":[{"s":"關鍵原句","trans":"核心意涵詮釋（繁體）","grammar":"修辭或句法結構","focus":"閱讀命題考點"}],"questions":[{"qType":"主旨統整題","q":"1. ...","opts":["A. ...","B. ...","C. ...","D. ..."],"ans":0,"optDetails":["✅ (A) ...","❌ (B) ...","❌ (C) ...","❌ (D) ..."]}]}'
+          '正文約 720～920 字（4 個完整段落，段間用 \\n\\n），具層次轉折與具體案例。設計恰好 5 題單選（主旨統整、跨段推論、語境詞義、論證手法、作者態度辨偽），每題 optDetails 四句各限 25 字內、精準點出對錯。\n' +
+          '【強制規則】全文 100% 使用臺灣繁體字。不要單字表與逐句分析。只回傳合法純 JSON（無 markdown）：\n' +
+          schemaLine
         );
       }
 
@@ -8630,23 +8719,26 @@
             const opts = q.opts.map(o => String(o || ''));
             let ans = Number(q.ans);
             if (isNaN(ans) || ans < 0 || ans >= opts.length) ans = 0;
-            const optDetails = Array.isArray(q.optDetails) ? q.optDetails.map(d => String(d || '')) : [];
+            const optDetails = Array.isArray(q.optDetails) ? q.optDetails.map(d => String(d || '')).filter(Boolean) : [];
+            const explain = q.explain || q.exp ? String(q.explain || q.exp) : '';
             return {
               qType: q.qType ? String(q.qType) : '',
               q: String(q.q),
               opts: opts,
               ans: ans,
-              optDetails: optDetails
+              optDetails: optDetails,
+              explain: explain
             };
           });
       }
 
-      async function generateDailyAiPassage(isAuto, forceCat, keepSelection, skipLock) {
+      async function generateDailyAiPassage(isAuto, forceCat, keepSelection, skipLock, extraOpts) {
         const today = getTodayStr();
+        const xo = extraOpts || {};
         const cat = (forceCat === 'zh-modern' || forceCat === 'zh-classical' || forceCat === 'en')
           ? forceCat
           : (state.dailyReadingCat || 'zh-modern');
-        const catShort = { 'zh-modern': '國文白話長文', 'zh-classical': '古文精讀', 'en': '英文頂標長文' }[cat];
+        const catShort = { 'zh-modern': '國文白話', 'zh-classical': '古文精讀', 'en': '英文 C1' }[cat];
 
         if (!skipLock) {
           if (_readingGenLock) {
@@ -8657,9 +8749,6 @@
           setReadingGenButtonsBusy(true, '生成中...', '請稍候...');
         }
 
-        const allBefore = getAllPassages();
-        const activeBeforeId = (allBefore[state.currentPassageIdx] && allBefore[state.currentPassageIdx].id) || '';
-
         try {
           const picked = pickFreshTopic(cat);
           const bannedTitles = getRecentPassageTitles(cat);
@@ -8667,36 +8756,52 @@
             setReadingRefreshStatus('busy', '正在撰寫全新「' + catShort + '」· 主題：' + picked.topic + '...');
           }
           const prompt = buildPassagePrompt(cat, picked, bannedTitles);
+          const maxTok = cat === 'zh-modern' ? 4096 : 3584;
+          const timeoutMs = isAuto ? 22000 : 25000;
 
           let parsed = null;
           let lastErr = null;
           for (let attempt = 0; attempt < 2; attempt++) {
             try {
               const raw = await callGemini(
-                attempt === 0 ? prompt : (prompt + '\n\n【注意】請務必只回傳完整且合法的單一 JSON 物件，勿加入任何多餘說明文字或未跳脫的雙引號。'),
+                attempt === 0 ? prompt : (prompt + '\n【注意】只回傳完整合法的單一 JSON 物件，勿加多餘說明或未跳脫雙引號。'),
                 null,
-                { json: true, temperature: 0.95, maxOutputTokens: 8192, timeoutMs: 65000 }
+                {
+                  json: true,
+                  temperature: 0.92,
+                  maxOutputTokens: maxTok,
+                  timeoutMs: timeoutMs,
+                  preferFast: isAuto || !!xo.preferFast,
+                  maxFallbacks: 1
+                }
               );
               parsed = safeParseAiJson(raw, false);
-              if (!parsed || !parsed.text || String(parsed.text).trim().length < 80) {
-                throw new Error('生成的文章正文過短或不完整');
+              if (!parsed || !parsed.text || String(parsed.text).trim().length < 60) {
+                const ie = new Error('生成的文章正文過短或不完整');
+                ie.code = 'JSON_EMPTY';
+                throw ie;
               }
               break;
             } catch (e) {
               lastErr = e;
-              if (e && (e.code === 'NO_KEY' || e.code === 'BAD_KEY')) throw e;
+              const code = e && e.code;
+              // 金鑰錯、塞車（已降級過）、限流、逾時、斷網：秒退場不再重試浪費時間
+              if (code === 'NO_KEY' || code === 'BAD_KEY' || code === 'OVERLOADED' || code === 'RATE_LIMIT' || code === 'TIMEOUT' || (e && e.status === 0)) {
+                throw e;
+              }
               if (attempt === 0) {
-                await new Promise(r => setTimeout(r, 600));
+                await new Promise(r => setTimeout(r, 350));
               }
             }
           }
           if (!parsed) throw lastErr || new Error('文章生成失敗');
 
           const newPassage = {
-            id: 'daily-' + cat + '-' + today + '-' + Date.now(),
+            id: 'daily-' + cat + '-' + today + '-' + Date.now() + '-' + Math.floor(Math.random() * 1000),
             category: cat,
             dailyDate: today,
-            tag: parsed.tag || (cat === 'en' ? '英文頂標・5題' : cat === 'zh-classical' ? '古文精讀・5題' : '國文白話・長文'),
+            isCompact: true,
+            tag: parsed.tag || (cat === 'en' ? '英文頂標・5題' : cat === 'zh-classical' ? '古文精讀・5題' : '國文白話・5題'),
             title: parsed.title || (picked.topic + ' (' + today + ')'),
             text: String(parsed.text).replace(/\\n/g, '\n').trim(),
             vocabDetails: Array.isArray(parsed.vocabDetails) ? parsed.vocabDetails : [],
@@ -8704,6 +8809,13 @@
             sentenceAnalysis: Array.isArray(parsed.sentenceAnalysis) ? parsed.sentenceAnalysis : [],
             questions: normalizeGeneratedQuestions(parsed.questions)
           };
+
+          // 在 await 之後即時讀取目前正在看的文章，避免並行完成時索引錯位
+          const allNow = getAllPassages();
+          const activeNow = allNow[state.currentPassageIdx] || null;
+          const activeNowId = activeNow ? activeNow.id : '';
+          const userAnsweringNow = !!(activeNowId && currentReadingAnswers[activeNowId] && Object.keys(currentReadingAnswers[activeNowId]).length > 0);
+          const wasViewingSameCat = activeNow && inferPassageCategory(activeNow) === cat;
 
           state.customPassages = Array.isArray(state.customPassages) ? state.customPassages : [];
           state.customPassages = state.customPassages.filter(p => p && !(p.dailyDate === today && inferPassageCategory(p) === cat));
@@ -8713,21 +8825,25 @@
           if (state.dailyReadingManualOverride) delete state.dailyReadingManualOverride[cat];
 
           const allAfter = getAllPassages();
+          const newIdx = allAfter.findIndex(p => p && p.id === newPassage.id);
           if (!keepSelection) {
             state.dailyReadingCat = cat;
-            state.currentPassageIdx = 0;
+            state.currentPassageIdx = newIdx >= 0 ? newIdx : 0;
             state.readingSeconds = 0;
             const deepOut = document.getElementById('reading-ai-deep-out');
             if (deepOut) deepOut.textContent = '點擊上方按鈕，讓書童針對本篇長文做逐句解析、文法結構與高分考點拆解。';
-          } else if (activeBeforeId) {
-            const stayedIdx = allAfter.findIndex(p => p && p.id === activeBeforeId);
+          } else if (wasViewingSameCat && !userAnsweringNow) {
+            // 若正好停在同類且還沒作答，無縫換上剛生成的今日 AI 新篇
+            state.currentPassageIdx = newIdx >= 0 ? newIdx : 0;
+          } else if (activeNowId) {
+            const stayedIdx = allAfter.findIndex(p => p && p.id === activeNowId);
             state.currentPassageIdx = stayedIdx >= 0 ? stayedIdx : getDailyPassageIndex(state.dailyReadingCat || cat);
           }
 
           persistState();
           renderReading();
           if (!isAuto) {
-            setReadingRefreshStatus('ok', '已上架全新《' + newPassage.title + '》（' + newPassage.questions.length + ' 題 · 模型：' + (_lastUsedGeminiModel || getActiveGeminiModel()) + '）', { autoHideMs: 7000 });
+            setReadingRefreshStatus('ok', '已上架《' + newPassage.title + '》（' + newPassage.questions.length + ' 題 · ' + (_lastUsedGeminiModel || getActiveGeminiModel()) + '）', { autoHideMs: 6500 });
             showToast('全新《' + newPassage.title.slice(0, 14) + '》已上架！');
           }
           return newPassage;
@@ -8747,75 +8863,151 @@
         }
       }
 
-      async function generateDailyAiTrio(isAuto) {
+      // 並行精簡刷新：Promise.allSettled 各自獨立，單篇失敗不卡死其餘兩篇
+      async function generateDailyAiTrio(isAuto, onlyMissing) {
         if (_readingGenLock) {
-          if (!isAuto) showToast('正在刷新閱測中，請稍候...');
+          if (!isAuto) showToast('正在並行刷新閱測中，請稍候...');
           return;
         }
         const today = getTodayStr();
         const cats = ['zh-modern', 'zh-classical', 'en'];
-        const catNames = { 'zh-modern': '國文白話長文', 'zh-classical': '古文精讀', 'en': '英文頂標長文' };
-        const targets = isAuto
+        const catNames = { 'zh-modern': '國文白話', 'zh-classical': '古文精讀', 'en': '英文 C1' };
+        const filterMissing = isAuto || !!onlyMissing;
+        const targets = filterMissing
           ? cats.filter(cat => !(state.customPassages || []).some(p => p && p.dailyDate === today && inferPassageCategory(p) === cat))
           : cats.slice();
 
         if (!targets.length) {
           state.lastDailyReadingDate = today;
           persistState();
+          if (!isAuto) showToast('今日三篇 AI 閱測都已就緒！');
           return;
         }
 
         const prevCat = state.dailyReadingCat || 'zh-modern';
         _readingGenLock = true;
-        setReadingGenButtonsBusy(true, '請稍候...', '刷新 0/' + targets.length);
+        setReadingGenButtonsBusy(true, '請稍候...', '並行 0/' + targets.length);
+        setReadingRefreshStatus('busy', (isAuto ? '背景並行補齊今日 AI 新篇' : '正在並行生成 ' + targets.length + ' 篇') + '（已完成 0/' + targets.length + '）...');
 
-        let created = 0;
+        let doneCount = 0;
+        const succeeded = [];
         const failed = [];
-        let abortedNoKey = false;
+        let sawNoKey = false;
+        let sawBusy = false;
 
         try {
-          for (let i = 0; i < targets.length; i++) {
-            const cat = targets[i];
-            setReadingGenButtonsBusy(true, '請稍候...', '刷新 ' + (i + 1) + '/' + targets.length);
-            setReadingRefreshStatus('busy', (isAuto ? '每日自動更新中：' : '正在生成：') + catNames[cat] + '（第 ' + (i + 1) + ' / ' + targets.length + ' 篇）...');
-            try {
-              await generateDailyAiPassage(true, cat, true, true);
-              created++;
-            } catch (e) {
-              failed.push(catNames[cat] + '：' + (e.message || '失敗'));
-              if (e && (e.code === 'NO_KEY' || e.code === 'BAD_KEY')) {
-                abortedNoKey = true;
-                break;
-              }
-            }
-            if (i < targets.length - 1) {
-              await new Promise(r => setTimeout(r, 450));
-            }
-          }
+          const tasks = targets.map(cat =>
+            generateDailyAiPassage(true, cat, true, true, { preferFast: isAuto })
+              .then(() => {
+                succeeded.push(catNames[cat]);
+              })
+              .catch(e => {
+                failed.push({ cat: catNames[cat], msg: (e && e.message) || '失敗' });
+                if (e && (e.code === 'NO_KEY' || e.code === 'BAD_KEY')) sawNoKey = true;
+                if (e && (e.code === 'OVERLOADED' || e.code === 'RATE_LIMIT' || e.code === 'TIMEOUT')) sawBusy = true;
+              })
+              .finally(() => {
+                doneCount++;
+                setReadingGenButtonsBusy(true, '請稍候...', '並行 ' + doneCount + '/' + targets.length);
+                if (doneCount < targets.length) {
+                  const okNote = succeeded.length ? (' · 已完成：' + succeeded.join('、')) : '';
+                  setReadingRefreshStatus('busy', (isAuto ? '背景並行補齊中' : '並行生成中') + '（' + doneCount + '/' + targets.length + okNote + '）...');
+                }
+              })
+          );
+
+          await Promise.allSettled(tasks);
 
           const allReadyToday = cats.every(cat => (state.customPassages || []).some(p => p && p.dailyDate === today && inferPassageCategory(p) === cat));
-          if (allReadyToday || created > 0) {
-            if (allReadyToday) state.lastDailyReadingDate = today;
+          if (allReadyToday) {
+            state.lastDailyReadingDate = today;
             state.dailyReadingManualOverride = {};
+            _autoRefreshCooldownUntil = 0;
+          } else if (succeeded.length > 0) {
+            // 部分成功：保留已完成篇目，未完成留給稍後補齊
+            _autoRefreshCooldownUntil = sawBusy ? (Date.now() + 600000) : (Date.now() + 180000);
+          } else if (sawBusy) {
+            _autoRefreshCooldownUntil = Date.now() + 600000;
           }
+
           state.dailyReadingCat = prevCat;
-          state.currentPassageIdx = getDailyPassageIndex(prevCat);
+          const allAfter = getAllPassages();
+          const curP = allAfter[state.currentPassageIdx];
+          const curAnswering = curP && currentReadingAnswers[curP.id] && Object.keys(currentReadingAnswers[curP.id]).length > 0;
+          if (!curAnswering) {
+            state.currentPassageIdx = getDailyPassageIndex(prevCat);
+          }
           persistState();
           renderReading();
 
-          if (abortedNoKey) {
-            setReadingRefreshStatus('err', '尚未設定或 Gemini API Key 無效，目前顯示離線精選題庫。', { keyBtn: true });
-          } else if (failed.length === 0 && created > 0) {
-            setReadingRefreshStatus('ok', '今日 ' + created + ' 篇全新多元閱測已就緒（模型：' + (_lastUsedGeminiModel || getActiveGeminiModel()) + '）！', { autoHideMs: 8000 });
-            showToast('今日三篇新閱測（白話・古文・英文）已就緒！');
-          } else if (created > 0 && failed.length > 0) {
-            setReadingRefreshStatus('err', '已更新 ' + created + ' 篇，另有失敗：' + failed.join(' ｜ '), { retry: true });
+          if (sawNoKey) {
+            setReadingRefreshStatus('info', '尚未設定或 API Key 無效，目前使用今日精選輪替題庫。', { keyBtn: true });
+          } else if (failed.length === 0 && succeeded.length > 0) {
+            setReadingRefreshStatus('ok', '今日 ' + succeeded.length + ' 篇全新多元閱測已就緒（' + (_lastUsedGeminiModel || getActiveGeminiModel()) + '）！', { autoHideMs: 6500 });
+            if (!isAuto) showToast('今日三篇新閱測已就緒！');
+          } else if (succeeded.length > 0 && failed.length > 0) {
+            const missNames = failed.map(x => x.cat).join('、');
+            setReadingRefreshStatus('info', '已補齊 ' + succeeded.join('、') + '；' + missNames + ' 暫用今日精選題庫。', { retryMissing: true });
           } else if (failed.length > 0) {
-            setReadingRefreshStatus('err', (isAuto ? '自動刷新失敗：' : '刷新失敗：') + failed[0], { retry: true });
+            if (isAuto) {
+              // 自動刷新遇到 503／逾時：靜默降級為精選輪替題庫，不跳刺眼紅框
+              setReadingRefreshStatus('info', '今日已先切換為精選輪替題庫（AI 目前忙碌，稍後將自動補齊）。', { retryMissing: true });
+            } else {
+              setReadingRefreshStatus('err', '刷新失敗：' + failed[0].msg, { retryMissing: true, keyBtn: sawNoKey });
+            }
           }
         } finally {
           _readingGenLock = false;
           setReadingGenButtonsBusy(false);
+        }
+      }
+
+      // 按需生成本篇核心單字／文法結構並永久保存
+      async function fetchPassageDeepJson(kind, triggerBtn, isSilentAuto) {
+        const all = getAllPassages();
+        const p = all[state.currentPassageIdx] || all[0];
+        if (!p) return;
+        const lockKey = p.id + ':' + kind;
+        if (_deepFetchLocks.has(lockKey)) return;
+        const hasKey = !!(safeStorageGet('qingmo_gemini_key') || '').trim();
+        if (!hasKey) {
+          if (!isSilentAuto) renderAiErrorBanner({ message: '尚未設定 Gemini API Key，請點右上「AI模型」貼上金鑰。', code: 'NO_KEY' }, document.getElementById('reading-deep-' + kind));
+          return;
+        }
+        _deepFetchLocks.add(lockKey);
+        _deepAutoAttempted.add(lockKey);
+        const hostEl = document.getElementById('reading-deep-' + kind);
+        const origHtml = hostEl ? hostEl.innerHTML : '';
+        if (hostEl) {
+          hostEl.innerHTML = '<div style="font-size:12.5px;color:var(--jade);padding:8px 2px;"><span class="ai-spinner"></span>正在按需提取本篇' + (kind === 'vocab' ? '核心單字與搭配詞' : '關鍵句型與修辭') + '...</div>';
+        }
+        try {
+          const prompt = kind === 'vocab'
+            ? '請用臺灣繁體中文，針對以下文章抽出 5 個最核心必背單字／詞彙（英文含熟詞僻義與搭配詞，古文含實詞古義）。只回傳合法純 JSON 陣列（無 markdown）：[{"term":"詞彙","pos":"詞性","usage":"精準定義與用法","example":"簡短例句或考點"}]\n\n文章：\n' + p.text
+            : '請用臺灣繁體中文，針對以下文章整理 3 組最核心的長難句型、古文句式或論證結構。只回傳合法純 JSON 陣列（無 markdown）：[{"pattern":"句型或結構名稱","note":"簡明拆解與考點"}]\n\n文章：\n' + p.text;
+          const raw = await callGemini(prompt, null, { json: true, expectArray: true, maxOutputTokens: 2048, timeoutMs: 22000, preferFast: true, maxFallbacks: 1 });
+          const parsed = safeParseAiJson(raw, true);
+          if (!Array.isArray(parsed) || !parsed.length) throw new Error('未取得有效資料');
+          if (kind === 'vocab') {
+            state.passageVocabMap = state.passageVocabMap || {};
+            state.passageVocabMap[p.id] = parsed;
+          } else {
+            state.passageGrammarMap = state.passageGrammarMap || {};
+            state.passageGrammarMap[p.id] = parsed;
+          }
+          persistState();
+          renderReading();
+          renderReadingReviewAndHistory();
+          if (!isSilentAuto) showToast('已補齊並保存' + (kind === 'vocab' ? '核心單字' : '文法結構') + '！');
+        } catch (err) {
+          if (hostEl) {
+            hostEl.innerHTML =
+              '<div style="font-size:12px;color:#f6b2a6;margin-bottom:6px;">⚠️ 載入失敗：' + escapeHtml(err.message) + '</div>' +
+              origHtml;
+          }
+          if (!isSilentAuto) showToast(err.message);
+        } finally {
+          _deepFetchLocks.delete(lockKey);
         }
       }
 
@@ -8837,7 +9029,15 @@
             '請為臺灣學測衝 15 級分與多益 950+ 的高中生挑選 5 個高頻進階英文單字（主題多元涵蓋自然、經濟、法律、歷史、日常商務，至少包含 2 個熟詞僻義陷阱字，不可重複科技/AI 詞彙），且不可與以下單字重複：' + existingWords +
             '。所有中文須用臺灣繁體字。只回傳合法純 JSON 陣列（不要 markdown）：' +
             '[{"word":"單字","phonetic":"/音標/","pos":"詞性","level":"C1","polysemy":true,"meaning":"中文核心義與熟詞僻義","etymology":"詞根詞綴聯想","collocations":["搭配詞1（中譯）","搭配詞2（中譯）"],"synonyms":"同反義與易混辨析","trap":"學測提分提醒","example":"英文例句","exampleZh":"中文翻譯"}]';
-          const raw = await callGemini(prompt, null, { json: true, expectArray: true, temperature: 0.9, maxOutputTokens: 4096 });
+          const raw = await callGemini(prompt, null, {
+            json: true,
+            expectArray: true,
+            temperature: 0.9,
+            maxOutputTokens: 2800,
+            timeoutMs: isAuto ? 20000 : 28000,
+            preferFast: isAuto,
+            maxFallbacks: 1
+          });
           const list = safeParseAiJson(raw, true);
           if (!Array.isArray(list) || !list.length) throw new Error('未取得新單字');
           const seen = new Set(state.vocabList.map(v => v.word.toLowerCase()));
@@ -8872,31 +9072,50 @@
 
         const today = getTodayStr();
         const hasKey = !!(safeStorageGet('qingmo_gemini_key') || '').trim();
+        const isNewDay = state.lastFallbackReadingDate !== today;
 
+        // 1. 跨日立刻執行「保底離線輪替」，確保畫面零等待準時換上今日日期與新題庫
         if (state.dailyReadingManualOverrideDate && state.dailyReadingManualOverrideDate !== today) {
           state.dailyReadingManualOverride = {};
           state.dailyReadingManualOverrideDate = '';
+        }
+        if (isNewDay) {
+          state.lastFallbackReadingDate = today;
+          state.currentPassageIdx = getDailyPassageIndex(state.dailyReadingCat || 'zh-modern');
+          const navDot = document.getElementById('reading-nav-dot');
+          const readingView = document.getElementById('view-reading');
+          if (navDot && readingView && !readingView.classList.contains('active')) {
+            navDot.style.display = 'block';
+          }
           persistState();
+          renderReading();
+          renderDashboard();
         }
 
+        // 2. 背景非阻塞並行補齊今日尚未生成的 AI 新篇（遇 503 進入冷卻不重複洗請求）
         const missingTodayCat = ['zh-modern', 'zh-classical', 'en'].some(cat =>
           !(state.customPassages || []).some(p => p && p.dailyDate === today && inferPassageCategory(p) === cat)
         );
-        if (state.lastDailyReadingDate !== today || (hasKey && missingTodayCat)) {
-          state.currentPassageIdx = getDailyPassageIndex(state.dailyReadingCat || 'zh-modern');
-          renderReading();
-          if (hasKey && !_readingGenLock) {
-            generateDailyAiTrio(true).catch(err => {
-              setReadingRefreshStatus('err', '每日自動刷新失敗：' + (err && err.message ? err.message : '未知錯誤'), { retry: true });
-            });
-          } else if (!hasKey && source === 'tab-reading') {
-            setReadingRefreshStatus('info', '目前使用離線精選題庫（每日依日期自動輪替）；設定 Gemini API Key 即可每日自動生成全新多元三篇。', { keyBtn: true });
+        const inCooldown = now < _autoRefreshCooldownUntil && source !== 'key-saved';
+        if (hasKey && missingTodayCat && !_readingGenLock && !inCooldown) {
+          generateDailyAiTrio(true, true).catch(() => {});
+        } else if (!hasKey && source === 'tab-reading') {
+          setReadingRefreshStatus('info', '目前使用今日精選輪替題庫（每日依日期自動換新）；設定 Gemini API Key 即可背景自動生成全新 AI 三篇。', { keyBtn: true });
+        } else if (hasKey && missingTodayCat && inCooldown && source === 'tab-reading') {
+          const box = document.getElementById('reading-refresh-status');
+          if (box && box.style.display === 'none') {
+            setReadingRefreshStatus('info', '目前先顯示今日精選輪替題庫，稍後會自動補齊其餘 AI 新篇。', { retryMissing: true });
           }
         }
 
+        // 3. 每日自動更新今日單字（與閱讀錯開 1.5 秒避免同時撞 429）
         if (state.lastDailyVocabDate !== today) {
-          if (hasKey && !_vocabGenLock) {
-            generateDailyAiVocab(true).catch(() => {});
+          if (hasKey && !_vocabGenLock && !inCooldown) {
+            setTimeout(() => {
+              if (!_vocabGenLock && state.lastDailyVocabDate !== getTodayStr()) {
+                generateDailyAiVocab(true).catch(() => {});
+              }
+            }, 1500);
           }
           renderVocabAndKennel();
         }
@@ -9028,7 +9247,7 @@
         const items = [];
         const sents = [];
         splitTextIntoSentences(p.text).forEach(arr => arr.forEach(x => sents.push(x.text)));
-        const vocabList = Array.isArray(p.vocabDetails) ? p.vocabDetails : [];
+        const vocabList = getPassageVocab(p);
         vocabList.forEach(v => {
           const cleanTerm = String(v.term || '').split(/[\/（(]/)[0].trim();
           if (!cleanTerm || cleanTerm.length < 2) return;
@@ -9106,7 +9325,7 @@
 
         const rvVocabEl = document.getElementById('reading-review-vocab');
         if (rvVocabEl && p) {
-          const vList = Array.isArray(p.vocabDetails) ? p.vocabDetails : [];
+          const vList = getPassageVocab(p);
           rvVocabEl.innerHTML = vList.length
             ? vList.map(v =>
                 '<div class="vocab-pill-card">' +
@@ -9114,7 +9333,8 @@
                   '<div style="color:var(--text-sub);margin-top:3px;">' + escapeHtml(v.usage || '') + '</div>' +
                 '</div>'
               ).join('')
-            : '<div style="font-size:12.5px;color:var(--text-sub);">本篇尚無預抽單字，可先於原文頁按「AI 深度精講」或直接做右側克漏字。</div>';
+            : '<div style="font-size:12.5px;color:var(--text-sub);margin-bottom:8px;">本篇尚未抽出核心單字，可立即按需生成或直接做右側克漏字。</div>' +
+              '<button type="button" class="btn-ghost" data-action="ai-fetch-passage-vocab" style="font-size:12px;">AI 立即抽出本篇單字</button>';
         }
 
         if (!currentClozeItems.length || currentClozeItems._pid !== (p && p.id)) {
@@ -9772,6 +9992,27 @@
             const el = document.getElementById('reading-deep-' + s);
             if (el) el.style.display = s === sub ? 'block' : 'none';
           });
+          // 點開「核心單字」或「關鍵句文法」分頁時，若該篇為精簡 AI 篇且尚未載入，自動按需抓取一次
+          if (sub === 'vocab' || sub === 'grammar') {
+            const all = getAllPassages();
+            const curP = all[state.currentPassageIdx] || all[0];
+            if (curP) {
+              const empty = sub === 'vocab' ? !getPassageVocab(curP).length : !getPassageGrammar(curP).length;
+              const lk = curP.id + ':' + sub;
+              const hasKey = !!(safeStorageGet('qingmo_gemini_key') || '').trim();
+              if (empty && hasKey && !_deepAutoAttempted.has(lk)) {
+                fetchPassageDeepJson(sub, target, true);
+              }
+            }
+          }
+        }
+
+        else if (action === 'ai-fetch-passage-vocab') {
+          await fetchPassageDeepJson('vocab', target, false);
+        }
+
+        else if (action === 'ai-fetch-passage-grammar') {
+          await fetchPassageDeepJson('grammar', target, false);
         }
 
         else if (action === 'reveal-all-reading-exp') {
@@ -9792,7 +10033,7 @@
                   '請用臺灣繁體中文，針對以下閱讀文章挑選 6～8 句最重要句子（涵蓋每段主旨與難句），進行逐句精讀分析。只回傳合法純 JSON 陣列（不要 markdown）：' +
                   '[{"s":"原文句子","trans":"精準繁體中文翻譯或白話語譯","grammar":"文法句構或修辭手法拆解","focus":"學測命題考點提示"}]\n\n文章：\n' + p.text,
                   null,
-                  { json: true, expectArray: true, maxOutputTokens: 6144 }
+                  { json: true, expectArray: true, maxOutputTokens: 4096, timeoutMs: 28000, preferFast: true, maxFallbacks: 1 }
                 );
                 const parsed = safeParseAiJson(raw, true);
                 if (!Array.isArray(parsed) || !parsed.length) throw new Error('未取得有效逐句資料');
@@ -10537,8 +10778,18 @@
         }
 
         else if (action === 'generate-ai-daily-trio') {
+          _autoRefreshCooldownUntil = 0;
           try {
-            await generateDailyAiTrio(false);
+            await generateDailyAiTrio(false, false);
+          } catch (err) {
+            showToast(err.message);
+          }
+        }
+
+        else if (action === 'generate-ai-daily-missing') {
+          _autoRefreshCooldownUntil = 0;
+          try {
+            await generateDailyAiTrio(false, true);
           } catch (err) {
             showToast(err.message);
           }
@@ -11327,7 +11578,7 @@
         else if (action === 'import-passage-vocab') {
           const all = getAllPassages();
           const p = all[state.currentPassageIdx] || all[0];
-          const vList = (p && p.vocabDetails) || [];
+          const vList = getPassageVocab(p);
           if (!vList.length) return showToast('本篇尚無可提取之核心單字');
           const seen = new Set(state.vocabList.map(v => v.word.toLowerCase()));
           let added = 0;
@@ -11769,7 +12020,7 @@
           }
           await withButtonBusy(target, '偵測中...', async () => {
             if (stBox) { stBox.style.display = 'block'; stBox.innerHTML = '<span class="ai-spinner"></span>正在查詢此金鑰可用的 Gemini 模型...'; }
-            const models = await listAvailableGeminiModels(keyIn);
+            const models = await listAvailableGeminiModels(keyIn, true);
             if (!models.length) {
               if (stBox) stBox.innerHTML = '<span style="color:#f6b2a6;">⚠️ 查無可用模型（請確認 API Key 是否正確或網路是否正常）。</span>';
               return;
@@ -12485,19 +12736,16 @@
         const repoIn = document.getElementById('repo-owner-input');
         if (repoIn) repoIn.value = detectCurrentRepo();
 
-        // 0. 自動版本遷移與舊快取清理（保留所有錯題、筆記、單字與歷史）
+        // 0. 自動版本遷移與舊快取清理（保留所有錯題、筆記、單字與歷史，以及今天已成功生成的有效文章）
         const curSavedModel = (safeStorageGet('qingmo_gemini_model') || '').trim();
         if (INVALID_LEGACY_MODELS.includes(curSavedModel)) {
-          safeStorageSet('qingmo_gemini_model', 'gemini-2.5-flash');
+          safeStorageSet('qingmo_gemini_model', 'gemini-2.5-flash-lite');
         }
         if (state.appBuildVersion !== APP_BUILD_VERSION) {
-          const today = getTodayStr();
           if (Array.isArray(state.customPassages)) {
-            state.customPassages = state.customPassages.filter(p => p && p.dailyDate !== today);
+            state.customPassages = state.customPassages.filter(p => p && p.text && String(p.text).length >= 60);
           }
-          state.dailyReadingManualOverride = {};
-          state.dailyReadingManualOverrideDate = '';
-          state.lastDailyReadingDate = '';
+          state.lastFallbackReadingDate = '';
           state.currentPassageIdx = getDailyPassageIndex(state.dailyReadingCat || 'zh-modern');
           state.appBuildVersion = APP_BUILD_VERSION;
           persistState();
@@ -12506,7 +12754,7 @@
               caches.keys().then(ks => ks.forEach(k => caches.delete(k))).catch(() => {});
             }
           } catch (e) {}
-          setTimeout(() => showToast('✨ 已更新至 v6：全站 AI 修復＋多元 64 主題池＋自動刷新上線！'), 450);
+          setTimeout(() => showToast('✨ 已更新至 v7：保底輪替＋並行精簡 JSON 自動刷新上線！'), 450);
         }
 
         // 1. 零阻塞立即渲染所有分頁與工具列（絕不等 IndexedDB 卡死按鈕）
